@@ -277,3 +277,40 @@ Kiểm chứng đầu cuối: dựng `main.pdf`, `checkpoint1.pdf` và `mileston
 - Sửa: `writing/chapters/chap1.tex`, `chap2/{general,device,comm}.tex`, `chap3.tex`, `chap4.tex`, `chap5.tex`, `writing/preamble.tex`, `writing/main.tex`, `presentation/checkpoint1.tex`, `presentation/checkpoint1-script.md`, `ledger/haitay-ledger.tex`, `AGENTS.md`, `writing/AGENTS.md`, `scripts/AGENTS.md`, `.jidoka/ledger.json`.
 - Tạo: `ledger/milestone-W48.md`, `ledger/milestone-W48.pdf`, `scripts/build_md_pdf.py`, `writing/chapters/chap3/*.tex`, `writing/refs/{standards,hardware}.bib`, `.jidoka/gates/G6-spec-ch123.md`.
 - Dùng lại: `scripts/build_report_pdf.py` (hằng `CSS`, `EDGE` và đường markdown sang HTML sang Edge không giao diện), `writing/scripts/compile.sh`, macro `\ucspec` ở `chap3.tex:88`, mẫu bảng `haitayblue` của `chap1.tex`, nguồn đã có trong `reports/prior-art-record/`, bài giảng `../materials/` qua `pypdf`.
+
+## Kết quả mốc
+
+Cổng G6 được chấm ngày 29-11-2026 sau hai vòng phản biện. Vòng một dùng ba lăng kính và tìm ra 11 lỗi chặn; vòng hai xác nhận 9 lỗi đã đóng, còn hai dòng trên slide chờ trưởng nhóm. Mọi tiêu chí dưới đây được chạy lại trên commit cuối của nhánh `spec/ch1-3`, nên bằng chứng là đầu ra mới.
+
+| # | Kết quả | Bằng chứng chạy lại |
+|---|---|---|
+| C1 | Đạt | `compile.sh` thoát 0; 88 trang; 0 tham chiếu và 0 trích dẫn chưa định nghĩa; hộp tràn lớn nhất 9.78 pt |
+| C2 | Đạt | Chương 3 đúng năm mục theo thứ tự; 55 nhãn cũ chỉ thiếu `tab:ablation` |
+| C3 | Đạt | 8 F và 8 N ở `chap1` và bảng truy vết; N1 đến N8 trên slide trùng từng dòng với `chap1` |
+| C4 | Đạt | 0 lần UC5, F9; giải câu lạc bộ chỉ xuất hiện như hướng mở rộng |
+| C5 | Đạt | 1,775,000 và 2,000,000 có ở report, slide, sổ tra cứu; bảy dòng BOM cộng lại đúng |
+| C6 | Đạt | 60 mục thư mục, cả 60 có ngày truy cập và trường `verified`; 0 khóa chưa định nghĩa; 3 nhãn chưa kiểm chứng |
+| C7 | Đạt | Thuật ngữ chuyên môn có nguồn; N1 đến N8 có số, đơn vị, cách kiểm; thang pad có bậc nút bấm bệt, ngưỡng và hạn 06-12 |
+| C8 | Đạt | 14 vùng đổi nằm trong sáu khung đã duyệt; 19 trang; hộp tràn 2.93 pt |
+| C9 | Đạt | 0 gạch dài, 0 từ cấm; lượt `viet-ai-humanizer` đưa câu từ 30 chữ trở lên từ 39 về 0 |
+| C10 | Đạt | 12,600 / 200 = 63; nhân 5 là 315; so với 512; gọi là dự báo; đối chiếu luật WCA A1a1, 9f2, H1b |
+| C11 | Đạt | Hưng 10, Giang 9, Bảo 8, Minh 9; tuần nặng nhất 4 gói; 36 mã |
+| C12 | Đạt | `bai6.tex` thoát 0, 7 trang, 0 trích dẫn hỏng; hai PDF đã nộp giống hệt `master` |
+| C13 | Đạt | `build_md_pdf.py` dựng được tệp PDF của chính tài liệu này |
+| C14 | Đạt | Bảng `tab:slots`, chương 2 và slide nêu cùng đường chính, phương án thay thế, hợp đồng chung và gói mang adapter |
+
+Chín việc còn mở đều có chủ, và chúng nằm ngoài 14 tiêu chí của cổng.
+
+| Việc mở | Chủ | Hạn |
+|---|---|---|
+| Slide trang 18 còn ghi xóa sector flash 45 đến 400 ms; report ghi điển hình 70 ms, tối đa 500 ms | Hưng | Trước Checkpoint 2 |
+| Slide trang 9 ghi Stackmat G5 giá 0.9 đến 1.0 triệu; report ghi 900,000 đến 950,000 đ | Hưng | Trước Checkpoint 2 |
+| Slide trang 18 ghi Bảo làm logic hiển thị; report ghi logic đồng bộ | Hưng, Bảo | Trước Checkpoint 2 |
+| Slide trang 10 ghi STM32WB55 dự phòng; report ghi ứng viên xếp thứ hai | Hưng | Trước Checkpoint 2 |
+| Loại bo ESP32-S3: N16 (265,000 đ, chịu 85 °C) hay N16R8 (295,000 đ, chịu 65 °C) | Hưng, Minh | 30-11, cổng SG2 |
+| Nguồn dụng cụ đo: máy phân tích logic, rơ-le cắt nguồn, ampe kế | Minh | Trước W50 |
+| Ngưỡng đạt của bậc lá đồng trong thang pad (dòng TODO trong `chap3/preop.tex`) | Hưng | 06-12, cổng SG3 |
+| Ngày và yêu cầu của Checkpoint 2 | Hưng | Khi thầy báo |
+| Báo cáo prior-art còn ghi nhóm hai người | Hưng | Khi rảnh |
+
+Ba sai lệch về số liệu được nguồn gốc sửa lại trong mốc này: thời gian xóa sector của module là 70 đến 500 ms, pin CR2032 là 240 mAh, và chỉ các bản PSRAM Octal mới dừng ở 65 °C. Datasheet ESP32-S3 còn ghi cảm biến chạm chưa qua phép thử nhiễu dẫn, nên quyết định dựng prototype trên nút bấm bệt có thêm một căn cứ độc lập.
