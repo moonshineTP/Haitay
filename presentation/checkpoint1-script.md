@@ -38,13 +38,14 @@ Bài nói dài khoảng 12 phút cho 16 trang của `checkpoint1.pdf`, cộng 1 
 - Vì vậy người chơi muốn thấy tiến bộ phải tự nhập, tự tính Ao5, Ao12, Ao100.
 - Người dùng chính là người tự luyện tại bàn; thiết bị cũng hỗ trợ nhiều người dùng chung nhờ chuyển user, còn PIN trên máy tính là tùy chọn.
 - Haitay là timer luyện tập, bổ trợ cho timer thi đấu.
+- Hướng mở rộng: kiểm định kết quả giải câu lạc bộ 10 đến 200 người, các trạm nộp theo lô sau mỗi lượt giải. Nói rõ đây chỉ là hướng mở rộng, không thêm use case hay yêu cầu.
 
 **Trang 4. Bốn use case (0:45)**
 - Mỗi use case là một nhu cầu của người dùng, đặt tên theo động từ cộng tân ngữ; tác nhân chính là Người chơi, tác nhân phụ là Người chơi kế tiếp.
 - UC1 Bấm giờ lượt giải (trên thiết bị): giữ tay, bấm giờ, chọn OK, +2, DNF, xem Ao, sửa lượt cũ, mở session mới.
-- UC2 Theo dõi tiến bộ (dashboard trên máy tính, lịch sử trên thiết bị) và UC3 Sao lưu lịch sử luyện tập (thiết bị, bridge, máy chủ).
+- UC2 Theo dõi tiến bộ là dashboard tương tác trên máy tính; UC3 Sao lưu lịch sử luyện tập đồng bộ thiết bị và máy tính, rồi lưu dài hạn theo người dùng.
 - UC4 Chuyển thiết bị cho người khác luôn gồm UC3: chỉ xóa thiết bị sau khi đã sao lưu.
-- Dòng nhỏ trong mỗi hình elip là 10 chức năng của Chương 1; Smart Cube là tùy chọn, ngoài phạm vi.
+- Dòng nhỏ trong mỗi hình elip liệt kê 8 chức năng của Chương 1; Smart Cube là tùy chọn, ngoài phạm vi.
 
 **Trang 5. Core logic: máy trạng thái bấm giờ (0:40)**
 - Đặt hai tay lên hai pad, giữ đủ 1,5 giây thì Sẵn sàng; nhả sớm thì quay về Chờ, chống chạm nhầm.
@@ -52,9 +53,10 @@ Bài nói dài khoảng 12 phút cho 16 trang của `checkpoint1.pdf`, cộng 1 
 - Chống nảy cần ba mẫu ổn định, nhưng mốc giờ lùi về mẫu đầu tiên, nên không cộng thêm độ trễ.
 
 **Trang 6. Phi chức năng (1:00)**
-- Mười hai chỉ tiêu N1 đến N12, mỗi chỉ tiêu có con số và cách kiểm chứng.
-- Tách hai con số về thời gian: độ phân giải dưới 1 ms (N1) và độ trễ phát hiện chạm 2 đến 10 ms (N2).
-- Toàn vẹn dữ liệu: 0 bản ghi đã chốt bị mất qua 100 lần cắt điện, 0 mất và 0 trùng khi rơi Bluetooth.
+- Tám chỉ tiêu N1 đến N8, mỗi chỉ tiêu có con số và cách kiểm chứng.
+- N1 tách hai con số về thời gian: độ phân giải dưới 1 ms và độ trễ phát hiện chạm 2 đến 10 ms.
+- Toàn vẹn dữ liệu (N3): 0 bản ghi đã chốt bị mất qua 100 lần cắt điện, 0 mất và 0 trùng khi rơi Bluetooth.
+- Ba chỉ tiêu sử dụng N4, N5, N6 theo dự báo tải của trưởng nhóm: bộ nhớ chịu 5 buổi chưa đồng bộ, dự báo 315 lượt, thiết kế 512 lượt (N4); một lượt giải dài tới 60 phút không tràn bộ đếm (N5); chạy trọn buổi 210 phút bằng sạc dự phòng và thử bền 24 giờ (N6). Nói rõ 315 là dự báo, nhóm sẽ đối chiếu bằng thử nghiệm.
 
 **Trang 7. Kiến trúc bốn lớp (1:10)**
 - Lớp cảm nhận: hai pad lá đồng nối kênh chạm của ESP32-S3; firmware đo giờ, ghi nhật ký vào flash trong chip, giữ giờ bằng DS3231.
@@ -68,12 +70,13 @@ Bài nói dài khoảng 12 phút cho 16 trang của `checkpoint1.pdf`, cộng 1 
 - Gửi lại không tạo bản sao nhờ khóa chính (device_id, seq).
 
 **Trang 9. Thiết bị, chi phí (0:50)**
-- Tổng vật tư 1.775.000 đồng. Mọi linh kiện có ít nhất hai bản; bo ESP32-S3 và bộ pad có ba bản vì hỏng một trong hai thì không đo giờ được. Dòng có dấu sao là ước lượng.
-- Tính riêng một bộ và bỏ MPR121, một bộ hoàn chỉnh khoảng 650.000 đồng, trong khi Stackmat G5 giá 0,9 đến 1,0 triệu và không lưu lịch sử.
+- Tổng vật tư 1.775.000 đồng là trần mua, không phải danh sách phải mua hết: mỗi loại đã cộng một bản, mọi linh kiện có tối đa hai bản; bo ESP32-S3 và bộ pad có tối đa ba bản vì hỏng một trong hai thì không đo giờ được. Trần tiền là 2.000.000 đồng. Dòng có dấu sao là ước lượng.
+- MPR121 là linh kiện cứu trong nhánh lá đồng. Nút bấm bệt là phương án thay thế của pad, mua thêm 180.000 đồng từ khoảng dư.
+- Tính riêng một bộ và bỏ MPR121, một bộ hoàn chỉnh khoảng 650.000 đồng, mua trước; Stackmat G5 giá 0,9 đến 1,0 triệu và không lưu lịch sử.
 - Lợi ích chính: không nhập tay từ lượt solve tới biểu đồ, dữ liệu ở lại máy người chơi.
 
 **Trang 10. Công nghệ (0:50)**
-- Bluetooth LE vì thiết bị và máy tính cách vài mét, mỗi buổi chỉ vài KB, máy tính có sẵn bộ thu; USB-C làm dự phòng.
+- Bluetooth LE vì thiết bị và máy tính cách vài mét, mỗi buổi chỉ vài KB, máy tính có sẵn bộ thu. Wi-Fi là phương án thay thế, dùng chung khung và ACK với Bluetooth LE; Zigbee không chọn.
 - Nhật ký trên flash trong chip vì không tốn linh kiện, mua đâu cũng có, và ghi thêm cùng CRC giữ bản ghi khi rút cáp; HTTP/REST thay MQTT vì PUBACK chỉ báo broker đã nhận, chưa báo cơ sở dữ liệu đã lưu.
 - SQLite vì dữ liệu vài MB, cần quan hệ và khóa chống trùng; SSE vì dashboard chỉ cần nhận một chiều.
 
