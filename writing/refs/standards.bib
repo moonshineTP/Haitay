@@ -9,5 +9,276 @@
   year     = {2026},
   url      = {https://www.worldcubeassociation.org/regulations/},
   note     = {Version: April 1, 2026. Truy cập ngày 29-11-2026},
-  verified = {29-11-2026: page fetched; title "WCA Regulations", line "Version: April 1, 2026"; A1a1 default time limit 10 minutes per attempt; 9f1 results under 10 minutes truncated to hundredths of a second; 9f2 results of 10 minutes or more truncated to seconds; 7f1a timer from the Approved Timer List}
+  verified = {29-11-2026: page fetched in two reads (offset 0 and 100000); title "WCA Regulations", line "Version: April 1, 2026". Regulation numbers read: A1a1 default time limit 10 minutes per attempt; 9f1 results under 10 minutes truncated to hundredths of a second; 9f2 results of 10 minutes or more truncated to seconds; 7f1a speedsolving timer = an approved timer from the Approved Timer List; 9b1a "Average of 5" is the full round format for most events; 9f8 of the 5 attempts the best and worst are removed and the arithmetic mean of the remaining 3 ranks the competitor; 9f9 one DNF or DNS may count as the worst result, a second makes the average DNF; 9b2a "Mean of 3" for 6x6x6 and 7x7x7, 9f10 the arithmetic mean of the 3 attempts, 9f11 any DNF or DNS makes it DNF; 9f4 attempt result recorded as DNF if disqualified or unsolved; 9f6 best of the attempts ranks in Best of X; 9f12a shorter time is better; 9f13 smaller average is better; 9a "The WCA governs competitions for mechanical puzzles"; A3a1 inspection strictly less than 15 seconds; A3b the judge prepares the timer by turning it on and resetting if necessary, and if a Generation 5 Pro Timer is in use the judge must ensure it is set to 2-Pad mode; A3b5 the judge stops timing inspection as soon as the competitor lifts their hands and starts the timer; A4b the competitor uses their fingers to touch the elevated sensor surfaces of the speedsolving timer; A4d the competitor should keep their hands on the timer until the timer is ready to start, and the timer is started when the competitor removes their hand(s) from the timer; A4d1 must start within 15 seconds of the start of inspection, else a two-second penalty; A4d2 must start within 17 seconds, else DNF (17.00 exactly is DNF); A4e start penalties are cumulative; A6a the competitor releases the puzzle before stopping and stops the solve by stopping the timer; A6d the competitor must stop the speedsolving timer using both hands, placed flat on the sensors with palms down, else a two-second penalty; A6c fully release the puzzle before stopping the timer, else a two-second penalty; A6e1 applying a move after stopping is DNF, A6e2 touching the puzzle after stopping is +2; A6f resetting the timer before signing is DNF at the judge's discretion; A7b1 time format h:mm:ss.cc; A7b4 recorded as T + X = F with penalties; E2b Fewest Moves total time limit 60 minutes to find and write a solution, E2b1 judge calls STOP at 60 minutes (Fewest Moves is a paper solution, no timer solve); H1b 3x3x3 Multi-Blind: fewer than 6 puzzles get 10 minutes times the number of puzzles, "else the time limit is 60 minutes", and H1d++ gives the example "the judge stops the competitor at 60 minutes" with final time 60:00 + 2*2 = 60:04, so Multi-Blind is the timed event that runs to 60 minutes (and 9f2 truncates its times to whole seconds); 9b4a Fewest Moves formats Best of X (X is 1 or 2) or Mean of 3. No A8 text was returned by the reads, so no A8 rule is cited}
+}
+
+@misc{wca:timers,
+  author   = {{World Cube Association}},
+  title    = {{Adoption of 4-Pad Timing (August 2026)}},
+  year     = {2026},
+  url      = {https://www.worldcubeassociation.org/posts/adoption-of-4-pad-timing-august-2026},
+  note     = {Bài đăng về Approved Timer List. Truy cập ngày 29-11-2026},
+  verified = {29-11-2026: post fetched (announcer Kyle Kayden Renatus; only "August 2026" given as date). Says the Approved Timer List currently requires 2-pad mode and allows the G4 and G3 StackMat Pro Timer; from January 2, 2027 all official WCA attempts with a speedsolving timer require a Speed Stacks G5 StackMat Pro Timer in 4-pad mode, replacing the existing list entries; start and stop regulations will change. The list itself (Google Drive file "Approved Timer List.pdf", linked from the post) showed only a sign-in page, so its entries were not read. Haitay uses two pads, so the January 2027 change widens the gap to competition timers. The earlier post https://www.worldcubeassociation.org/posts/updating-the-official-list-of-approved-timers-october-2021 (author Lauren Clement, "October 2021") was also fetched: Generation 5 approved alongside the 2022 Regulations, Generation 2 no longer approved alongside the 2023 Regulations, and the list is tied to Regulation 7f1a}
+}
+
+@manual{wssa:rules,
+  author       = {{World Sport Stacking Association}},
+  title        = {{WSSA Sport Stacking Rule Book}},
+  year         = {2017},
+  url          = {https://www.thewssa.com/docs/rules_rules.pdf},
+  note         = {Ver 7.5, 22-09-2017. Truy cập ngày 29-11-2026},
+  verified     = {29-11-2026: PDF fetched and text extracted with pypdf (10 pages); page 1 reads "Copyright 2001-2017 World Sport Stacking Association WSSA Sport Stacking Rule Book Ver 7.5 9/22/17". The file is the sport stacking rule book, with a StackMat Pro section and no stand-alone timer specification. Definition of Terms, StackMat Pro item 1: the timer is activated when both hands are placed on the touch pads, which illuminate the red and green lights indicating the timer is ready; it starts when the Stacker lifts one or both hands from the touch pads and stops when the Stacker places both hands back on the touch pads. Item 3: the Speed Stacks StackMat Pro is accurate to 0.001 s. Individual Timed Competition rule 6: start with both hands on the touch pads, the judge says "Reset timer and start when ready"; rule 7a: both hands must be used to stop the timer; rule 8a: time recorded to 1/1000th of a second. The Hiccup definition covers an accidental start from a slight hand movement}
+}
+
+@misc{ssw:average,
+  author   = {{Speedsolving.com Wiki}},
+  title    = {{Average}},
+  year     = {2025},
+  url      = {https://www.speedsolving.com/wiki/index.php/Average},
+  note     = {Chỉnh sửa lần cuối 20-12-2025. Truy cập ngày 29-11-2026},
+  verified = {29-11-2026: page fetched; footer "last edited 20 December 2025". Reads: an average is a single time calculated from a set of consecutive solves; 5% of the best and 5% of the worst times are removed (rounded up, so one per end for Ao5); Ao5 drops the fastest and slowest of five and averages the middle three; Ao12 takes away the best and worst solves then averages the remaining 10; Ao100 removes the five fastest and slowest times before taking the mean; mean of 3 (Mo3) removes nothing; if any counting time is a DNF or DNS the average is a DNF; most WCA events use averages of 5. The wiki defines Ao5, Ao12 and Ao100, and the WCA regulations define only the average of 5 and the mean of 3}
+}
+
+@misc{ssw:stackmat,
+  author   = {{Speedsolving.com Wiki}},
+  title    = {{StackMat}},
+  year     = {2024},
+  url      = {https://www.speedsolving.com/wiki/index.php/StackMat},
+  note     = {Chỉnh sửa lần cuối 09-11-2024. Truy cập ngày 29-11-2026},
+  verified = {29-11-2026: page fetched; footer "last edited on 9 November 2024". Reads: the StackMat is the standard timer used in WCA competitions and the official timer of Speed Stacks; five generations exist; the timer is stopped with both hands; Gen-3 times to thousandths of a second, the WCA records hundredths; Gen-2 removed from approved timers as of February 1, 2023; only Generation 3, 4 and 5 are allowed; Gen-5 (2021) has 2-pad and 4-pad modes and must be used in 2-pad mode. The page does not describe the arming and start sequence with the hands, so the hand order cites wca:regs (A4d, A6d) and wssa:rules}
+}
+
+@misc{cstimer,
+  author   = {{cs0x7f}},
+  title    = {{csTimer - Professional Rubik's Cube Speedsolving/Training Timer}},
+  year     = {2026},
+  url      = {https://cstimer.net/},
+  note     = {Phiên bản 2026.11.01; mã nguồn https://github.com/cs0x7f/cstimer. Truy cập ngày 29-11-2026},
+  verified = {29-11-2026: site and GitHub repository (owner cs0x7f, description "Professional Speedcubing/Training Timer", GPL-3.0) fetched. The site states "csTimer version 2026.11.01", open source (GPLv3), shows ao5 and ao12 by default, custom aoX and moX indicators, a setting for the number of solves trimmed from each end, manual marking of a solve as OK, +2 or DNF, a 15-second WCA inspection countdown with an automatic +2/DNF penalty, Stackmat timer input, and Bluetooth Smart Cubes and Smart Timers (GAN 12 ui FreePlay, GAN Halo Bluetooth Timer). The averaging formula is not on the page, so the trimming rule cites ssw:average}
+}
+
+@misc{hust:it4735:ch1,
+  author   = {{Phạm Ngọc Hưng} and {Nguyễn Đình Thuận} and {Đặng Tuấn Linh}},
+  title    = {{Chương 1. Tổng quan về IoT}},
+  note     = {Bài giảng học phần IT4735, Đại học Bách khoa Hà Nội. Truy cập ngày 29-11-2026},
+  verified = {29-11-2026: local file materials/IT4735_IoT_Ch1.pdf read with pypdf (85 slides). Slide 1 lists the three authors, Faculty of Computer Engineering, SoICT, HUST, and "IT4735 IoT VÀ ỨNG DỤNG (IoT and Applications)"; slide 5 title "Chương 1. Tổng quan về IoT"; the slides state no year. Slide 6 (1.1.1): IoT is a network of "things" with identity, smart software, sensors and Internet connectivity; three mandatory components are Internet connection, physical object and data; "Thiếu kết nối: chỉ là hệ thống nhúng cục bộ"; "Thiếu vật thể vật lý: chỉ là một dịch vụ web". Slide 8 (1.1.3): "Thiết bị IoT: hệ thống nhúng gồm bộ xử lý, cảm biến và phần cứng truyền thông"; gateway converts protocols between low-power networks (Zigbee, BLE) and Internet networks (Wi-Fi, Ethernet, cellular). Slide 11 (1.1.5): IoT value lies in turning raw data into action}
+}
+
+@misc{hust:it4735:ch2,
+  author   = {{Phạm Ngọc Hưng} and {Nguyễn Đình Thuận} and {Đặng Tuấn Linh}},
+  title    = {{Chương 2. Các công nghệ IoT}},
+  note     = {Bài giảng học phần IT4735, Đại học Bách khoa Hà Nội. Truy cập ngày 29-11-2026},
+  verified = {29-11-2026: local files materials/IT4735_IoT_Ch2.1.pdf (47 slides; slide 2 lists "Chương 2. Các công nghệ IoT" with 2.1 to 2.5), IT4735_IoT_Ch2_part2.pdf (18 slides, section 2.3 application protocols), IT4735_IoT_Ch2_part3.pdf (26 slides, 2.3.2 MQTT), IT4735_IoT_Ch2_part4.pdf (23 slides, 2.3.3 AMQP) read with pypdf; same three authors and no year as chapter 1. Ch2.1 slide 5 (2.1.1): devices may be resource-limited and may communicate over Bluetooth Low Energy (BLE) without a direct cloud link; slide 7 (2.1.3) five sensor selection criteria; slide 28 (2.2.3) Bluetooth 2.4 GHz, range 1 to 100 m; slide 43 (2.2.10) Bluetooth (BLE) range 1 to 100 m, medium data rate, very low power, wearables and personal sensors; part2 slide 2-3 compares HTTP, MQTT, AMQP, CoAP, WebSocket}
+}
+
+@misc{hust:it4735:ch5,
+  author   = {{Phạm Ngọc Hưng} and {Nguyễn Đình Thuận} and {Đặng Tuấn Linh}},
+  title    = {{Chương 5. Project: Thiết kế và xây dựng hệ thống IoT}},
+  note     = {Bài giảng học phần IT4735, Đại học Bách khoa Hà Nội. Truy cập ngày 29-11-2026},
+  verified = {29-11-2026: local file materials/IT4735_IoT_Ch5.pdf read with pypdf (83 slides); slide 2 title "Chương 5. Project: Thiết kế và xây dựng hệ thống IoT" with 5.1 to 5.7; same three authors, no year stated. Slide 7 (5.2) ten-step design, build and handover process; slide 22 (5.3.1) eight mandatory components of the technical dossier; slide 68-70 (5.4) 100-point rubric; slide 73 (5.6.1) reference roles for a four-member group; slide 75 (5.6.3, 5.6.4) working rhythm and risk register}
+}
+
+@techreport{itu:y4000,
+  author      = {{International Telecommunication Union, Telecommunication Standardization Sector}},
+  title       = {{Overview of the Internet of things}},
+  institution = {ITU-T},
+  type        = {Recommendation},
+  number      = {Y.4000/Y.2060},
+  year        = {2012},
+  url         = {https://www.itu.int/rec/T-REC-Y.4000/en},
+  note        = {Phiên bản 06/2012, phê duyệt 15-06-2012, đánh số lại từ Y.2060 thành Y.4000 ngày 05-02-2016. Truy cập ngày 29-11-2026},
+  verified    = {29-11-2026: itu.int pages T-REC-Y.4000/en, t-rec-y.2060-201206-i and rec.aspx?rec=y.2060 fetched (title "Overview of the Internet of things", "Recommendation Y.4000/Y.2060 (06/12)", in force, approved 2012-06-15, Study Group 13, "Former ITU-T Y.2060 renumbered as ITU-T Y.4000 on 2016-02-05 without further modification and without being republished"); the PDF of Y.2060 (22 pages) was extracted with pypdf. Clause 3.2.2: IoT is "A global infrastructure for the information society, enabling advanced services by interconnecting (physical and virtual) things based on existing and evolving interoperable information and communication technologies"; clause 3.2.1 device: a piece of equipment with the mandatory capability of communication and the optional capabilities of sensing, actuation, data capture, data storage and data processing; clause 3.2.3 thing: an object of the physical world or the information world capable of being identified and integrated into communication networks}
+}
+
+@misc{haitay:priorart,
+  author       = {{Nhóm Hai Người}},
+  title        = {{Haitay Wins on Service}},
+  year         = {2026},
+  howpublished = {Báo cáo khảo sát giải pháp có trước, tệp reports/Haitay-prior-art.md},
+  note         = {Tài liệu nội bộ của nhóm. Ngày khảo sát 08-10-2026. Truy cập ngày 29-11-2026},
+  verified     = {29-11-2026: local file reports/Haitay-prior-art.md read. Line 1 title "Haitay Wins on Service"; line 3 subtitle "Prior art, domain model, class positioning and project plan for the Haitay speedcubing timer (HUST IT4735 midterm, team of two). Research date 2026-10-08." Its evidence tags [UNVERIFIED], [SNIPPET], [ANECDOTAL], [OWN CALC], [INFERENCE], [EST] are defined on line 7. The report calls Gen 2 Stackmat removed on 1 Feb 2023 and the G5 required in 4-pad mode from 2 Jan 2027, which matches wca:timers. It says "team of two", while the project now has four members}
+}
+
+@article{cooper:asg,
+  author   = {Cooper, Robert G. and Sommer, Anita F.},
+  title    = {{The Agile--Stage-Gate Hybrid Model: A Promising New Approach and a New Research Opportunity}},
+  journal  = {Journal of Product Innovation Management},
+  volume   = {33},
+  number   = {5},
+  pages    = {513--526},
+  year     = {2016},
+  doi      = {10.1111/jpim.12314},
+  url      = {https://doi.org/10.1111/jpim.12314},
+  note     = {Truy cập ngày 29-11-2026},
+  verified = {29-11-2026: Crossref record api.crossref.org/works/10.1111/jpim.12314 (title, authors Robert G. Cooper and Anita F. Sommer, volume 33, issue 5, pages 513-526, published online 2016-02-25, print issue September 2016, publisher Wiley, DOI 10.1111/jpim.12314) and the Aarhus University repository page (same data, abstract read). The published title ends "A New Research Opportunity", not "Research Agenda" as in the task brief. Abstract: asks whether Agile tools (sprints, scrums, burndown charts, backlogs) can be integrated with Stage-Gate for physical products; early evidence from large IT firms and a few manufacturers; claimed benefits are faster and more adaptive response to customer needs, better team communication and faster time to market. The Wiley page itself returned a cookie error and was not read}
+}
+
+@misc{pmi:wbs,
+  author   = {{Project Management Institute}},
+  title    = {{Work Breakdown Structure: Define the Work Before You Build It}},
+  year     = {2026},
+  url      = {https://www.pmi.org/blog/work-breakdown-structure},
+  note     = {Đăng ngày 18-08-2026. Truy cập ngày 29-11-2026},
+  verified = {29-11-2026: pmi.org page fetched; it defines a work package as "The lowest level of the WBS: a chunk of work with a unique identifier and a single point of responsibility that can be estimated, managed and measured". A second pmi.org page, https://www.pmi.org/learning/library/practice-standard-work-breakdown-structures-8063 (Norman, Brotherton, Fried and Ksander, PMI Global Congress 2006, on the Practice Standard for Work Breakdown Structures, second edition), was also fetched and says "The lowest-level WBS components are called work packages and contain the work to be performed and tracked". The blog page metadata title differs from its visible heading; the visible heading is used}
+}
+
+@manual{scrum:guide,
+  author   = {Schwaber, Ken and Sutherland, Jeff},
+  title    = {{The 2020 Scrum Guide}},
+  year     = {2020},
+  url      = {https://scrumguides.org/scrum-guide.html},
+  note     = {Phiên bản tháng 11-2020. Truy cập ngày 29-11-2026},
+  verified = {29-11-2026: page fetched; title "The 2020 Scrum Guide", authors Ken Schwaber and Jeff Sutherland in the copyright notice, "a direct port of the November 2020 version". Sprints are "fixed length events of one month or less to create consistency"; "Sprint Planning initiates the Sprint by laying out the work to be performed for the Sprint"; "The Sprint Goal is the single objective for the Sprint". A one-week sprint therefore lies inside the guide's limit of one month or less}
+}
+
+@manual{iso:29148,
+  author       = {{ISO/IEC/IEEE}},
+  title        = {{ISO/IEC/IEEE 29148:2018, Systems and software engineering - Life cycle processes - Requirements engineering}},
+  organization = {International Organization for Standardization},
+  edition      = {Second edition},
+  year         = {2018},
+  url          = {https://standards.ieee.org/standard/29148-2018.html},
+  note         = {Ấn bản lần 2, tháng 11-2018. Truy cập ngày 29-11-2026},
+  verified     = {29-11-2026: https://www.iso.org/standard/72089.html returned HTTP 403 to the fetch tool and was not read. Confirmed instead on the IEEE SA page (designation "IEEE/ISO/IEC 29148-2018", title "Systems and software engineering -- Life cycle processes -- Requirements engineering", published 2018-11-30, Active Standard, supersedes 29148-2011) and on the cover of the iTeh preview PDF, read with pypdf: "ISO/IEC/IEEE 29148:2018(E) Second edition 2018-11". A search summary of the iso.org page gives the same number and edition. Normative text was not read, so no clause is cited}
+}
+
+@manual{iso:25010,
+  author       = {{ISO/IEC}},
+  title        = {{ISO/IEC 25010:2023, Systems and software engineering - Systems and software Quality Requirements and Evaluation (SQuaRE) - Product quality model}},
+  organization = {International Organization for Standardization},
+  edition      = {Second edition},
+  year         = {2023},
+  url          = {https://www.sis.se/en/produkter/information-technology-office-machines/software-development-and-system-documentation/isoiec-250102023/},
+  note         = {Ấn bản lần 2, tháng 11-2023. Truy cập ngày 29-11-2026},
+  verified     = {29-11-2026: https://www.iso.org/standard/78176.html returned HTTP 403 to the fetch tool and was not read. Confirmed on the SIS (Swedish Institute for Standards) page (ISO/IEC 25010:2023, edition 2, replaces ISO/IEC 25010:2011, approved 15-11-2023, valid) and on the cover and foreword of the iTeh preview PDF, read with pypdf: "Second edition 2023-11", "ISO/IEC 25010:2023(E)", the product quality model has nine characteristics; the foreword says safety was added and usability and portability were replaced by interaction capability and flexibility}
+}
+
+@manual{bt:core,
+  author   = {{Bluetooth SIG}},
+  title    = {{Bluetooth Core Specification}},
+  url      = {https://www.bluetooth.com/specifications/specs/core-specification-6-3/},
+  note     = {Phiên bản 6.3, trạng thái Adopted; trang không ghi ngày thông qua. Truy cập ngày 29-11-2026},
+  verified = {29-11-2026: bluetooth.com page for Core Specification 6.3 fetched (heading "Core Specification 6.3 Adopted", status Adopted, footer 2026, no adoption date shown). Pages for 6.2 (Adopted) and 6.0 (Adopted, with a list of errata mandatory for compliance) were also fetched, so 6.3 is the highest version found. The official HTML of Core 6.2 (Core-62/out/en/index-en.html, 445,363 characters) was fetched: its table of contents lists "1.2. Overview of Bluetooth Low Energy operation" and "2.1.1. Host architectural blocks"; the body text and the revision date were not read. The Core 6.3 HTML URL guessed from the 6.2 pattern returned 404, so no 6.3 clause is cited}
+}
+
+@manual{ieee:80211,
+  author   = {{IEEE}},
+  title    = {{IEEE 802.11-2024: IEEE Standard for Information Technology - Telecommunications and Information Exchange between Systems - Local and Metropolitan Area Networks - Specific Requirements - Part 11: Wireless LAN Medium Access Control (MAC) and Physical Layer (PHY) Specifications}},
+  year     = {2024},
+  url      = {https://standards.ieee.org/ieee/802.11/10548/},
+  note     = {Công bố ngày 28-04-2025, thay thế IEEE 802.11-2020. Truy cập ngày 29-11-2026},
+  verified = {29-11-2026: IEEE SA page fetched: designation IEEE 802.11-2024, Active Standard, board approval 2024-09-26, publication 2025-04-28, supersedes IEEE 802.11-2020, Standard Committee C/LAN/MAN, Society IEEE Computer Society, folds in the first seven amendments from 2021 to 2024. The page's part title "Part 11: Wireless LAN Medium Access Control (MAC) and Physical Layer (PHY) Specifications" was read; the long prefix of the title comes from search listings of reseller catalogues (DIN Media, Accuris, Intertek) and not from the IEEE page, which would not reproduce its subtitle. Standard text not read, so no clause is cited}
+}
+
+@manual{ieee:802154,
+  author   = {{IEEE}},
+  title    = {{IEEE 802.15.4-2024: IEEE Standard for Low-Rate Wireless Networks}},
+  year     = {2024},
+  url      = {https://standards.ieee.org/ieee/802.15.4/11041},
+  note     = {Công bố ngày 12-12-2024, thay thế IEEE 802.15.4-2020. Truy cập ngày 29-11-2026},
+  verified = {29-11-2026: IEEE SA page fetched: designation IEEE 802.15.4-2024, title "IEEE Standard for Low-Rate Wireless Networks", Active Standard, publication 2024-12-12, board approval 2024-09-26, supersedes 802.15.4-2020. The 802.15.4-2020 page (standards.ieee.org/standard/802_15_4-2020.html) was also fetched: published 2020-07-23, status Superseded Standard, superseded by 802.15.4-2024. Scope: PHY and MAC sublayer specifications for low-data-rate wireless connectivity with fixed, portable and moving devices that have little or no battery capacity. Standard text not read, so no clause is cited. The course slides tie Zigbee to IEEE 802.15.4 (hust:it4735:ch2, slide 31)}
+}
+
+@techreport{rfc:9110,
+  author      = {Fielding, R. and Nottingham, M. and Reschke, J.},
+  title       = {{HTTP Semantics}},
+  institution = {RFC Editor},
+  type        = {Request for Comments},
+  number      = {9110},
+  year        = {2022},
+  month       = jun,
+  url         = {https://www.rfc-editor.org/info/rfc9110},
+  note        = {STD 97, Internet Standard; biên tập viên R. Fielding, M. Nottingham, J. Reschke. Truy cập ngày 29-11-2026},
+  verified    = {29-11-2026: rfc-editor.org info page fetched (first 100,000 of 388,681 characters): "RFC 9110: HTTP Semantics", editors R. Fielding, M. Nottingham, J. Reschke, June 2022, Internet Standard STD 97 (Standards Track), obsoletes RFCs 2818, 7231, 7232, 7233, 7235, 7538, 7615 and 7694 and portions of 7230, updates RFC 3864. The abstract describes HTTP as a stateless application-level protocol and defines the "http" and "https" URI schemes. The page lists no DOI}
+}
+
+@misc{whatwg:sse,
+  author   = {{WHATWG}},
+  title    = {{HTML Standard, Section 9.2: Server-sent events}},
+  year     = {2026},
+  url      = {https://html.spec.whatwg.org/multipage/server-sent-events.html},
+  note     = {Living Standard, cập nhật lần cuối 27-11-2026. Truy cập ngày 29-11-2026},
+  verified = {29-11-2026: page fetched; "HTML Standard, Living Standard", section 9.2 Server-sent events, "Last Updated 27 November 2026". 9.2.1 introduction (non-normative): enables servers to push data to web pages over HTTP; 9.2.2 The EventSource interface (constructor with URL and withCredentials, readyState CONNECTING/OPEN/CLOSED, close(), onopen, onmessage, onerror); 9.2.5 Parsing an event stream: MIME type text/event-stream, streams must be UTF-8. The page did not list the editors}
+}
+
+@manual{oasis:mqtt5,
+  author       = {{OASIS}},
+  title        = {{MQTT Version 5.0}},
+  organization = {OASIS Open},
+  year         = {2019},
+  url          = {https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html},
+  note         = {OASIS Standard, 07-03-2019; biên tập Andrew Banks, Ed Briggs, Ken Borgendale, Rahul Gupta. Truy cập ngày 29-11-2026},
+  verified     = {29-11-2026: page fetched (first 100,000 of 206,290 characters): title "MQTT Version 5.0", status OASIS Standard, date 07 March 2019, editors Andrew Banks, Ed Briggs, Ken Borgendale and Rahul Gupta, "URI of this version" https://docs.oasis-open.org/mqtt/mqtt/v5.0/os/mqtt-v5.0-os.html (the page marks the .docx as authoritative); abstract opens "MQTT is a Client Server publish/subscribe messaging transport protocol". The course slides (hust:it4735:ch2, part3) describe MQTT as publish/subscribe through a broker}
+}
+
+@misc{sqlite:docs,
+  author   = {{SQLite}},
+  title    = {{Atomic Commit In SQLite}},
+  year     = {2026},
+  url      = {https://www.sqlite.org/atomiccommit.html},
+  note     = {Cập nhật lần cuối 21-04-2026. Truy cập ngày 29-11-2026},
+  verified = {29-11-2026: page fetched; title "Atomic Commit In SQLite", "last updated on 2026-04-21 10:28:59Z". Section 1: "Atomic commit means that either all database changes within a single transaction occur or none of them occur"; transactions appear atomic even when interrupted by an operating system crash or power failure; section 3 single-file commit and 3.5 to 3.11 rollback journal steps; section 4 rollback and hot journals; section 8 crash testing. The page does not use the word ACID or claim durability by that name. It does not state that an acknowledgement may follow COMMIT, so the claim "ACK after COMMIT" is the design's own reasoning}
+}
+
+@misc{fastapi:docs,
+  author       = {{FastAPI project}},
+  title        = {{FastAPI}},
+  howpublished = {Tài liệu chính thức},
+  url          = {https://fastapi.tiangolo.com/},
+  note         = {Truy cập ngày 29-11-2026},
+  verified     = {29-11-2026: home page fetched; title "FastAPI - FastAPI"; "FastAPI framework, high performance, easy to learn, fast to code, ready for production" and "a modern, fast (high-performance), web framework for building APIs with Python based on standard Python type hints". The page shows no version number or date, and names only @tiangolo as owner of the trademark, so no author name and no year are given}
+}
+
+@misc{bleak:docs,
+  author   = {{Bleak contributors}},
+  title    = {{Bleak: Bluetooth Low Energy platform Agnostic Klient}},
+  year     = {2026},
+  url      = {https://bleak.readthedocs.io/en/latest/},
+  note     = {Bản phát hành mới nhất trong changelog là 3.1.0 (07-11-2026). Truy cập ngày 29-11-2026},
+  verified = {29-11-2026: page fetched; title "bleak"; "Bleak is an acronym for Bluetooth Low Energy platform Agnostic Klient", a GATT client library with an asynchronous, cross-platform Python API; tier 1 platforms Linux with BlueZ 5.55 or later, macOS 10.15 or later, Windows 11 (build 22000 or later), Android via Chaquopy or briefcase on Python 3.13 or later; changelog newest released entry 3.1.0 (2026-11-07); project on github.com/hbldh/bleak. The page names no author, so the key credits the contributors; the year is the changelog year}
+}
+
+@misc{nimble:docs,
+  author   = {{Espressif Systems}},
+  title    = {{NimBLE-based Host APIs, ESP-IDF Programming Guide for ESP32-S3}},
+  url      = {https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/bluetooth/nimble/index.html},
+  note     = {Bản "latest (master)". Truy cập ngày 29-11-2026},
+  verified = {29-11-2026: page fetched; title "NimBLE-based Host APIs" (browser title "NimBLE-based Host APIs - ESP32-S3 - ESP-IDF Programming Guide latest documentation"); "Apache MyNewt NimBLE is a highly configurable and Bluetooth SIG qualifiable Bluetooth Low Energy (Bluetooth LE) stack"; ESP-IDF ships a host-stack port for the ESP32 platform and FreeRTOS that uses the same VHCI-based controller as Bluedroid. The page names no release number and never mentions Bluetooth Classic. The page does not carry a date, so no year is given}
+}
+
+@misc{chartjs:docs,
+  author   = {{Chart.js contributors}},
+  title    = {{Chart.js}},
+  year     = {2026},
+  url      = {https://www.chartjs.org/docs/latest/},
+  note     = {Tài liệu "latest", cập nhật lần cuối 23-11-2026. Truy cập ngày 29-11-2026},
+  verified = {29-11-2026: page fetched; title "Chart.js | Chart.js"; an open source JavaScript charting library drawing charts on an HTML5 canvas, MIT license, "Last Updated 11/23/2026", built-in TypeScript typings, canvas rendering instead of SVG, data decimation and tree-shaking, area and mixed charts named. No version number is shown on the page and it lists no author}
+}
+
+@misc{wokwi:docs,
+  author   = {{Wokwi}},
+  title    = {{Wokwi Docs: Welcome to Wokwi!}},
+  year     = {2026},
+  url      = {https://docs.wokwi.com/},
+  note     = {Trang xây dựng ngày 16-11-2026. Truy cập ngày 29-11-2026},
+  verified = {29-11-2026: home page fetched; title "Welcome to Wokwi! | Wokwi Docs"; Wokwi is "an online Electronics simulator" for boards, parts and sensors (Arduino, ESP32, STM32 named); footer "Built with Docusaurus at 2026-11-16T09:25:38.948Z", copyright 2021-2026. The page https://docs.wokwi.com/getting-started/supported-hardware was also fetched and lists ESP32-S3 in the Xtensa row of the microcontroller table (ESP32-C5, ESP32-P4 and ESP32-S31 are beta); it does not say whether BLE or Wi-Fi is simulated}
+}
+
+% Extra keys beyond the agreed list, added for the chapter 1 glossary.
+
+@misc{ssw:speedcubing,
+  author   = {{Speedsolving.com Wiki}},
+  title    = {{Speedcubing}},
+  year     = {2025},
+  url      = {https://www.speedsolving.com/wiki/index.php/Speedcubing},
+  note     = {Chỉnh sửa lần cuối 26-02-2025. Truy cập ngày 29-11-2026},
+  verified = {29-11-2026: page fetched; footer "last edited on 26 February 2025". Opens "Speedcubing or speedsolving, sometimes shortened to just cubing, is a sport in which one tries to solve the Rubik's cube or other puzzles, typically either any type of twisty puzzle or, less frequently, a Rubik's Clock, as fast as possible"; "A person practicing this sport is called a speedcuber". The bare word "cuber" does not appear on the page}
+}
+
+@misc{bt:overview,
+  author   = {{Bluetooth SIG}},
+  title    = {{Bluetooth Technology Overview}},
+  url      = {https://www.bluetooth.com/learn-about-bluetooth/tech-overview/},
+  note     = {Truy cập ngày 29-11-2026},
+  verified = {29-11-2026: page fetched; title "Bluetooth Technology Overview | Bluetooth Technology Website". Bluetooth LE is one of the two radio options of Bluetooth technology, uses 40 channels in the 2.4 GHz unlicensed ISM band, supports point-to-point, broadcast and mesh communication, and "The Bluetooth LE radio is designed for very low power operation". The page writes "Bluetooth LE" and never spells out "Bluetooth Low Energy"; the spelled-out name is in the Core Specification table of contents (bt:core, 1.2 Overview of Bluetooth Low Energy operation) and in the course slides (hust:it4735:ch2, slide 5). No date is shown}
 }
