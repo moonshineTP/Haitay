@@ -110,7 +110,7 @@ Thư viện SQLite chạy ngay trong tiến trình gọi nó và đọc ghi th�
 \label{sec:slots}
 Hai khe của kiến trúc mang rủi ro cao nhất: khe pad ở lớp cảm nhận và khe truyền thông giữa thiết bị và máy tính. Ở mỗi khe, nhóm giữ một đường chính (happy path), tức hướng dự kiến chạy được, cùng đúng một phương án thay thế (alternative) sống song song. Nhờ vậy, khi một đường gãy, nhóm vẫn còn một hệ thống chạy được cho buổi trình diễn.
 
-Phương án thay thế chỉ được nhận khi nó thay vào đúng vị trí của đường chính và dùng chung hợp đồng giao tiếp với đường chính. Khi đổi sang nó, phần còn lại của hệ thống giữ nguyên. Lúc Checkpoint 2 yêu cầu, nó phải có sẵn ít nhất một adapter. Bảng~\ref{tab:slots} ghi hợp đồng chung, điểm thay thế và gói việc mang adapter của từng khe.
+Nhóm chỉ nhận một phương án thay thế khi nó thay vào đúng vị trí của đường chính và dùng chung hợp đồng giao tiếp với đường chính. Khi đổi sang nó, phần còn lại của hệ thống giữ nguyên. Lúc Checkpoint 2 yêu cầu, nó phải có sẵn ít nhất một adapter. Bảng~\ref{tab:slots} ghi hợp đồng chung, điểm thay thế và gói việc mang adapter của từng khe.
 
 \begin{table}[H]
     \centering
@@ -136,6 +136,6 @@ Phương án thay thế chỉ được nhận khi nó thay vào đúng vị trí
     \end{tabular}
 \end{table}
 
-Ở khe pad, nút bấm bệt đi trước vì nó cho tín hiệu rõ ràng, còn lá đồng được thử song song theo thang ở Bảng~\ref{tab:ladder}. Hai driver cùng nằm sau lớp \texttt{pad}, nên module \texttt{timing} nhận một dòng sự kiện duy nhất, và nhóm chốt loại pad tại cổng SG3 ngày 06-12-2026.
+Ở khe pad, nút bấm bệt đi trước vì nó cho tín hiệu rõ ràng. Nhóm thử lá đồng song song theo thang khả thi của pad ở Bảng~\ref{tab:ladder}. Hai driver cùng nằm sau lớp \texttt{pad}, nên module \texttt{timing} nhận một dòng sự kiện duy nhất, và nhóm chốt loại pad tại cổng SG3 ngày 06-12-2026.
 
-Ở khe truyền thông, Wi-Fi bỏ qua bridge và gửi lô bản ghi thẳng tới điểm cuối \texttt{/ingest}. Ranh giới REST trong Bảng~\ref{tab:hops} vì thế là điểm thay thế phía máy tính, còn lớp \texttt{link} là điểm thay thế phía thiết bị. Dịch vụ ingest kiểm CRC, tính liên tục của seq và khóa chống trùng như nhau cho cả hai đường, nên ba bất biến ở Bảng~\ref{tab:invariants} vẫn đứng vững. Đường Wi-Fi buộc dịch vụ nghe trên mạng nội bộ thay cho 127.0.0.1, nên nó cần xác thực thiết bị trước khi mở cổng. Gói G9 mang việc xác thực thiết bị ấy cùng adapter Wi-Fi trong firmware. Wi-Fi giữ vai thay bridge, còn cáp USB chỉ cấp nguồn và nạp firmware.
+Ở khe truyền thông, Wi-Fi bỏ qua bridge và gửi lô bản ghi thẳng tới điểm cuối \texttt{/ingest}, còn cáp USB chỉ cấp nguồn và nạp firmware. Ranh giới REST trong Bảng~\ref{tab:hops} vì thế là điểm thay thế phía máy tính, còn lớp \texttt{link} là điểm thay thế phía thiết bị. Dịch vụ ingest kiểm CRC, tính liên tục của seq và khóa chống trùng như nhau cho cả hai đường. Vì vậy ba bất biến ở Bảng~\ref{tab:invariants} vẫn đứng vững. Đường Wi-Fi buộc dịch vụ nghe trên mạng nội bộ thay cho 127.0.0.1, nên nó cần xác thực thiết bị trước khi mở cổng. Gói G9 mang việc xác thực thiết bị ấy cùng adapter Wi-Fi trong firmware.

@@ -1,7 +1,7 @@
 % Mục 3.2 Phạm vi, viết mới ở mốc W48 theo bất biến I1, I2, I3 của ledger/milestone-W48.md.
 \section{Phạm vi}
 \label{sec:scope}
-Nhóm cam kết xây một hệ thống cục bộ hoàn chỉnh trước ngày nghiệm thu, và gác mọi thứ lớn hơn thành hướng mở rộng. Ranh giới ấy đứng trên các giả định về cách dùng máy và các ràng buộc của môn học.
+Nhóm cam kết xây một hệ thống cục bộ hoàn chỉnh trước ngày nghiệm thu, và gác mọi thứ lớn hơn thành hướng mở rộng. Ranh giới ấy dựa trên các giả định về cách dùng máy và các ràng buộc của môn học.
 
 \subsection{Trong và ngoài phạm vi}
 Nhóm xây đúng một hệ thống cục bộ gồm một thiết bị, một máy tính và bốn use case ở Mục~\ref{sec:req}. Mọi dữ liệu nằm trên máy của người chơi, nên hệ thống chạy được mà không cần Internet hay tài khoản trực tuyến. Bảng~\ref{tab:scope} đặt phần cam kết cạnh phần gác lại theo từng hạng mục.
@@ -31,7 +31,7 @@ Nhóm xây đúng một hệ thống cục bộ gồm một thiết bị, một 
 \end{table}
 
 \subsection{Giả định và ràng buộc}
-Kế hoạch đứng trên vài giả định về cách người chơi dùng máy và vài ràng buộc của môn học. Bảng~\ref{tab:assume} ghi từng điều cùng hệ quả của nó cho thiết kế, để khi một giả định đổi, nhóm biết ngay phần nào cần xem lại.
+Kế hoạch dựa trên vài giả định về cách người chơi dùng máy và vài ràng buộc của môn học. Bảng~\ref{tab:assume} ghi từng điều cùng hệ quả của nó cho thiết kế, để khi một giả định đổi, nhóm biết ngay phần nào cần xem lại.
 
 \begin{table}[H]
     \centering
@@ -68,7 +68,7 @@ Kế hoạch đứng trên vài giả định về cách người chơi dùng m�
 
 \subsection{Hướng mở rộng}
 \label{sec:extension}
-Hướng mở rộng gần nhất là giải đấu cấp câu lạc bộ cho 10 đến 200 người chơi. Hướng này nằm ngoài phần cam kết ở Bảng~\ref{tab:scope}, nên nó không thêm use case hay yêu cầu nào. Giải như vậy là giải nội bộ, nằm ngoài giải chính thức của WCA. Mỗi trạm thi là một thiết bị Haitay, và sau mỗi lượt giải, trạm nộp kết quả theo lô lên máy tính của ban tổ chức. Máy tính kiểm định từng kết quả rồi xếp hạng, nhờ đó ban tổ chức có bảng điểm ngay sau mỗi lượt mà không cần phát giờ trực tuyến.
+Hướng mở rộng gần nhất là giải đấu cấp câu lạc bộ cho 10 đến 200 người chơi. Hướng này nằm ngoài phần cam kết ở Bảng~\ref{tab:scope}, nên nó không thêm use case hay yêu cầu nào. Giải như vậy là giải nội bộ, không phải giải chính thức của WCA. Mỗi trạm thi là một thiết bị Haitay, và sau mỗi lượt giải, trạm nộp kết quả theo lô lên máy tính của ban tổ chức. Máy tính kiểm định từng kết quả rồi xếp hạng, nhờ đó ban tổ chức có bảng điểm ngay sau mỗi lượt mà không cần phát giờ trực tuyến.
 
 Phần lớn hệ thống giữ nguyên khi mở rộng, vì giao thức đồng bộ vốn đã nhận lô bản ghi phân biệt theo \texttt{(device\_id, seq)}. Bảng~\ref{tab:extension} đặt phần giữ nguyên cạnh phần phải thêm ở từng thành phần.
 
@@ -93,4 +93,4 @@ Phần lớn hệ thống giữ nguyên khi mở rộng, vì giao thức đồng
     \end{tabular}
 \end{table}
 
-Nhóm minh chứng hướng mở rộng bằng hai lớp bằng chứng. Bộ mô phỏng chạy vài thiết bị ảo nộp lô song song vào cùng một dịch vụ ingest, và việc này thuộc gói H6. Một bộ thật chạy chung với các thiết bị ảo đó, để cho thấy trạm thật và trạm ảo đi cùng một hợp đồng dữ liệu. Hai lớp này đủ để đánh giá hướng mở rộng bằng số liệu, với chi phí phần cứng chỉ là một bộ Haitay.
+Hướng mở rộng có hai lớp bằng chứng. Bộ mô phỏng chạy vài thiết bị ảo nộp lô song song vào cùng một dịch vụ ingest, và việc này thuộc gói H6. Một bộ thật chạy chung với các thiết bị ảo đó, để cho thấy trạm thật và trạm ảo đi cùng một hợp đồng dữ liệu. Hai lớp này đủ để đánh giá hướng mở rộng bằng số liệu, với chi phí phần cứng chỉ là một bộ Haitay.

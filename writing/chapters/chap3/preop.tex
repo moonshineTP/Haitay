@@ -70,12 +70,14 @@ Nhóm mua theo ba bước, mỗi bước đều nằm dưới trần tiền. Bư
 \paragraph{Nút bấm bệt.}
 Nút bấm bệt là phương án thay thế của pad (mục~\ref{sec:slots}), nên nhóm trả khoản này từ khoảng dư và để ngoài Bảng~\ref{tab:bom}. Loại chọn là nút nhấn nhả vỏ kim loại phi 16~mm, đầu phẳng, mã BN16HF, giá 30.000 đồng một nút và còn 400 nút trong kho \cite{linhkiendientu:bn16hf}. Đầu phẳng để bàn tay đặt nghỉ lên nút mà không vướng gờ. Mỗi máy có hai pad, nên ba máy cần sáu nút, giá 180.000 đồng. Tổng mới là 1.775.000 cộng 180.000, bằng 1.955.000 đồng, dưới trần 2.000.000 đồng và còn dư 45.000 đồng. Trang bán hàng không ghi lực nhấn, nên Giang kiểm cảm giác tay của nút ở gói G2.
 
-Giá kiểm lại ngày 29-11-2026 lệch khỏi bảng ở hai dòng. Màn TFT nay là 105.000 đồng \cite{hshop:st7789}, cao hơn bảng 20.000 đồng một màn. Bo phát triển trên hshop có ba bản: N4 giá 235.000 đồng, N16 giá 265.000 đồng và N16R8 giá 295.000 đồng \cite{hshop:mkek01}. Bảng đang lấy giá bản N16R8, là bản có PSRAM Octal và chỉ chịu tới 65~$^{\circ}$C.
+Giá kiểm lại ngày 29-11-2026 lệch khỏi bảng ở hai dòng. Màn TFT nay là 105.000 đồng \cite{hshop:st7789}, cao hơn bảng 20.000 đồng một màn. Bo phát triển trên hshop có ba bản: N4 giá 235.000 đồng, N16 giá 265.000 đồng và N16R8 giá 295.000 đồng \cite{hshop:mkek01}.
 
-Bản N16 không có PSRAM và chịu 85~$^{\circ}$C như bản N8 của thiết kế \cite{espressif:s3wroom1:ds}, nên nhóm đề xuất mua bản N16 và ghi việc này vào Bảng~\ref{tab:consensus}. Nếu nhóm duyệt bản N16, ba bo bớt 90.000 đồng và hai màn thêm 40.000 đồng, nên tổng gồm cả nút bấm bệt là 1.905.000 đồng và dư 95.000 đồng. Nếu nhóm giữ bản N16R8, tổng là 1.995.000 đồng và dư 5.000 đồng. Bảng~\ref{tab:bom} giữ giá trần 295.000 đồng cho mỗi bo trong cả hai trường hợp, nên tổng 1.775.000 đồng của bảng đứng yên.
+Bảng đang lấy giá bản N16R8, là bản có PSRAM Octal và chỉ chịu tới 65~$^{\circ}$C. Bản N16 không có PSRAM và chịu 85~$^{\circ}$C như bản N8 của thiết kế \cite{espressif:s3wroom1:ds}. Vì vậy nhóm đề xuất mua bản N16 và ghi việc này vào Bảng~\ref{tab:consensus}.
+
+Nếu nhóm duyệt bản N16, ba bo bớt 90.000 đồng và hai màn thêm 40.000 đồng. Khi đó tổng gồm cả nút bấm bệt là 1.905.000 đồng và dư 95.000 đồng. Nếu nhóm giữ bản N16R8, tổng là 1.995.000 đồng và dư 5.000 đồng. Bảng~\ref{tab:bom} giữ giá trần 295.000 đồng cho mỗi bo trong cả hai trường hợp, nên tổng 1.775.000 đồng của bảng đứng yên.
 
 \paragraph{Ngân sách điện.}
-Buổi tập dài 210 phút, nên sạc dự phòng phải cấp đủ điện từ đầu đến cuối. Nhóm tính cận trên của dòng điện từ datasheet ESP32-S3 \cite{espressif:s3:ds}, theo các bảng đo ở 3,3~V. Dòng 5~V được lấy bằng dòng 3,3~V, tức coi bo dùng bộ ổn áp tuyến tính, là trường hợp xấu nhất. Cận trên cộng cả hai giá trị xấu nhất, gồm CPU chạy hết công suất và Bluetooth LE phát liên tục, nên số thật thường thấp hơn. Bảng~\ref{tab:power} liệt kê bốn khối.
+Buổi tập dài 210 phút, nên sạc dự phòng phải cấp đủ điện từ đầu đến cuối. Nhóm tính cận trên của dòng điện từ datasheet ESP32-S3 \cite{espressif:s3:ds}, theo các bảng đo ở 3,3~V. Nhóm lấy dòng 5~V bằng dòng 3,3~V, tức coi bo dùng bộ ổn áp tuyến tính, là trường hợp xấu nhất. Cận trên cộng cả hai giá trị xấu nhất, gồm CPU chạy hết công suất và Bluetooth LE phát liên tục, nên số thật thường thấp hơn. Bảng~\ref{tab:power} liệt kê bốn khối.
 
 \begin{table}[H]
     \centering
@@ -123,7 +125,7 @@ Pad là một trong hai khe rủi ro cao nhất của kiến trúc. Nhóm xếp 
 % TODO(human): trưởng nhóm chốt ngưỡng đạt của bậc lá đồng (số lần kích hoạt sai và bỏ sót trên 100 lần chạm, trễ tối đa).
         Đích: lá đồng trên kênh chạm & Hai tấm lá đồng nối hai trong 14 kênh chạm của ESP32-S3 \cite{espressif:s3:ds}; 100 lần chạm, nửa tay khô, nửa tay ẩm; đo trễ bằng máy phân tích logic & Đề xuất: tối đa 2 lần kích hoạt sai và 2 lần bỏ sót trên 100 lần chạm; trễ tối đa 10~ms & Minh, M2, tuần W49; đo trễ ở M3 & Chuyển sang bậc cứu \\
         \rowcolor{haitayblue!8}
-        Cứu: MPR121 trong nhánh lá đồng & Cùng hai tấm lá, đọc qua MPR121 trên I2C, chu kỳ lấy mẫu 1~ms và 4 mẫu lọc nên trạng thái cập nhật mỗi 4~ms \cite{nxp:mpr121:ds}; lặp 100 lần chạm & Như bậc đích; trễ gồm cả 4~ms cập nhật và vẫn tối đa 10~ms & Minh, M2, tuần W49 & Lá đồng rời prototype; nút bấm bệt giữ vai pad tại SG3 \\
+        Cứu: MPR121 trong nhánh lá đồng & Cùng hai tấm lá, đọc qua MPR121 trên I2C, chu kỳ lấy mẫu 1~ms và 4 mẫu lọc nên trạng thái cập nhật mỗi 4~ms \cite{nxp:mpr121:ds}. Lặp 100 lần chạm & Như bậc đích; trễ gồm cả 4~ms cập nhật và vẫn tối đa 10~ms & Minh, M2, tuần W49 & Lá đồng rời prototype; nút bấm bệt giữ vai pad tại SG3 \\
         \bottomrule
     \end{tabular}
 \end{table}
@@ -131,7 +133,7 @@ Pad là một trong hai khe rủi ro cao nhất của kiến trúc. Nhóm xếp 
 Hai đường chạy song song trong tuần W49, nên nhóm đến cổng SG3 với số đo của cả hai. Giang dựng UC1 trên nút bấm bệt ở gói G2, còn Minh thử lá đồng ở gói M2, và bậc cứu chỉ chạy khi bậc đích trượt. Nếu bậc đích đạt, lá đồng trên kênh chạm là đường chính của pad. Nếu bậc đích trượt mà bậc cứu đạt, pad là lá đồng nối MPR121. Nếu cả hai bậc trượt, nút bấm bệt ở lại làm pad vì nó đã chạy UC1 từ tuần W49. Hai driver cùng nằm sau lớp \texttt{pad} ở Bảng~\ref{tab:slots}, nên module \texttt{timing} nhận cùng một dòng sự kiện chạm và nhả dù pad thuộc loại nào.
 
 \paragraph{Kế hoạch học.}
-Cả nhóm làm lần đầu với năm công cụ, nên mỗi công cụ được học ngay trong gói việc dùng nó. Bảng~\ref{tab:learn} nối từng công cụ với gói việc mang nó và với bằng chứng cho thấy người học đã nắm. Bằng chứng là một việc chạy được và nằm trong kho mã.
+Cả nhóm làm lần đầu với năm công cụ, nên mọi người học mỗi công cụ ngay trong gói việc dùng nó. Bảng~\ref{tab:learn} nối từng công cụ với gói việc mang nó và với bằng chứng cho thấy người học đã nắm. Bằng chứng là một việc chạy được và nằm trong kho mã.
 
 \begin{table}[H]
     \centering

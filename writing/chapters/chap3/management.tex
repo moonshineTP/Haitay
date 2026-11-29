@@ -8,7 +8,7 @@ Bốn người, bốn tuần và một trần ngân sách là khung của mọi 
 \subsection{Quy trình Agile-Stage-Gate}
 Nhóm làm theo quy trình lai Agile-Stage-Gate, ghép khung cổng của Stage-Gate với nhịp sprint của Agile \cite{cooper:asg}. Ở tầng trên, dự án đi qua năm cổng SG1 đến SG5, mỗi cổng là một lần quyết định đi tiếp hay dừng lại để sửa. Ở tầng dưới, quãng giữa hai cổng chia thành các sprint dài một tuần, ngắn hơn giới hạn một tháng của Scrum. Mỗi sprint cho ra bản tăng trưởng dùng được, đã qua kiểm tra \cite{scrum:guide}. Nhóm chốt độ dài sprint này ngày 28-11-2026, vì một tuần vừa khớp nhịp họp nhóm vừa đủ ngắn để sửa hướng trước cổng kế tiếp.
 
-Cổng được đặt trùng mốc của môn học, nên mỗi lần qua cổng cũng là một lần nộp bài hoặc trình bày. Quy trình mười bước của môn học gắn mỗi bước với một sản phẩm đầu ra và một tiêu chí nghiệm thu \cite[tr.~7]{hust:it4735:ch5}. Nhóm lấy thẳng các tiêu chí đó làm điều kiện qua cổng, như Bảng~\ref{tab:gates} cho thấy. Cột cuối ghi mốc tương ứng ở Bảng~\ref{tab:milestones}.
+Nhóm đặt cổng trùng mốc của môn học, nên mỗi lần qua cổng cũng là một lần nộp bài hoặc trình bày. Quy trình mười bước của môn học gắn mỗi bước với một sản phẩm đầu ra và một tiêu chí nghiệm thu \cite[tr.~7]{hust:it4735:ch5}. Nhóm lấy thẳng các tiêu chí đó làm điều kiện qua cổng, như Bảng~\ref{tab:gates} cho thấy. Cột cuối ghi mốc tương ứng ở Bảng~\ref{tab:milestones}.
 
 \begin{table}[H]
     \centering
@@ -55,7 +55,7 @@ PMI định nghĩa gói việc là mức thấp nhất của cấu trúc phân r
         Đầu vào & Mã gói việc hoặc quyết định đã khóa & G1; quyết định dựng UC1 trên nút bấm bệt trước \\
         \rowcolor{haitayblue!8}
         Sản phẩm & Đường dẫn tệp sản phẩm & Mã nguồn trong \texttt{code/firmware/} \\
-        Nghiệm thu & Tối đa ba phép kiểm đo được & 12 lượt solve đi đúng sơ đồ ở Hình~\ref{fig:fsm}; 20 lần chạm dưới 1,5~s không làm máy sẵn sàng; 20 lần giữ 1,5~s đều làm máy sẵn sàng \\
+        Nghiệm thu & Tối đa ba phép kiểm đo được & 12 lượt solve đi đúng sơ đồ ở Hình~\ref{fig:fsm}. 20 lần chạm dưới 1,5~s không làm máy sẵn sàng. 20 lần giữ 1,5~s đều làm máy sẵn sàng \\
         \rowcolor{haitayblue!8}
         Cỡ & S là 2 giờ, M là 4 giờ, L là 8 giờ; lớn hơn thì tách & L \\
         Độ đảo ngược & Khó đảo hoặc dễ đảo; kèm phương án lùi & Dễ đảo; lùi về sketch Wokwi nạp lên bo thật \\
@@ -132,7 +132,7 @@ Sổ gói việc gồm 36 gói cho bốn thành viên, ghi ở Bảng~\ref{tab:w
     \end{tabular}
 \end{table}
 
-Sổ gói việc này đạt cả hai giới hạn mà nhóm tự đặt ra. Hưng giữ nhiều gói nhất với 10 gói, đúng mức trần cả dự án, và tuần W48 của Hưng có 4 gói, đúng mức trần mỗi tuần. Ba người còn lại giữ 8 hoặc 9 gói, và không tuần nào của họ quá 3 gói. Việc dồn vào Hưng ở tuần đầu vì đặc tả phải xong trước khi linh kiện về, rồi nhẹ dần khi firmware và phần mềm máy tính vào nhịp.
+Sổ gói việc này đạt cả hai giới hạn mà nhóm tự đặt ra. Hưng giữ nhiều gói nhất với 10 gói, đúng mức trần cả dự án, và có 4 gói ở tuần W48, đúng mức trần mỗi tuần. Ba người còn lại giữ 8 hoặc 9 gói, và không tuần nào của họ quá 3 gói. Việc của Hưng dồn vào tuần đầu vì đặc tả phải xong trước khi linh kiện về, rồi nhẹ dần khi firmware và phần mềm máy tính vào nhịp.
 
 \subsection{Phân công theo lớp kiến trúc}
 Nhóm chia việc theo bốn lớp của Hình~\ref{fig:arch}, để mỗi người sở hữu một ranh giới giao tiếp rõ ràng. Cột cuối ghi sản phẩm mà mỗi vai trò chịu trách nhiệm nộp.

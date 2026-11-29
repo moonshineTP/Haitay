@@ -4,7 +4,7 @@
 Thiết bị trên bàn và máy tính phải trao đổi được với nhau thì dữ liệu mới trở thành biểu đồ. Việc chọn công nghệ truyền thông vì vậy bắt đầu từ chính hoàn cảnh sử dụng của Haitay.
 
 \subsection{Sáu câu hỏi sàng lọc}
-Sáu câu hỏi dưới đây thu hẹp danh sách công nghệ trước khi so sánh, theo bộ câu hỏi sàng lọc của bài giảng \cite[tr.~45]{hust:it4735:ch2}. Số bản ghi trong câu 3 là dự báo của nhóm. Một buổi dài 210 phút, tức 12.600~s, và mỗi lượt trung bình 200~s, nên một buổi có $12.600 / 200 = 63$ lượt. Năm buổi chưa đồng bộ cho 315 lượt.
+Sáu câu hỏi sàng lọc của bài giảng \cite[tr.~45]{hust:it4735:ch2} thu hẹp danh sách công nghệ trước khi so sánh. Số bản ghi trong câu 3 là dự báo của nhóm. Một buổi dài 210 phút, tức 12.600~s, và mỗi lượt trung bình 200~s, nên mỗi buổi có $12.600 / 200 = 63$ lượt. Năm buổi chưa đồng bộ cho 315 lượt.
 
 \begin{table}[H]
     \centering
@@ -20,7 +20,7 @@ Sáu câu hỏi dưới đây thu hẹp danh sách công nghệ trước khi so 
         1. Khoảng cách truyền thông? & Thiết bị và máy tính ở cùng một bàn hoặc một phòng, cách nhau từ vài chục centimet đến vài mét & Tầm ngắn là đủ, nên các công nghệ tầm xa không mang thêm lợi ích \\
         2. Có sẵn điện lưới không? & Có nguồn USB-C 5~V từ bộ sạc hoặc sạc dự phòng, không có pin nuôi thiết bị & Điện năng không quyết định, nhưng sạc dự phòng vẫn đáng được tiết kiệm \\
         \rowcolor{haitayblue!8}
-        3. Lượng dữ liệu và tần suất? & Mỗi bản ghi 16 byte; một buổi 63 lượt solve (dự báo) chỉ khoảng 1~KB, năm buổi 315 lượt khoảng 5~KB, và bộ nhớ đầy 512 bản ghi là 8~KB; dữ liệu gửi theo lô vài lần mỗi ngày & Băng thông thấp là đủ, không cần tốc độ cao \\
+        3. Lượng dữ liệu và tần suất? & Mỗi bản ghi 16 byte. Một buổi 63 lượt solve (dự báo) chỉ khoảng 1~KB, năm buổi 315 lượt khoảng 5~KB, và bộ nhớ đầy 512 bản ghi là 8~KB. Dữ liệu gửi theo lô vài lần mỗi ngày & Băng thông thấp là đủ, không cần tốc độ cao \\
         4. Có cần downlink hay điều khiển không? & Có, với lệnh nhỏ: \texttt{ACK}, \texttt{SET\_TIME}, xóa bộ nhớ sau đồng bộ, yêu cầu đồng bộ & Cần kết nối hai chiều và xác nhận được từng gói \\
         \rowcolor{haitayblue!8}
         5. Có bao nhiêu thiết bị? & Một thiết bị cho một máy tính là phạm vi xây dựng & Không cần mạng lưới nhiều nút hay bộ điều phối \\
@@ -71,11 +71,11 @@ Cáp USB đáng được cân nhắc vì Stackmat cũng truyền thời gian qua
     \textbf{Chúng tôi chọn Bluetooth LE vì} thiết bị và máy tính chỉ cách nhau vài mét, dữ liệu mỗi buổi chỉ vài kilobyte, và hạ tầng cần thiết đã có sẵn trên máy tính của người chơi.
 \end{tcolorbox}
 
-Bluetooth LE \cite{bt:core} khớp với cả sáu câu trả lời. Tầm ngắn đủ cho một chiếc bàn luyện tập, và mức điện năng thấp giúp sạc dự phòng dùng được lâu hơn. Kết nối cho phép máy tính gửi lệnh xuống thiết bị và xác nhận từng bản ghi, nên cơ chế xác nhận bằng \texttt{ACK} hoạt động trọn vẹn. Người chơi không cần router hay tên mạng Wi-Fi, vì máy tính chỉ cần có bộ thu Bluetooth. Danh tính và xác thực người dùng, nếu cần, nằm hoàn toàn trên máy tính và là tùy chọn, vì thiết bị chỉ gửi session cùng dữ liệu thời gian. ESP32-S3 đã tích hợp Bluetooth 5 (LE)~\cite[tr.~1, 3]{espressif:s3:ds}, và đề tài cũng yêu cầu kết nối máy tính qua Bluetooth.
+Bluetooth LE \cite{bt:core} khớp với cả sáu câu trả lời. Tầm ngắn đủ cho một chiếc bàn luyện tập, và mức điện năng thấp giúp sạc dự phòng dùng được lâu hơn. Kết nối cho phép máy tính gửi lệnh xuống thiết bị và xác nhận từng bản ghi, nên cơ chế xác nhận bằng \texttt{ACK} hoạt động trọn vẹn. Người chơi không cần router hay tên mạng Wi-Fi, vì máy tính có bộ thu Bluetooth là đủ. Danh tính và xác thực người dùng, nếu cần, nằm hoàn toàn trên máy tính và là tùy chọn, vì thiết bị chỉ gửi session cùng dữ liệu thời gian. ESP32-S3 đã tích hợp Bluetooth 5 (LE)~\cite[tr.~1, 3]{espressif:s3:ds}, và đề tài cũng yêu cầu kết nối máy tính qua Bluetooth.
 
-Wi-Fi \cite{ieee:80211} là phương án thay thế duy nhất, vì nó đã nằm sẵn trong ESP32-S3 \cite[tr.~2]{espressif:s3:ds} và dùng chung hợp đồng dữ liệu với đường chính. Thiết bị gửi cùng khung \texttt{LOG} chở lô bản ghi 16 byte. Máy tính trả cùng \texttt{ACK(seq)} chỉ sau khi đã COMMIT bản ghi xuống đĩa, và hai đường dùng cùng khóa chống trùng \texttt{(device\_id, seq)}. Khác biệt duy nhất là thiết bị gửi thẳng tới dịch vụ nhận dữ liệu trên máy tính, không qua bridge Bluetooth.
+Wi-Fi \cite{ieee:80211} là phương án thay thế duy nhất, vì nó đã nằm sẵn trong ESP32-S3 \cite[tr.~2]{espressif:s3:ds} và dùng chung hợp đồng dữ liệu với đường chính. Thiết bị gửi cùng khung \texttt{LOG} chở lô bản ghi 16 byte. Máy tính trả cùng \texttt{ACK(seq)} chỉ sau khi đã COMMIT bản ghi xuống đĩa, và hai đường dùng cùng khóa chống trùng \texttt{(device\_id, seq)}. Khác biệt duy nhất là thiết bị gửi thẳng tới dịch vụ nhận dữ liệu trên máy tính và bỏ qua bridge Bluetooth.
 
-Hai driver vì vậy nằm sau một lớp \texttt{link}, và đổi đường truyền không đụng tới phần còn lại của hệ thống. Nếu máy tính của người chơi không có bộ thu Bluetooth, đường Wi-Fi thay vào chỗ đó. Cáp USB đứng ngoài khe truyền thông, vì mỗi khe chỉ giữ một phương án thay thế sống và Wi-Fi đã chiếm vai ấy.
+Hai driver vì vậy nằm sau một lớp \texttt{link}, và đổi đường truyền không đụng tới phần còn lại của hệ thống. Nếu máy tính của người chơi không có bộ thu Bluetooth, đường Wi-Fi thay vào chỗ đó. Cáp USB đứng ngoài khe truyền thông, vì mỗi khe giữ đúng một phương án thay thế sống, và Wi-Fi đã chiếm vai ấy.
 
 Ba lựa chọn còn lại xếp sau Bluetooth LE vì lý do riêng. Cáp buộc người chơi cắm dây vào máy tính mỗi lần đồng bộ. Theo báo cáo nghiên cứu nền, dây cáp còn là nguồn rắc rối quen thuộc khi người chơi nối Stackmat với csTimer \cite{haitay:priorart}. Wi-Fi cần điểm truy cập và tiêu thụ nhiều điện hơn, nên nó chỉ giữ vai phương án thay thế. Zigbee cần thêm bộ điều phối và module mà một thiết bị đơn lẻ không cần. Nhóm đưa Zigbee cùng các công nghệ tầm xa ra khỏi kế hoạch.
 

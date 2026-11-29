@@ -3,7 +3,7 @@
 % 896-1047 trừ bảng ablation trùng 944-966; toàn bộ chap4.tex cũ với \section hạ xuống \subsection.
 % Lời dẫn chương, lời dẫn hai mục thiết kế và mục Kế hoạch prototype viết mới.
 
-Chương~3 chốt hệ thống làm gì và gồm những khối nào. Chương này cho thấy từng khối được thiết kế ra sao, và mô phỏng cho bằng chứng đầu tiên rằng thiết kế đứng vững trước khi nhóm dựng prototype cho UC1 và UC2.
+Chương~3 chốt hệ thống làm gì và gồm những khối nào. Chương này cho thấy nhóm thiết kế từng khối ra sao. Mô phỏng cho bằng chứng đầu tiên rằng thiết kế đứng vững, trước khi nhóm dựng prototype cho UC1 và UC2.
 
 \section{Thiết kế logic}
 \label{sec:analysis}
@@ -705,7 +705,7 @@ Thứ tự tiếp theo vì vậy đã rõ. Nhóm chuyển \texttt{proto}, \textt
 \label{sec:proto}
 Prototype đầu tiên nhắm vào hai use case mà buổi Checkpoint 2 cần thấy chạy: UC1 trên thiết bị và UC2 trên máy tính. Cả hai phải đạt tiêu chí qua cổng SG3 vào ngày 06-12-2026.
 
-UC1 dựng trên nút bấm bệt trước, vì nút cho tín hiệu rõ và không phải chờ kết quả thử lá đồng. Giang lắp mạch theo Bảng~\ref{tab:pins} ở gói G1, rồi chạy máy trạng thái ở Hình~\ref{fig:fsm} trên nút bấm ở gói G2. Tiếp theo, gói G3 chạy một lượt giải 60 phút để kiểm mốc giờ 64 bit theo N5. Song song, Minh thử lá đồng ở gói M2 và đo trễ chạm ở gói M3, nên số đo của cả hai loại pad có mặt trước cổng.
+UC1 dựng trên nút bấm bệt trước, vì nút cho tín hiệu rõ và không phải chờ kết quả thử lá đồng. Giang lắp mạch theo Bảng~\ref{tab:pins} ở gói G1, rồi chạy máy trạng thái ở Hình~\ref{fig:fsm} trên nút bấm ở gói G2. Tiếp theo, gói G3 chạy một lượt giải 60 phút để kiểm mốc giờ 64 bit theo N5. Song song, Minh thử lá đồng ở gói M2 và đo trễ chạm ở gói M3, nên cả hai loại pad đều có số đo trước cổng.
 
 UC2 dựng trên bộ dữ liệu mẫu D1 ở Bảng~\ref{tab:sim-results}, nên dashboard không phải chờ thiết bị thật. Bảo thử FastAPI với ingest, SQLite và ACK sau COMMIT ở gói B1, đọc GATT bằng bleak ở gói B2, rồi viết API đọc ở gói B3. Hưng dựng dashboard trên dữ liệu mẫu ở gói H7 và đưa adapter Wi-Fi vào bộ mô phỏng ở gói H6. Hai nhánh gặp nhau ở các điểm cuối của Bảng~\ref{tab:api}, nên khi thiết bị thật nối vào, dashboard giữ nguyên.
 
@@ -727,7 +727,7 @@ UC2 dựng trên bộ dữ liệu mẫu D1 ở Bảng~\ref{tab:sim-results}, nê
         20 lần chạm hai tay dưới 1,5~s không làm thiết bị sẵn sàng, và 20 lần giữ 1,5~s đều làm thiết bị sẵn sàng & N2 & G2 \\
         Một lượt giải 60 phút hiện đúng thời gian, bộ đếm không tràn & N5 & G3 \\
         \rowcolor{haitayblue!8}
-        Loại pad được chốt từ số đo trễ chạm của lá đồng và nút bấm bệt & N1 & M2, M3 \\
+        Nhóm chốt loại pad từ số đo trễ chạm của lá đồng và nút bấm bệt & N1 & M2, M3 \\
         \rowcolor{haitayblue!8}
         \multicolumn{3}{l}{\textcolor{haitayblue}{\textbf{UC2 Theo dõi tiến bộ, trên dữ liệu mẫu}}} \\
         Dashboard vẽ Ao5, Ao12, Ao100 của bộ D1 qua API đọc & F8 & H7, B3 \\
