@@ -25,7 +25,7 @@ Cột Người xây dựng của Bảng~\ref{tab:hops} đã tách hai phần ở
         Server & Dịch vụ ingest kiểm CRC và seq, quy đổi giờ, gắn session với người dùng, API đọc & FastAPI \cite{fastapi:docs}, SQLite \cite{sqlite:docs} \\
         Ứng dụng & Dashboard Ao5, Ao12, Ao100, lọc theo người dùng và session & Chart.js \cite{chartjs:docs}, Server-Sent Events \cite{whatwg:sse} \\
         \rowcolor{haitayblue!8}
-        Kiểm chứng & Bộ mô phỏng Python, sketch Wokwi, bộ kịch bản sự cố & Trình mô phỏng Wokwi \cite{wokwi:docs}, matplotlib \\
+        Kiểm chứng & Bộ mô phỏng Python, sketch Wokwi, bộ kịch bản sự cố & Trình mô phỏng Wokwi \cite{wokwi:docs}, matplotlib \cite{matplotlib:docs} \\
         \bottomrule
     \end{tabular}
 \end{table}
@@ -83,4 +83,29 @@ Bảng~\ref{tab:phases} nhìn cùng các sản phẩm ấy theo pha phân tích 
 \end{table}
 
 \subsection{Điểm mới}
-Từng tính năng của Haitay đều đã xuất hiện ở đâu đó. Stackmat có hai pad, csTimer có thống kê, và nhiều bản tự làm đã gửi giờ qua Bluetooth \cite{haitay:priorart}. Điều nhóm chưa tìm thấy trong các nguồn đã tra cứu là chuỗi nối các phần ấy thành một đường dữ liệu \cite{haitay:priorart}. Trên đường đó, thiết bị tự lưu, đồng bộ có xác nhận, còn máy tính giữ chuỗi thời gian lâu dài cho từng người dùng. Ao100 tính ngay trên một thiết bị độc lập cũng chưa tìm thấy trong các nguồn đó, dù đây là khoảng trống nhỏ vì dễ thêm vào sản phẩm sẵn có. Đóng góp của nhóm vì thế nằm ở đường dữ liệu có bảo đảm và ở bằng chứng đo được cho bảo đảm ấy.
+Từng tính năng của Haitay đều đã xuất hiện ở đâu đó. Stackmat có hai pad \cite{ssw:stackmat,wca:timers}, csTimer có thống kê Ao \cite{cstimer}, và nhiều bản tự làm đã gửi giờ qua Bluetooth \cite{haitay:priorart}. Điều nhóm chưa tìm thấy trong các nguồn đã tra cứu là chuỗi nối các phần ấy thành một đường dữ liệu \cite{haitay:priorart}. Trên đường đó, thiết bị tự lưu, đồng bộ có xác nhận, còn máy tính giữ chuỗi thời gian lâu dài cho từng người dùng. Ao100 tính ngay trên một thiết bị độc lập cũng chưa tìm thấy trong các nguồn đó, dù đây là khoảng trống nhỏ vì dễ thêm vào sản phẩm sẵn có. Đóng góp của nhóm vì thế nằm ở đường dữ liệu có bảo đảm và ở bằng chứng đo được cho bảo đảm ấy.
+
+\subsection{Phản hồi sau Checkpoint 1}
+Sau Checkpoint 1, giảng viên nêu ba điểm cần sửa trong báo cáo. Bảng~\ref{tab:feedback} ghi từng điểm, cách báo cáo trả lời và nơi người đọc tìm câu trả lời.
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.35}
+    \caption{Ba phản hồi sau Checkpoint 1 và câu trả lời của báo cáo}
+    \label{tab:feedback}
+    \begin{tabular}{>{\bfseries\raggedright\arraybackslash}m{3.3cm} >{\raggedright\arraybackslash}m{6.9cm} >{\raggedright\arraybackslash}m{4.0cm}}
+        \toprule
+        \rowcolor{haitayblue}
+        \textcolor{white}{Điểm được nêu} & \textcolor{white}{Cách báo cáo trả lời} & \textcolor{white}{Nơi trả lời} \\
+        \midrule
+        \rowcolor{haitayblue!8}
+        Thuật ngữ và kiến thức miền & Các khái niệm của speedcubing và IoT được đối chiếu với luật WCA, quy tắc của WSSA, bài giảng hoặc khuyến nghị ITU-T và mang trích dẫn tới nguồn đó; khái niệm chưa có nguồn mang nhãn chưa kiểm chứng. Mục nghiệp vụ dùng cùng thuật ngữ để mô tả buổi luyện tập. & Bảng~\ref{tab:glossary}; Mục~\ref{sec:req} \\
+        Yêu cầu chức năng và phi chức năng còn mơ hồ & Tám chức năng có điều kiện hoàn thành mà người kiểm thử quan sát được. Tám chỉ tiêu phi chức năng đều có con số, đơn vị và cách kiểm chứng. & Bảng~\ref{tab:fr}; Bảng~\ref{tab:nfr} \\
+        \rowcolor{haitayblue!8}
+        Tiền khả thi của thiết bị, nhất là pad lá đồng & Nút bấm bệt đi trước để dựng UC1, còn lá đồng được thử song song theo thang có ngưỡng và hạn. Nhóm chốt loại pad tại cổng SG3. & Mục~\ref{sec:preop}; Mục~\ref{sec:slots} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Ba câu trả lời trên đều dẫn tới chỗ kiểm lại được trong báo cáo, nên giảng viên có thể đối chiếu từng điểm với bằng chứng.

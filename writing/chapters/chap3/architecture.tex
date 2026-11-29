@@ -1,10 +1,10 @@
 % Mục 3.3 Kiến trúc tổng thể. Phần đầu dời nguyên văn từ chap3.tex cũ (nhánh master), dòng 387-490;
-% chỉ đổi tên mục. Tiểu mục Happy path và alternative viết mới ở mốc W48 theo bất biến I14, I15.
+% chỉ đổi tên mục. Tiểu mục Đường chính và phương án thay thế viết mới ở mốc W48 theo bất biến I14, I15.
 \section{Kiến trúc tổng thể}
 \label{sec:arch}
-Haitay đi qua đủ bốn lớp của kiến trúc IoT phân tầng, dù toàn bộ hệ thống chỉ nằm trên một chiếc bàn. Thiết bị là lớp cảm nhận, còn ba lớp còn lại cùng chạy trên máy tính của người chơi dưới dạng các tiến trình tách biệt.
+Haitay đi qua đủ bốn lớp của kiến trúc IoT phân tầng \cite[tr.~20--22]{hust:it4735:ch1}, dù toàn bộ hệ thống chỉ nằm trên một chiếc bàn. Thiết bị là lớp cảm nhận, còn ba lớp còn lại cùng chạy trên máy tính của người chơi dưới dạng các tiến trình tách biệt.
 
-Môn học gọi bốn lớp này theo hai cách. Chương~1 của bài giảng dùng tên cảm nhận, mạng, trung gian và ứng dụng, còn Chương~5 dùng tên thiết bị, gateway, server và ứng dụng. Hình~\ref{fig:arch} ghi cả hai tên cho từng lớp, và Bảng~\ref{tab:hops} gọi các chặng theo cách thứ hai.
+Môn học gọi bốn lớp này theo hai cách. Chương~1 của bài giảng dùng tên cảm nhận, mạng, trung gian và ứng dụng \cite[tr.~22]{hust:it4735:ch1}, còn Chương~5 dùng tên thiết bị, gateway, máy chủ (server) và ứng dụng \cite[tr.~10]{hust:it4735:ch5}. Hình~\ref{fig:arch} ghi cả hai tên cho từng lớp, và Bảng~\ref{tab:hops} gọi các chặng theo cách thứ hai.
 
 \begin{figure}[H]
     \centering
@@ -54,13 +54,13 @@ Bảng~\ref{tab:hops} ghi rõ công nghệ ở từng chặng. Kiến trúc này
         \textcolor{white}{Chặng} & \textcolor{white}{Công nghệ} & \textcolor{white}{Dữ liệu} & \textcolor{white}{Người xây dựng} \\
         \midrule
         \rowcolor{haitayblue!8}
-        Pad tới vi điều khiển, trong lớp thiết bị & Cảm biến chạm có sẵn trong ESP32-S3, ngắt khi chạm và khi nhả & Trạng thái chạm của hai pad & Nhóm viết firmware \\
-        Thiết bị tới gateway (bridge BLE) & Bluetooth LE, một dịch vụ GATT riêng & Bản ghi 16 byte theo lô; lệnh \texttt{SYNC}, \texttt{ACK}, \texttt{SET\_TIME}, \texttt{WIPE} & Nhóm; ngăn xếp NimBLE và bleak của bên thứ ba \\
+        Pad tới vi điều khiển, trong lớp thiết bị & Cảm biến chạm có sẵn trong ESP32-S3 \cite{espressif:s3:ds}, ngắt khi chạm và khi nhả & Trạng thái chạm của hai pad & Nhóm viết firmware \\
+        Thiết bị tới gateway (bridge BLE) & Bluetooth LE \cite{bt:core}, một dịch vụ GATT riêng & Bản ghi 16 byte theo lô; lệnh \texttt{SYNC}, \texttt{ACK}, \texttt{SET\_TIME}, \texttt{WIPE} & Nhóm; ngăn xếp NimBLE \cite{nimble:docs} và bleak \cite{bleak:docs} của bên thứ ba \\
         \rowcolor{haitayblue!8}
-        Gateway tới server (dịch vụ ingest) & HTTP/REST, JSON, chỉ nghe trên 127.0.0.1 & Lô bản ghi; phản hồi seq đã lưu & Nhóm; FastAPI của bên thứ ba \\
-        Server tới cơ sở dữ liệu & SQL trên SQLite & Bảng người dùng, session, solve & SQLite của bên thứ ba \\
+        Gateway tới server (dịch vụ ingest) & HTTP/REST \cite{rfc:9110}, JSON, chỉ nghe trên 127.0.0.1 & Lô bản ghi; phản hồi seq đã lưu & Nhóm; FastAPI \cite{fastapi:docs} của bên thứ ba \\
+        Server tới cơ sở dữ liệu & SQL trên SQLite & Bảng người dùng, session, solve & SQLite \cite{sqlite:docs} của bên thứ ba \\
         \rowcolor{haitayblue!8}
-        Server tới ứng dụng (dashboard) & HTTP/REST để truy vấn, Server-Sent Events để báo dữ liệu mới & Chuỗi Ao5, Ao12, Ao100 & Nhóm; Chart.js của bên thứ ba \\
+        Server tới ứng dụng (dashboard) & HTTP/REST để truy vấn, Server-Sent Events \cite{whatwg:sse} để báo dữ liệu mới & Chuỗi Ao5, Ao12, Ao100 & Nhóm; Chart.js \cite{chartjs:docs} của bên thứ ba \\
         \bottomrule
     \end{tabular}
 \end{table}
@@ -89,7 +89,7 @@ Kiến trúc bốn lớp cho biết khối nào nói chuyện với khối nào.
         % pc node
         \draw[haitayblue, thick, fill=haitayblue!3] (6.0,0) rectangle (15.6,-4.6);
         \draw[haitayblue, thick] (6.0,0) -- (6.25,0.25) -- (15.85,0.25) -- (15.6,0) (15.85,0.25) -- (15.85,-4.35) -- (15.6,-4.6);
-        \node[font=\footnotesize\bfseries, text=haitayblue, align=center] at (10.8,-0.45) {«máy tính cá nhân»\\Windows hoặc Linux, Python 3};
+        \node[font=\footnotesize\bfseries, text=haitayblue, align=center] at (10.8,-0.45) {«máy tính cá nhân»\\Windows 11 hoặc Linux, Python 3};
         \node[art] (br) at (8.2,-1.6) {Tiến trình \texttt{bridge}\\Python, bleak};
         \node[art] (api) at (13.4,-1.6) {Tiến trình \texttt{server}\\FastAPI trên Uvicorn};
         \node[art] (db) at (13.4,-3.65) {Tệp \texttt{haitay.db}\\SQLite};
@@ -103,19 +103,19 @@ Kiến trúc bốn lớp cho biết khối nào nói chuyện với khối nào.
     \label{fig:deploy}
 \end{figure}
 
-Thư viện SQLite chạy ngay trong tiến trình server, nên chỉ một tiến trình ghi vào tệp \texttt{haitay.db}. Bridge không mở cơ sở dữ liệu mà luôn đi qua API, nhờ vậy mọi lần ghi đều qua cùng một chỗ kiểm tra CRC và tính liên tục của seq.
+Thư viện SQLite chạy ngay trong tiến trình gọi nó và đọc ghi thẳng vào tệp cơ sở dữ liệu \cite{sqlite:serverless}. Vì tiến trình server giữ thư viện đó, chỉ một tiến trình ghi vào tệp \texttt{haitay.db}. Bridge không mở cơ sở dữ liệu mà luôn đi qua API, nhờ vậy mọi lần ghi đều qua cùng một chỗ kiểm tra CRC và tính liên tục của seq.
 
-\subsection{Happy path và alternative}
+\subsection{Đường chính và phương án thay thế}
 \label{sec:slots}
-Hai khe của kiến trúc mang rủi ro cao nhất: pad ở lớp cảm nhận và đường truyền từ thiết bị tới máy tính. Ở mỗi khe, nhóm giữ một happy path, tức đường chính dự kiến chạy được, cùng đúng một alternative sống song song. Nhờ vậy, khi một đường gãy, nhóm vẫn còn một hệ thống chạy được cho buổi trình diễn.
+Hai khe của kiến trúc mang rủi ro cao nhất: pad ở lớp cảm nhận và đường truyền từ thiết bị tới máy tính. Ở mỗi khe, nhóm giữ một đường chính (happy path), tức hướng dự kiến chạy được, cùng đúng một phương án thay thế (alternative) sống song song. Nhờ vậy, khi một đường gãy, nhóm vẫn còn một hệ thống chạy được cho buổi trình diễn.
 
-Alternative chỉ được nhận khi nó ngồi đúng khe và dùng chung hợp đồng giao tiếp với happy path. Khi đổi sang nó, phần còn lại của hệ thống giữ nguyên. Lúc Checkpoint 2 yêu cầu, nó phải có sẵn ít nhất một adapter. Bảng~\ref{tab:slots} ghi hợp đồng chung, điểm thay thế và gói việc mang adapter của từng khe.
+Phương án thay thế chỉ được nhận khi nó ngồi đúng khe và dùng chung hợp đồng giao tiếp với đường chính. Khi đổi sang nó, phần còn lại của hệ thống giữ nguyên. Lúc Checkpoint 2 yêu cầu, nó phải có sẵn ít nhất một adapter. Bảng~\ref{tab:slots} ghi hợp đồng chung, điểm thay thế và gói việc mang adapter của từng khe.
 
 \begin{table}[H]
     \centering
     \small
     \renewcommand{\arraystretch}{1.35}
-    \caption{Happy path và alternative của hai khe rủi ro}
+    \caption{Đường chính và phương án thay thế của hai khe rủi ro}
     \label{tab:slots}
     \begin{tabular}{>{\bfseries\raggedright\arraybackslash}m{2.6cm} >{\raggedright\arraybackslash}m{5.7cm} >{\raggedright\arraybackslash}m{5.9cm}}
         \toprule
@@ -123,8 +123,8 @@ Alternative chỉ được nhận khi nó ngồi đúng khe và dùng chung hợ
         \textcolor{white}{Thuộc tính} & \textcolor{white}{Khe pad} & \textcolor{white}{Khe truyền thông} \\
         \midrule
         \rowcolor{haitayblue!8}
-        Happy path & Lá đồng trên kênh chạm của ESP32-S3; MPR121 là linh kiện cứu trong cùng nhánh & Bluetooth LE qua bridge dùng bleak \\
-        Alternative & Nút bấm bệt & Wi-Fi gửi thẳng tới dịch vụ ingest \\
+        Đường chính & Lá đồng trên kênh chạm của ESP32-S3; MPR121 là linh kiện cứu trong cùng nhánh & Bluetooth LE qua bridge dùng bleak \\
+        Phương án thay thế & Nút bấm bệt & Wi-Fi gửi thẳng tới dịch vụ ingest \\
         \rowcolor{haitayblue!8}
         Hợp đồng chung & Cạnh chạm và nhả đã chống nảy, kèm mốc giờ, đi vào cùng máy trạng thái ở Hình~\ref{fig:fsm} & Cùng khung LOG, cùng \texttt{ACK(seq)} sau COMMIT, cùng khóa \texttt{(device\_id, seq)} \\
         Điểm thay thế & Lớp \texttt{pad}, mở rộng module \texttt{touch} ở Bảng~\ref{tab:tasks} & Lớp \texttt{link}, mở rộng module \texttt{ble}; điểm cuối \texttt{/ingest} trên máy tính \\

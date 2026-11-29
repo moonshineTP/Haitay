@@ -5,7 +5,7 @@
 \label{sec:req}
 Nghiệp vụ của Haitay là buổi luyện tập speedcubing hằng ngày của một người chơi. Mục này mô tả buổi tập đó và chỗ đứng của thiết bị trong nó, rồi đặc tả tác nhân, bốn use case, mô hình miền và bảng truy vết yêu cầu.
 
-Theo dự báo của nhóm, một buổi tập dài 210 phút và gồm khoảng 63 lượt giải, mỗi lượt trung bình 200~s. Ở mỗi lượt, người chơi xáo khối theo một chuỗi scramble, đặt hai tay lên pad, giải xong thì đặt tay lại để dừng đồng hồ. Kết quả có thể kèm phạt +2 hoặc DNF, và sau vài lượt người chơi nhìn Ao5, Ao12 để biết phong độ trong buổi. Stackmat không tự lưu lịch sử, nên người chơi thường phải gõ lại từng kết quả vào csTimer. Haitay đứng đúng chỗ của Stackmat trên bàn tập, nhưng tự ghi và tự tính ngay trên thiết bị. Máy tính chỉ vào cuộc khi người chơi muốn xem xu hướng nhiều tuần hoặc trao thiết bị cho người khác.
+Theo dự báo của nhóm, một buổi tập dài 210 phút và gồm khoảng 63 lượt giải, mỗi lượt trung bình 200~s. Ở mỗi lượt, người chơi xáo khối theo một chuỗi scramble, đặt hai tay lên pad, giải xong thì đặt tay lại để dừng đồng hồ. Kết quả có thể kèm phạt +2 hoặc DNF \cite[quy định A4d1, A4d2]{wca:regs}, và sau vài lượt người chơi nhìn Ao5, Ao12 để biết phong độ trong buổi. Theo báo cáo khảo sát của nhóm, Stackmat G5 chỉ lưu các thời gian tốt nhất của môn xếp cup. Nó không có kết nối không dây hay ứng dụng \cite{haitay:priorart}. Người chơi có thể nối Stackmat với csTimer để tự ghi lượt giải \cite{cstimer}, nhưng khi đó phải chạy csTimer trên một thiết bị riêng đặt cạnh bàn tập. Haitay đứng đúng chỗ của Stackmat trên bàn tập, nhưng tự ghi và tự tính ngay trên thiết bị. Máy tính chỉ vào cuộc khi người chơi muốn xem xu hướng nhiều tuần hoặc trao thiết bị cho người khác.
 
 \subsection{Tác nhân}
 Haitay phục vụ người chơi, và chỉ có thêm một tác nhân khi thiết bị đổi chủ. Phần mềm trên máy tính, bridge Bluetooth và đồng hồ thực đều nằm trong ranh giới hệ thống, nên chúng không phải tác nhân.
@@ -88,7 +88,7 @@ Bốn use case đều được đặc tả theo cùng một khuôn. Dòng đầu
 \end{table}}
 
 \ucspec{UC1 Bấm giờ lượt giải}
-{Đo một lượt giải theo cách của Stackmat và biết ngay kết quả cùng phong độ hiện tại}
+{Đo một lượt giải theo trình tự tay của Stackmat \cite{wssa:rules} và biết ngay kết quả cùng phong độ hiện tại; ngưỡng giữ 1,5 giây là thiết kế riêng của Haitay}
 {Người chơi}
 {Thiết bị đang ở trạng thái Chờ; vòng đệm còn ô trống hoặc ô đã được máy tính xác nhận}
 {1. Người chơi đặt hai tay lên hai pad và giữ 1,5 giây; thiết bị báo Sẵn sàng. 2. Người chơi nhấc ít nhất một tay; thiết bị ghi mốc $t_0$ và chạy đồng hồ. 3. Giải xong, người chơi đặt lại hai tay; thiết bị ghi mốc $t_1$ và hiện $t_1 - t_0$. 4. Người chơi chọn OK, +2 hoặc DNF bằng nút Chọn. 5. Thiết bị ghi bản ghi vào flash, cập nhật best, mean, Ao5, Ao12, Ao100 rồi quay về Chờ.}
@@ -100,7 +100,7 @@ Bốn use case đều được đặc tả theo cùng một khuôn. Dòng đầu
 {Thấy xu hướng Ao5, Ao12, Ao100 qua nhiều tuần, lọc theo session và khoảng thời gian}
 {Người chơi}
 {Dữ liệu đã được sao lưu lên máy tính (UC3); nếu hồ sơ có PIN thì người chơi đã đăng nhập}
-{1. Người chơi mở dashboard trong trình duyệt. 2. Người chơi chọn hồ sơ, khoảng ngày và session. 3. Dashboard gọi \texttt{/stats/rolling}, vẽ chuỗi AoN và bảng session. 4. Khi có lô dữ liệu mới, máy chủ phát sự kiện SSE và dashboard vẽ lại.}
+{1. Người chơi mở dashboard trong trình duyệt. 2. Người chơi chọn hồ sơ, khoảng ngày và session. 3. Dashboard gọi \texttt{/stats/rolling}, vẽ chuỗi AoN và bảng session. 4. Khi có lô dữ liệu mới, máy chủ phát sự kiện SSE \cite{whatwg:sse} và dashboard vẽ lại.}
 {1a. Không có máy tính bên cạnh: người chơi xem lịch sử và các chỉ số Ao trên màn hình thiết bị. 2a. Hồ sơ có PIN: dashboard yêu cầu đăng nhập trước. 3a. Chưa đủ $n$ lượt: AoN hiện là chưa xác định.}
 {Dữ liệu không đổi; dashboard hiện đúng khoảng đã chọn}
 {F8 dashboard tương tác, F7 lưu dài hạn theo người dùng, F3 thống kê nhanh; N2}
@@ -110,7 +110,7 @@ Bốn use case đều được đặc tả theo cùng một khuôn. Dòng đầu
 {Người chơi (bấm nút Đồng bộ, hoặc chỉ cần để máy tính trong tầm Bluetooth)}
 {Thiết bị và máy tính đã ghép đôi Bluetooth; dịch vụ Haitay trên máy tính đang chạy}
 {1. Bridge kết nối, đọc Info và State. 2. Bridge gửi \texttt{SET\_TIME}. 3. Bridge gửi \texttt{SYNC}. 4. Thiết bị gửi các khung LOG từ \texttt{last\_ack}$\,+\,1$. 5. Với mỗi khung, dịch vụ kiểm tra CRC và tính liên tục của seq, lưu trong một giao dịch, rồi gửi \texttt{ACK}. 6. Thiết bị gửi khung END; dashboard nhận sự kiện có dữ liệu mới.}
-{4a. Kết nối rơi: bridge kết nối lại và quay về bước 1; thiết bị gửi tiếp từ \texttt{last\_ack}$\,+\,1$. 5a. Khung chứa bản ghi sai CRC hoặc lệch seq: dịch vụ ngừng ACK và quay về bước 3. 5b. Bản ghi đã có trong CSDL: bỏ qua theo khóa \texttt{(device\_id, seq)}. 6a. Người chơi muốn có bản sao ngoài: dịch vụ chép tệp \texttt{haitay.db} bằng SQLite backup API.}
+{4a. Kết nối rơi: bridge kết nối lại và quay về bước 1; thiết bị gửi tiếp từ \texttt{last\_ack}$\,+\,1$. 5a. Khung chứa bản ghi sai CRC hoặc lệch seq: dịch vụ ngừng ACK và quay về bước 3. 5b. Bản ghi đã có trong CSDL: bỏ qua theo khóa \texttt{(device\_id, seq)}. 6a. Người chơi muốn có bản sao ngoài: dịch vụ chép tệp \texttt{haitay.db} bằng SQLite backup API \cite{sqlite:backup}.}
 {Mọi bản ghi tới seq cuối nằm trong SQLite; \texttt{last\_ack} của thiết bị bằng seq cuối}
 {F6 đồng bộ thiết bị và máy tính, kèm mốc giờ thực; F7 lưu dài hạn theo người dùng; N3, N4}
 
@@ -218,7 +218,7 @@ Bảng~\ref{tab:trace} nối từng yêu cầu ở Chương~1 với use case và
         F1 Đo thời gian & UC1 & GPTimer 1~MHz, ngắt chạm và nhả, chống nảy có lùi mốc (mục~\ref{sec:fw}) & T1, T2 \\
         F2 Lưu trữ cục bộ & UC1 & Vòng đệm flash, 512 bản ghi chưa đồng bộ, ghi thêm có CRC (mục~\ref{sec:record}) & S3, S5 \\
         \rowcolor{haitayblue!8}
-        F3 Thống kê nhanh & UC1, UC2 & Ao kiểu csTimer dùng chung cho thiết bị và máy tính & U1 đến U4 \\
+        F3 Thống kê nhanh & UC1, UC2 & Ao theo cách trung bình cộng đồng \cite{ssw:average} dùng chung cho thiết bị và máy tính & U1 đến U4 \\
         F4 Quản lý lượt solve & UC1 & Bản ghi sửa trỏ tới seq đích & S8 \\
         \rowcolor{haitayblue!8}
         F5 Chuyển user & UC4 & \texttt{WIPE} chỉ khi \texttt{last\_ack} bằng seq đầu vòng đệm & S7 \\

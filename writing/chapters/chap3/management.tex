@@ -6,9 +6,9 @@
 Bốn người, bốn tuần và một trần ngân sách là khung của mọi kế hoạch trong mục này. Phần đầu nêu quy trình, các cổng nghiệm thu, sổ gói việc và lịch theo tuần. Phần sau trình bày phân công, rủi ro, mốc và các điểm đồng thuận, rồi kết bằng việc chuẩn bị tiền vận hành.
 
 \subsection{Quy trình Agile-Stage-Gate}
-Nhóm làm theo quy trình lai Agile-Stage-Gate, ghép khung cổng của Stage-Gate với nhịp sprint của Agile \cite{cooper:asg}. Ở tầng trên, dự án đi qua năm cổng SG1 đến SG5, mỗi cổng là một lần quyết định đi tiếp hay dừng lại để sửa. Ở tầng dưới, quãng giữa hai cổng chia thành các sprint dài một tuần, và mỗi sprint kết thúc bằng một sản phẩm kiểm được \cite{scrum:guide}. Nhóm chốt độ dài sprint này ngày 28-11-2026, vì một tuần vừa khớp nhịp họp nhóm vừa đủ ngắn để sửa hướng trước cổng kế tiếp.
+Nhóm làm theo quy trình lai Agile-Stage-Gate, ghép khung cổng của Stage-Gate với nhịp sprint của Agile \cite{cooper:asg}. Ở tầng trên, dự án đi qua năm cổng SG1 đến SG5, mỗi cổng là một lần quyết định đi tiếp hay dừng lại để sửa. Ở tầng dưới, quãng giữa hai cổng chia thành các sprint dài một tuần, ngắn hơn giới hạn một tháng của Scrum. Mỗi sprint cho ra bản tăng trưởng dùng được, đã qua kiểm tra \cite{scrum:guide}. Nhóm chốt độ dài sprint này ngày 28-11-2026, vì một tuần vừa khớp nhịp họp nhóm vừa đủ ngắn để sửa hướng trước cổng kế tiếp.
 
-Cổng được đặt trùng mốc của môn học, nên mỗi lần qua cổng cũng là một lần nộp bài hoặc trình bày. Quy trình mười bước của môn học gắn mỗi bước với một sản phẩm đầu ra và một tiêu chí nghiệm thu \cite{hust:it4735:ch5}. Nhóm lấy thẳng các tiêu chí đó làm điều kiện qua cổng, như Bảng~\ref{tab:gates} cho thấy. Cột Mốc cũ nối mỗi cổng với mốc ở Bảng~\ref{tab:milestones}.
+Cổng được đặt trùng mốc của môn học, nên mỗi lần qua cổng cũng là một lần nộp bài hoặc trình bày. Quy trình mười bước của môn học gắn mỗi bước với một sản phẩm đầu ra và một tiêu chí nghiệm thu \cite[tr.~7]{hust:it4735:ch5}. Nhóm lấy thẳng các tiêu chí đó làm điều kiện qua cổng, như Bảng~\ref{tab:gates} cho thấy. Cột Mốc cũ nối mỗi cổng với mốc ở Bảng~\ref{tab:milestones}.
 
 \begin{table}[H]
     \centering
@@ -34,7 +34,7 @@ Cổng được đặt trùng mốc của môn học, nên mỗi lần qua cổn
 \end{table}
 
 \subsection{Thẻ gói việc}
-Gói việc là mức thấp nhất của cấu trúc phân rã công việc, nơi chi phí và thời lượng được ước lượng và quản lý \cite{pmi:wbs}. Nhóm viết mỗi gói thành một thẻ tám trường, với đúng một chủ và một sản phẩm có đường dẫn. Thẻ vì vậy cũng là hợp đồng bàn giao: người soát biết mình nhận gì, ở đâu và theo tiêu chí nào. Bảng~\ref{tab:wpcard} ghi quy tắc của từng trường, kèm gói G2 làm ví dụ.
+PMI định nghĩa gói việc là mức thấp nhất của cấu trúc phân rã công việc. Đó là một khối việc có mã riêng và một đầu mối chịu trách nhiệm, đủ nhỏ để ước lượng, quản lý và đo \cite{pmi:wbs}. Nhóm viết mỗi gói thành một thẻ tám trường, với đúng một chủ và một sản phẩm có đường dẫn. Thẻ vì vậy cũng là hợp đồng bàn giao: người soát biết mình nhận gì, ở đâu và theo tiêu chí nào. Bảng~\ref{tab:wpcard} ghi quy tắc của từng trường, kèm gói G2 làm ví dụ.
 
 \begin{table}[H]
     \centering
@@ -175,13 +175,13 @@ Rủi ro lớn nhất của Haitay nằm ở phần cứng và Bluetooth, vì m�
         \textcolor{white}{Mã} & \textcolor{white}{Rủi ro} & \textcolor{white}{Mức} & \textcolor{white}{Biện pháp} \\
         \midrule
         \rowcolor{haitayblue!8}
-        R1 & Lệnh xóa sector flash làm treo task 45 đến 400~ms & Trung bình & Chỉ xóa sector đã ACK lúc thiết bị Chờ; ngắt chạm và GPTimer đặt trong IRAM \\
+        R1 & Lệnh xóa sector flash làm treo task 45 đến 400~ms\unverified{} & Trung bình & Chỉ xóa sector đã ACK lúc thiết bị Chờ; ngắt chạm và GPTimer đặt trong IRAM \\
         R2 & Bluetooth LE mất nhiều thời gian hơn dự kiến & Cao & Giao thức đã chốt và kiểm thử bằng mô phỏng; dựng GATT tối thiểu trong tuần đầu; Wi-Fi gửi thẳng tới ingest là phương án thay thế, adapter ở gói H6 và G9 \\
         \rowcolor{haitayblue!8}
         R3 & Cảm biến chạm kích hoạt sai khi tay ẩm hoặc gần bộ sạc & Trung bình & Hiệu chuẩn ngưỡng khi khởi động, hysteresis, chống nảy; MPR121 là linh kiện cứu trong nhánh lá đồng, còn nút bấm bệt là phương án thay thế \\
         R4 & Đo độ trễ tuyệt đối cần thiết bị tham chiếu & Trung bình & Dùng máy phân tích logic giá rẻ và camera 240 hình mỗi giây \\
         \rowcolor{haitayblue!8}
-        R5 & Wokwi không mô phỏng cảm ứng điện dung và Bluetooth & Thấp & Dùng nút nhấn thay pad, xuất bản ghi qua cổng nối tiếp rồi nạp vào mô phỏng Python \\
+        R5 & Wokwi chưa cài đặt Bluetooth, và tài liệu của nó không nêu cảm ứng điện dung \cite{wokwi:esp32} & Thấp & Dùng nút nhấn thay pad, xuất bản ghi qua cổng nối tiếp rồi nạp vào mô phỏng Python \\
         R6 & Trễ tiến độ do dồn tích hợp về cuối & Trung bình & Tích hợp hai tuần một lần trên bộ mô phỏng chung \\
         \bottomrule
     \end{tabular}

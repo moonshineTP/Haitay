@@ -19,12 +19,12 @@ Nhóm xây đúng một hệ thống cục bộ gồm một thiết bị, một 
         \midrule
         \rowcolor{haitayblue!8}
         Thiết bị & Một timer ESP32-S3 với hai pad, màn hình TFT và ba nút; chạy bằng USB-C 5~V & Nhiều trạm chạy cùng lúc; pin nuôi thiết bị \\
-        Máy tính & Một máy Windows hoặc Linux chạy bridge, dịch vụ ingest và dashboard & Máy chủ đám mây, chia sẻ dữ liệu qua mạng, ứng dụng điện thoại \\
+        Máy tính & Một máy Windows 11 hoặc Linux chạy bridge, dịch vụ ingest và dashboard; bleak hỗ trợ hai nền tảng này ở hạng một \cite{bleak:docs} & Máy chủ đám mây, chia sẻ dữ liệu qua mạng, ứng dụng điện thoại \\
         \rowcolor{haitayblue!8}
         Người dùng & Nhiều hồ sơ trên một máy tính; thiết bị phục vụ một người tại một thời điểm (UC4) & Tài khoản trực tuyến; đồng bộ giữa nhiều máy tính \\
         Chức năng & F1 đến F8 và N1 đến N8 ở Chương~1 & Kết nối smart cube \\
         \rowcolor{haitayblue!8}
-        Thi đấu & Timer luyện tập, dùng bên cạnh Stackmat & Dùng trong giải chính thức của WCA \cite{wca:regs} \\
+        Thi đấu & Timer luyện tập, dùng bên cạnh Stackmat & Dùng trong giải chính thức của WCA \cite[quy định 7f1a]{wca:regs} \\
         Giải câu lạc bộ & Hướng mở rộng ở mục~\ref{sec:extension} & Phát giờ trực tuyến; đưa giải vào phần xây dựng của học kỳ này \\
         \bottomrule
     \end{tabular}
@@ -49,7 +49,7 @@ Kế hoạch đứng trên vài giả định về cách người chơi dùng m�
         Tải sử dụng & Dự báo của trưởng nhóm: mỗi lượt trung bình 200~s trên phân phối lệch phải, buổi tập 210 phút; vậy một buổi có $12.600 / 200 = 63$ lượt và năm buổi có 315 lượt & Sức chứa 512 lượt chưa đồng bộ đủ cho năm buổi; nếu nhịp nhanh gấp đôi, thiết bị báo cần sao lưu sau khoảng bốn buổi \\
         \rowcolor{haitayblue!8}
         Lượt dài nhất & Một lượt giải dài tới 3.600~s & Mốc giờ tính bằng số 64 bit (N5) \\
-        Kết nối & Máy tính có Bluetooth LE và nằm trong tầm khi đồng bộ & Dữ liệu chờ trên thiết bị tới lần kết nối sau; Wi-Fi là alternative (mục~\ref{sec:slots}) \\
+        Kết nối & Máy tính có Bluetooth LE và nằm trong tầm khi đồng bộ & Dữ liệu chờ trên thiết bị tới lần kết nối sau; Wi-Fi là phương án thay thế (mục~\ref{sec:slots}) \\
         \rowcolor{haitayblue!8}
         Nguồn & Sạc dự phòng 5~V nuôi trọn buổi 210 phút & Kiểm ở gói M6; thiết bị không cần pin riêng \\
         Người dùng & Mỗi lúc chỉ một người dùng thiết bị & Đổi người qua UC4; session gắn nhầm thì đổi chủ trên dashboard \\
@@ -61,14 +61,14 @@ Kế hoạch đứng trên vài giả định về cách người chơi dùng m�
         Linh kiện & Chỉ dùng linh kiện bán sẵn trong nước & FRAM bị loại từ 13-11-2026; nhật ký nằm trong vòng flash 12~KB \\
         \rowcolor{haitayblue!8}
         Nhân lực & Bốn thành viên; mỗi người tối đa 10 gói việc cả dự án và 4 gói mỗi tuần & Sổ gói việc ở mục~\ref{sec:mgmt} \\
-        Luật thi đấu & Haitay nằm ngoài danh sách timer mà WCA cho dùng trong giải \cite{wca:regs} & Hệ thống phục vụ luyện tập và giải nội bộ \\
+        Luật thi đấu & Quy định 7f1a của WCA chỉ cho dùng timer thuộc Approved Timer List \cite[quy định 7f1a]{wca:regs}, và Haitay là mẫu tự làm, không phải StackMat mà bài đăng của WCA nêu \cite{wca:timers} & Hệ thống phục vụ luyện tập và giải nội bộ \\
         \bottomrule
     \end{tabular}
 \end{table}
 
 \subsection{Hướng mở rộng}
 \label{sec:extension}
-Hướng mở rộng gần nhất là giải đấu cấp câu lạc bộ cho 10 đến 200 người chơi. Hướng này nằm ngoài phần cam kết ở Bảng~\ref{tab:scope}, nên nó không thêm use case hay yêu cầu nào. Giải như vậy là giải nội bộ, vì Haitay không dùng được cho giải chính thức của WCA. Mỗi trạm thi là một thiết bị Haitay, và sau mỗi lượt giải, trạm nộp kết quả theo lô lên máy tính của ban tổ chức. Máy tính kiểm định từng kết quả rồi xếp hạng, nhờ đó ban tổ chức có bảng điểm ngay sau mỗi lượt mà không cần phát giờ trực tuyến.
+Hướng mở rộng gần nhất là giải đấu cấp câu lạc bộ cho 10 đến 200 người chơi. Hướng này nằm ngoài phần cam kết ở Bảng~\ref{tab:scope}, nên nó không thêm use case hay yêu cầu nào. Giải như vậy là giải nội bộ, vì giải chính thức của WCA chỉ dùng timer trong Approved Timer List \cite[quy định 7f1a]{wca:regs}. Mỗi trạm thi là một thiết bị Haitay, và sau mỗi lượt giải, trạm nộp kết quả theo lô lên máy tính của ban tổ chức. Máy tính kiểm định từng kết quả rồi xếp hạng, nhờ đó ban tổ chức có bảng điểm ngay sau mỗi lượt mà không cần phát giờ trực tuyến.
 
 Phần lớn hệ thống giữ nguyên khi mở rộng, vì giao thức đồng bộ vốn đã nhận lô bản ghi phân biệt theo \texttt{(device\_id, seq)}. Bảng~\ref{tab:extension} đặt phần giữ nguyên cạnh phần phải thêm ở từng thành phần.
 
