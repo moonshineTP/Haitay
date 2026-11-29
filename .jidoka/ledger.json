@@ -312,6 +312,79 @@
         }
       ],
       "waived_edge": null
+    },
+    "G6-spec-ch123": {
+      "spec": ".jidoka\\gates\\G6-spec-ch123.md",
+      "sha256": "910c98a85e285a8f7ab6dbbeac9095f6c5c6dbffb976359e7f1afee1db65963d",
+      "criteria": {
+        "C1": {
+          "edge": false,
+          "text": "`main.tex` compiles with 0 errors, 0 undefined references, 0 undefined citations, no overfull hbox above 10 pt | `bash scripts/compile.sh` in writing/, grep the log | compile log lines"
+        },
+        "C2": {
+          "edge": false,
+          "text": "Chapter 3 has exactly five sections in the order core business, scope, overall architecture, contribution, management; every `\\label` of the old chap3, chap4, chap5 exists exactly once in the new tree except the duplicate `tab:ablation` | grep `\\section` in the chap3 files; label inventory before and after | section list and inventory diff"
+        },
+        "C3": {
+          "edge": false,
+          "text": "Exactly F1 to F8 and N1 to N8 appear, with the same targets, in chap1, the chapter 3 traceability table and the deck | count the IDs in the three places | three counts and a side-by-side of N1 to N8"
+        },
+        "C4": {
+          "edge": false,
+          "text": "Scope holds: one device, one PC, local, four use cases; the tournament for 10 to 200 people appears only as an extension direction (batch results after each solve, audit of results, no live timer stream); no WCA-legality claim | grep UC5, F9, cloud, \u0111\u00e1m m\u00e2y, h\u1ee3p l\u1ec7, WCA ch\u1ea5p thu\u1eadn in report and deck | grep output with zero offending hits"
+        },
+        "C5": {
+          "edge": false,
+          "text": "The BOM total 1.775.000 and the money ceiling 2.000.000 agree in the report, the deck and the lookup ledger, and the quantities are named a purchase ceiling | grep the three files, re-add the lines | grep output and the sum"
+        },
+        "C6": {
+          "edge": false,
+          "text": "Every bibliography entry was fetched in this session and carries an access date in `note` and a `verified` field; every claim left without a source carries a visible unverified tag and is listed | count entries lacking `verified`; grep the tag | counts and the list"
+        },
+        "C7": {
+          "edge": false,
+          "text": "The three lecturer points are answered: glossary terms carry sources, N1 to N8 each state a number, a unit and a verification method, and the pad ladder has a safe flat-button rung, measurable thresholds and the SG3 deadline | inspect the chap1 tables and chap3/preop.tex | table rows quoted"
+        },
+        "C8": {
+          "edge": false,
+          "text": "The deck changes only on the six listed PDF pages (1, 3, 4, 6, 9, 10), still has 19 pages and compiles with overfull under 5 pt | `git diff --stat` and a hunk review of checkpoint1.tex, `pdfinfo`, log grep | diff stat, page count, log line"
+        },
+        "C9": {
+          "edge": false,
+          "text": "New prose has no em dash and none of the banned words, and went through viet-ai-humanizer | grep U+2014 and the banned list over changed files | grep output with zero hits"
+        },
+        "C10": {
+          "edge": true,
+          "text": "[edge] The capacity forecast is shown as arithmetic from the lead's inputs: 12.600 s per session over 200 s per solve gives 63 solves, 315 over five sessions, against a design capacity of 512; it is called a forecast, the longest solve of 3.600 s is stated, and one WCA source is cited for comparison | read N4, N5 and the paragraph that derives them; redo the division | quoted lines and the recomputed numbers"
+        },
+        "C11": {
+          "edge": false,
+          "text": "No member holds more than 10 work packages in total or more than 4 in one week, and each package has exactly one owner | count the register in ledger/milestone-W48.md and in chapter 3 | per-member and per-week counts"
+        },
+        "C12": {
+          "edge": false,
+          "text": "`bai6.tex` still compiles and the submitted PDFs `assignment5_HaiNguoi.pdf` and `assignment6_HaiNguoi.pdf` are byte-identical to master | `bash scripts/compile.sh bai6.tex`; `git diff --stat master -- writing/assignment5_HaiNguoi.pdf writing/assignment6_HaiNguoi.pdf` | compile result and empty diff"
+        },
+        "C13": {
+          "edge": false,
+          "text": "The milestone PDF builds from markdown | `python -I scripts/build_md_pdf.py ledger/milestone-W48.md` | printed name, size and browser"
+        },
+        "C14": {
+          "edge": false,
+          "text": "For the pad slot and the transport slot the report states the happy path, the single living alternative, their shared contract, the swap point and the work package that carries the adapter; no text still calls the USB cable or MPR121 the fallback of a slot | inspect chap2 and chap3; grep \"d\u1ef1 ph\u00f2ng\" near USB and MPR121 | quoted rows and grep output"
+        }
+      },
+      "records": [
+        {
+          "t": "2026-11-29T02:38:19Z",
+          "criterion": "C13",
+          "result": "pass",
+          "evidence": "09:40 +07 29-11: python -I scripts/build_md_pdf.py ledger/milestone-W48.md printed 'milestone-W48.pdf 566519 via msedge.exe'; pdfinfo 9 pages A4; pages 1, 2, 6 rendered and read"
+        }
+      ],
+      "status": "open",
+      "history": [],
+      "waived_edge": null
     }
   },
   "clean_streak": 0
