@@ -137,8 +137,8 @@ Ranh giới theo thời gian là bảng người nhân tuần, mỗi ô tối đ
 |---|---|---|---|
 | H1 | Chốt trần mua và thang tiền khả thi pad | G1 | Lắp mạch breadboard theo bảng chân |
 | H2 | Định vị IoT và khóa yêu cầu 8+8 | G2 | Chạy máy trạng thái UC1 trên nút bấm bệt |
-| H3 | Dựng chương 3, dời nhà chương 4 và 5 | G3 | Đo lượt giải 60 phút bằng mốc giờ 64 bit |
-| H4 | Thêm trích dẫn, xử lý phản hồi của thầy | G4 | Ghi vòng flash có CRC, khôi phục sau cắt điện |
+| H3 | Dựng chương 3, sắp lại chương 4 và 5 | G3 | Đo lượt giải 60 phút bằng mốc giờ 64 bit |
+| H4 | Thêm trích dẫn, xử lý phản hồi của giảng viên | G4 | Ghi vòng flash có CRC, khôi phục sau cắt điện |
 | H5 | Đóng băng hợp đồng dữ liệu v1 | G5 | Dựng GATT: LOG, ACK, SET_TIME |
 | H6 | Sửa simulator: vòng flash, adapter Wi-Fi, máy ảo | G6 | Tính Ao và vẽ màn hình TFT |
 | H7 | Dựng dashboard UC2 trên dữ liệu mẫu | G7 | Chuyển user, WIPE sau ACK |

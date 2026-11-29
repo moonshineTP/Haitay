@@ -1,6 +1,6 @@
 # Kịch bản trình bày Checkpoint 1
 
-Bài nói dài khoảng 12 phút cho 16 trang của `checkpoint1.pdf`, cộng 1 phút demo mô phỏng. Mỗi trang ghi thời lượng và các ý cần nói, còn số liệu đều lấy từ báo cáo `writing/main.pdf`.
+Bài nói dài khoảng 12 phút cho 19 trang của `checkpoint1.pdf` (trang 12 và 17 là phiếu chuyển mục), cộng 1 phút demo mô phỏng. Mỗi trang ghi thời lượng và các ý cần nói, còn số liệu đều lấy từ báo cáo `writing/main.pdf`.
 
 | Trang | Nội dung | Thời lượng | Người nói |
 |---|---|---|---|
@@ -15,13 +15,16 @@ Bài nói dài khoảng 12 phút cho 16 trang của `checkpoint1.pdf`, cộng 1 
 | 9 | 5. Thiết bị, chi phí | 0:50 | |
 | 10 | 6. Công nghệ | 0:50 | |
 | 11 | 7. Luồng đầu cuối | 0:50 | |
-| 12 | 7. Kết quả 17/17 | 0:40 | |
+| 12 | Phiếu chuyển mục: Mô phỏng (WIP) | 0:00 | |
+| 13 | 7. Kết quả 17/17 | 0:40 | |
 | (demo) | Chạy mô phỏng | 1:00 | |
-| 13 | 7. Hình kết quả | 0:40 | |
-| 14 | 7. Wokwi | 0:40 | |
-| 15 | 8. Phân công, khó khăn | 0:50 | |
-| 16 | Cảm ơn | 0:10 | |
-| | **Tổng** | **12:45** | |
+| 14 | 7. Hình kết quả | 0:40 | |
+| 15 | 7. Wokwi | 0:40 | |
+| 16 | 7. Wokwi, một lượt giải UC1 | 0:20 | |
+| 17 | Phiếu chuyển mục: Phân công và dự tính | 0:00 | |
+| 18 | 8. Phân công, khó khăn | 0:50 | |
+| 19 | Cảm ơn | 0:10 | |
+| | **Tổng** | **13:05** | |
 
 ## Từng trang
 
@@ -72,7 +75,7 @@ Bài nói dài khoảng 12 phút cho 16 trang của `checkpoint1.pdf`, cộng 1 
 **Trang 9. Thiết bị, chi phí (0:50)**
 - Tổng vật tư 1.775.000 đồng là trần mua, không phải danh sách phải mua hết: mỗi loại đã cộng một bản, mọi linh kiện có tối đa hai bản; bo ESP32-S3 và bộ pad có tối đa ba bản vì hỏng một trong hai thì không đo giờ được. Trần tiền là 2.000.000 đồng. Dòng có dấu sao là ước lượng.
 - MPR121 là linh kiện cứu trong nhánh lá đồng. Nút bấm bệt là phương án thay thế của pad, mua thêm 180.000 đồng từ khoảng dư.
-- Tính riêng một bộ và bỏ MPR121, một bộ hoàn chỉnh khoảng 650.000 đồng, mua trước; Stackmat G5 giá 0,9 đến 1,0 triệu và không lưu lịch sử.
+- Tính riêng một bộ và bỏ MPR121, một bộ hoàn chỉnh khoảng 650.000 đồng, mua trước; Stackmat G5 giá 900.000 đến 950.000 đồng và không lưu lịch sử.
 - Lợi ích chính: không nhập tay từ lượt solve tới biểu đồ, dữ liệu ở lại máy người chơi.
 
 **Trang 10. Công nghệ (0:50)**
@@ -85,34 +88,40 @@ Bài nói dài khoảng 12 phút cho 16 trang của `checkpoint1.pdf`, cộng 1 
 - Khung xanh là phần đã chạy; logic bản ghi, CRC, đồng bộ và lược đồ là mã thật sẽ chuyển sang firmware và máy chủ.
 - Khung xám là việc còn lại: phần cứng thật, GATT với bleak, FastAPI, Chart.js.
 
-**Trang 12. Kết quả 17/17 (0:40)**
+**Trang 12. Phiếu chuyển mục Mô phỏng (0:00)**
+- Trang chỉ có tiêu đề mục; không cần nói, chuyển ngay sang trang 13.
+
+**Trang 13. Kết quả 17/17 (0:40)**
 - Lần chạy 13/11/2026 đạt cả 17 phép kiểm tra.
 - Đọc nhanh T1, S2, S3: sai lệch trung bình −0,01 ms, rơi Bluetooth không mất không trùng, 100 lần cắt điện không mất bản ghi đã chốt. Nói rõ: S3, S5 dùng mô hình ghi từng byte, chưa mô phỏng xóa sector flash.
 - Chuyển sang demo.
 
 **Demo mô phỏng (1:00)**, xem mục dưới.
 
-**Trang 13. Hình kết quả (0:40)**
+**Trang 14. Hình kết quả (0:40)**
 - Hình trái: sai lệch đo giờ đối xứng quanh 0, firmware không cộng thêm sai số ngoài độ trễ cảm biến.
 - Hình phải: 90 ngày, 3.443 lượt đã đi qua giao thức thật vào SQLite; Ao100 cho thấy rõ xu hướng tiến bộ.
 
-**Trang 14. Wokwi (0:40)**
-- Sketch ESP32-S3 chạy trên Wokwi sáng nay; hai pad thay bằng nút nhấn vì Wokwi không mô phỏng cảm ứng điện dung và Bluetooth.
+**Trang 15. Wokwi (0:40)**
+- Sketch ESP32-S3 chạy trên Wokwi sáng nay; hai pad thay bằng nút nhấn vì trang tài liệu Wokwi ghi Bluetooth chưa được cài đặt và không nhắc tới cảm ứng điện dung.
 - 6 lượt solve sinh 12 dòng `REC` (6 khi chốt, 6 gửi lại khi bấm Đồng bộ), 0 lỗi CRC; `wokwi_ingest.py` nạp đúng 6 hàng vào SQLite.
 - Ao5 bằng 3,30 s cả trên thiết bị lẫn trên máy tính.
 - Nói thẳng: tín hiệu pad được lập trình sẵn (AUTOPLAY) vì Wokwi không giữ được hai phím cùng lúc; nút +2 và Đồng bộ được bấm thật.
 - Link Wokwi công khai: https://wokwi.com/projects/480535692769291265 (mở được khi chưa đăng nhập).
 
-**Trang tiếp theo. Wokwi, một lượt giải UC1 (0:20)**
+**Trang 16. Wokwi, một lượt giải UC1 (0:20)**
 - Hình động 11 khung: chờ, giữ tay, GO!, đồng hồ chạy, chốt lượt trước, dừng ở 2,42 s, chọn +2, rồi đồng bộ 6 dòng `REC`; OLED hiện Ao5 3,30 s.
 - Hình động chỉ chạy trong Adobe Reader hoặc Okular; nếu máy chiếu dùng trình duyệt, mở GIF trên GitHub hoặc link Wokwi.
 
-**Trang 15. Phân công, khó khăn (0:50)**
+**Trang 17. Phiếu chuyển mục Phân công và dự tính (0:00)**
+- Trang chỉ có tiêu đề mục; không cần nói, chuyển ngay sang trang 18.
+
+**Trang 18. Phân công, khó khăn (0:50)**
 - Phân công: Hưng trưởng nhóm, đặc tả, thiết kế, mô phỏng, frontend dashboard, định nghĩa dữ liệu hiển thị; Giang backend phần cứng và triển khai logic thiết bị; Bảo backend phần mềm và triển khai logic; Minh kiểm thử và QA phần cứng.
 - Kho mã chung github.com/moonshineTP/Haitay, nhánh riêng, xem chéo trước khi hợp nhất.
 - Khó khăn và rủi ro lớn nhất: xóa sector flash phải đợi lúc rảnh, Bluetooth LE dễ trễ tiến độ, đo trễ tuyệt đối cần thiết bị tham chiếu, cảm biến chạm có thể kích hoạt sai khi tay ẩm.
 
-**Trang 16. Cảm ơn (0:10)**
+**Trang 19. Cảm ơn (0:10)**
 - Cảm ơn thầy và các bạn, nhóm sẵn sàng nhận câu hỏi.
 
 ## Demo mô phỏng (1 phút)
@@ -124,5 +133,5 @@ Chuẩn bị trước khi lên: mở terminal ở thư mục `Haitay/`, phóng t
    python -I code/sim/run_scenarios.py
    ```
 2. Khi kết quả hiện ra, chỉ vào dòng tổng `17/17` và ba dòng T1, S2, S3.
-3. Mở `code/sim/out/results.json` nếu thầy muốn xem số liệu thô, hoặc quay lại trang 13 để xem hai hình vừa được vẽ lại.
-4. Phương án dự phòng: nếu máy lỗi, chiếu trang 12 và 13, vì cả hai lấy từ lần chạy 13/11/2026.
+3. Mở `code/sim/out/results.json` nếu thầy muốn xem số liệu thô, hoặc quay lại trang 14 để xem hai hình vừa được vẽ lại.
+4. Phương án dự phòng: nếu máy lỗi, chiếu trang 13 và 14, vì cả hai lấy từ lần chạy 13/11/2026.

@@ -17,7 +17,7 @@
 \setlength{\parindent}{0pt}
 
 \begin{document}
-{\color{hb}\LARGE\bfseries Haitay, sổ tra cứu Checkpoint 1}\hfill {\small 13/11/2026, cập nhật 29-11-2026 11:11 +07}\par
+{\color{hb}\LARGE\bfseries Haitay, sổ tra cứu Checkpoint 1}\hfill {\small 13/11/2026, cập nhật 29-11-2026 12:02 +07}\par
 \small Nhóm Hai Người, IT4735. Trình bày 10 đến 15 phút. Mọi đường dẫn tính từ thư mục \texttt{Haitay/}.
 
 \blk{Đường dẫn chính}
@@ -37,13 +37,13 @@ Sổ chất lượng & \texttt{.jidoka/} (gate G1 đến G6, rủi ro \texttt{ri
 \hrow \hc{\#} & \hc{Mục} & \hc{Slide / báo cáo (trang in)} & \hc{Ý chính để nói}\\
 \midrule
 1 & Giới thiệu, thành viên & S2 / bìa, 1.1 & Timer hai pad kiểu Stackmat, tự lưu và tính Ao5, Ao12, Ao100\\
-2 & Vấn đề, người dùng & S3 / 2.1, 3.1.1 (tr.~13, 27); mở rộng 3.2.3 (tr.~35) & Bỏ nhập tay và cáp csTimer; người tự luyện, CLB, phụ huynh; giải CLB 10 đến 200 người chỉ là hướng mở rộng\\
-3 & Yêu cầu chức năng, phi chức năng & S4 đến S6 / 1.2, 1.3, 3.1.6 (tr.~5, 7, 32) & 8 chức năng thuộc 4 use case; N1 đến N8 có chỉ tiêu và cách đo\\
-4 & Kiến trúc bốn lớp & S7, S8 / 3.3 (tr.~36) & BLE GATT, HTTP/REST 127.0.0.1, SQL, REST và SSE\\
-5 & Thiết bị, chi phí, lợi ích & S9 / 3.5.8 (tr.~49) & Trần số lượng 1.775.000 đ (mọi linh kiện tối đa 2 bản, ESP32-S3 và pad tối đa 3 bản) dưới trần tiền 2.000.000 đ; một bộ 650.000 đ; G5 0,9 đến 1,0 triệu\\
-6 & Lựa chọn công nghệ & S10 / 2.4, 3.3.2, 4.3 (tr.~23, 38, 61) & Ứng viên, ngân sách, độ đơn giản, ablation, stack ở điểm gãy; Wi-Fi là phương án thay thế của BLE\\
-7 & Tiến độ, luồng dữ liệu & S11 đến S16 / 4.4 (tr.~65 đến 74) & Mô phỏng 17/17, ablation A1 đến A6, Wokwi tới SQLite\\
-8 & Phân công, repo, khó khăn & S18 / 3.5.4, 3.5.5, 5.3 (tr.~46, 47, 79) & Chia theo lớp; xóa flash chỉ lúc Chờ; BLE dễ trễ\\
+2 & Vấn đề, người dùng & S3 / 2.1, 3.1.1 (tr.~14, 28); mở rộng 3.2.3 (tr.~36) & Bỏ nhập tay và cáp csTimer; người tự luyện, CLB, phụ huynh; giải CLB 10 đến 200 người chỉ là hướng mở rộng\\
+3 & Yêu cầu chức năng, phi chức năng & S4 đến S6 / 1.2, 1.3, 3.1.6 (tr.~5, 8, 33) & 8 chức năng thuộc 4 use case; N1 đến N8 có chỉ tiêu và cách đo\\
+4 & Kiến trúc bốn lớp & S7, S8 / 3.3 (tr.~37) & BLE GATT, HTTP/REST 127.0.0.1, SQL, REST và SSE\\
+5 & Thiết bị, chi phí, lợi ích & S9 / 3.5.8 (tr.~50) & Trần số lượng 1.775.000 đ (mọi linh kiện tối đa 2 bản, ESP32-S3 và pad tối đa 3 bản) dưới trần tiền 2.000.000 đ; một bộ 650.000 đ; G5 900.000 đến 950.000 đ\\
+6 & Lựa chọn công nghệ & S10 / 2.4, 3.3.2, 4.3 (tr.~24, 39, 63) & Ứng viên, ngân sách, độ đơn giản, ablation, stack ở điểm gãy; Wi-Fi là phương án thay thế của BLE\\
+7 & Tiến độ, luồng dữ liệu & S11 đến S16 / 4.4 (tr.~67 đến 77) & Mô phỏng 17/17, ablation A1 đến A6, Wokwi tới SQLite\\
+8 & Phân công, repo, khó khăn & S18 / 3.5.4, 3.5.5, 5.3 (tr.~47, 48, 81) & Chia theo lớp; xóa flash chỉ lúc Chờ; BLE dễ trễ\\
 \bottomrule
 \end{tabular}
 
@@ -112,7 +112,7 @@ Mở link Wokwi, bấm nút xanh & firmware tự chơi sáu lượt (AUTOPLAY), 
 \blk{Câu hỏi khó, trả lời ở đâu}
 \begin{tabular}{L{5.0cm} L{12.4cm}}
 \toprule
-Sao không dùng MQTT? & PUBACK chỉ báo broker nhận, chưa báo CSDL đã lưu; ACK cần COMMIT (4.3.4, ablation A2 ở 4.3.2)\\
+Sao không dùng MQTT? & PUBACK chỉ báo broker nhận, chưa báo CSDL đã lưu; ACK cần COMMIT (4.3.4, ablation A2 ở 4.4.5)\\
 Đây đâu phải dữ liệu thật? & Wokwi chạy firmware thật; chỉ tín hiệu pad là kịch bản; phần cứng là Mốc 2 (4.4.7, 3.5.6)\\
 Độ trễ thật bao nhiêu? & 2 đến 10~ms mỗi cạnh là ước lượng; mô phỏng chỉ chứng minh firmware không cộng thêm sai số (4.4.4)\\
 Có dùng thi đấu được không? & Không, là timer luyện tập, ngoài danh sách WCA chấp thuận\\
