@@ -2,7 +2,7 @@
 % Dời nhà ở mốc W48. Nguồn: chap3.tex cũ (nhánh master) dòng 495 và 716 (lời dẫn hai mục), 530-595,
 % 831-893; chap5.tex cũ dòng 31-57. Lời dẫn chương và mục Nhật ký lỗi viết mới.
 
-Chương này là hồ sơ để người ngoài nhóm lắp lại thiết bị, gọi đúng API và lần theo lịch sử lỗi của dự án. Nội dung bám tám thành phần hồ sơ kỹ thuật mà môn học yêu cầu, trong đó bảng chân kết nối và nhật ký lỗi là hai phần hay bị bỏ sót nhất \cite{hust:it4735:ch5}. Nhóm cập nhật chương này theo bản đã lắp thật sau mỗi vòng prototype.
+Chương này là hồ sơ để người ngoài nhóm lắp lại thiết bị, gọi đúng API và lần theo lịch sử lỗi của dự án. Nội dung bám tám thành phần hồ sơ kỹ thuật mà môn học yêu cầu \cite[tr.~22]{hust:it4735:ch5}. Bảng chân kết nối là phần hay bị bỏ sót nhất, còn nhật ký lỗi là phần bị coi nhẹ nhất \cite[tr.~22]{hust:it4735:ch5}. Nhóm cập nhật chương này theo bản đã lắp thật sau mỗi vòng prototype.
 
 \section{Phần cứng thiết bị}
 \label{sec:dev-design}
@@ -144,7 +144,7 @@ Biểu đồ giới hạn tối đa 5.000 điểm, gộp điểm khi khoảng th
 Phạm vi của Haitay là một thiết bị và một máy tính, nên bề mặt tấn công khá hẹp. Dịch vụ chỉ nghe trên 127.0.0.1, vì vậy máy khác trong mạng không gọi được API. Thiết bị ghép đôi bằng LE Secure Connections với mã số so khớp hiện trên màn hình TFT, chỉ mở ghép đôi khi người chơi nhấn giữ nút Đồng bộ, và đặc tính Control chỉ nhận lệnh qua liên kết đã mã hóa. Kho mã không chứa khóa hay mật khẩu nào. Khi nhiều người dùng chung một máy tính, mỗi người có thể đặt PIN; máy chủ lưu PIN bằng scrypt với muối riêng, và khi PIN bật thì mọi lệnh ghi lên dữ liệu của người đó đòi token đăng nhập.
 
 \section{Kho mã nguồn}
-Kho mã chung được tổ chức theo lớp, khớp với cách chia việc ở trên. Mỗi thay đổi đi qua nhánh riêng và được một thành viên khác xem trước khi hợp nhất.
+Kho mã chung được tổ chức theo lớp, khớp với cách chia việc ở Mục~\ref{sec:mgmt}. Mỗi thay đổi đi qua nhánh riêng và được một thành viên khác xem trước khi hợp nhất.
 
 \begin{table}[H]
     \centering
@@ -173,7 +173,7 @@ Kho mã chung được tổ chức theo lớp, khớp với cách chia việc �
 
 \section{Nhật ký lỗi}
 \label{sec:errlog}
-Môn học xếp nhật ký lỗi và bài học vào tám thành phần bắt buộc của hồ sơ kỹ thuật, vì nó cho người chấm thấy nhóm thật sự tự làm \cite{hust:it4735:ch5}. Mục này dựng khuôn nhật ký ngay từ bây giờ, để mỗi lỗi được ghi lúc gặp thay vì nhớ lại vào cuối kỳ.
+Môn học xếp nhật ký lỗi và bài học vào tám thành phần bắt buộc của hồ sơ kỹ thuật, vì nó cho người chấm thấy nhóm thật sự tự làm \cite[tr.~22]{hust:it4735:ch5}. Khuôn nhật ký có ngay từ bây giờ, nên mỗi lỗi được ghi lúc gặp thay vì nhớ lại vào cuối kỳ.
 
 Mỗi dòng nhật ký ghi một lỗi theo bảy trường ở Bảng~\ref{tab:errlog}. Người phát hiện ghi dòng mới trong ngày, còn chủ gói việc liên quan điền nguyên nhân và cách khắc phục. Cuối mỗi sprint, nhóm rà nhật ký trong buổi họp tuần và chuyển bài học đáng giữ sang sổ rủi ro ở Bảng~\ref{tab:risks}. Hai dòng đầu là lỗi đã biết từ đợt soát sketch Wokwi ngày 13-11-2026, ghi trong \texttt{code/wokwi/RESULTS.md}.
 

@@ -1,7 +1,7 @@
 % Mục 3.2 Phạm vi, viết mới ở mốc W48 theo bất biến I1, I2, I3 của ledger/milestone-W48.md.
 \section{Phạm vi}
 \label{sec:scope}
-Phạm vi cho biết nhóm cam kết xây gì trước ngày nghiệm thu và gác lại gì cho sau này. Mục này chốt ranh giới đó, nêu các giả định và ràng buộc mà kế hoạch dựa vào, rồi mô tả hướng mở rộng sang giải đấu câu lạc bộ.
+Nhóm cam kết xây một hệ thống cục bộ hoàn chỉnh trước ngày nghiệm thu, và gác mọi thứ lớn hơn thành hướng mở rộng. Ranh giới ấy đứng trên các giả định về cách dùng máy và các ràng buộc của môn học.
 
 \subsection{Trong và ngoài phạm vi}
 Nhóm xây đúng một hệ thống cục bộ gồm một thiết bị, một máy tính và bốn use case ở Mục~\ref{sec:req}. Mọi dữ liệu nằm trên máy của người chơi, nên hệ thống chạy được mà không cần Internet hay tài khoản trực tuyến. Bảng~\ref{tab:scope} đặt phần cam kết cạnh phần gác lại theo từng hạng mục.
@@ -46,7 +46,7 @@ Kế hoạch đứng trên vài giả định về cách người chơi dùng m�
         \midrule
         \rowcolor{haitayblue!8}
         \multicolumn{3}{l}{\textcolor{haitayblue}{\textbf{Giả định}}} \\
-        Tải sử dụng & Dự báo của trưởng nhóm: mỗi lượt trung bình 200~s trên phân phối lệch phải, buổi tập 210 phút; vậy một buổi có $12.600 / 200 = 63$ lượt và năm buổi có 315 lượt & Sức chứa 512 lượt chưa đồng bộ đủ cho năm buổi; nếu nhịp nhanh gấp đôi, thiết bị báo cần sao lưu sau khoảng bốn buổi \\
+        Tải sử dụng & Dự báo của trưởng nhóm: 315 lượt cho năm buổi, so với sức chứa 512 lượt chưa đồng bộ (phép tính ở Bảng~\ref{tab:nfr}) & Sức chứa đủ cho năm buổi; nếu nhịp nhanh gấp đôi, thiết bị báo cần sao lưu sau khoảng bốn buổi \\
         \rowcolor{haitayblue!8}
         Lượt dài nhất & Một lượt giải dài tới 3.600~s & Mốc giờ tính bằng số 64 bit (N5) \\
         Kết nối & Máy tính có Bluetooth LE và nằm trong tầm khi đồng bộ & Dữ liệu chờ trên thiết bị tới lần kết nối sau; Wi-Fi là phương án thay thế (mục~\ref{sec:slots}) \\
@@ -57,18 +57,18 @@ Kế hoạch đứng trên vài giả định về cách người chơi dùng m�
         \multicolumn{3}{l}{\textcolor{haitayblue}{\textbf{Ràng buộc}}} \\
         Ngân sách & Trần tiền 2.000.000 đồng; bảng vật tư là trần số lượng, tổng 1.775.000 đồng & Mua trước một bộ chạy được, khoảng 650.000 đồng (mục~\ref{sec:preop}) \\
         \rowcolor{haitayblue!8}
-        Thời gian & Checkpoint 2 mặc định ngày 06-12-2026; nghiệm thu ngày 20-12-2026 & Prototype UC1 dựng trên nút bấm bệt trước để kịp cổng SG3 \\
+        Thời gian & Checkpoint 2 dự kiến ngày 06-12-2026; nghiệm thu ngày 20-12-2026 & Prototype UC1 dựng trên nút bấm bệt trước để kịp cổng SG3 \\
         Linh kiện & Chỉ dùng linh kiện bán sẵn trong nước & FRAM bị loại từ 13-11-2026; nhật ký nằm trong vòng flash 12~KB \\
         \rowcolor{haitayblue!8}
         Nhân lực & Bốn thành viên; mỗi người tối đa 10 gói việc cả dự án và 4 gói mỗi tuần & Sổ gói việc ở mục~\ref{sec:mgmt} \\
-        Luật thi đấu & Quy định 7f1a của WCA chỉ cho dùng timer thuộc Approved Timer List \cite[quy định 7f1a]{wca:regs}, và Haitay là mẫu tự làm, không phải StackMat mà bài đăng của WCA nêu \cite{wca:timers} & Hệ thống phục vụ luyện tập và giải nội bộ \\
+        Luật thi đấu & Quy định 7f1a của WCA đòi timer thi đấu thuộc Approved Timer List \cite[quy định 7f1a]{wca:regs} & Hệ thống phục vụ luyện tập; giải nội bộ là hướng mở rộng (mục~\ref{sec:extension}) \\
         \bottomrule
     \end{tabular}
 \end{table}
 
 \subsection{Hướng mở rộng}
 \label{sec:extension}
-Hướng mở rộng gần nhất là giải đấu cấp câu lạc bộ cho 10 đến 200 người chơi. Hướng này nằm ngoài phần cam kết ở Bảng~\ref{tab:scope}, nên nó không thêm use case hay yêu cầu nào. Giải như vậy là giải nội bộ, vì giải chính thức của WCA chỉ dùng timer trong Approved Timer List \cite[quy định 7f1a]{wca:regs}. Mỗi trạm thi là một thiết bị Haitay, và sau mỗi lượt giải, trạm nộp kết quả theo lô lên máy tính của ban tổ chức. Máy tính kiểm định từng kết quả rồi xếp hạng, nhờ đó ban tổ chức có bảng điểm ngay sau mỗi lượt mà không cần phát giờ trực tuyến.
+Hướng mở rộng gần nhất là giải đấu cấp câu lạc bộ cho 10 đến 200 người chơi. Hướng này nằm ngoài phần cam kết ở Bảng~\ref{tab:scope}, nên nó không thêm use case hay yêu cầu nào. Giải như vậy là giải nội bộ, nằm ngoài giải chính thức của WCA. Mỗi trạm thi là một thiết bị Haitay, và sau mỗi lượt giải, trạm nộp kết quả theo lô lên máy tính của ban tổ chức. Máy tính kiểm định từng kết quả rồi xếp hạng, nhờ đó ban tổ chức có bảng điểm ngay sau mỗi lượt mà không cần phát giờ trực tuyến.
 
 Phần lớn hệ thống giữ nguyên khi mở rộng, vì giao thức đồng bộ vốn đã nhận lô bản ghi phân biệt theo \texttt{(device\_id, seq)}. Bảng~\ref{tab:extension} đặt phần giữ nguyên cạnh phần phải thêm ở từng thành phần.
 

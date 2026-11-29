@@ -16,11 +16,13 @@
 
 
 \section{Mô tả dự án}
-Haitay là timer luyện tập cho speedcubing, đo từng lượt giải và biến chuỗi thời gian thành biểu đồ để người chơi chọn bài tập kế tiếp. Phần này giới thiệu sản phẩm, rồi lập luận vì sao Haitay là một hệ thống IoT, vượt khỏi vai trò của thiết bị nhúng đứng riêng.
+Haitay là timer luyện tập cho speedcubing, đo từng lượt giải và biến chuỗi thời gian thành biểu đồ để người chơi chọn bài tập kế tiếp. Nhờ kết nối với máy tính, thiết bị vượt khỏi vai trò của một hệ thống nhúng đứng riêng và trở thành một hệ thống IoT.
 
-Haitay kế thừa nguyên tắc hai pad của Stackmat \cite{ssw:stackmat}: thân máy là một thanh, hai pad nằm ở hai đầu. Người chơi đặt hai tay lên pad để chuẩn bị, nhấc tay để bắt đầu giải và đặt lại hai tay để dừng đồng hồ \cite{wssa:rules}. Ngưỡng giữ 1,5~s trước khi báo sẵn sàng là thiết kế riêng của Haitay, còn Stackmat báo sẵn sàng bằng đèn khi hai tay đã nằm trên pad \cite{wssa:rules}. Thiết bị đo thời gian đến phần nghìn giây, lưu lịch sử trong bộ nhớ và hiện best, mean, Ao5, Ao12, Ao100 sau mỗi lượt. Khi có kết nối, nó gửi các lượt chưa đồng bộ sang máy tính, nơi dashboard vẽ xu hướng phong độ theo tuần và theo tháng. Người chơi thấy tiến bộ mà không phải ghi chép hay tính tay, và nhóm hướng tới mã nguồn mở để ai cũng tùy chỉnh được. Đọc dữ liệu từ smart cube Bluetooth là tùy chọn và nằm ngoài phạm vi xây dựng.
+Haitay kế thừa nguyên tắc hai pad của Stackmat \cite{ssw:stackmat}: thân máy là một thanh, hai pad nằm ở hai đầu. Người chơi đặt hai tay lên pad để chuẩn bị, nhấc tay để bắt đầu giải và đặt lại hai tay để dừng đồng hồ \cite{wssa:rules}. Ngưỡng giữ 1,5~s trước khi báo sẵn sàng là thiết kế riêng của Haitay, còn Stackmat báo sẵn sàng bằng đèn khi hai tay đã nằm trên pad \cite{wssa:rules}.
 
-Bài giảng định nghĩa IoT là mạng lưới các vật có định danh riêng, được tích hợp phần mềm, cảm biến và khả năng kết nối \cite[tr.~6]{hust:it4735:ch1}. Ba thành phần bắt buộc gồm kết nối, vật thể vật lý và dữ liệu, và thiếu kết nối thì chỉ còn một hệ thống nhúng cục bộ \cite[tr.~6]{hust:it4735:ch1}. Dữ liệu cũng phải có giá trị, vì giá trị của IoT nằm ở việc chuyển dữ liệu thô thành hành động \cite[tr.~11]{hust:it4735:ch1}. Khuyến nghị ITU-T Y.4000 đi cùng hướng ấy, vì nó định nghĩa IoT là hạ tầng toàn cầu của xã hội thông tin. Hạ tầng này kết nối các vật và cung cấp dịch vụ nâng cao trên công nghệ thông tin và truyền thông liên thông \cite[điều~3.2.2]{itu:y4000}. Từ đó nhóm rút ra ba phép thử cho Haitay: vật có định danh và cảm biến, đường truyền có xác nhận, và dữ liệu dẫn tới hành động.
+Thiết bị đo thời gian đến phần nghìn giây, lưu lịch sử trong bộ nhớ và hiện best, mean, Ao5, Ao12, Ao100 sau mỗi lượt. Khi có kết nối, nó gửi các lượt chưa đồng bộ sang máy tính, nơi dashboard vẽ xu hướng phong độ theo tuần và theo tháng. Đọc dữ liệu từ smart cube Bluetooth là tùy chọn nằm ngoài phạm vi xây dựng. Người chơi thấy tiến bộ mà không phải ghi chép hay tính tay, và nhóm hướng tới mã nguồn mở để ai cũng tùy chỉnh được.
+
+Bài giảng định nghĩa IoT là mạng lưới các vật có định danh riêng, được tích hợp phần mềm, cảm biến và khả năng kết nối \cite[tr.~6]{hust:it4735:ch1}. Ba thành phần bắt buộc gồm kết nối Internet, vật thể vật lý và dữ liệu \cite[tr.~6]{hust:it4735:ch1}. Thiếu kết nối thì chỉ còn một hệ thống nhúng cục bộ \cite[tr.~6]{hust:it4735:ch1}. Dữ liệu cũng phải có giá trị, vì giá trị của IoT nằm ở việc chuyển dữ liệu thô thành hành động \cite[tr.~11]{hust:it4735:ch1}. Khuyến nghị ITU-T Y.4000 đi cùng hướng ấy khi định nghĩa IoT là hạ tầng toàn cầu kết nối các vật và cung cấp dịch vụ nâng cao \cite[điều~3.2.2]{itu:y4000}. Từ đó nhóm rút ra ba phép thử cho Haitay: vật có định danh và cảm biến, đường truyền có xác nhận, và dữ liệu dẫn tới hành động.
 
 Haitay đáp ứng cả ba phép thử trên. Bảng~\ref{tab:iot-layers} đặt từng thành phần của Haitay vào bốn lớp kiến trúc mà bài giảng nêu \cite[tr.~20--22]{hust:it4735:ch1}. Mỗi bo mang một mã \texttt{device\_id}, nên máy tính nhận ra thiết bị và loại bản ghi trùng theo cặp \texttt{(device\_id, seq)}. Thiết bị cũng giữ vai thiết bị biên: nó tính Ao ngay tại chỗ, nên người chơi thấy kết quả trước khi dữ liệu rời khỏi bàn \cite[tr.~8]{hust:it4735:ch1}.
 
@@ -47,7 +49,9 @@ Haitay đáp ứng cả ba phép thử trên. Bảng~\ref{tab:iot-layers} đặt
 
 Dữ liệu chỉ có ích khi dẫn tới hành động, và dashboard của Haitay làm việc đó. Khi Ao12 tăng liên tục trong hai tuần, người chơi biết phong độ đang tụt và đổi bài tập. Khi Ao100 giảm đều, họ giữ nguyên giáo án. Bài giảng nhắc đến kết nối Internet, còn Haitay giữ chuỗi này cục bộ: gateway và máy chủ chạy ngay trên máy tính của người chơi. Hình thức đó khớp với kiến trúc phân cấp, nơi thiết bị nối với máy chủ qua một tầng trung gian \cite[tr.~19]{hust:it4735:ch1}. Nhóm gọi nó là IoT cục bộ.
 
-\textbf{Hướng mở rộng.} Cùng chuỗi cảm nhận, truyền và phân tích ấy phục vụ được giải của một câu lạc bộ từ 10 đến 200 người. Sau mỗi lượt giải, trạm nộp kết quả theo lô, rồi máy tính kiểm định và xếp hạng. Hệ thống không phát giờ trực tuyến trong lúc người chơi giải. Nhóm minh chứng hướng này bằng vài máy ảo và một bộ thật, và hướng này không thêm use case hay yêu cầu nào. Quy định 7f1a của WCA chỉ cho dùng timer thuộc Approved Timer List \cite[quy định 7f1a]{wca:regs}. Danh sách hiện gồm StackMat thế hệ 3, 4 và 5 \cite{ssw:stackmat,wca:timers}. Từ 02-01-2027, mọi lượt thi chính thức phải dùng StackMat G5 ở chế độ bốn pad \cite{wca:timers}, trong khi Haitay chỉ có hai pad. Vì thế nhóm định vị Haitay là công cụ luyện tập, bổ trợ cho timer dùng trong thi đấu.
+\textbf{Hướng mở rộng.} Cùng chuỗi cảm nhận, truyền và phân tích ấy phục vụ được giải của một câu lạc bộ từ 10 đến 200 người. Sau mỗi lượt giải, trạm nộp kết quả theo lô, rồi máy tính kiểm định và xếp hạng. Hệ thống không phát giờ trực tuyến trong lúc người chơi giải. Hướng này không thêm use case hay yêu cầu nào, và nhóm minh chứng nó bằng vài thiết bị ảo cùng một bộ thật.
+
+Về thi đấu chính thức, quy định 7f1a của WCA chỉ cho dùng timer thuộc Approved Timer List \cite[quy định 7f1a]{wca:regs}. Theo Speedsolving Wiki và bài đăng của WCA, danh sách hiện cho dùng StackMat thế hệ 3, 4 và 5 \cite{ssw:stackmat,wca:timers}. Từ 02-01-2027, mọi lượt thi chính thức tính giờ bằng speedsolving timer phải dùng StackMat G5 ở chế độ bốn pad \cite{wca:timers}, trong khi Haitay chỉ có hai pad. Vì thế nhóm định vị Haitay là công cụ luyện tập, bổ trợ cho timer dùng trong thi đấu.
 
 
 \section{Yêu cầu chức năng}
@@ -119,8 +123,6 @@ Thiết bị giữ dữ liệu của người dùng hiện tại, còn máy tín
     \end{tabular}
 \end{table}
 
-Hàng cuối ghi nhận Smart Cube như một tùy chọn đứng ngoài tám chức năng.
-
 
 \section{Yêu cầu phi chức năng}
 Haitay cần đáng tin cậy trong từng nhịp luyện tập, vì người chơi tin vào từng con số trên màn hình. Tám chỉ tiêu ở Bảng~\ref{tab:nfr} đều có số, đơn vị và cách kiểm chứng. Bài giảng yêu cầu mỗi chỉ tiêu phải kiểm chứng được bằng một phép đo hoặc một thao tác cụ thể \cite[tr.~8]{hust:it4735:ch5}.
@@ -145,20 +147,20 @@ Haitay cần đáng tin cậy trong từng nhịp luyện tập, vì người ch
         \endlastfoot
         \rowcolor{haitayblue!8}
         N1 & Độ phân giải mốc giờ dưới 1~ms; trễ chạm 2 đến 10~ms, sai lệch $\pm 10$~ms & Máy phân tích logic bắt xung tham chiếu kích hoạt pad và cạnh mốc giờ do firmware xuất ra chân kiểm; đo khoảng cách hai cạnh, lặp ít nhất 100 lần ở mỗi cạnh chạm và nhả. & Độ phân giải 1~ms mịn hơn mức phần trăm giây WCA dùng cho kết quả dưới 10 phút \cite[quy định 9f1]{wca:regs}. \\
-        N2 & Chạm dưới 1,5~s không sẵn sàng; màn hình 10 lần mỗi giây, đọc ở 60~cm & Chạm hai pad ngắn hơn 1,5~s rồi nhả, lặp 20 lần: 0 lần vào trạng thái Sẵn sàng. Đếm số lần màn hình làm mới trong 10~s qua chân kiểm. Người thử đọc số ở khoảng cách 60~cm. & Chạm đủ 1,5~s liên tục mới cho phép bắt đầu, nên ngưỡng này lọc các cú chạm vô tình. \\
+        N2 & Chạm dưới 1,5~s không sẵn sàng; màn hình 10 lần mỗi giây, đọc ở 60~cm & Chạm hai pad ngắn hơn 1,5~s rồi nhả, lặp 20 lần: 0 lần vào trạng thái Sẵn sàng. Đếm số lần màn hình làm mới trong 10~s qua chân kiểm. Ba người thử, mỗi người đọc 10 thời gian hiển thị ở khoảng cách 60~cm và cả 30 lần đọc đều đúng. & Chạm đủ 1,5~s liên tục mới cho phép bắt đầu, nên ngưỡng này lọc các cú chạm vô tình. \\
         \rowcolor{haitayblue!8}
         N3 & 0 bản ghi đã chốt mất qua 100 lần cắt điện; 0 mất, 0 trùng khi rơi kết nối & Rơ-le cắt nguồn USB-C ở thời điểm ngẫu nhiên, 100 lần, gồm cả lúc đang ghi; sau mỗi lần bật lại, so các bản ghi đã chốt với nhật ký mong đợi. Ngắt đường Bluetooth LE 20 đến 50 lần giữa lúc đồng bộ, rồi đếm bản ghi ở máy tính theo \texttt{(device\_id, seq)}. & Bản đang ghi dở khi mất điện bị mã \texttt{CRC16} phát hiện, nên không tính là bản ghi đã chốt. \\
         N4 & Bộ nhớ chịu 5 buổi chưa đồng bộ: dự báo 315 lượt, thiết kế 512 lượt; đồng bộ 512 bản ghi dưới 10~s & Nạp 315 lượt giả lập, rồi 512 lượt, vào vòng flash khi chưa kết nối và đếm bản ghi còn nguyên; bản thứ 513 buộc thiết bị yêu cầu đồng bộ. Bấm giờ từ lúc kết nối đến xác nhận cuối của lô 512 bản ghi. & Vòng flash 12~KB có 768 ô 16 byte; luật xóa theo sector giữ tối đa 512 bản ghi chưa đồng bộ. \\
         \rowcolor{haitayblue!8}
-        N5 & Một lượt giải dài tới 60 phút không tràn bộ đếm, hiển thị đúng & Chạy một lượt 3.600~s trên thiết bị thật; máy phân tích logic đo độ rộng thật giữa hai cạnh. Thời gian hiển thị và thời gian lưu trùng nhau, và cùng chênh với phép đo tham chiếu dưới 1~s. & Mốc giờ dùng số 64 bit. 3.600~s là 3,6 tỉ nhịp 1~MHz, sát giới hạn 4,29 tỉ của số 32 bit không dấu. Sai lệch thạch anh cộng dồn theo thời lượng, nên ngưỡng lấy theo mức giây mà WCA ghi cho kết quả từ 10 phút \cite[quy định 9f2]{wca:regs}. \\
+        N5 & Một lượt giải dài tới 60 phút không tràn bộ đếm, hiển thị đúng & Chạy một lượt 3.600~s trên thiết bị thật; máy phân tích logic đo độ rộng thật giữa hai cạnh. Thời gian hiển thị và thời gian lưu trùng nhau, và cùng chênh với phép đo tham chiếu dưới 1~s. & Mốc giờ dùng số 64 bit, vì bộ đếm 32 bit chạy tự do ở 1~MHz tràn mỗi 4.295~s, tức khoảng 71,6 phút, ngắn hơn một buổi 210 phút. Sai lệch thạch anh cộng dồn theo thời lượng, nên ngưỡng lấy theo mức giây mà WCA ghi cho kết quả từ 10 phút \cite[quy định 9f2]{wca:regs}. \\
         N6 & Chạy trọn buổi 210 phút bằng sạc dự phòng qua USB-C 5~V; thử bền 24 giờ & Cấp nguồn từ một sạc dự phòng qua USB-C 5~V, chạy kịch bản giả lập lượt giải liên tục 210 phút: thiết bị không tắt, không khởi động lại, không mất bản ghi. Một lần chạy riêng kéo dài 24 giờ: 0 lần khởi động lại ngoài ý muốn. & Thiết bị không có pin nuôi; pin cúc áo chỉ giữ đồng hồ thực. \\
-        N7 & Thân một thanh; pad còn nhạy sau 10.000 lần chạm & Quan sát và đo bằng thước: thân là một thanh, hai pad ở hai đầu, màn hình ở giữa. Cơ cấu chạm tự động chạm mỗi pad 10.000 lần; trước và sau đó, đo ngưỡng kích hoạt và chạy 100 lần chạm thử, cả 100 lần được nhận. & Phép thử áp dụng cho loại pad mà nhóm chốt, lá đồng hoặc nút bấm bệt. \\
+        N7 & Thân một thanh; pad còn nhạy sau 10.000 lần chạm & Quan sát và đo bằng thước: thân là một thanh, hai pad ở hai đầu, màn hình ở giữa. Firmware đếm số lần chạm của từng pad trong các gói thử. Khi số đếm vượt 10.000, chạy lại 100 lần chạm thử và cả 100 lần đều được nhận. & Phép thử áp dụng cho loại pad mà nhóm chốt, lá đồng hoặc nút bấm bệt. \\
         \rowcolor{haitayblue!8}
-        N8 & Module firmware kiểm thử riêng được & Bốn module (đo thời gian, lưu trữ, giao diện, kết nối) biên dịch và chạy bộ kiểm thử trên máy tính, không cần bo mạch: 4 trên 4 module qua. & Mỗi module có giao diện rõ nên đổi driver pad hoặc đường truyền mà phần còn lại giữ nguyên. \\
+        N8 & Module firmware kiểm thử riêng được & Bảy module firmware (Bảng~\ref{tab:tasks}) biên dịch và chạy bộ kiểm thử trên máy tính, không cần bo mạch: 7 trên 7 module qua. & Mỗi module có giao diện rõ nên đổi driver pad hoặc đường truyền mà phần còn lại giữ nguyên. \\
 \end{longtable}
 }
 
-Ba chỉ tiêu N4, N5 và N6 xuất phát từ dự báo tải do trưởng nhóm chốt ngày 29-11-2026. Một buổi luyện kéo dài 210 phút, tức 12.600~s. Với chu kỳ trung bình 200~s mỗi lượt trên phân phối lệch phải, một buổi cho $12.600 / 200 = 63$ lượt. Năm buổi chưa đồng bộ cho $5 \times 63 = 315$ lượt, và vòng nhớ thiết kế cho 512 lượt, gấp khoảng 1,6 lần mức dự báo. Phân phối lệch phải cho phép một lượt đơn lẻ dài hơn nhiều chu kỳ trung bình, nên N5 đặt trần 3.600~s. Mọi con số trên là dự báo, và nhóm sẽ đối chiếu chúng bằng thử nghiệm 210 phút và nạp tải năm buổi.
+Ba chỉ tiêu N4, N5 và N6 xuất phát từ dự báo tải do trưởng nhóm chốt ngày 29-11-2026. Một buổi luyện kéo dài 210 phút, tức 12.600~s. Với chu kỳ trung bình 200~s mỗi lượt trên phân phối lệch phải, một buổi cho $12.600 / 200 = 63$ lượt. Năm buổi chưa đồng bộ cho $5 \times 63 = 315$ lượt, và vòng nhớ thiết kế cho 512 lượt, gấp khoảng 1,6 lần mức dự báo. Phân phối lệch phải cho phép một lượt đơn lẻ dài hơn nhiều chu kỳ trung bình, nên N5 đặt trần 3.600~s. Mọi con số trên là dự báo, và gói M6 đối chiếu chúng bằng buổi chạy 210 phút, gói M7 bằng phép nạp tải năm buổi.
 
 Để so sánh, quy định A1a1 của WCA đặt giới hạn mặc định 10 phút cho mỗi lượt, còn quy định 9f2 cắt kết quả từ 10 phút trở lên về số giây nguyên \cite{wca:regs}. Trần 60 phút của Haitay rộng gấp sáu lần giới hạn mặc định đó. Đây cũng là giới hạn dài nhất của một lượt bấm giờ mà nhóm đọc được trong luật, ở lượt 3x3x3 Multi-Blind từ 6 khối trở lên \cite[quy định H1b]{wca:regs}. Buổi luyện tự do không chịu giới hạn của vòng đấu, nên người chơi tập chậm hay thử khối khó vẫn ghi trọn thời gian của mình.
 
@@ -181,7 +183,7 @@ Mỗi công cụ đều có một lý do để tồn tại. Với Haitay, lý do
 
 
 \section{Thuật ngữ}
-Các khái niệm trong báo cáo đến từ cộng đồng speedcubing, lĩnh vực IoT và kế hoạch dự án. Phần này gom chúng lại để người đọc tra cứu nhanh, và mỗi khái niệm bên ngoài nhóm đều dẫn tới nguồn của nó.
+Báo cáo dùng thuật ngữ của cộng đồng speedcubing, của lĩnh vực IoT, của phần mềm và của kế hoạch dự án. Thuật ngữ speedcubing và IoT dẫn tới nguồn của chúng, và hai khái niệm phần cứng chưa tìm được nguồn mang nhãn chưa kiểm chứng. Thuật ngữ phần mềm thông dụng và kế hoạch dự án là định nghĩa làm việc của nhóm.
 
 {\small\renewcommand{\arraystretch}{1.25}%
 \begin{longtable}{>{\bfseries\raggedright\arraybackslash}m{3.8cm} >{\raggedright\arraybackslash}m{11cm}}
@@ -213,9 +215,9 @@ Các khái niệm trong báo cáo đến từ cộng đồng speedcubing, lĩnh 
         +2 & Hình phạt cộng thêm 2~s vào thời gian đo của lượt giải. Luật WCA gọi là two-second penalty. Nó áp dụng khi người chơi bắt đầu giải sau 15 giây thanh tra (quy định A4d1), dừng đồng hồ sai cách (A6d) hoặc chạm khối sau khi dừng (A6e2) \cite{wca:regs}. Trên Haitay, sau khi dừng đồng hồ, người chơi chọn OK, +2 hoặc DNF cho lượt vừa giải. \\
         Pad & Bề mặt cảm biến ở mỗi đầu thân máy, nơi người chơi đặt tay để chuẩn bị và dừng đồng hồ. Stackmat có hai pad \cite{ssw:stackmat,wca:timers}. Haitay dùng lá đồng cảm ứng làm pad của đường chính và nút bấm bệt làm pad của phương án thay thế. \\
         Stackmat & Bộ hẹn giờ điện tử chuẩn tại các giải của WCA \cite{ssw:stackmat}. Theo WSSA, đặt cả hai tay lên pad thì đèn báo sẵn sàng bật. Đồng hồ chạy khi một hoặc cả hai tay nhấc lên, và dừng khi cả hai tay chạm lại pad \cite{wssa:rules}. Luật WCA ghi cùng trình tự: người thi giữ tay trên timer tới khi sẵn sàng, đồng hồ chạy khi tay rời, và người thi dừng nó bằng hai tay đặt phẳng, lòng bàn tay úp \cite[quy định A4d, A6d]{wca:regs}. \\
-        Smart cube & Thuật ngữ của cộng đồng, chưa có định nghĩa chuẩn trong các nguồn đã tra. csTimer đọc được từ smart cube Bluetooth lời giải chi tiết của từng lượt \cite{cstimer}. \\
+        Smart cube & Thuật ngữ của cộng đồng, chưa có định nghĩa chuẩn trong các nguồn đã tra. csTimer nhận dữ liệu từ smart cube qua Bluetooth \cite{cstimer}. \\
         \rowcolor{haitayblue!8}
-        \multicolumn{2}{l}{\textcolor{haitayblue}{\textbf{Dữ liệu và phần mềm}}} \\
+        \multicolumn{2}{l}{\textcolor{haitayblue}{\textbf{Dữ liệu và phần mềm (định nghĩa làm việc của nhóm)}}} \\
         Time-series & Chuỗi giá trị được ghi theo thứ tự thời gian, dùng để vẽ xu hướng phong độ. \\
         Dashboard & Giao diện tổng hợp chỉ số và biểu đồ, giúp người dùng nắm nhanh tình trạng luyện tập. \\
         Đồng bộ & Cập nhật dữ liệu giữa thiết bị và máy tính để hai bên có cùng một bộ dữ liệu. \\
@@ -232,8 +234,11 @@ Các khái niệm trong báo cáo đến từ cộng đồng speedcubing, lĩnh 
         USB Type-C & Chuẩn cổng vật lý đối xứng dùng cho sạc và truyền dữ liệu\unverified, cấp nguồn 5~V cho thiết bị nhỏ như Haitay. \\
         \rowcolor{haitayblue!8}
         \multicolumn{2}{l}{\textcolor{haitayblue}{\textbf{Kế hoạch dự án}}} \\
-        Đường chính & Hướng dự kiến chạy được ở một khe rủi ro của kiến trúc, tên gốc là happy path. Mục~\ref{sec:slots} nêu hai khe là pad và đường truyền. \\
+        Đường chính & Hướng dự kiến chạy được ở một khe rủi ro của kiến trúc, tên gốc là happy path. Mục~\ref{sec:slots} nêu hai khe là khe pad và khe truyền thông. \\
         Phương án thay thế & Hướng thứ hai sống song song với đường chính ở cùng khe, tên gốc là alternative. Nó dùng chung hợp đồng giao tiếp, đổi vào được mà phần còn lại giữ nguyên, và có sẵn ít nhất một adapter khi Checkpoint 2 yêu cầu. \\
+        Cổng SG1 đến SG5 & Năm điểm nghiệm thu của dự án trong năm 2026: SG1 chốt đặc tả ngày 29-11, SG2 mua đủ linh kiện ngày 30-11, SG3 chạy prototype ngày 06-12, SG4 tích hợp ngày 13-12 và SG5 nghiệm thu ngày 20-12. Mục~\ref{sec:mgmt} nêu tiêu chí của từng cổng. \\
+        Mã gói việc & Mã của một khối việc có đúng một chủ. Chữ cái đầu chỉ chủ gói: H là Hưng, G là Giang, B là Bảo, M là Minh, và số theo sau là thứ tự trong phần việc của người đó, ví dụ G2. Mục~\ref{sec:mgmt} có sổ gói việc đầy đủ. \\
+        Tuần W48 đến W51 & Bốn sprint dài một tuần: W48 từ 28 đến 30-11, W49 từ 01 đến 06-12, W50 từ 07 đến 13-12 và W51 từ 14 đến 20-12. Mục~\ref{sec:mgmt} gắn mỗi gói việc với tuần của nó. \\
         \bottomrule
 \end{longtable}
 }

@@ -1,5 +1,6 @@
-% Mục 3.3 Kiến trúc tổng thể. Phần đầu dời nguyên văn từ chap3.tex cũ (nhánh master), dòng 387-490;
-% chỉ đổi tên mục. Tiểu mục Đường chính và phương án thay thế viết mới ở mốc W48 theo bất biến I14, I15.
+% Mục 3.3 Kiến trúc tổng thể. Phần đầu dời từ chap3.tex cũ (nhánh master), dòng 387-490. Đã đổi tên mục,
+% thêm trích dẫn, sửa câu thay bridge (cáp USB thành Wi-Fi), ghi Windows 11 ở Hình triển khai và tách câu về SQLite.
+% Tiểu mục Đường chính và phương án thay thế viết mới ở mốc W48 theo bất biến I14, I15.
 \section{Kiến trúc tổng thể}
 \label{sec:arch}
 Haitay đi qua đủ bốn lớp của kiến trúc IoT phân tầng \cite[tr.~20--22]{hust:it4735:ch1}, dù toàn bộ hệ thống chỉ nằm trên một chiếc bàn. Thiết bị là lớp cảm nhận, còn ba lớp còn lại cùng chạy trên máy tính của người chơi dưới dạng các tiến trình tách biệt.
@@ -107,9 +108,9 @@ Thư viện SQLite chạy ngay trong tiến trình gọi nó và đọc ghi th�
 
 \subsection{Đường chính và phương án thay thế}
 \label{sec:slots}
-Hai khe của kiến trúc mang rủi ro cao nhất: pad ở lớp cảm nhận và đường truyền từ thiết bị tới máy tính. Ở mỗi khe, nhóm giữ một đường chính (happy path), tức hướng dự kiến chạy được, cùng đúng một phương án thay thế (alternative) sống song song. Nhờ vậy, khi một đường gãy, nhóm vẫn còn một hệ thống chạy được cho buổi trình diễn.
+Hai khe của kiến trúc mang rủi ro cao nhất: khe pad ở lớp cảm nhận và khe truyền thông giữa thiết bị và máy tính. Ở mỗi khe, nhóm giữ một đường chính (happy path), tức hướng dự kiến chạy được, cùng đúng một phương án thay thế (alternative) sống song song. Nhờ vậy, khi một đường gãy, nhóm vẫn còn một hệ thống chạy được cho buổi trình diễn.
 
-Phương án thay thế chỉ được nhận khi nó ngồi đúng khe và dùng chung hợp đồng giao tiếp với đường chính. Khi đổi sang nó, phần còn lại của hệ thống giữ nguyên. Lúc Checkpoint 2 yêu cầu, nó phải có sẵn ít nhất một adapter. Bảng~\ref{tab:slots} ghi hợp đồng chung, điểm thay thế và gói việc mang adapter của từng khe.
+Phương án thay thế chỉ được nhận khi nó thay vào đúng vị trí của đường chính và dùng chung hợp đồng giao tiếp với đường chính. Khi đổi sang nó, phần còn lại của hệ thống giữ nguyên. Lúc Checkpoint 2 yêu cầu, nó phải có sẵn ít nhất một adapter. Bảng~\ref{tab:slots} ghi hợp đồng chung, điểm thay thế và gói việc mang adapter của từng khe.
 
 \begin{table}[H]
     \centering
@@ -130,11 +131,11 @@ Phương án thay thế chỉ được nhận khi nó ngồi đúng khe và dùn
         Điểm thay thế & Lớp \texttt{pad}, mở rộng module \texttt{touch} ở Bảng~\ref{tab:tasks} & Lớp \texttt{link}, mở rộng module \texttt{ble}; điểm cuối \texttt{/ingest} trên máy tính \\
         \rowcolor{haitayblue!8}
         Adapter và gói việc & Driver GPIO ở gói G2; driver cảm ứng ở gói M2 & Wi-Fi trong bộ mô phỏng ở gói H6; BLE ở gói G5; Wi-Fi trong firmware ở gói G9 \\
-        Hướng đã bỏ & TTP223 & Zigbee, LTE-M, NB-IoT, LoRaWAN, RFID, NFC; cáp USB thôi giữ vai dự phòng \\
+        Hướng đã bỏ & TTP223 & Zigbee, LTE-M, NB-IoT, LoRaWAN, RFID, NFC; cáp USB (chỉ cấp nguồn và nạp firmware) \\
         \bottomrule
     \end{tabular}
 \end{table}
 
-Ở khe pad, nút bấm bệt đi trước vì nó cho tín hiệu đóng ngắt rõ ràng và không cần hiệu chuẩn ngưỡng điện dung. Giang dựng UC1 trên nút bấm bệt ngay tuần W49, còn Minh thử lá đồng song song theo ngưỡng đạt đo được. Cả hai driver cùng nằm sau lớp \texttt{pad}, nên module \texttt{timing} nhận cùng một dòng sự kiện dù người chơi chạm vào loại pad nào. Nhóm chốt loại pad tại cổng SG3, ngày 06-12-2026, dựa trên số đo của cả hai.
+Ở khe pad, nút bấm bệt đi trước vì nó cho tín hiệu rõ ràng, còn lá đồng được thử song song theo thang ở Bảng~\ref{tab:ladder}. Hai driver cùng nằm sau lớp \texttt{pad}, nên module \texttt{timing} nhận một dòng sự kiện duy nhất, và nhóm chốt loại pad tại cổng SG3 ngày 06-12-2026.
 
-Ở khe truyền thông, Wi-Fi bỏ qua bridge và gửi lô bản ghi thẳng tới điểm cuối \texttt{/ingest}. Ranh giới REST trong Bảng~\ref{tab:hops} vì thế là điểm thay thế phía máy tính, còn lớp \texttt{link} là điểm thay thế phía thiết bị. Dịch vụ ingest kiểm CRC, tính liên tục của seq và khóa chống trùng như nhau cho cả hai đường, nên ba bất biến ở Bảng~\ref{tab:invariants} vẫn đứng vững. Đường Wi-Fi buộc dịch vụ nghe trên mạng nội bộ thay cho 127.0.0.1, vì vậy nó cần xác thực thiết bị trước khi mở cổng. Từ ngày 29-11-2026, Wi-Fi giữ vai thay bridge, còn cáp USB lo việc cấp nguồn và nạp firmware.
+Ở khe truyền thông, Wi-Fi bỏ qua bridge và gửi lô bản ghi thẳng tới điểm cuối \texttt{/ingest}. Ranh giới REST trong Bảng~\ref{tab:hops} vì thế là điểm thay thế phía máy tính, còn lớp \texttt{link} là điểm thay thế phía thiết bị. Dịch vụ ingest kiểm CRC, tính liên tục của seq và khóa chống trùng như nhau cho cả hai đường, nên ba bất biến ở Bảng~\ref{tab:invariants} vẫn đứng vững. Đường Wi-Fi buộc dịch vụ nghe trên mạng nội bộ thay cho 127.0.0.1, nên nó cần xác thực thiết bị trước khi mở cổng. Gói G9 mang việc xác thực thiết bị ấy cùng adapter Wi-Fi trong firmware. Wi-Fi giữ vai thay bridge, còn cáp USB chỉ cấp nguồn và nạp firmware.

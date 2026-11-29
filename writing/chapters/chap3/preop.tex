@@ -3,7 +3,7 @@
 % Bảng vật tư dời nguyên dòng từ chap3.tex cũ (nhánh master, dòng 497-528); chú thích bảng và lời dẫn đổi theo I7.
 \subsection{Tiền vận hành}
 \label{sec:preop}
-Tiền vận hành là phần chuẩn bị trước khi prototype đầu tiên chạy. Nhóm giữ tiền mua trong một trần cố định, tính dòng điện cho buổi tập dài, xếp ba bậc thử cho pad và học những công cụ còn lạ. Mỗi việc gắn với một gói việc và một cổng, nên cả bốn người biết mình làm gì trước ngày 06-12-2026.
+Tiền vận hành là phần chuẩn bị trước khi prototype đầu tiên chạy. Mỗi việc ở đây gắn với một gói việc và một cổng, nên cả bốn người biết mình làm gì trước ngày 06-12-2026.
 
 \paragraph{Trần mua.}
 Bảng~\ref{tab:bom} là trần số lượng, không phải danh sách phải mua hết. Mọi linh kiện có tối đa hai bản. Hai linh kiện nằm trên đường đo giờ, gồm bo ESP32-S3 và bộ pad, có tối đa ba bản, nhiều hơn kế hoạch đầu một bản mỗi loại. Đơn giá lấy từ báo cáo nghiên cứu nền \cite{haitay:priorart}, ghi theo trang bán hàng vào tháng 10 năm 2026 và chưa có ngày niêm yết. Dòng có dấu * là ước lượng, nên nhóm thay bằng báo giá thật khi đặt hàng. Tổng của bảng là 1.775.000 đồng, còn trần tiền là 2.000.000 đồng, nên khoảng dư là 225.000 đồng.
@@ -38,7 +38,9 @@ Bảng~\ref{tab:bom} là trần số lượng, không phải danh sách phải m
 
 Ba bo ESP32-S3 có ba chủ: một bo ở bàn hàn của Giang, một bo cho Minh kiểm thử, một bo giữ nguyên cho buổi demo. Bo hoặc bộ pad hỏng thì UC1 dừng hẳn, nên hai thứ này có bản thứ ba. Màn hình mất thì thời gian vẫn hiện trên dashboard, và DS3231 mất thì mốc giờ chỉ phải ước lượng, nên hai thứ này dừng ở hai bản.
 
-Tính riêng một bộ chạy được và bỏ MPR121, Haitay tốn khoảng 650.000 đồng. Stackmat G5 có giá 900.000 đến 950.000 đồng và chỉ lưu thời gian tốt nhất \cite{haitay:priorart}. Quy định WCA đòi timer thi đấu nằm trong danh sách được chấp thuận \cite{wca:regs}, và danh sách ấy chỉ gồm các đời Stackmat \cite{wca:timers}. Haitay là timer luyện tập, nên nó bổ trợ Stackmat chứ không thay Stackmat trong thi đấu. Giá trị của máy nằm ở thời gian người chơi: mỗi lượt solve đi thẳng tới biểu đồ, không cần nhập tay hay tự tính trung bình. Dữ liệu ở lại trên máy tính của người chơi, nên hệ thống không phát sinh phí dịch vụ.
+Tính riêng một bộ chạy được và bỏ MPR121, Haitay tốn khoảng 650.000 đồng. Stackmat G5 có giá 900.000 đến 950.000 đồng và chỉ lưu thời gian tốt nhất \cite{haitay:priorart}. Dụng cụ đo cho N1, N3, N5 và gói M6 nằm ngoài bảng vật tư. Đó là máy phân tích logic, rơ-le cắt nguồn và ampe kế, và Bảng~\ref{tab:consensus} ghi việc chốt nguồn của chúng.
+
+Quy định WCA đòi timer thi đấu nằm trong danh sách được chấp thuận \cite{wca:regs}. Theo bài đăng của WCA, danh sách hiện đòi chế độ hai pad và cho dùng StackMat Pro G4 lẫn G3 \cite{wca:timers}. Haitay là timer luyện tập, nên nó bổ trợ Stackmat chứ không thay Stackmat trong thi đấu. Giá trị của máy nằm ở thời gian người chơi: mỗi lượt solve đi thẳng tới biểu đồ, không cần nhập tay hay tự tính trung bình. Dữ liệu ở lại trên máy tính của người chơi, nên hệ thống không phát sinh phí dịch vụ.
 
 \paragraph{Thứ tự mua.}
 Nhóm mua theo ba bước, mỗi bước đều nằm dưới trần tiền. Bước đầu là một bộ chạy được, khoảng 650.000 đồng, gồm một bo ESP32-S3, một màn TFT, một DS3231, một bộ pad và một vỏ in. Phân vùng flash nằm sẵn trong bo, còn MPR121 chưa mua ở bước này. Minh đặt bộ đầu cùng hai nút bấm bệt trước ngày 30-11-2026 theo gói M1, để cổng SG2 đạt và Giang có linh kiện dựng G2 từ ngày 01-12-2026. Bước hai thêm hai bo và hai bộ pad, tức bản thứ hai và thứ ba của hai linh kiện trên đường đo giờ. Bước ba mua phần còn lại của bảng.
@@ -68,7 +70,9 @@ Nhóm mua theo ba bước, mỗi bước đều nằm dưới trần tiền. Bư
 \paragraph{Nút bấm bệt.}
 Nút bấm bệt là phương án thay thế của pad (mục~\ref{sec:slots}), nên nhóm trả khoản này từ khoảng dư và để ngoài Bảng~\ref{tab:bom}. Loại chọn là nút nhấn nhả vỏ kim loại phi 16~mm, đầu phẳng, mã BN16HF, giá 30.000 đồng một nút và còn 400 nút trong kho \cite{linhkiendientu:bn16hf}. Đầu phẳng để bàn tay đặt nghỉ lên nút mà không vướng gờ. Mỗi máy có hai pad, nên ba máy cần sáu nút, giá 180.000 đồng. Tổng mới là 1.775.000 cộng 180.000, bằng 1.955.000 đồng, dưới trần 2.000.000 đồng và còn dư 45.000 đồng. Trang bán hàng không ghi lực nhấn, nên Giang kiểm cảm giác tay của nút ở gói G2.
 
-Kiểm lại giá ngày 29-11-2026 cho thấy màn TFT lệch khỏi bảng. Trang hshop ghi 105.000 đồng một màn \cite{hshop:st7789}, cao hơn bảng 20.000 đồng, còn bo ESP32-S3 N16R8 vẫn là 295.000 đồng \cite{hshop:mkek01}. Hai màn thêm 40.000 đồng, nên tổng cùng nút bấm bệt là 1.995.000 đồng và vẫn dưới trần 2.000.000 đồng.
+Giá kiểm lại ngày 29-11-2026 lệch khỏi bảng ở hai dòng. Màn TFT nay là 105.000 đồng \cite{hshop:st7789}, cao hơn bảng 20.000 đồng một màn. Bo phát triển trên hshop có ba bản: N4 giá 235.000 đồng, N16 giá 265.000 đồng và N16R8 giá 295.000 đồng \cite{hshop:mkek01}. Bảng đang lấy giá bản N16R8, là bản có PSRAM Octal và chỉ chịu tới 65~$^{\circ}$C.
+
+Bản N16 không có PSRAM và chịu 85~$^{\circ}$C như bản N8 của thiết kế \cite{espressif:s3wroom1:ds}, nên nhóm đề xuất mua bản N16 và ghi việc này vào Bảng~\ref{tab:consensus}. Khi đó ba bo bớt 90.000 đồng và hai màn thêm 40.000 đồng. Tổng cuối cùng, gồm cả nút bấm bệt, là 1.905.000 đồng và dư 95.000 đồng dưới trần.
 
 \paragraph{Ngân sách điện.}
 Buổi tập dài 210 phút, nên sạc dự phòng phải cấp đủ điện từ đầu đến cuối. Nhóm tính cận trên của dòng điện từ datasheet ESP32-S3 \cite{espressif:s3:ds}, theo các bảng đo ở 3,3~V. Dòng 5~V được lấy bằng dòng 3,3~V, tức coi bo dùng bộ ổn áp tuyến tính, là trường hợp xấu nhất. Cận trên cộng cả hai giá trị xấu nhất, gồm CPU chạy hết công suất và Bluetooth LE phát liên tục, nên số thật thường thấp hơn. Bảng~\ref{tab:power} liệt kê bốn khối.
@@ -98,10 +102,10 @@ Buổi tập dài 210 phút, nên sạc dự phòng phải cấp đủ điện t
 
 Dòng 365~mA nhân với 210 phút, tức 3,5 giờ, cho khoảng 1.280~mAh ở 5~V. Dung lượng ghi trên sạc dự phòng tính theo cell 3,6~V. Anker nêu mức hao khoảng 10 đến 15\% khi chuyển đổi và khoảng 5\% trên dây \cite{anker:silkscreen}. Lấy 15\% và 5\%, một mAh ghi trên vỏ cho khoảng 0,58~mAh ở 5~V, nên buổi tập cần sạc dự phòng ghi từ khoảng 2.200~mAh. Loại 5.000~mAh cho biên hơn 2,2 lần, còn loại 10.000~mAh cho biên hơn 4,5 lần. Nhóm chọn loại từ 5.000~mAh, cổng ra 5~V từ 1~A.
 
-Sạc dự phòng có thể tự tắt cổng ra khi tải quá nhẹ. Anker ghi rằng pin cần thiết bị rút ít nhất 30 đến 90~mA để tiếp tục cấp điện \cite{anker:lowcurrent}. Chế độ dòng thấp của hãng bỏ qua cơ chế tắt này. Khi máy chờ ở 80~MHz, bảng 5-9 của datasheet cho 22,0~mA và đèn nền cho 45,1~mA \cite{lcdwiki:ips154}, tổng khoảng 67~mA, nằm trong dải đó. Gói M6 chạy trọn buổi 210 phút trên sạc dự phòng thật và đo dòng bằng ampe kế. Nếu cổng ra tắt giữa buổi, nhóm đổi sang loại sạc có chế độ dòng thấp.
+Sạc dự phòng có thể tự tắt cổng ra khi tải quá nhẹ. Anker ghi rằng pin cần thiết bị rút ít nhất 30 đến 90~mA để tiếp tục cấp điện \cite{anker:lowcurrent}. Khi máy chờ ở 80~MHz, bảng 5-9 của datasheet cho 22,0~mA \cite{espressif:s3:ds} và đèn nền cho 45,1~mA \cite{lcdwiki:ips154}, tổng khoảng 67~mA, nằm trong dải đó. Nếu cổng ra vẫn tắt giữa buổi, nhóm đổi sang loại sạc có chế độ dòng thấp, vì chế độ ấy của hãng bỏ qua cơ chế tắt này \cite{anker:lowcurrent}. Gói M6 chạy trọn buổi 210 phút trên sạc dự phòng thật và đo dòng bằng ampe kế.
 
 \paragraph{Thang khả thi của pad.}
-Pad là một trong hai khe rủi ro cao nhất của kiến trúc. Nhóm xếp ba bậc thử, và Bảng~\ref{tab:ladder} ghi cho mỗi bậc điều được thử, ngưỡng đạt, người giữ gói việc và việc xảy ra khi bậc trượt. Datasheet ghi cảm biến chạm của ESP32-S3 chưa qua phép thử nhiễu dẫn và có phạm vi ứng dụng hạn chế \cite{espressif:s3:ds}, nên bậc an toàn đi trước. Ngưỡng của lá đồng là đề xuất, trưởng nhóm sẽ chốt số cuối. Loại pad được chốt tại cổng SG3 ngày 06-12-2026.
+Pad là một trong hai khe rủi ro cao nhất của kiến trúc. Nhóm xếp ba bậc thử, và Bảng~\ref{tab:ladder} ghi cho mỗi bậc điều được thử, ngưỡng đạt, người giữ gói việc và việc xảy ra khi bậc trượt. Datasheet ghi cảm biến chạm của ESP32-S3 chưa qua phép thử nhiễu dẫn và có phạm vi ứng dụng hạn chế \cite{espressif:s3:ds}, nên bậc an toàn đi trước. Ngưỡng của lá đồng là đề xuất, và trưởng nhóm chốt số cuối tại cổng SG3 ngày 06-12-2026, cùng lúc nhóm chốt loại pad.
 
 \begin{table}[H]
     \centering
@@ -115,7 +119,7 @@ Pad là một trong hai khe rủi ro cao nhất của kiến trúc. Nhóm xếp 
         \textcolor{white}{Bậc} & \textcolor{white}{Kiểm gì} & \textcolor{white}{Ngưỡng đạt} & \textcolor{white}{Gói việc} & \textcolor{white}{Khi trượt} \\
         \midrule
         \rowcolor{haitayblue!8}
-        An toàn: nút bấm bệt & Hai nút BN16HF nối GPIO, chạy máy trạng thái UC1 có chống nảy & 12 lượt solve liên tiếp đúng sơ đồ; 20 lần chạm dưới 1,5~s không làm máy sẵn sàng; 20 lần đặt tay giữ 1,5~s đều sẵn sàng & Giang, G2, tuần W49 & Đổi sang nút nắp lớn hơn bằng khoảng dư, chạy lại G2 trước SG3 \\
+        An toàn: nút bấm bệt & Hai nút BN16HF nối GPIO, chạy máy trạng thái UC1 có chống nảy & 12 lượt solve liên tiếp đúng sơ đồ; 20 lần chạm dưới 1,5~s không làm máy sẵn sàng; 20 lần đặt tay giữ 1,5~s đều sẵn sàng & Giang, G2, tuần W49 & Nếu khoảng dư còn đủ, đổi sang nút nắp lớn hơn và chạy lại G2 trước SG3 \\
 % TODO(human): trưởng nhóm chốt ngưỡng đạt của bậc lá đồng (số lần kích hoạt sai và bỏ sót trên 100 lần chạm, trễ tối đa).
         Đích: lá đồng trên kênh chạm & Hai tấm lá đồng nối hai trong 14 kênh chạm của ESP32-S3 \cite{espressif:s3:ds}; 100 lần chạm, nửa tay khô, nửa tay ẩm; đo trễ bằng máy phân tích logic & Đề xuất: tối đa 2 lần kích hoạt sai và 2 lần bỏ sót trên 100 lần chạm; trễ tối đa 10~ms & Minh, M2, tuần W49; đo trễ ở M3 & Chuyển sang bậc cứu \\
         \rowcolor{haitayblue!8}
@@ -124,7 +128,7 @@ Pad là một trong hai khe rủi ro cao nhất của kiến trúc. Nhóm xếp 
     \end{tabular}
 \end{table}
 
-Ba bậc chạy song song: Giang dựng UC1 trên nút bấm bệt ở gói G2, còn Minh thử lá đồng ở gói M2, cả hai trong tuần W49. Nhờ vậy, nhóm đến cổng SG3 với số đo của cả hai đường. Nếu bậc đích đạt, lá đồng trên kênh chạm là đường chính của pad. Nếu chỉ bậc cứu đạt, pad là lá đồng nối MPR121. Nếu cả hai bậc trượt, nút bấm bệt ở lại làm pad vì nó đã chạy UC1 từ tuần W49. Hai driver cùng nằm sau lớp \texttt{pad} ở Bảng~\ref{tab:slots}, nên module \texttt{timing} nhận cùng một dòng sự kiện chạm và nhả dù pad thuộc loại nào.
+Hai đường chạy song song trong tuần W49, nên nhóm đến cổng SG3 với số đo của cả hai. Giang dựng UC1 trên nút bấm bệt ở gói G2, còn Minh thử lá đồng ở gói M2, và bậc cứu chỉ chạy khi bậc đích trượt. Nếu bậc đích đạt, lá đồng trên kênh chạm là đường chính của pad. Nếu bậc đích trượt mà bậc cứu đạt, pad là lá đồng nối MPR121. Nếu cả hai bậc trượt, nút bấm bệt ở lại làm pad vì nó đã chạy UC1 từ tuần W49. Hai driver cùng nằm sau lớp \texttt{pad} ở Bảng~\ref{tab:slots}, nên module \texttt{timing} nhận cùng một dòng sự kiện chạm và nhả dù pad thuộc loại nào.
 
 \paragraph{Kế hoạch học.}
 Cả nhóm làm lần đầu với năm công cụ, nên mỗi công cụ được học ngay trong gói việc dùng nó. Bảng~\ref{tab:learn} nối từng công cụ với gói việc mang nó và với bằng chứng cho thấy người học đã nắm. Bằng chứng là một việc chạy được và nằm trong kho mã.

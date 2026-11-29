@@ -3,11 +3,11 @@
 % 896-1047 trừ bảng ablation trùng 944-966; toàn bộ chap4.tex cũ với \section hạ xuống \subsection.
 % Lời dẫn chương, lời dẫn hai mục thiết kế và mục Kế hoạch prototype viết mới.
 
-Chương~3 chốt hệ thống làm gì và gồm những khối nào. Chương này đi vào bên trong từng khối, từ logic đo giờ và đồng bộ tới cấu trúc dữ liệu và lý do của từng lựa chọn. Sau đó, mô phỏng phần mềm và mô phỏng phần cứng cho bằng chứng đầu tiên rằng thiết kế đứng vững. Mục cuối đặt kế hoạch prototype cho UC1 và UC2 trước cổng SG3.
+Chương~3 chốt hệ thống làm gì và gồm những khối nào. Chương này cho thấy từng khối được thiết kế ra sao, và mô phỏng cho bằng chứng đầu tiên rằng thiết kế đứng vững trước khi nhóm dựng prototype cho UC1 và UC2.
 
 \section{Thiết kế logic}
 \label{sec:analysis}
-Thiết kế logic mô tả thiết bị phản ứng thế nào trước từng sự kiện, từ cú chạm tay tới lệnh ACK của máy tính. Mục này gồm máy trạng thái đo giờ, trình tự đồng bộ của UC3 cùng ba bất biến của nó, và cách chia firmware thành module.
+Thiết kế logic mô tả thiết bị phản ứng thế nào trước từng sự kiện, từ cú chạm tay tới lệnh ACK của máy tính. Ba bất biến của luồng đồng bộ UC3 giữ cho mọi bản ghi đi tới máy tính đúng một lần.
 
 \subsection{Biểu đồ trạng thái của thiết bị}
 Hành vi đo giờ là một máy trạng thái, mở rộng Bảng~\ref{tab:states} bằng trạng thái trung gian Đang giữ. Trạng thái này là khoảng 1,5 giây người chơi đặt hai tay chờ thiết bị sẵn sàng.
@@ -126,7 +126,7 @@ Chống nảy và độ chính xác thường kéo nhau theo hai hướng ngư�
 
 \section{Thiết kế dữ liệu}
 \label{sec:data}
-Dữ liệu của Haitay đi qua ba dạng: bản ghi 16 byte trên flash, khung GATT trên sóng Bluetooth và hàng trong SQLite. Mục này đặc tả cả ba dạng, cùng các lớp phần mềm trên máy tính chuyển dữ liệu từ dạng này sang dạng khác.
+Dữ liệu của Haitay đi qua ba dạng: bản ghi 16 byte trên flash, khung GATT trên sóng Bluetooth và hàng trong SQLite. Cả ba dạng mang cùng một bản ghi, nên dữ liệu đi từ cú chạm tới biểu đồ mà nội dung không đổi.
 
 \subsection{Cấu trúc bản ghi}
 \label{sec:record}
@@ -211,7 +211,7 @@ Với MTU thương lượng là 185 byte, mỗi thông báo mang được $\lflo
 Khi cờ giờ chưa đặt bật, trường \texttt{ts} mang số lần bật máy cùng số giây kể từ lúc bật. Máy tính đọc State ngay trước \texttt{SET\_TIME}, nên với bản ghi cùng lần bật, giờ thực bằng giờ hiện tại trừ đi khoảng \texttt{uptime\_s} đã trôi qua. Bản ghi từ một lần bật cũ hơn không quy đổi chính xác được, nên máy tính lấy giờ của lượt liền trước và đánh dấu là ước lượng.
 
 \subsection{Lớp thiết kế}
-Các khái niệm trong mô hình miền được hiện thực bằng một nhóm lớp nhỏ, mỗi lớp giữ một trách nhiệm. Bảng~\ref{tab:classes} cũng chỉ ra lớp tương ứng đã chạy trong mô phỏng ở Chương~4.
+Các khái niệm trong mô hình miền được hiện thực bằng một nhóm lớp nhỏ, mỗi lớp giữ một trách nhiệm. Bảng~\ref{tab:classes} cũng chỉ ra lớp tương ứng đã chạy trong bộ mô phỏng ở Mục~\ref{sec:sim}.
 
 \begin{table}[H]
     \centering
@@ -369,7 +369,7 @@ Với mỗi quyết định, nhóm liệt kê các ứng viên rồi chấm theo
 Bảng~\ref{tab:elasticity} cho thấy hai vùng tách bạch. Ở phía tiết kiệm, mỗi bước bớt lưu trữ, đồng hồ hay cơ sở dữ liệu đều làm vỡ một yêu cầu có mã số. Ở phía chi thêm, các phương án như nRF52840, mạch in riêng, broker hay cơ sở dữ liệu chuỗi thời gian chỉ làm hệ thống phức tạp hơn mà không phủ thêm yêu cầu nào.
 
 \subsection{Thử bỏ từng cơ chế}
-Phép thử ở trên áp cho linh kiện và công nghệ. Phép thử tương tự áp cho sáu cơ chế an toàn dữ liệu, mỗi lần bỏ đúng một cơ chế và chạy lại mô phỏng ở Chương~4 (Bảng~\ref{tab:sim-ablation}).
+Phép thử ở trên áp cho linh kiện và công nghệ. Phép thử tương tự áp cho sáu cơ chế an toàn dữ liệu: mỗi lần bỏ một cơ chế rồi chạy lại bộ mô phỏng ở Mục~\ref{sec:sim} (Bảng~\ref{tab:sim-ablation}).
 
 
 Mỗi cơ chế gần như không tốn gì: vài byte trong bản ghi, một chỉ số, một quy tắc thứ tự, hoặc 44.000 đồng cho đồng hồ thực. Bỏ bất kỳ cơ chế nào cũng làm vỡ một yêu cầu bắt buộc, nên thiết kế hiện tại là tập cơ chế nhỏ nhất còn phủ đủ đặc tả.
@@ -484,6 +484,8 @@ Nhóm chia mã mô phỏng thành hai phần với vai trò khác nhau. Phần l
         \bottomrule
     \end{tabular}
 \end{table}
+
+Bộ mô phỏng vẫn mô hình kho ghi từng byte 512 ô, chưa có vòng flash 768 ô và phép xóa sector, nên gói H6 đưa nó về thiết kế.
 
 \subsection{Cấu trúc mã nguồn}
 Mã mô phỏng nằm trong thư mục \texttt{code/sim} của kho mã, viết bằng Python 3.11 và chỉ dùng thư viện chuẩn cùng matplotlib để vẽ hình. Mỗi tệp ứng với đúng một module của chương này, nên người đọc có thể đối chiếu từng bảng thiết kế với từng dòng mã.
@@ -632,7 +634,7 @@ Hình~\ref{fig:sim-rolling} được vẽ từ chính hàm truy vấn mà điể
 \subsection{Mô phỏng phần cứng trên Wokwi}
 Mô phỏng Python kiểm chứng giao thức, nhưng chưa chạy mã trên vi điều khiển. Để lấp khoảng trống ấy trước khi có phần cứng, nhóm chuyển máy trạng thái, bộ chống nảy, bản ghi CRC và phép tính Ao sang C++ cho Arduino, rồi chạy trên trình mô phỏng Wokwi với bo ESP32-S3 (Hình~\ref{fig:wokwi-circuit}). Wokwi không có TFT ST7789 và DS3231 như thiết kế, nên OLED SSD1306 và DS1307 đứng thay. Sketch này là bản chuyển ngữ của mô phỏng Python, còn firmware ESP-IDF cho thiết bị thật là Mốc 2 ở Bảng~\ref{tab:milestones}.
 
-Wokwi không mô phỏng cảm biến điện dung và Bluetooth LE, nên hai pad được thay bằng nút nhấn, còn mỗi bản ghi 16 byte có CRC được in ra cổng nối tiếp dưới dạng một dòng \texttt{REC}. Công cụ trình duyệt không giữ được hai phím cùng lúc, vì vậy tín hiệu pad của sáu lượt giải được sinh theo kịch bản với thời lượng biết trước. Nút phạt +2 và nút đồng bộ vẫn được bấm thật. Máy trạng thái, bộ chống nảy và phép đo thời gian chạy trên vi điều khiển mô phỏng mà không có đường tắt nào, nên thời gian đo được khớp kịch bản đến từng mili giây.
+Trang tài liệu của Wokwi ghi Bluetooth chưa được cài đặt và không nhắc tới cảm biến điện dung \cite{wokwi:esp32}. Vì vậy hai pad được thay bằng nút nhấn, còn mỗi bản ghi 16 byte có CRC được in ra cổng nối tiếp dưới dạng một dòng \texttt{REC}. Công cụ trình duyệt không giữ được hai phím cùng lúc, vì vậy tín hiệu pad của sáu lượt giải được sinh theo kịch bản với thời lượng biết trước. Nút phạt +2 và nút đồng bộ vẫn được bấm thật. Máy trạng thái, bộ chống nảy và phép đo thời gian chạy trên vi điều khiển mô phỏng mà không có đường tắt nào, nên thời gian đo được khớp kịch bản đến từng mili giây.
 
 \begin{table}[H]
     \centering
@@ -701,7 +703,7 @@ Thứ tự tiếp theo vì vậy đã rõ. Nhóm chuyển \texttt{proto}, \textt
 
 \section{Kế hoạch prototype}
 \label{sec:proto}
-Prototype đầu tiên nhắm vào hai use case mà buổi Checkpoint 2 cần thấy chạy: UC1 trên thiết bị và UC2 trên máy tính. Mục này nêu thứ tự dựng, gói việc phụ trách và tiêu chí qua cổng SG3, ngày 06-12-2026.
+Prototype đầu tiên nhắm vào hai use case mà buổi Checkpoint 2 cần thấy chạy: UC1 trên thiết bị và UC2 trên máy tính. Cả hai phải đạt tiêu chí qua cổng SG3 vào ngày 06-12-2026.
 
 UC1 dựng trên nút bấm bệt trước, vì nút cho tín hiệu rõ và không phải chờ kết quả thử lá đồng. Giang lắp mạch theo Bảng~\ref{tab:pins} ở gói G1, rồi chạy máy trạng thái ở Hình~\ref{fig:fsm} trên nút bấm ở gói G2. Tiếp theo, gói G3 chạy một lượt giải 60 phút để kiểm mốc giờ 64 bit theo N5. Song song, Minh thử lá đồng ở gói M2 và đo trễ chạm ở gói M3, nên số đo của cả hai loại pad có mặt trước cổng.
 
@@ -720,9 +722,9 @@ UC2 dựng trên bộ dữ liệu mẫu D1 ở Bảng~\ref{tab:sim-results}, nê
         \midrule
         \rowcolor{haitayblue!8}
         \multicolumn{3}{l}{\textcolor{haitayblue}{\textbf{UC1 Bấm giờ lượt giải, trên nút bấm bệt}}} \\
-        12 lượt solve đi đúng năm trạng thái của Hình~\ref{fig:fsm} và được ghi vào flash & F1, F2 & G1, G2 \\
+        12 lượt solve liên tiếp đi đúng sơ đồ trạng thái ở Hình~\ref{fig:fsm} & F1 & G1, G2 \\
         \rowcolor{haitayblue!8}
-        20 lần chạm hai tay dưới 1,5~s đều không làm thiết bị sẵn sàng & N2 & G2 \\
+        20 lần chạm hai tay dưới 1,5~s không làm thiết bị sẵn sàng, và 20 lần giữ 1,5~s đều làm thiết bị sẵn sàng & N2 & G2 \\
         Một lượt giải 60 phút hiện đúng thời gian, bộ đếm không tràn & N5 & G3 \\
         \rowcolor{haitayblue!8}
         Loại pad được chốt từ số đo trễ chạm của lá đồng và nút bấm bệt & N1 & M2, M3 \\
@@ -738,4 +740,4 @@ UC2 dựng trên bộ dữ liệu mẫu D1 ở Bảng~\ref{tab:sim-results}, nê
     \end{tabular}
 \end{table}
 
-Checkpoint 2 mặc định trùng cổng SG3, nên Bảng~\ref{tab:proto-exit} cũng là kịch bản trình diễn của buổi đó. Mỗi dòng đạt là một bước tiến đo được của UC1 hoặc UC2, và cả tám dòng cùng đạt thì nhóm qua cổng.
+Checkpoint 2 dự kiến trùng cổng SG3, nên Bảng~\ref{tab:proto-exit} cũng là kịch bản trình diễn của buổi đó. Mỗi dòng đạt là một bước tiến đo được của UC1 hoặc UC2, và cả tám dòng cùng đạt thì nhóm qua cổng.
