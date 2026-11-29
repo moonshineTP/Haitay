@@ -8,15 +8,17 @@ Each folder has its own `AGENTS.md` with the rules for that topic.
 
 - `writing/`: LaTeX report, the graded written deliverable.
 - `reports/`: research notes and the prior-art report; the evidence base for design choices.
-- `code/`: device firmware and PC service. Empty so far.
-- `presentation/`: defense slides and demo script. Empty so far.
-- `scripts/`: project-level helper scripts. Empty so far.
+- `code/`: device firmware and PC service. Holds the Python simulator (`code/sim`) and the Wokwi sketch (`code/wokwi`); firmware and PC service are not started.
+- `presentation/`: defense slides and demo script.
+- `scripts/`: project-level helper scripts, including the markdown-to-PDF builders.
+- `ledger/`: the presenter lookup sheet and the weekly milestone packet (`milestone-W48.md`, built to PDF with `python -I scripts/build_md_pdf.py ledger/milestone-W48.md`). The packet holds the work-package register, the Gantt table, and the roles for agent sub-sessions.
 - `tmp/`: scratch; nothing here is a source of truth.
 - `../materials/`: course PDFs (IT4735 Ch1, Ch2.1, Ch5). The Read tool reports them "password-protected" but they are not encrypted; extract text with `pypdf` and print through `sys.stdout.buffer` (the Windows console breaks on Vietnamese).
 
 ## Course mapping
 
 - Chapter 2 of the report: 2.1 general description, 2.2 context (Stackmat, later WCA rules), 2.3 device layer, then the PC software layer and the communication technology choice. Assignment Bài 4 (topic, functional and non-functional requirements) is `chap1`. Bài 5 is a separate document covering 2.1 to 2.3. Bài 6 is sections 2.1 and 2.4 only, where 2.4 is the communication technology choice (Bluetooth LE). Homework submissions are built from chapter 2 alone, apart from the full report.
+- Chapters 3 to 5 follow the lead's frame of 29-11-2026. Chapter 3 is the specification: core business, scope, overall architecture, contribution, management and pre-operation. Chapter 4 holds logic design, data design, simulation and the prototype. Chapter 5 is the technical documentation, written after the prototype loop.
 - The course grades the reasoning: each technical choice states why and names at least one rejected alternative. Sensors are justified on five criteria: accuracy, durability, power, cost, operating environment.
 
 ## Domain rules
@@ -37,4 +39,15 @@ These settle earlier conflicts between `chap1` and the prior-art report. Follow 
 - Time: `unix_ts` comes from a DS3231 RTC. The PC sends `SET_TIME` at each connection to set and correct it; records made while the clock is unset carry a flag and are converted after the next `SET_TIME`.
 - Hardware baseline in chapter 2: ESP32-S3-WROOM-1 N8 (STM32WB55 as the durability-first alternative, which also has a VBAT pin that would replace the DS3231), the solve log in an internal-flash ring (12 KB, append-only, CRC, erase only fully acknowledged sectors while idle); FRAM FM24CL64B was dropped on 13-11-2026 because it is not sold locally. Quote only figures verified from primary sources.
 - Identity: the device stores no user information, only sessions and relative-time data. Users exist on the PC, which attaches sessions to a user at sync; authentication there is optional. Do not claim the system needs no password or login.
-- Scope: one device, one PC, local only. Never introduce cloud, multi-device, or network sharing.
+- Scope: one device, one PC, local only, four use cases. Never introduce cloud, multi-device, or network sharing as built scope.
+
+Decisions of 29-11-2026, approved by the group lead with `ledger/milestone-W48.md`:
+
+- Extension direction: a club tournament for 10 to 200 people may be described only as an extension. Stations upload results in a batch after each solve, and the PC audits and ranks them, with no live timer stream. It is evidenced by a few simulated instances plus one real unit, adds no use case or requirement, and never implies WCA legality.
+- Requirements: exactly F1 to F8 and N1 to N8, defined in `chap1` and listed in the milestone packet. The two counts stay equal and at most 8 each. Each N states a number, a unit and a verification method.
+- Usage forecast (the lead's figures): one solve may last up to 3,600 s, so timestamps use 64-bit arithmetic. A session lasts 210 minutes on a power bank. The mean cycle is 200 s per solve on a right-skewed distribution, which gives 63 solves per session and 315 over five sessions. The capacity of 512 unsynced solves and the 12 KB ring stay as they are. Present these numbers as a forecast.
+- Purchase: the BOM quantities are a ceiling (already one more of each part since commit `f5a79ac`) and total 1,775,000 VND. The money ceiling is 2,000,000 VND. One working set, about 650,000 VND, is bought first.
+- Alternatives: each risky slot keeps exactly one living alternative beside its happy path. The alternative shares the contract of the happy path, can be swapped in, and has at least an adapter ready when Checkpoint 2 asks for it. Pad: copper foil on the ESP32-S3 touch channels is the happy path, with MPR121 as a rescue part inside that branch, and a flat push button is the alternative. The UC1 prototype is built on the flat button first, and the pad type is settled at gate SG3. Transport: Bluetooth LE is the happy path and Wi-Fi the alternative. The USB cable is no longer a fallback, and options marked unsuitable are dropped.
+- Process: Agile-Stage-Gate. Gates SG1 to SG5 follow the course milestones and sprints last one week. Each member holds at most 10 work packages in total and 4 per week.
+- Citations: `natbib` with plain BibTeX, style `unsrtnat`, in `writing/refs/`. Every entry is fetched before it is cited and carries its access date in `note` and what was checked in a `verified` field.
+- Git: branch, commit, push branches and open PRs freely, one idea per commit. Merging into `master` waits for the lead. Overleaf sync waits for the integration the lead plans for December 2026.
