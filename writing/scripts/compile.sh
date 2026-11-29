@@ -51,6 +51,14 @@ for dir in "${SOURCE_DIRS[@]}"; do
     mkdir -p "$BUILD_DIR/$dir"
 done
 
+# BibTeX trên Windows không mở được tệp .bib khi đường dẫn tuyệt đối có ký tự ngoài ASCII
+# (thư mục "slide kỳ 7"). latexmk chạy bibtex ngay trong build/, nên bản sao ở build/refs/
+# được mở qua đường dẫn tương đối ./refs/ mà main.tex khai báo.
+if [[ -d refs ]]; then
+    mkdir -p "$BUILD_DIR/refs"
+    cp -- refs/*.bib "$BUILD_DIR/refs/"
+fi
+
 # halt-on-error khiến latexmk báo lỗi khi thiếu file, thay vì xuất PDF thiếu nội dung.
 if ! latexmk -pdf -outdir="$BUILD_DIR" \
         -pdflatex="pdflatex -interaction=nonstopmode -halt-on-error -file-line-error %O %S" \
