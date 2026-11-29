@@ -1,0 +1,96 @@
+% Mục 3.2 Phạm vi, viết mới ở mốc W48 theo bất biến I1, I2, I3 của ledger/milestone-W48.md.
+\section{Phạm vi}
+\label{sec:scope}
+Phạm vi cho biết nhóm cam kết xây gì trước ngày nghiệm thu và gác lại gì cho sau này. Mục này chốt ranh giới đó, nêu các giả định và ràng buộc mà kế hoạch dựa vào, rồi mô tả hướng mở rộng sang giải đấu câu lạc bộ.
+
+\subsection{Trong và ngoài phạm vi}
+Nhóm xây đúng một hệ thống cục bộ gồm một thiết bị, một máy tính và bốn use case ở Mục~\ref{sec:req}. Mọi dữ liệu nằm trên máy của người chơi, nên hệ thống chạy được mà không cần Internet hay tài khoản trực tuyến. Bảng~\ref{tab:scope} đặt phần cam kết cạnh phần gác lại theo từng hạng mục.
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.35}
+    \caption{Phần trong và ngoài phạm vi xây dựng của học kỳ}
+    \label{tab:scope}
+    \begin{tabular}{>{\bfseries\raggedright\arraybackslash}m{2.6cm} >{\raggedright\arraybackslash}m{6.2cm} >{\raggedright\arraybackslash}m{5.4cm}}
+        \toprule
+        \rowcolor{haitayblue}
+        \textcolor{white}{Hạng mục} & \textcolor{white}{Trong phạm vi} & \textcolor{white}{Ngoài phạm vi} \\
+        \midrule
+        \rowcolor{haitayblue!8}
+        Thiết bị & Một timer ESP32-S3 với hai pad, màn hình TFT và ba nút; chạy bằng USB-C 5~V & Nhiều trạm chạy cùng lúc; pin nuôi thiết bị \\
+        Máy tính & Một máy Windows hoặc Linux chạy bridge, dịch vụ ingest và dashboard & Máy chủ đám mây, chia sẻ dữ liệu qua mạng, ứng dụng điện thoại \\
+        \rowcolor{haitayblue!8}
+        Người dùng & Nhiều hồ sơ trên một máy tính; thiết bị phục vụ một người tại một thời điểm (UC4) & Tài khoản trực tuyến; đồng bộ giữa nhiều máy tính \\
+        Chức năng & F1 đến F8 và N1 đến N8 ở Chương~1 & Kết nối smart cube \\
+        \rowcolor{haitayblue!8}
+        Thi đấu & Timer luyện tập, dùng bên cạnh Stackmat & Dùng trong giải chính thức của WCA \cite{wca:regs} \\
+        Giải câu lạc bộ & Hướng mở rộng ở mục~\ref{sec:extension} & Phát giờ trực tuyến; đưa giải vào phần xây dựng của học kỳ này \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Giả định và ràng buộc}
+Kế hoạch đứng trên vài giả định về cách người chơi dùng máy và vài ràng buộc của môn học. Bảng~\ref{tab:assume} ghi từng điều cùng hệ quả của nó cho thiết kế, để khi một giả định đổi, nhóm biết ngay phần nào cần xem lại.
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.35}
+    \caption{Giả định, ràng buộc và hệ quả cho thiết kế}
+    \label{tab:assume}
+    \begin{tabular}{>{\bfseries\raggedright\arraybackslash}m{2.3cm} >{\raggedright\arraybackslash}m{6.2cm} >{\raggedright\arraybackslash}m{5.7cm}}
+        \toprule
+        \rowcolor{haitayblue}
+        \textcolor{white}{Điều} & \textcolor{white}{Nội dung} & \textcolor{white}{Hệ quả cho thiết kế} \\
+        \midrule
+        \rowcolor{haitayblue!8}
+        \multicolumn{3}{l}{\textcolor{haitayblue}{\textbf{Giả định}}} \\
+        Tải sử dụng & Dự báo của trưởng nhóm: mỗi lượt trung bình 200~s trên phân phối lệch phải, buổi tập 210 phút; vậy một buổi có $12.600 / 200 = 63$ lượt và năm buổi có 315 lượt & Sức chứa 512 lượt chưa đồng bộ đủ cho năm buổi; nếu nhịp nhanh gấp đôi, thiết bị báo cần sao lưu sau khoảng bốn buổi \\
+        \rowcolor{haitayblue!8}
+        Lượt dài nhất & Một lượt giải dài tới 3.600~s & Mốc giờ tính bằng số 64 bit (N5) \\
+        Kết nối & Máy tính có Bluetooth LE và nằm trong tầm khi đồng bộ & Dữ liệu chờ trên thiết bị tới lần kết nối sau; Wi-Fi là alternative (mục~\ref{sec:slots}) \\
+        \rowcolor{haitayblue!8}
+        Nguồn & Sạc dự phòng 5~V nuôi trọn buổi 210 phút & Kiểm ở gói M6; thiết bị không cần pin riêng \\
+        Người dùng & Mỗi lúc chỉ một người dùng thiết bị & Đổi người qua UC4; session gắn nhầm thì đổi chủ trên dashboard \\
+        \rowcolor{haitayblue!8}
+        \multicolumn{3}{l}{\textcolor{haitayblue}{\textbf{Ràng buộc}}} \\
+        Ngân sách & Trần tiền 2.000.000 đồng; bảng vật tư là trần số lượng, tổng 1.775.000 đồng & Mua trước một bộ chạy được, khoảng 650.000 đồng (mục~\ref{sec:preop}) \\
+        \rowcolor{haitayblue!8}
+        Thời gian & Checkpoint 2 mặc định ngày 06-12-2026; nghiệm thu ngày 20-12-2026 & Prototype UC1 dựng trên nút bấm bệt trước để kịp cổng SG3 \\
+        Linh kiện & Chỉ dùng linh kiện bán sẵn trong nước & FRAM bị loại từ 13-11-2026; nhật ký nằm trong vòng flash 12~KB \\
+        \rowcolor{haitayblue!8}
+        Nhân lực & Bốn thành viên; mỗi người tối đa 10 gói việc cả dự án và 4 gói mỗi tuần & Sổ gói việc ở mục~\ref{sec:mgmt} \\
+        Luật thi đấu & Haitay nằm ngoài danh sách timer mà WCA cho dùng trong giải \cite{wca:regs} & Hệ thống phục vụ luyện tập và giải nội bộ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Hướng mở rộng}
+\label{sec:extension}
+Hướng mở rộng gần nhất là giải đấu cấp câu lạc bộ cho 10 đến 200 người chơi. Hướng này nằm ngoài phần cam kết ở Bảng~\ref{tab:scope}, nên nó không thêm use case hay yêu cầu nào. Giải như vậy là giải nội bộ, vì Haitay không dùng được cho giải chính thức của WCA. Mỗi trạm thi là một thiết bị Haitay, và sau mỗi lượt giải, trạm nộp kết quả theo lô lên máy tính của ban tổ chức. Máy tính kiểm định từng kết quả rồi xếp hạng, nhờ đó ban tổ chức có bảng điểm ngay sau mỗi lượt mà không cần phát giờ trực tuyến.
+
+Phần lớn hệ thống giữ nguyên khi mở rộng, vì giao thức đồng bộ vốn đã nhận lô bản ghi phân biệt theo \texttt{(device\_id, seq)}. Bảng~\ref{tab:extension} đặt phần giữ nguyên cạnh phần phải thêm ở từng thành phần.
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.35}
+    \caption{Phần giữ nguyên và phần thêm vào khi mở rộng sang giải câu lạc bộ}
+    \label{tab:extension}
+    \begin{tabular}{>{\bfseries\raggedright\arraybackslash}m{2.4cm} >{\raggedright\arraybackslash}m{5.8cm} >{\raggedright\arraybackslash}m{6.0cm}}
+        \toprule
+        \rowcolor{haitayblue}
+        \textcolor{white}{Thành phần} & \textcolor{white}{Giữ nguyên} & \textcolor{white}{Thêm vào} \\
+        \midrule
+        \rowcolor{haitayblue!8}
+        Thiết bị & Firmware đo giờ, bản ghi 16 byte, vòng flash & Chế độ trạm: nộp lô ngay sau mỗi lượt \\
+        Giao thức & Khung LOG, \texttt{ACK(seq)} sau COMMIT, khóa \texttt{(device\_id, seq)} & Không thêm gì \\
+        \rowcolor{haitayblue!8}
+        Máy tính & Dịch vụ ingest, SQLite, thống kê Ao & Bảng thí sinh và lượt thi; màn hình kiểm định cho trọng tài; bảng xếp hạng \\
+        Kết nối & Bluetooth LE qua bridge, hoặc Wi-Fi tới ingest & Một máy tính đón nhiều trạm cùng lúc \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Nhóm minh chứng hướng mở rộng bằng hai lớp bằng chứng. Bộ mô phỏng chạy vài thiết bị ảo nộp lô song song vào cùng một dịch vụ ingest, và việc này thuộc gói H6. Một bộ thật chạy chung với các thiết bị ảo đó, để cho thấy trạm thật và trạm ảo đi cùng một hợp đồng dữ liệu. Hai lớp này đủ để đánh giá hướng mở rộng bằng số liệu, với chi phí phần cứng chỉ là một bộ Haitay.

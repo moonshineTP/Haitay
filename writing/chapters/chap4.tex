@@ -1,8 +1,463 @@
-\chapter{Triển khai mô phỏng}
+\chapter{Thiết kế và tiền triển khai}
+% Dời nhà ở mốc W48. Nguồn: chap3.tex cũ (nhánh master) dòng 305-384, 597-629, 631-711, 718-829,
+% 896-1047 trừ bảng ablation trùng 944-966; toàn bộ chap4.tex cũ với \section hạ xuống \subsection.
+% Lời dẫn chương, lời dẫn hai mục thiết kế và mục Kế hoạch prototype viết mới.
 
-Linh kiện chưa về đủ thì thiết kế vẫn có thể chạy thử. Chương này dựng lại toàn bộ luồng dữ liệu của Haitay bằng phần mềm, từ cú chạm tay tới bảng trong SQLite, rồi đem nó qua các tình huống xấu mà chương trước đã đề phòng. Kết quả là bằng chứng đầu tiên cho thấy ba bất biến của luồng đồng bộ thật sự đứng vững.
+Chương~3 chốt hệ thống làm gì và gồm những khối nào. Chương này đi vào bên trong từng khối, từ logic đo giờ và đồng bộ tới cấu trúc dữ liệu và lý do của từng lựa chọn. Sau đó, mô phỏng phần mềm và mô phỏng phần cứng cho bằng chứng đầu tiên rằng thiết kế đứng vững. Mục cuối đặt kế hoạch prototype cho UC1 và UC2 trước cổng SG3.
 
-\section{Mục tiêu và phạm vi}
+\section{Thiết kế logic}
+\label{sec:analysis}
+Thiết kế logic mô tả thiết bị phản ứng thế nào trước từng sự kiện, từ cú chạm tay tới lệnh ACK của máy tính. Mục này gồm máy trạng thái đo giờ, trình tự đồng bộ của UC3 cùng ba bất biến của nó, và cách chia firmware thành module.
+
+\subsection{Biểu đồ trạng thái của thiết bị}
+Hành vi đo giờ là một máy trạng thái, mở rộng Bảng~\ref{tab:states} bằng trạng thái trung gian Đang giữ. Trạng thái này là khoảng 1,5 giây người chơi đặt hai tay chờ thiết bị sẵn sàng.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        font=\scriptsize,
+        st/.style={draw=haitayblue, fill=haitayblue!8, rounded corners=8pt, minimum width=2.1cm, minimum height=0.9cm, font=\footnotesize\bfseries},
+        tr/.style={-{Stealth[length=2mm]}, thick, haitayblue},
+        lb/.style={align=center, fill=white, inner sep=1pt}
+    ]
+        \node[st] (idle) at (0,0) {Chờ};
+        \node[st] (hold) at (3.6,0) {Đang giữ};
+        \node[st] (ready) at (7.2,0) {Sẵn sàng};
+        \node[st] (run) at (10.8,0) {Chạy};
+        \node[st] (stop) at (10.8,-2.6) {Dừng};
+        \draw[tr] (idle) -- node[lb, above=2pt]{hai pad\\cùng chạm} (hold);
+        \draw[tr] (hold) -- node[lb, above=2pt]{giữ đủ\\1,5~s} (ready);
+        \draw[tr] (hold) to[bend left=35] node[lb, below=1pt]{nhả trước 1,5~s} (idle);
+        \draw[tr] (ready) -- node[lb, above=2pt]{nhả ít nhất\\một pad: $t_0$} (run);
+        \draw[tr] (run) -- node[lb, right=2pt]{hai pad cùng\\chạm lại: $t_1$} (stop);
+        \draw[tr] (stop) -| node[lb, pos=0.25, below=2pt]{chọn OK, +2 hoặc DNF; ghi flash; cập nhật Ao} (idle);
+    \end{tikzpicture}
+    \caption{Biểu đồ trạng thái đo giờ. Thời gian solve bằng $t_1 - t_0$.}
+    \label{fig:fsm}
+\end{figure}
+
+\subsection{Biểu đồ tuần tự của UC3}
+\label{sec:flow}
+Một lượt solve đi từ cú chạm tay tới biểu đồ qua hai giai đoạn tách rời. Giai đoạn đầu diễn ra ngay trên thiết bị và không cần máy tính. Giai đoạn sau là UC3, chạy khi có kết nối theo cơ chế lưu rồi chuyển tiếp.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        font=\scriptsize,
+        head/.style={draw=haitayblue, fill=haitayblue!8, rounded corners=2pt, minimum width=2.6cm, minimum height=0.6cm, font=\footnotesize\bfseries},
+        msg/.style={-{Stealth[length=1.8mm]}, thick, haitayblue},
+        note/.style={draw=black!40, fill=black!4, rounded corners=2pt, align=left, font=\scriptsize}
+    ]
+        \foreach \x/\n/\t in {0/d/Thiết bị, 4.2/b/Bridge BLE, 8.4/a/Dịch vụ ingest, 12.6/s/SQLite} {
+            \node[head] (\n) at (\x,0) {\t};
+            \draw[black!35, dashed] (\x,-0.3) -- (\x,-10.1);
+        }
+        \node[note, anchor=west] at (0.15,-0.9) {1. Dừng đồng hồ, chọn OK, +2 hoặc DNF\\2. Ghi 16 byte vào flash: bản ghi đã chốt};
+        \draw[msg] (4.2,-1.9) -- node[above]{đọc Info, State} (0,-1.9);
+        \draw[msg] (4.2,-2.6) -- node[above, font=\tiny]{write \texttt{SET\_TIME(unix)}, \texttt{SYNC}} (0,-2.6);
+        \draw[msg] (0,-3.3) -- node[above, font=\tiny]{notify LOG: 11 bản ghi, seq $k+1 \ldots k+11$} (4.2,-3.3);
+        \draw[msg] (4.2,-4.0) -- node[above]{POST \texttt{/api/v1/ingest}} (8.4,-4.0);
+        \draw[msg] (8.4,-4.7) -- node[above]{BEGIN, INSERT, COMMIT} (12.6,-4.7);
+        \draw[msg] (12.6,-5.4) -- node[above]{đã ghi xuống đĩa} (8.4,-5.4);
+        \draw[msg] (8.4,-6.1) -- node[above]{200, \texttt{last\_seq} $=k+11$} (4.2,-6.1);
+        \draw[msg] (4.2,-6.8) -- node[above]{write \texttt{ACK}$(k+11)$} (0,-6.8);
+        \node[note, anchor=west] at (0.15,-7.5) {3. Lưu \texttt{last\_ack} vào NVS; các ô có seq $\le k+11$ được phép ghi đè};
+        \node[note, anchor=center, text width=11.5cm] at (6.3,-8.6) {Lặp lại cho đến khung END. Nếu kết nối rơi hoặc một khung sai CRC, bridge dừng gửi ACK, kết nối lại và thiết bị gửi tiếp từ \texttt{last\_ack}$\,+\,1$. Bản ghi trùng bị loại theo khóa \texttt{(device\_id, seq)}.};
+        \node[note, anchor=center, text width=11.5cm] at (6.3,-9.6) {Sau mỗi lô, dịch vụ ingest phát một sự kiện SSE; dashboard trong trình duyệt nhận sự kiện và tải lại khoảng đang xem.};
+    \end{tikzpicture}
+    \caption{Biểu đồ tuần tự của UC3 Sao lưu lịch sử luyện tập, cho một lô bản ghi}
+    \label{fig:seq}
+\end{figure}
+
+Ba bất biến giữ cho luồng này không mất và không nhân đôi dữ liệu. Mỗi bất biến có một cơ chế chính, nên kiểm thử chỉ cần nhắm vào cơ chế đó; riêng bản ghi sửa gửi lại được chặn thêm bằng trường \texttt{edit\_seq}.
+
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.45}
+    \caption{Ba bất biến của luồng đồng bộ}
+    \label{tab:invariants}
+    \begin{tabular}{>{\bfseries\raggedright\arraybackslash}m{4.4cm} >{\raggedright\arraybackslash}m{5.4cm} >{\raggedright\arraybackslash}m{4.4cm}}
+        \toprule
+        \rowcolor{haitayblue}
+        \textcolor{white}{Bất biến} & \textcolor{white}{Cơ chế duy nhất bảo đảm} & \textcolor{white}{Lỗi mà nó chặn} \\
+        \midrule
+        \rowcolor{haitayblue!8}
+        Bản ghi chưa xác nhận không bao giờ bị ghi đè & Thiết bị chỉ ghi vào ô có seq $\le$ \texttt{last\_ack}; nếu không còn ô, thiết bị từ chối lượt mới và yêu cầu đồng bộ & Mất dữ liệu khi bộ nhớ đầy \\
+        Máy tính chỉ xác nhận phần đã nằm trên đĩa & \texttt{ACK} được gửi sau khi giao dịch SQLite chứa lô đó COMMIT với \texttt{synchronous=FULL}; phần đã xác nhận là một đoạn seq liên tục, không có lỗ & Thiết bị xóa bản ghi mà máy tính chưa lưu \\
+        \rowcolor{haitayblue!8}
+        Gửi lại không tạo bản sao & Khóa chính \texttt{(device\_id, seq)} trong bảng solve & Trùng bản ghi sau khi kết nối rơi \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Module firmware}
+\label{sec:fw}
+Firmware viết trên ESP-IDF với FreeRTOS, và được chia thành các module có ranh giới rõ. ESP32-S3 có hai lõi, nên nhóm đặt ngăn xếp Bluetooth lên lõi 0 và mọi thứ liên quan tới đo giờ lên lõi 1. Nguyên tắc chung rất đơn giản: đường đo giờ không bao giờ chờ màn hình, bộ nhớ hay Bluetooth.
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.35}
+    \caption{Module firmware và tác vụ FreeRTOS}
+    \label{tab:tasks}
+    \begin{tabular}{>{\bfseries\raggedright\arraybackslash}m{2.4cm} >{\raggedright\arraybackslash}m{6.4cm} >{\raggedright\arraybackslash}m{2.5cm} >{\raggedright\arraybackslash}m{2.6cm}}
+        \toprule
+        \rowcolor{haitayblue}
+        \textcolor{white}{Module} & \textcolor{white}{Nhiệm vụ} & \textcolor{white}{Tác vụ, lõi} & \textcolor{white}{Ưu tiên} \\
+        \midrule
+        \rowcolor{haitayblue!8}
+        \texttt{touch} & Hàm ngắt trong IRAM: đọc GPTimer 1~MHz, đẩy sự kiện (pad, chạm hay nhả, mốc giờ) vào hàng đợi & Ngắt, lõi 1 & Cao nhất \\
+        \texttt{timing} & Máy trạng thái ở Hình~\ref{fig:fsm}, chống nảy, tính thời gian solve & Tác vụ, lõi 1 & Cao \\
+        \rowcolor{haitayblue!8}
+        \texttt{store} & Ghi bản ghi 16 byte vào flash, quét vòng đệm khi khởi động, lưu \texttt{last\_ack} vào NVS & Tác vụ, lõi 1 & Trung bình \\
+        \texttt{stats} & Tính best, mean, Ao5, Ao12, Ao100 từ các bản ghi đã chốt & Gọi từ \texttt{store} & Trung bình \\
+        \rowcolor{haitayblue!8}
+        \texttt{ui} & Vẽ màn hình 10 lần mỗi giây khi đồng hồ chạy, đọc ba nút & Tác vụ, lõi 1 & Thấp \\
+        \texttt{ble} & Dịch vụ GATT trên NimBLE, đóng gói khung LOG, nhận lệnh & Tác vụ, lõi 0 & Trung bình \\
+        \rowcolor{haitayblue!8}
+        \texttt{rtc} & Đọc và đặt giờ DS3231, đánh cờ giờ chưa đặt & Gọi từ \texttt{store}, \texttt{ble} & Trung bình \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Module \texttt{stats} tính AoN kiểu csTimer, giống hệt phía máy tính. Thời gian hiệu dụng là $t$, là $t + 2000$~ms với +2 và là vô cùng với DNF. Hàm bỏ $\lceil 0{,}05n \rceil$ giá trị ở mỗi đầu (1 với Ao5 và Ao12, 5 với Ao100) rồi lấy trung bình phần còn lại; nếu giá trị lớn nhất còn lại là DNF thì AoN là DNF, còn chưa đủ $n$ lượt thì AoN chưa xác định. Mọi bản ghi sửa được áp trước khi tính.
+
+Chống nảy và độ chính xác thường kéo nhau theo hai hướng ngược chiều, vì chờ tín hiệu ổn định đồng nghĩa với ghi mốc muộn hơn. Firmware tách hai việc này ra. Hàm ngắt ghi mốc GPTimer cho mỗi cạnh, còn tác vụ \texttt{timing} được \texttt{esp\_timer} đánh thức mỗi 1~ms và chỉ công nhận cạnh khi trạng thái giữ nguyên ba lần xét liên tiếp. Mốc giờ dùng để tính thời gian là mốc hàm ngắt ghi ở cạnh \emph{đầu tiên} của chuỗi ổn định đó, nên vẫn giữ độ phân giải dưới 1~ms. Nhờ vậy, bộ lọc loại được những lần chạm chập chờn mà không cộng thêm độ trễ vào thời gian solve.
+
+\section{Thiết kế dữ liệu}
+\label{sec:data}
+Dữ liệu của Haitay đi qua ba dạng: bản ghi 16 byte trên flash, khung GATT trên sóng Bluetooth và hàng trong SQLite. Mục này đặc tả cả ba dạng, cùng các lớp phần mềm trên máy tính chuyển dữ liệu từ dạng này sang dạng khác.
+
+\subsection{Cấu trúc bản ghi}
+\label{sec:record}
+Bản ghi trên thiết bị phải nhỏ, tự kiểm tra được và sống sót qua mọi lần rút cáp. Thiết kế dưới đây đạt cả ba điều với đúng 16 byte, khớp với dung lượng 512 bản ghi đã nêu ở Chương~2.
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.35}
+    \caption{Bố cục bản ghi 16 byte, thứ tự little-endian}
+    \label{tab:record}
+    \begin{tabular}{>{\centering\arraybackslash}m{1.2cm} >{\ttfamily\raggedright\arraybackslash}m{2.0cm} >{\raggedright\arraybackslash}m{1.6cm} >{\raggedright\arraybackslash}m{9.0cm}}
+        \toprule
+        \rowcolor{haitayblue}
+        \textcolor{white}{Byte} & \textcolor{white}{Trường} & \textcolor{white}{Kiểu} & \textcolor{white}{Ý nghĩa} \\
+        \midrule
+        \rowcolor{haitayblue!8}
+        0--3 & seq & uint32 & Số thứ tự tăng dần, không bao giờ quay lại; 0 nghĩa là ô trống \\
+        4--7 & time\_ms & uint32 & Thời gian solve tính bằng mili giây; với bản ghi sửa, đây là seq của lượt bị sửa \\
+        \rowcolor{haitayblue!8}
+        8--11 & ts & uint32 & Giờ unix từ DS3231; khi giờ chưa đặt là \texttt{(boot\_id << 20) | uptime\_s} \\
+        12 & session & uint8 & Số session trên thiết bị, quay vòng sau 255 \\
+        \rowcolor{haitayblue!8}
+        13 & flags & uint8 & Bit 0--1: OK, +2, DNF; bit 2: giờ chưa đặt; bit 3: đã xóa; bit 4: bản ghi sửa \\
+        14--15 & crc16 & uint16 & CRC-16/CCITT-FALSE trên 14 byte đầu \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Nhật ký được thiết kế theo kiểu chỉ ghi thêm. Khi người chơi đổi một lượt cũ thành +2 hoặc xóa nó, thiết bị không sửa ô cũ mà ghi một bản ghi sửa mới trỏ tới seq của lượt đó. Nhờ quy tắc này, một lần rút cáp chỉ có thể làm hỏng bản ghi mới nhất, vốn chưa được chốt, và CRC sẽ phát hiện nó. Phương án sửa tại chỗ bị loại vì một lần ghi dở ở byte \texttt{flags} sẽ phá hỏng một bản ghi đã chốt từ trước.
+
+Nhật ký nằm trong một phân vùng flash 12~KB của module, gồm 3 sector 4~KB và 768 ô 16 byte, và bản ghi seq $n$ nằm ở ô $(n-1) \bmod 768$. Flash phải xóa cả sector trước khi ghi lại, nên firmware chỉ xóa một sector khi mọi bản ghi trong đó đã được ACK, và chỉ xóa lúc thiết bị đang Chờ. Lệnh xóa mất 45 đến 400~ms và tạm dừng cache của CPU, nhưng ngắt chạm và GPTimer nằm trong IRAM nên mốc giờ vẫn đúng. Luật xóa này giữ đúng 512 bản ghi chưa đồng bộ như N4. Vòng đệm không có phần đầu lưu con trỏ, vì cập nhật cùng lúc bản ghi và con trỏ sẽ tạo ra một khoảnh khắc hai nơi không khớp nhau. Thay vào đó, mỗi lần khởi động firmware quét 768 ô, coi seq lớn nhất có CRC hợp lệ là đầu vòng đệm. Đầu vòng đệm lấy giá trị lớn hơn giữa seq đó và \texttt{last\_ack}, nên seq vẫn tăng sau \texttt{WIPE} hoặc khi vòng đệm trống. Chỉ hai giá trị nhỏ nằm trong NVS của flash: \texttt{last\_ack} và \texttt{boot\_id}. NVS của ESP-IDF tự bảo đảm tính nguyên tử khi ghi, và hai giá trị này chỉ đổi khi đồng bộ hoặc khi bật máy.
+
+\subsection{Giao thức Bluetooth LE}
+\label{sec:gatt}
+Giao thức giữa thiết bị và bridge cụ thể hóa Bảng~\ref{tab:gatt} của Chương~2. Thiết bị là ngoại vi GATT, quảng bá tên \texttt{Haitay-XXXX} với bốn ký tự cuối của địa chỉ MAC.
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.35}
+    \caption{Dịch vụ GATT của Haitay; UUID là 128 bit tự sinh, rút gọn ở đây}
+    \label{tab:gatt-detail}
+    \begin{tabular}{>{\bfseries\raggedright\arraybackslash}m{1.9cm} >{\ttfamily\raggedright\arraybackslash}m{1.9cm} >{\raggedright\arraybackslash}m{2.1cm} >{\raggedright\arraybackslash}m{7.8cm}}
+        \toprule
+        \rowcolor{haitayblue}
+        \textcolor{white}{Đặc tính} & \textcolor{white}{UUID} & \textcolor{white}{Thao tác} & \textcolor{white}{Nội dung} \\
+        \midrule
+        \rowcolor{haitayblue!8}
+        Info & ...0001 & read & JSON ngắn: \texttt{device\_id}, firmware, phần cứng, phiên bản định dạng bản ghi, số ô \\
+        State & ...0002 & read, notify & \texttt{boot\_id}, \texttt{uptime\_s}, seq đầu vòng đệm, \texttt{last\_ack}, số bản ghi chưa đồng bộ, giờ đã đặt hay chưa \\
+        \rowcolor{haitayblue!8}
+        Log & ...0003 & notify & Khung LOG: \texttt{0x10}, số bản ghi $n$, rồi $n$ bản ghi 16 byte; khung END: \texttt{0x11}, seq cuối \\
+        Control & ...0004 & write & Lệnh 5 byte: mã lệnh và tham số uint32 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Với MTU thương lượng là 185 byte, mỗi thông báo mang được $\lfloor (185 - 3 - 2) / 16 \rfloor = 11$ bản ghi. Bộ nhớ đầy 512 bản ghi vì vậy đi hết trong 47 khung. MTU do hai bên thương lượng, nên thiết bị đọc MTU thực tế và tính số bản ghi mỗi khung là $\lfloor(\text{MTU} - 5)/16\rfloor$; nếu hệ điều hành chỉ cho MTU mặc định 23 thì mỗi khung mang một bản ghi. Bảng~\ref{tab:commands} liệt kê bốn lệnh máy tính gửi xuống.
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.35}
+    \caption{Lệnh ghi vào đặc tính Control}
+    \label{tab:commands}
+    \begin{tabular}{>{\ttfamily\raggedright\arraybackslash}m{1.0cm} >{\ttfamily\raggedright\arraybackslash}m{2.6cm} >{\raggedright\arraybackslash}m{10.0cm}}
+        \toprule
+        \rowcolor{haitayblue}
+        \textcolor{white}{Mã} & \textcolor{white}{Lệnh} & \textcolor{white}{Hành vi của thiết bị} \\
+        \midrule
+        \rowcolor{haitayblue!8}
+        0x01 & SYNC & Gửi các bản ghi có seq lớn hơn \texttt{last\_ack} theo khung LOG, kết thúc bằng khung END \\
+        0x02 & ACK(seq) & Nâng \texttt{last\_ack} lên seq nếu lớn hơn giá trị cũ, không vượt seq mới nhất, rồi lưu vào NVS \\
+        \rowcolor{haitayblue!8}
+        0x03 & SET\_TIME(unix) & Đặt giờ DS3231; máy tính đọc State trước đó để quy đổi các bản ghi mang cờ giờ chưa đặt \\
+        0x04 & WIPE & Xóa vòng đệm và mở session mới khi chuyển người dùng; từ chối nếu còn bản ghi chưa xác nhận \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Khi cờ giờ chưa đặt bật, trường \texttt{ts} mang số lần bật máy cùng số giây kể từ lúc bật. Máy tính đọc State ngay trước \texttt{SET\_TIME}, nên với bản ghi cùng lần bật, giờ thực bằng giờ hiện tại trừ đi khoảng \texttt{uptime\_s} đã trôi qua. Bản ghi từ một lần bật cũ hơn không quy đổi chính xác được, nên máy tính lấy giờ của lượt liền trước và đánh dấu là ước lượng.
+
+\subsection{Lớp thiết kế}
+Các khái niệm trong mô hình miền được hiện thực bằng một nhóm lớp nhỏ, mỗi lớp giữ một trách nhiệm. Bảng~\ref{tab:classes} cũng chỉ ra lớp tương ứng đã chạy trong mô phỏng ở Chương~4.
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.35}
+    \caption{Lớp thiết kế của phần mềm trên máy tính}
+    \label{tab:classes}
+    \begin{tabular}{>{\ttfamily\raggedright\arraybackslash}m{2.9cm} >{\raggedright\arraybackslash}m{4.1cm} >{\ttfamily\raggedright\arraybackslash}m{3.4cm} >{\raggedright\arraybackslash}m{3.3cm}}
+        \toprule
+        \rowcolor{haitayblue}
+        \textcolor{white}{Lớp} & \textcolor{white}{Trách nhiệm} & \textcolor{white}{Phương thức chính} & \textcolor{white}{Trong mô phỏng} \\
+        \midrule
+        \rowcolor{haitayblue!8}
+        BleBridge & Quét, kết nối, nhận khung, gửi lệnh, tự kết nối lại & connect(), sync(), write\_cmd() & \texttt{Link} \\
+        IngestService & Kiểm tra CRC và tính liên tục, ghi một giao dịch mỗi lô, trả seq đã lưu & ingest(batch) & \texttt{PcService.sync} \\
+        \rowcolor{haitayblue!8}
+        SolveRepository & Truy cập SQLite: thêm lượt, áp bản ghi sửa, truy vấn theo người dùng và khoảng thời gian & insert(), apply\_edit(), solves() & \texttt{PcService.\_apply} \\
+        TimeResolver & Quy đổi bản ghi giờ chưa đặt theo \texttt{boot\_id} & resolve(rec, state, now) & \texttt{\_resolve\_ts} \\
+        \rowcolor{haitayblue!8}
+        SessionBinder & Nhận diện session theo \texttt{(device\_id, first\_seq)}, gắn người dùng & bind(rec, user) & \texttt{\_session\_for} \\
+        StatsService & Ao5, Ao12, Ao100 kiểu csTimer, chuỗi trượt & average\_of(), rolling() & \texttt{stats} \\
+        \rowcolor{haitayblue!8}
+        ApiRouter, EventHub & Điểm cuối REST, phát sự kiện SSE & các route ở Bảng~\ref{tab:api} & Chưa có \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Hình~\ref{fig:classes} bổ sung phần bảng không thể hiện được, là chiều phụ thuộc giữa các lớp. Mọi mũi tên đều đi từ lớp gọi tới lớp được gọi, và chỉ \texttt{SolveRepository} chạm vào SQLite.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        font=\scriptsize,
+        cl/.style={draw=haitayblue, fill=haitayblue!8, rounded corners=2pt, inner sep=2pt, align=left},
+        dep/.style={-{Stealth[length=1.6mm]}, dashed, thick, haitayblue},
+        lb/.style={font=\tiny, fill=white, inner sep=1pt, align=center}
+    ]
+        \node[cl] (br) at (0,0) {\begin{tabular}{l}\textbf{BleBridge}\\\hline \texttt{connect()}\\\texttt{sync()}\\\texttt{write\_cmd(op, arg)}\end{tabular}};
+        \node[cl] (api) at (5.2,0) {\begin{tabular}{l}\textbf{ApiRouter}\\\hline \texttt{POST /ingest}\\\texttt{GET /stats/rolling}\\\texttt{GET /events}\end{tabular}};
+        \node[cl] (st) at (10.6,0) {\begin{tabular}{l}\textbf{StatsService}\\\hline \texttt{average\_of(times, n)}\\\texttt{rolling(user, n)}\end{tabular}};
+        \node[cl] (ing) at (5.2,-2.7) {\begin{tabular}{l}\textbf{IngestService}\\\hline \texttt{ingest(batch)}\\\texttt{check\_crc\_and\_seq()}\end{tabular}};
+        \node[cl] (ev) at (10.6,-2.7) {\begin{tabular}{l}\textbf{EventHub}\\\hline \texttt{publish(event)}\\\texttt{subscribe()}\end{tabular}};
+        \node[cl] (tr) at (0,-5.2) {\begin{tabular}{l}\textbf{TimeResolver}\\\hline \texttt{resolve(rec, state, now)}\end{tabular}};
+        \node[cl] (sb) at (5.2,-5.2) {\begin{tabular}{l}\textbf{SessionBinder}\\\hline \texttt{bind(rec, user)}\end{tabular}};
+        \node[cl] (rp) at (10.6,-5.2) {\begin{tabular}{l}\textbf{SolveRepository}\\\hline \texttt{insert(), apply\_edit()}\\\texttt{solves(user, from, to)}\end{tabular}};
+        \draw[dep] (br) -- node[lb, above]{HTTP} (api);
+        \draw[dep] (api) -- (st);
+        \draw[dep] (api) -- (ing);
+        \draw[dep] (api.south east) -- node[lb]{SSE} (ev.north west);
+        \draw[dep] (ing) -- node[lb, above]{có lô mới} (ev);
+        \draw[dep] (ing.south west) -- (tr.north east);
+        \draw[dep] (ing) -- (sb);
+        \draw[dep] (ing.south east) -- (rp.north west);
+        \draw[dep] (sb) -- (rp);
+        \draw[dep] (st.east) -- ++(0.5,0) |- (rp.east);
+    \end{tikzpicture}
+    \caption{Biểu đồ lớp thiết kế của phần mềm trên máy tính. Mũi tên nét đứt là quan hệ phụ thuộc.}
+    \label{fig:classes}
+\end{figure}
+
+\subsection{Lược đồ cơ sở dữ liệu}
+Mô hình miền được ánh xạ thành năm bảng, trong đó Bản ghi sửa không thành bảng riêng mà được áp thẳng vào lượt solve đích. Thời gian lưu theo giờ UTC dạng unix, và dashboard đổi sang giờ địa phương lúc hiển thị. Hình~\ref{fig:er} vẽ quan hệ giữa các bảng, còn Bảng~\ref{tab:schema} ghi khóa và chỉ số.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        font=\scriptsize,
+        ent/.style={draw=haitayblue, fill=haitayblue!8, rounded corners=2pt, inner sep=2pt, align=left},
+        rel/.style={thick, haitayblue},
+        m/.style={font=\tiny, inner sep=1pt}
+    ]
+        \node[ent] (usr) at (0,0) {\begin{tabular}{l}\textbf{app\_user}\\\hline \underline{user\_id}\\name (duy nhất)\\pin\_hash\\created\_at\end{tabular}};
+        \node[ent] (ses) at (5.2,0) {\begin{tabular}{l}\textbf{session}\\\hline \underline{session\_id}\\device\_id (FK)\\user\_id (FK, rỗng được)\\session\_no, first\_seq\\started\_at\end{tabular}};
+        \node[ent] (dev) at (10.6,0) {\begin{tabular}{l}\textbf{device}\\\hline \underline{device\_id}\\fw\_version, hw\_version\\last\_ack\\last\_seen\end{tabular}};
+        \node[ent] (sol) at (5.2,-3.9) {\begin{tabular}{l}\textbf{solve}\\\hline \underline{device\_id, seq}\\session\_id (FK)\\time\_ms, penalty, deleted\\ts, ts\_estimated\\edit\_seq\end{tabular}};
+        \node[ent] (syn) at (10.6,-3.9) {\begin{tabular}{l}\textbf{sync\_log}\\\hline \underline{sync\_id}\\device\_id (FK)\\started\_at, last\_ack\\frames\_ok, frames\_bad\\records\_new, records\_dup\end{tabular}};
+        \draw[rel] (usr) -- node[m, above, pos=0.12]{0..1} node[m, above, pos=0.86]{0..*} node[m, below]{sở hữu} (ses);
+        \draw[rel] (dev) -- node[m, above, pos=0.12]{1} node[m, above, pos=0.84]{0..*} node[m, below]{tạo} (ses);
+        \draw[rel] (ses) -- node[m, right, pos=0.12]{1} node[m, right, pos=0.86]{1..*} node[m, left]{gồm} (sol);
+        \draw[rel] (dev) -- node[m, right, pos=0.12]{1} node[m, right, pos=0.86]{0..*} node[m, left]{ghi nhật ký} (syn);
+        \draw[rel] (dev.south west) -- node[m, sloped, above, pos=0.1]{1} node[m, sloped, below, pos=0.85]{0..*} node[m, sloped, above]{cấp seq} (sol.north east);
+    \end{tikzpicture}
+    \caption{Biểu đồ thực thể liên kết của cơ sở dữ liệu. Trường gạch chân là khóa chính, FK là khóa ngoại.}
+    \label{fig:er}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.35}
+    \caption{Lược đồ cơ sở dữ liệu SQLite}
+    \label{tab:schema}
+    \begin{tabular}{>{\ttfamily\raggedright\arraybackslash}m{1.9cm} >{\raggedright\arraybackslash}m{6.6cm} >{\raggedright\arraybackslash}m{5.4cm}}
+        \toprule
+        \rowcolor{haitayblue}
+        \textcolor{white}{Bảng} & \textcolor{white}{Trường chính} & \textcolor{white}{Khóa và chỉ số} \\
+        \midrule
+        \rowcolor{haitayblue!8}
+        app\_user & \texttt{user\_id}, \texttt{name}, \texttt{pin\_hash} (tùy chọn), \texttt{created\_at} & Khóa chính \texttt{user\_id}; \texttt{name} duy nhất \\
+        device & \texttt{device\_id}, \texttt{fw\_version}, \texttt{hw\_version}, \texttt{last\_ack}, \texttt{last\_seen} & Khóa chính \texttt{device\_id} \\
+        \rowcolor{haitayblue!8}
+        session & \texttt{session\_id}, \texttt{device\_id}, \texttt{session\_no}, \texttt{first\_seq}, \texttt{user\_id}, \texttt{started\_at} & Duy nhất \texttt{(device\_id, first\_seq)}; chỉ số \texttt{(user\_id, started\_at)} cho truy vấn theo người dùng \\
+        solve & \texttt{device\_id}, \texttt{seq}, \texttt{session\_id}, \texttt{time\_ms}, \texttt{penalty}, \texttt{deleted}, \texttt{ts}, \texttt{ts\_estimated}, \texttt{edit\_seq} & Khóa chính \texttt{(device\_id, seq)} chống trùng; chỉ số \texttt{(session\_id, ts)} cho biểu đồ theo khoảng thời gian \\
+        \rowcolor{haitayblue!8}
+        sync\_log & Số khung đúng và sai, số bản ghi mới và trùng, \texttt{last\_ack} của mỗi lần đồng bộ & Khóa chính \texttt{sync\_id}; nguồn số liệu cho nhật ký vận hành \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Khi một session mới xuất hiện trong lô bản ghi, dịch vụ gắn nó với người dùng đang được chọn trên dashboard, và người chơi có thể đổi lại sau. Số session trên thiết bị quay vòng sau 255, nên session được nhận diện bằng cặp \texttt{(device\_id, first\_seq)}. Trường \texttt{edit\_seq} ghi seq của bản ghi sửa gần nhất đã áp dụng, nhờ đó một bản ghi sửa bị gửi lại không thể đè lên một lần sửa mới hơn.
+
+\section{Tổng hợp quyết định thiết kế}
+\label{sec:decisions}
+Mỗi lựa chọn trong chương này đều có thể đổi sang phương án rẻ hơn hoặc đắt hơn. Mục này cho thấy vì sao nhóm dừng ở đúng điểm đã chọn: tiết kiệm thêm thì vỡ một yêu cầu, còn chi thêm thì không mua được yêu cầu nào mới.
+
+\subsection{Phương pháp đánh giá độ co giãn}
+Với mỗi quyết định, nhóm liệt kê các ứng viên rồi chấm theo hai trục. Trục ngân sách là chênh lệch giá so với phương án chọn, lấy từ Bảng~\ref{tab:bom} và mục chi phí của báo cáo nghiên cứu nền. Trục đơn giản đếm số linh kiện, tiến trình, dịch vụ và thư viện mới mà phương án kéo theo. Sau đó nhóm thử bỏ hoặc hạ cấp từng thành phần, xem yêu cầu nào ở Bảng~\ref{tab:nfr-spec} và Chương~1 bị vỡ. Phương án được giữ là phương án rẻ nhất, đơn giản nhất mà vẫn phủ mọi yêu cầu bắt buộc.
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.3}
+    \caption{Độ co giãn theo ngân sách và độ đơn giản ở từng lớp. Giá chênh tính theo đồng cho mỗi đơn vị linh kiện; [EST] là ước lượng.}
+    \label{tab:elasticity}
+    \begin{tabular}{>{\bfseries\raggedright\arraybackslash}m{1.7cm} >{\raggedright\arraybackslash}m{2.3cm} >{\raggedright\arraybackslash}m{2.4cm} >{\raggedright\arraybackslash}m{1.6cm} >{\raggedright\arraybackslash}m{2.1cm} >{\raggedright\arraybackslash}m{3.2cm}}
+        \toprule
+        \rowcolor{haitayblue}
+        \textcolor{white}{Lớp} & \textcolor{white}{Chọn} & \textcolor{white}{Ứng viên khác} & \textcolor{white}{$\Delta$ giá} & \textcolor{white}{$\Delta$ đơn giản} & \textcolor{white}{Hệ quả} \\
+        \midrule
+        \rowcolor{haitayblue!8}
+        Vi điều khiển & ESP32-S3 & ESP32 cổ điển & $-175.000$ & Như nhau & Bluetooth LE 4.2, ít kênh chạm hơn; rủi ro cho N1 \\
+         & & nRF52840 hoặc STM32WB55 & $+50.000$ (nRF52840) & Thêm bộ công cụ mới & Không thêm yêu cầu nào được phủ \\
+        \rowcolor{haitayblue!8}
+        Cảm biến & Chạm có sẵn & Thêm MPR121 & $+25.000$ & Thêm một chip I2C & Chỉ cần khi cảm biến có sẵn nhiễu \\
+        Lưu trữ & Flash trong chip, ghi thêm & FRAM FM24CL64B & $+153.000$ & Thêm một chip I2C, phải đặt ngoài & Không phủ thêm yêu cầu; N3 đã đạt nhờ CRC và ghi thêm \\
+        \rowcolor{haitayblue!8}
+         & & EEPROM I2C & [EST] rẻ hơn & Như nhau & Ghi trang mất vài ms, trang có thể ghi dở; rủi ro N3 \\
+        Đồng hồ thực & DS3231, CR2032 & Không có, chỉ dùng \texttt{SET\_TIME} & $-44.000$ & Bớt một module & Mọi lượt trước lần đồng bộ sau khi rút cáp chỉ có giờ ước lượng (A6) \\
+        \rowcolor{haitayblue!8}
+        Màn hình & TFT ST7789, SPI & OLED 0,96 inch, I2C & $-20.000$ & Như nhau & Chiếm bus I2C 15 đến 23~ms mỗi khung; chữ nhỏ, rủi ro N2 \\
+        Liên kết & Bluetooth LE & Cáp USB nối tiếp & 0 & Bớt ngăn xếp BLE & Vỡ yêu cầu kết nối không dây ở Chương~1 \\
+        \rowcolor{haitayblue!8}
+         & & Wi-Fi & 0 & Thêm mạng và cấu hình & Phương án thay thế của khe truyền thông (mục~\ref{sec:slots}) \\
+        Gateway & Bridge Python, bleak & Web Bluetooth & 0 & Bớt một tiến trình & Không chạy nền, không tự kết nối lại; rủi ro N3 \\
+        \rowcolor{haitayblue!8}
+         & & Thêm MQTT broker & 0 & Thêm một dịch vụ & PUBACK không báo đã lưu; không thêm yêu cầu nào \\
+        Cơ sở dữ liệu & SQLite & Tệp CSV & 0 & Bớt thư viện SQL & Mất giao dịch và khóa chống trùng; vỡ N3 \\
+        \rowcolor{haitayblue!8}
+         & & InfluxDB, TimescaleDB & 0 & Thêm một máy chủ & Không thêm yêu cầu nào được phủ \\
+        Dashboard & Trang tĩnh, Chart.js, SSE & Grafana & 0 & Thêm một dịch vụ & Không thêm yêu cầu nào được phủ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Bảng~\ref{tab:elasticity} cho thấy hai vùng tách bạch. Ở phía tiết kiệm, mỗi bước bớt lưu trữ, đồng hồ hay cơ sở dữ liệu đều làm vỡ một yêu cầu có mã số. Ở phía chi thêm, các phương án như nRF52840, mạch in riêng, broker hay cơ sở dữ liệu chuỗi thời gian chỉ làm hệ thống phức tạp hơn mà không phủ thêm yêu cầu nào.
+
+\subsection{Thử bỏ từng cơ chế}
+Phép thử ở trên áp cho linh kiện và công nghệ. Phép thử tương tự áp cho sáu cơ chế an toàn dữ liệu, mỗi lần bỏ đúng một cơ chế và chạy lại mô phỏng ở Chương~4 (Bảng~\ref{tab:sim-ablation}).
+
+
+Mỗi cơ chế gần như không tốn gì: vài byte trong bản ghi, một chỉ số, một quy tắc thứ tự, hoặc 44.000 đồng cho đồng hồ thực. Bỏ bất kỳ cơ chế nào cũng làm vỡ một yêu cầu bắt buộc, nên thiết kế hiện tại là tập cơ chế nhỏ nhất còn phủ đủ đặc tả.
+
+\subsection{Stack tối ưu}
+Gộp hai phép thử lại, stack được chọn gồm các thành phần dưới đây, mỗi lớp một dòng.
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.3}
+    \caption{Stack được chọn theo lớp}
+    \label{tab:stack}
+    \begin{tabular}{>{\bfseries\raggedright\arraybackslash}m{3.2cm} >{\raggedright\arraybackslash}m{11.0cm}}
+        \toprule
+        \rowcolor{haitayblue}
+        \textcolor{white}{Lớp} & \textcolor{white}{Thành phần} \\
+        \midrule
+        \rowcolor{haitayblue!8}
+        Cảm nhận (thiết bị) & ESP32-S3-WROOM-1 N8, chạm điện dung có sẵn, nhật ký trên flash trong module, DS3231, TFT ST7789 trên SPI, USB-C 5~V \\
+        Mạng (gateway) & Bluetooth LE GATT trên NimBLE; bridge Python với bleak \\
+        \rowcolor{haitayblue!8}
+        Trung gian (server) & FastAPI trên 127.0.0.1, SQLite một tệp \\
+        Ứng dụng & Trang dashboard tĩnh, Chart.js, Server-Sent Events \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        font=\scriptsize,
+        pt/.style={circle, fill=black!45, inner sep=2pt},
+        lb/.style={font=\scriptsize, align=left, inner sep=2pt}
+    ]
+        \draw[-{Stealth[length=2mm]}, black!60] (0,0) -- (10.6,0);
+        \node[anchor=north east, font=\scriptsize] at (10.6,-0.4) {giá linh kiện, nghìn đồng};
+        \draw[-{Stealth[length=2mm]}, black!60] (0,0) -- (0,5.3) node[above, font=\scriptsize]{số khối phần cứng và phần mềm};
+        \foreach \x in {0,500,1000,1500,2000,2500} { \draw[black!40] (\x/250,0) -- (\x/250,-0.08) node[below, font=\tiny]{\x}; }
+        \foreach \y in {6,8,10,12,14} { \draw[black!40] (0,\y*0.55-2.75) -- (-0.08,\y*0.55-2.75) node[left, font=\tiny]{\y}; }
+        \node[pt] (a) at (603/250, 8*0.55-2.75) {}; \node[lb, above] at (a) {Mức A: 603\\thiếu DS3231};
+        \node[pt] (b) at (1284/250, 10*0.55-2.75) {}; \node[lb, above left] at (b) {Mức B: 1.284\\pin, hai màn hình};
+        \node[pt] (c) at (2485/250, 13*0.55-2.75) {}; \node[lb, below left] at (c) {Mức C: 2.485\\nRF52840, mạch in};
+        \node[circle, fill=haitayblue, inner sep=2.6pt] (h) at (1066/250, 8*0.55-2.75) {};
+        \node[lb, below right, text=haitayblue, font=\scriptsize\bfseries] at (h) {Haitay: 1.066};
+        \draw[dashed, haitayblue] (a) -- (h) -- (c);
+    \end{tikzpicture}
+    \caption{Giá và độ phức tạp của ba mức trong báo cáo nghiên cứu nền và của stack được chọn. Giá gồm một bộ dự phòng; giá các mức có phí vận chuyển, giá Haitay thì chưa; trục đứng là ước lượng của nhóm. Điểm Haitay giữ cùng cơ sở so sánh này, còn kế hoạch mua theo quy tắc dự phòng ở Bảng~\ref{tab:bom} là 1.775.000 đồng.}
+    \label{fig:knee}
+\end{figure}
+
+Stack được chọn nằm ở điểm gãy của đường cong giá và độ phức tạp. So với mức A, nó chi thêm khoảng 460.000 đồng, chủ yếu cho ESP32-S3 thay ESP32 cổ điển, DS3231 và màn hình, để phủ N1 và mốc giờ thực. So với mức B, nó bỏ pin, mạch sạc và màn hình thứ hai theo quyết định nguồn của nhóm, nên rẻ hơn khoảng 220.000 đồng mà vẫn phủ N3 nhờ nhật ký ghi thêm trên flash. Đi tiếp tới mức C tốn thêm khoảng 1,4 triệu đồng mà không phủ thêm yêu cầu nào.
+
+\subsection{Quyết định kỹ thuật và phương án bị loại}
+Bảng~\ref{tab:decisions} gom các quyết định chi tiết của chương này. Lựa chọn linh kiện và công nghệ truyền thông đã được lập luận ở Chương~2, nên không lặp lại ở đây.
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.35}
+    \caption{Quyết định thiết kế, phương án bị loại và lý do}
+    \label{tab:decisions}
+    \begin{tabular}{>{\bfseries\raggedright\arraybackslash}m{2.4cm} >{\raggedright\arraybackslash}m{2.9cm} >{\raggedright\arraybackslash}m{2.9cm} >{\raggedright\arraybackslash}m{5.6cm}}
+        \toprule
+        \rowcolor{haitayblue}
+        \textcolor{white}{Vấn đề} & \textcolor{white}{Chọn} & \textcolor{white}{Loại} & \textcolor{white}{Lý do} \\
+        \midrule
+        \rowcolor{haitayblue!8}
+        Chặng bridge tới máy chủ & HTTP/REST & MQTT qua Mosquitto & PUBACK của MQTT chỉ báo broker đã nhận, chưa báo cơ sở dữ liệu đã lưu, nên không dùng làm căn cứ gửi ACK được; một bên gửi và một bên nhận cũng chưa cần broker \\
+        Cơ sở dữ liệu & SQLite & InfluxDB, TimescaleDB & 100.000 lượt solve chỉ cỡ vài MB; cần quan hệ người dùng, session, solve và khóa chống trùng; một tệp, không cần máy chủ riêng \\
+        \rowcolor{haitayblue!8}
+        Bridge BLE & Python với bleak & Web Bluetooth trong trình duyệt & Bridge chạy nền và tự kết nối lại, còn Web Bluetooth cần người dùng bấm mỗi lần và chỉ có trên trình duyệt nhân Chromium \\
+        Cập nhật dashboard & SSE & WebSocket, hỏi định kỳ & Chỉ cần một chiều từ máy chủ tới trình duyệt; SSE tự kết nối lại và không cần thư viện thêm \\
+        \rowcolor{haitayblue!8}
+        Bus màn hình & TFT trên SPI & OLED chung I2C với DS3231 & Khung hình I2C 15 đến 23~ms chiếm bus; SPI 40~MHz tách hẳn hai luồng \\
+        Sửa lượt solve & Bản ghi sửa ghi thêm & Sửa tại chỗ & Ghi thêm chỉ có thể làm hỏng bản ghi chưa chốt \\
+        \rowcolor{haitayblue!8}
+        Con trỏ vòng đệm & Quét khi khởi động & Con trỏ lưu trong flash & Không có hai nơi phải cập nhật cùng lúc; quét 12~KB flash chỉ mất vài mili giây \\
+        Chống trùng & Khóa \texttt{(device\_id, seq)} & Băm nội dung bản ghi & Hai lượt solve khác nhau có thể trùng nội dung; seq là định danh tự nhiên do thiết bị cấp \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\section{Triển khai mô phỏng}
+\label{sec:sim}
+Linh kiện chưa về đủ thì thiết kế vẫn có thể chạy thử. Mục này dựng lại toàn bộ luồng dữ liệu của Haitay bằng phần mềm, từ cú chạm tay tới bảng trong SQLite, rồi đem nó qua các tình huống xấu mà các mục trước đã đề phòng. Kết quả là bằng chứng đầu tiên cho thấy ba bất biến của luồng đồng bộ thật sự đứng vững.
+
+\subsection{Mục tiêu và phạm vi}
 Mô phỏng nhắm vào phần rủi ro nhất của thiết kế: đồng bộ, lưu trữ chịu mất điện và máy trạng thái đo giờ. Đây là những chỗ mà lỗi chỉ lộ ra khi có sự cố, nên khó bắt bằng vài lần bấm thử trên bàn.
 
 Nhóm chia mã mô phỏng thành hai phần với vai trò khác nhau. Phần logic là mã thật, sau này được chuyển gần như nguyên vẹn sang firmware và máy chủ. Phần mô hình chỉ thay thế những thứ vật lý chưa có trong tay, như Bảng~\ref{tab:sim-scope} liệt kê.
@@ -30,8 +485,8 @@ Nhóm chia mã mô phỏng thành hai phần với vai trò khác nhau. Phần l
     \end{tabular}
 \end{table}
 
-\section{Cấu trúc mã nguồn}
-Mã mô phỏng nằm trong thư mục \texttt{code/sim} của kho mã, viết bằng Python 3.11 và chỉ dùng thư viện chuẩn cùng matplotlib để vẽ hình. Mỗi tệp ứng với đúng một module của Chương~3, nên người đọc có thể đối chiếu từng bảng thiết kế với từng dòng mã.
+\subsection{Cấu trúc mã nguồn}
+Mã mô phỏng nằm trong thư mục \texttt{code/sim} của kho mã, viết bằng Python 3.11 và chỉ dùng thư viện chuẩn cùng matplotlib để vẽ hình. Mỗi tệp ứng với đúng một module của chương này, nên người đọc có thể đối chiếu từng bảng thiết kế với từng dòng mã.
 
 \begin{lstlisting}[style=treeStyle]
 code/sim/
@@ -43,7 +498,7 @@ code/sim/
     |-- stats.py       # csTimer-style Ao5, Ao12, Ao100
     |-- device.py      # TimingCore, Fram, Nvs, VirtualDevice (GATT server)
     |-- pc.py          # Link (simulated BLE), PcService (ingest, queries)
-    `-- schema.sql     # SQLite schema from chapter 3
+    `-- schema.sql     # SQLite schema from chapter 4
 \end{lstlisting}
 
 Toàn bộ mô phỏng chạy bằng một lệnh từ thư mục gốc của dự án. Bộ sinh số ngẫu nhiên dùng hạt giống cố định, nên hai lần chạy cho cùng một kết quả.
@@ -69,7 +524,7 @@ for frame in link.stream():
     expected = recs[-1]["seq"] + 1
 \end{lstlisting}
 
-\section{Mô hình hóa sự cố}
+\subsection{Mô hình hóa sự cố}
 Một mô phỏng chỉ có giá trị khi nó biết cách hỏng giống thiết bị thật. Nhóm vì vậy đầu tư vào ba mô hình sự cố, mỗi mô hình bám vào một hiện tượng vật lý cụ thể.
 
 Mô hình mất điện xé bản ghi theo từng byte, kiểu hỏng thường gặp khi một lần ghi bị cắt giữa chừng. Trên flash, một page ghi dở còn có thể để lại bit tùy ý, và CRC16 chỉ bỏ sót một trường hợp như vậy với xác suất khoảng $2^{-16}$. Vì thế lần rút cáp được mô phỏng bằng cách dừng ghi sau $k$ byte, với $k$ ngẫu nhiên từ 0 đến 15. Ô nhớ bị cắt giữ lại $k$ byte mới và phần còn lại của bản ghi cũ, đúng như trên chip thật.
@@ -78,7 +533,7 @@ Mô hình Bluetooth có ba kiểu hỏng. Kết nối có thể rơi sau một s
 
 Mô hình cảm biến chạm sinh tín hiệu của hai pad ở tần số 1~kHz. Người chơi đặt tay từ 1,7 đến 3 giây, nhấc hai tay lệch nhau tới 40~ms, rồi đặt tay lại lệch nhau 30 đến 200~ms. Mỗi cạnh đến vi điều khiển sau một khoảng trễ ngẫu nhiên từ 2 đến 10~ms, đúng khoảng độ trễ nhóm đã chấp nhận ở Chương~1, và mỗi cạnh có thêm một mẫu chập chờn ngay trước nó.
 
-\section{Kịch bản và kết quả}
+\subsection{Kịch bản và kết quả}
 Bộ mô phỏng chạy 17 phép kiểm tra, chia thành bốn nhóm. Lần chạy ngày 13/11/2026 cho kết quả đạt cả 17, với số liệu chi tiết ở Bảng~\ref{tab:sim-results}.
 
 \begin{table}[H]
@@ -131,8 +586,8 @@ Hình~\ref{fig:sim-timing} cho thấy phân bố sai lệch đo giờ ở kịch
 
 Con số này cần được đọc đúng với giả định của nó. Khoảng trễ 2 đến 10~ms mỗi cạnh là ước lượng từ báo cáo nghiên cứu nền, nên mô phỏng chỉ chứng minh rằng firmware không cộng thêm sai số nào ngoài độ trễ của cảm biến. Khi có thiết bị thật, nhóm sẽ thay mô hình bằng phép đo theo kế hoạch kiểm thử, và giữ nguyên cách phân tích này.
 
-\section{Ablation các cơ chế thiết kế}
-Mỗi cơ chế ở Chương~3 đều tốn một chút: vài byte trong bản ghi, một chỉ số, một quy tắc thứ tự hay một con chip. Để biết khoản tốn ấy có đáng không, nhóm lần lượt bỏ từng cơ chế khỏi mô phỏng, giữ nguyên mọi thứ khác, rồi chạy lại đúng kịch bản nhắm vào nó.
+\subsection{Ablation các cơ chế thiết kế}
+Mỗi cơ chế ở các mục thiết kế trước đều tốn một chút: vài byte trong bản ghi, một chỉ số, một quy tắc thứ tự hay một con chip. Để biết khoản tốn ấy có đáng không, nhóm lần lượt bỏ từng cơ chế khỏi mô phỏng, giữ nguyên mọi thứ khác, rồi chạy lại đúng kịch bản nhắm vào nó.
 
 \begin{table}[H]
     \centering
@@ -146,23 +601,23 @@ Mỗi cơ chế ở Chương~3 đều tốn một chút: vài byte trong bản g
         \textcolor{white}{Mã} & \textcolor{white}{Cơ chế bị bỏ} & \textcolor{white}{Có cơ chế} & \textcolor{white}{Bỏ cơ chế} & \textcolor{white}{Vi phạm} \\
         \midrule
         \rowcolor{haitayblue!8}
-        A1 & Chống nảy ba mẫu, thay bằng một mẫu & 0/200 lượt đo sai & 198/200 lượt đo sai, do mẫu chập chờn làm đồng hồ chạy hoặc dừng nhầm & N2, N3 \\
-        A2 & Thứ tự COMMIT rồi mới ACK & Mất 0 bản ghi & Mất 11 bản ghi, đúng một khung, khi dịch vụ dừng giữa ACK và COMMIT & N5 \\
+        A1 & Chống nảy ba mẫu, thay bằng một mẫu & 0/200 lượt đo sai & 198/200 lượt đo sai, do mẫu chập chờn làm đồng hồ chạy hoặc dừng nhầm & N1, N2 \\
+        A2 & Thứ tự COMMIT rồi mới ACK & Mất 0 bản ghi & Mất 11 bản ghi, đúng một khung, khi dịch vụ dừng giữa ACK và COMMIT & N3 \\
         \rowcolor{haitayblue!8}
-        A3 & Bản ghi sửa ghi thêm, thay bằng sửa tại chỗ & 0 lượt đã chốt bị mất qua 200 lần cắt điện & 28 lượt đã chốt bị mất qua 200 lần cắt điện & N4 \\
-        A4 & CRC16 trong bản ghi & 184 lần ghi dở đều bị chặn & 184 bản ghi rác được nhận là hợp lệ & N4 \\
+        A3 & Bản ghi sửa ghi thêm, thay bằng sửa tại chỗ & 0 lượt đã chốt bị mất qua 200 lần cắt điện & 28 lượt đã chốt bị mất qua 200 lần cắt điện & N3 \\
+        A4 & CRC16 trong bản ghi & 184 lần ghi dở đều bị chặn & 184 bản ghi rác được nhận là hợp lệ & N3 \\
         \rowcolor{haitayblue!8}
-        A5 & Khóa \texttt{(device\_id, seq)} & 0 bản ghi trùng & 11 bản ghi trùng sau khi rơi kết nối và mất ACK & N5 \\
+        A5 & Khóa \texttt{(device\_id, seq)} & 0 bản ghi trùng & 11 bản ghi trùng sau khi rơi kết nối và mất ACK & N3 \\
         A6 & DS3231, chỉ đặt giờ bằng \texttt{SET\_TIME} & Mốc giờ được giữ khi rút cáp & 20/20 mốc giờ phải ước lượng khi rút cáp trước lúc đồng bộ & Mốc giờ thực \\
         \bottomrule
     \end{tabular}
 \end{table}
 
-Con số của A3 khớp với lập luận ở Chương~3. Khi sửa tại chỗ, 13 byte đầu không đổi, nên lần cắt điện chỉ gây hại khi rơi vào byte \texttt{flags} hoặc hai byte CRC, tức khoảng 2 trên 16 vị trí. Tỉ lệ đo được là 28 trên 200, xấp xỉ 14\%, sát với mức 12,5\% dự đoán. Kịch bản A1 là trường hợp xấu nhất, vì mô hình chèn một mẫu chập chờn vào mọi cạnh chạm và nhả.
+Con số của A3 khớp với lập luận ở mục~\ref{sec:record}. Khi sửa tại chỗ, 13 byte đầu không đổi, nên lần cắt điện chỉ gây hại khi rơi vào byte \texttt{flags} hoặc hai byte CRC, tức khoảng 2 trên 16 vị trí. Tỉ lệ đo được là 28 trên 200, xấp xỉ 14\%, sát với mức 12,5\% dự đoán. Kịch bản A1 là trường hợp xấu nhất, vì mô hình chèn một mẫu chập chờn vào mọi cạnh chạm và nhả.
 
 Kết quả cho thấy thiết kế đang nằm ở điểm tối thiểu đủ dùng. Mỗi cơ chế có giá gần như bằng không, riêng DS3231 khoảng 44.000 đồng, và bỏ bất kỳ cơ chế nào đều làm vỡ một yêu cầu bắt buộc. Vì vậy nhóm giữ cả sáu cơ chế và không thêm cơ chế nào ngoài chúng.
 
-\section{Dữ liệu mẫu và dashboard}
+\subsection{Dữ liệu mẫu và dashboard}
 Kịch bản D1 tạo ra một người chơi luyện tập 90 ngày liền, mỗi ngày 15 đến 60 lượt. Thời gian trung bình giảm dần từ khoảng 26 giây xuống 18 giây, với 3\% lượt bị +2 và 2\% lượt DNF. Mỗi buổi tối thiết bị ảo đồng bộ qua đúng giao thức thật, nên bộ dữ liệu này đã đi qua toàn bộ luồng chứ không được chèn thẳng vào cơ sở dữ liệu.
 
 \begin{figure}[H]
@@ -174,8 +629,8 @@ Kịch bản D1 tạo ra một người chơi luyện tập 90 ngày liền, m�
 
 Hình~\ref{fig:sim-rolling} được vẽ từ chính hàm truy vấn mà điểm cuối \texttt{/stats/rolling} sẽ dùng. Ao5 dao động mạnh theo từng buổi, Ao12 mượt hơn, còn Ao100 cho thấy rõ xu hướng tiến bộ. Đây đúng là lý do dashboard đặt ba đường trên cùng một trục: người chơi vừa thấy phong độ hôm nay, vừa thấy hướng đi của cả quý. Ở giai đoạn này hình được xuất ra tệp tĩnh, và dashboard web sẽ dùng lại bộ dữ liệu mẫu này khi trình diễn.
 
-\section{Mô phỏng phần cứng trên Wokwi}
-Mô phỏng Python kiểm chứng giao thức, nhưng chưa chạy mã trên vi điều khiển. Để lấp khoảng trống ấy trước khi có phần cứng, nhóm chuyển máy trạng thái, bộ chống nảy, bản ghi CRC và phép tính Ao sang C++ cho Arduino, rồi chạy trên trình mô phỏng Wokwi với bo ESP32-S3 (Hình~\ref{fig:wokwi-circuit}). Wokwi không có TFT ST7789 và DS3231 như thiết kế, nên OLED SSD1306 và DS1307 đứng thay. Sketch này là bản chuyển ngữ của mô phỏng Python, còn firmware ESP-IDF cho thiết bị thật là mốc M2.
+\subsection{Mô phỏng phần cứng trên Wokwi}
+Mô phỏng Python kiểm chứng giao thức, nhưng chưa chạy mã trên vi điều khiển. Để lấp khoảng trống ấy trước khi có phần cứng, nhóm chuyển máy trạng thái, bộ chống nảy, bản ghi CRC và phép tính Ao sang C++ cho Arduino, rồi chạy trên trình mô phỏng Wokwi với bo ESP32-S3 (Hình~\ref{fig:wokwi-circuit}). Wokwi không có TFT ST7789 và DS3231 như thiết kế, nên OLED SSD1306 và DS1307 đứng thay. Sketch này là bản chuyển ngữ của mô phỏng Python, còn firmware ESP-IDF cho thiết bị thật là Mốc 2 ở Bảng~\ref{tab:milestones}.
 
 Wokwi không mô phỏng cảm biến điện dung và Bluetooth LE, nên hai pad được thay bằng nút nhấn, còn mỗi bản ghi 16 byte có CRC được in ra cổng nối tiếp dưới dạng một dòng \texttt{REC}. Công cụ trình duyệt không giữ được hai phím cùng lúc, vì vậy tín hiệu pad của sáu lượt giải được sinh theo kịch bản với thời lượng biết trước. Nút phạt +2 và nút đồng bộ vẫn được bấm thật. Máy trạng thái, bộ chống nảy và phép đo thời gian chạy trên vi điều khiển mô phỏng mà không có đường tắt nào, nên thời gian đo được khớp kịch bản đến từng mili giây.
 
@@ -218,7 +673,7 @@ Sáu dòng gửi lại giống hệt sáu dòng lúc chốt, nên script nạp g
     \label{fig:wokwi-serial}
 \end{figure}
 
-\section{Đánh giá và bước tiếp theo}
+\subsection{Đánh giá và bước tiếp theo}
 Mô phỏng đã trả lời được câu hỏi lớn nhất của giai đoạn thiết kế: luồng dữ liệu có giữ được dữ liệu qua sự cố hay không. Những gì còn lại là câu hỏi về phần cứng, và chúng cần thiết bị thật để trả lời.
 
 \begin{table}[H]
@@ -243,3 +698,44 @@ Mô phỏng đã trả lời được câu hỏi lớn nhất của giai đoạn
 \end{table}
 
 Thứ tự tiếp theo vì vậy đã rõ. Nhóm chuyển \texttt{proto}, \texttt{stats} và logic vòng đệm sang C trong ESP-IDF, giữ \texttt{run\_scenarios.py} làm bộ kiểm thử hồi quy cho phía máy tính. Khi bo mạch chạy được đường đo giờ, cùng các kịch bản này sẽ được chạy lại với thiết bị thật đứng ở đầu luồng.
+
+\section{Kế hoạch prototype}
+\label{sec:proto}
+Prototype đầu tiên nhắm vào hai use case mà buổi Checkpoint 2 cần thấy chạy: UC1 trên thiết bị và UC2 trên máy tính. Mục này nêu thứ tự dựng, gói việc phụ trách và tiêu chí qua cổng SG3, ngày 06-12-2026.
+
+UC1 dựng trên nút bấm bệt trước, vì nút cho tín hiệu rõ và không phải chờ kết quả thử lá đồng. Giang lắp mạch theo Bảng~\ref{tab:pins} ở gói G1, rồi chạy máy trạng thái ở Hình~\ref{fig:fsm} trên nút bấm ở gói G2. Tiếp theo, gói G3 chạy một lượt giải 60 phút để kiểm mốc giờ 64 bit theo N5. Song song, Minh thử lá đồng ở gói M2 và đo trễ chạm ở gói M3, nên số đo của cả hai loại pad có mặt trước cổng.
+
+UC2 dựng trên bộ dữ liệu mẫu D1 ở Bảng~\ref{tab:sim-results}, nên dashboard không phải chờ thiết bị thật. Bảo thử FastAPI với ingest, SQLite và ACK sau COMMIT ở gói B1, đọc GATT bằng bleak ở gói B2, rồi viết API đọc ở gói B3. Hưng dựng dashboard trên dữ liệu mẫu ở gói H7 và đưa adapter Wi-Fi vào bộ mô phỏng ở gói H6. Hai nhánh gặp nhau ở các điểm cuối của Bảng~\ref{tab:api}, nên khi thiết bị thật nối vào, dashboard giữ nguyên.
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.35}
+    \caption{Tiêu chí qua cổng SG3 của prototype UC1 và UC2}
+    \label{tab:proto-exit}
+    \begin{tabular}{>{\raggedright\arraybackslash}m{9.6cm} >{\centering\arraybackslash}m{2.0cm} >{\centering\arraybackslash}m{2.2cm}}
+        \toprule
+        \rowcolor{haitayblue}
+        \textcolor{white}{Tiêu chí qua cổng SG3} & \textcolor{white}{Yêu cầu} & \textcolor{white}{Gói việc} \\
+        \midrule
+        \rowcolor{haitayblue!8}
+        \multicolumn{3}{l}{\textcolor{haitayblue}{\textbf{UC1 Bấm giờ lượt giải, trên nút bấm bệt}}} \\
+        12 lượt solve đi đúng năm trạng thái của Hình~\ref{fig:fsm} và được ghi vào flash & F1, F2 & G1, G2 \\
+        \rowcolor{haitayblue!8}
+        20 lần chạm hai tay dưới 1,5~s đều không làm thiết bị sẵn sàng & N2 & G2 \\
+        Một lượt giải 60 phút hiện đúng thời gian, bộ đếm không tràn & N5 & G3 \\
+        \rowcolor{haitayblue!8}
+        Loại pad được chốt từ số đo trễ chạm của lá đồng và nút bấm bệt & N1 & M2, M3 \\
+        \rowcolor{haitayblue!8}
+        \multicolumn{3}{l}{\textcolor{haitayblue}{\textbf{UC2 Theo dõi tiến bộ, trên dữ liệu mẫu}}} \\
+        Dashboard vẽ Ao5, Ao12, Ao100 của bộ D1 qua API đọc & F3, F8 & H7, B3 \\
+        \rowcolor{haitayblue!8}
+        Dịch vụ FastAPI gửi ACK chỉ sau COMMIT; S1 và S2 đạt khi chạy với dịch vụ thật & F6, N3 & B1 \\
+        Bridge dùng bleak đọc được Info và State từ thiết bị mẫu & F6 & B2 \\
+        \rowcolor{haitayblue!8}
+        Adapter Wi-Fi trong bộ mô phỏng qua cùng các kịch bản S1 đến S8 & F6, N3 & H6 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Checkpoint 2 mặc định trùng cổng SG3, nên Bảng~\ref{tab:proto-exit} cũng là kịch bản trình diễn của buổi đó. Mỗi dòng đạt là một bước tiến đo được của UC1 hoặc UC2, và cả tám dòng cùng đạt thì nhóm qua cổng.

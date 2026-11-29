@@ -1,0 +1,86 @@
+% Mục 3.4 Đóng góp, viết mới ở mốc W48. Bảng tab:phases dời từ chap3.tex cũ (nhánh master), dòng 5-27;
+% cột Mục đổi tham chiếu theo vị trí mới của từng pha.
+\section{Đóng góp}
+\label{sec:contrib}
+Haitay ghép nhiều thành phần có sẵn, nên phần nhóm tự làm cần được tách khỏi phần dùng lại. Mục này chỉ ra những khối nhóm tự xây, những sản phẩm đã có tới giai đoạn tiền khả thi, và điểm chưa thấy ở các sản phẩm khác.
+
+\subsection{Tự xây và dùng lại}
+Cột Người xây dựng của Bảng~\ref{tab:hops} đã tách hai phần ở từng chặng dữ liệu. Bảng~\ref{tab:build} gom lại theo lớp: nhóm viết toàn bộ logic nghiệp vụ, còn ngăn xếp giao thức, khung web và cơ sở dữ liệu là thư viện của bên thứ ba. Cách chia này dồn công sức vào phần làm nên khác biệt của Haitay, tức đường dữ liệu có xác nhận từ cú chạm tay tới biểu đồ.
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.35}
+    \caption{Phần nhóm tự xây và phần dùng lại ở từng lớp}
+    \label{tab:build}
+    \begin{tabular}{>{\bfseries\raggedright\arraybackslash}m{2.2cm} >{\raggedright\arraybackslash}m{7.0cm} >{\raggedright\arraybackslash}m{5.0cm}}
+        \toprule
+        \rowcolor{haitayblue}
+        \textcolor{white}{Lớp} & \textcolor{white}{Nhóm xây dựng} & \textcolor{white}{Dùng lại} \\
+        \midrule
+        \rowcolor{haitayblue!8}
+        Thiết bị & Máy trạng thái đo giờ, chống nảy, vòng flash có CRC, thống kê Ao, lớp \texttt{pad} và lớp \texttt{link} & ESP-IDF, FreeRTOS, ngăn xếp NimBLE \cite{nimble:docs}, kênh chạm của ESP32-S3 \\
+        Gateway & Dịch vụ GATT riêng, bridge tự kết nối lại, giao thức ACK sau COMMIT & Thư viện bleak \cite{bleak:docs} \\
+        \rowcolor{haitayblue!8}
+        Server & Dịch vụ ingest kiểm CRC và seq, quy đổi giờ, gắn session với người dùng, API đọc & FastAPI \cite{fastapi:docs}, SQLite \cite{sqlite:docs} \\
+        Ứng dụng & Dashboard Ao5, Ao12, Ao100, lọc theo người dùng và session & Chart.js \cite{chartjs:docs}, Server-Sent Events \cite{whatwg:sse} \\
+        \rowcolor{haitayblue!8}
+        Kiểm chứng & Bộ mô phỏng Python, sketch Wokwi, bộ kịch bản sự cố & Trình mô phỏng Wokwi \cite{wokwi:docs}, matplotlib \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Bảng~\ref{tab:sim-scope} ở Chương~4 tách thêm một lớp nữa trong chính phần nhóm viết. Phần logic là mã thật và sẽ chuyển gần như nguyên vẹn sang firmware và máy chủ. Phần mô hình chỉ đứng thay phần cứng chưa có trong tay, như flash, sóng Bluetooth và tín hiệu pad, nên phần lớn công sức mô phỏng để lại mã dùng tiếp được.
+
+\subsection{Sản phẩm đã có}
+Tới giai đoạn tiền khả thi, nhóm đã có bốn sản phẩm kiểm chứng được, ghi ở Bảng~\ref{tab:evidence}. Mỗi dòng chỉ tới chỗ trình bày chi tiết, để người đọc tự kiểm lại từng con số.
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.35}
+    \caption{Sản phẩm đã có tới giai đoạn tiền khả thi}
+    \label{tab:evidence}
+    \begin{tabular}{>{\bfseries\raggedright\arraybackslash}m{2.8cm} >{\raggedright\arraybackslash}m{8.2cm} >{\raggedright\arraybackslash}m{3.2cm}}
+        \toprule
+        \rowcolor{haitayblue}
+        \textcolor{white}{Sản phẩm} & \textcolor{white}{Nội dung} & \textcolor{white}{Vị trí} \\
+        \midrule
+        \rowcolor{haitayblue!8}
+        Bộ yêu cầu 8+8 & F1 đến F8 và N1 đến N8; mỗi N có con số, đơn vị và cách kiểm chứng; mỗi mã truy vết tới use case và phép kiểm & Bảng~\ref{tab:nfr-spec}, \ref{tab:trace} \\
+        Giao thức đồng bộ & Bản ghi 16 byte, bốn lệnh GATT và ba bất biến: không ghi đè bản ghi chưa xác nhận, ACK sau COMMIT, khóa \texttt{(device\_id, seq)} & Bảng~\ref{tab:invariants}, \ref{tab:commands} \\
+        \rowcolor{haitayblue!8}
+        Bộ mô phỏng & 17 phép kiểm tra đều đạt; 6 ablation cho thấy bỏ cơ chế nào cũng vỡ một yêu cầu & Bảng~\ref{tab:sim-results}, \ref{tab:sim-ablation} \\
+        Prototype Wokwi & ESP32-S3 mô phỏng chạy máy trạng thái, CRC và Ao; 6 bản ghi đi tới SQLite, Ao5 ở hai đầu cùng là 3,30~s & Bảng~\ref{tab:wokwi} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Bảng~\ref{tab:phases} nhìn cùng các sản phẩm ấy theo pha phân tích thiết kế. Cột cuối chỉ nơi mỗi pha nằm sau lần sắp xếp lại các chương, nên người đã đọc bản trước vẫn tìm ra từng phần.
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.35}
+    \caption{Các pha phân tích thiết kế và sản phẩm của từng pha}
+    \label{tab:phases}
+    \begin{tabular}{>{\bfseries\raggedright\arraybackslash}m{3.0cm} >{\raggedright\arraybackslash}m{4.6cm} >{\raggedright\arraybackslash}m{5.0cm} >{\centering\arraybackslash}m{1.4cm}}
+        \toprule
+        \rowcolor{haitayblue}
+        \textcolor{white}{Pha} & \textcolor{white}{Câu hỏi trả lời} & \textcolor{white}{Sản phẩm} & \textcolor{white}{Mục} \\
+        \midrule
+        \rowcolor{haitayblue!8}
+        Phân tích yêu cầu & Ai dùng hệ thống, để làm gì & Tác nhân, biểu đồ use case, đặc tả use case, bảng truy vết & \ref{sec:req} \\
+        Mô hình phân tích & Hệ thống quản lý những khái niệm nào, chúng thay đổi ra sao & Mô hình miền, biểu đồ hoạt động, biểu đồ trạng thái, biểu đồ tuần tự & \ref{sec:req}, \ref{sec:analysis} \\
+        \rowcolor{haitayblue!8}
+        Thiết kế kiến trúc & Hệ thống chia thành những khối nào, chạy ở đâu, nối với nhau bằng gì & Kiến trúc bốn lớp, công nghệ từng chặng, biểu đồ triển khai & \ref{sec:arch} \\
+        Thiết kế chi tiết thiết bị & Lắp và lập trình thiết bị thế nào & Vật tư, chân kết nối, đấu nối, module firmware, bản ghi, giao thức & \ref{sec:mgmt}, \ref{sec:analysis}, \ref{sec:data}, \ref{sec:dev-design} \\
+        \rowcolor{haitayblue!8}
+        Thiết kế chi tiết phần mềm máy tính & Lưu, phục vụ và hiển thị dữ liệu thế nào & Lớp thiết kế, biểu đồ thực thể liên kết, lược đồ CSDL, API, giao diện & \ref{sec:data}, \ref{sec:pc} \\
+        Tổng hợp quyết định & Vì sao dừng ở đúng điểm này & Độ co giãn theo giá và độ đơn giản, thử bỏ cơ chế, stack tối ưu, phương án bị loại & \ref{sec:decisions} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Điểm mới}
+Từng tính năng của Haitay đều đã xuất hiện ở đâu đó. Stackmat có hai pad, csTimer có thống kê, và nhiều bản tự làm đã gửi giờ qua Bluetooth \cite{haitay:priorart}. Điều nhóm chưa tìm thấy trong các nguồn đã tra cứu là chuỗi nối các phần ấy thành một đường dữ liệu \cite{haitay:priorart}. Trên đường đó, thiết bị tự lưu, đồng bộ có xác nhận, còn máy tính giữ chuỗi thời gian lâu dài cho từng người dùng. Ao100 tính ngay trên một thiết bị độc lập cũng chưa tìm thấy trong các nguồn đó, dù đây là khoảng trống nhỏ vì dễ thêm vào sản phẩm sẵn có. Đóng góp của nhóm vì thế nằm ở đường dữ liệu có bảo đảm và ở bằng chứng đo được cho bảo đảm ấy.
