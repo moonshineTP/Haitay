@@ -29,7 +29,7 @@ Mỗi lượt solve đưa thiết bị đi qua bốn trạng thái, như Bảng~
 \subsection{Đại lượng đo}
 Từ cơ chế trên, đại lượng thiết bị cần đo là thời gian solve, tức khoảng thời gian từ lúc người chơi nhả pad đến lúc cả hai pad được chạm lại. Trạng thái chạm của từng pad là tín hiệu phụ, dùng để điều khiển các trạng thái ở Bảng~\ref{tab:states}. Các chỉ số best, mean, Ao5, Ao12 và Ao100 không phải kết quả đo trực tiếp, vì thiết bị tính chúng từ những thời gian đã lưu.
 
-Về độ chính xác, cần phân biệt hai con số. Firmware ghi mốc thời gian với độ phân giải dưới 1~ms nhờ bộ định thời phần cứng 1~MHz, và đây là mục tiêu lý thuyết của thiết bị. Một lượt giải có thể dài tới 3.600~s, tức 3,6 tỉ nhịp của bộ định thời 1~MHz. Con số này sát giới hạn 4,29 tỉ của số 32 bit không dấu, nên firmware tính mốc thời gian bằng số 64 bit để không bị tràn. Cảm biến chạm cần thêm 2 đến 10~ms để phát hiện tay chạm hoặc nhả. Nhóm chấp nhận khoảng này vì đo độ trễ tuyệt đối đòi hỏi một thiết bị tham chiếu rất phức tạp. Thêm vào đó, sai lệch của thời gian solve chỉ là chênh lệch giữa độ trễ ở cạnh nhả và độ trễ ở cạnh chạm, nên nhỏ hơn độ trễ lớn nhất trong hai cạnh.
+Về độ chính xác, cần phân biệt hai con số. Firmware ghi mốc thời gian với độ phân giải dưới 1~ms nhờ bộ định thời phần cứng 1~MHz~\cite{espressif:idf:gptimer}, và đây là mục tiêu lý thuyết của thiết bị. Một lượt giải có thể dài tới 3.600~s, tức 3,6 tỉ nhịp của bộ định thời 1~MHz. Con số này sát giới hạn 4,29 tỉ của số 32 bit không dấu, nên firmware tính mốc thời gian bằng số 64 bit để không bị tràn. Cảm biến chạm cần thêm 2 đến 10~ms (ước lượng~\cite{haitay:priorart}) để phát hiện tay chạm hoặc nhả. Nhóm chấp nhận khoảng này vì đo độ trễ tuyệt đối đòi hỏi một thiết bị tham chiếu rất phức tạp. Thêm vào đó, sai lệch của thời gian solve chỉ là chênh lệch giữa độ trễ ở cạnh nhả và độ trễ ở cạnh chạm, nên nhỏ hơn độ trễ lớn nhất trong hai cạnh.
 
 \begin{table}[H]
     \centering
@@ -53,7 +53,7 @@ Cảm biến của Haitay chỉ cần trả lời một câu hỏi: pad đang c�
 
 Phương án thay thế là nút bấm bệt nối vào chân GPIO của ESP32-S3. Mỗi lần bấm hoặc nhả cho một cạnh logic rõ ràng nên không có ngưỡng nào cần hiệu chuẩn, còn tiếp điểm cơ nảy nên firmware phải chống nảy. Cả hai nhánh đưa ra cùng một loại sự kiện: cạnh chạm hoặc nhả đã chống nảy, kèm mốc thời gian. Hai driver nằm sau một lớp \texttt{pad}, nên máy trạng thái ở Bảng~\ref{tab:states} giữ nguyên. Nhóm dựng prototype UC1, tức một lượt bấm giờ, trên nút bấm bệt trước và thử lá đồng song song. Khi cả hai nhánh có số đo, nhóm chốt loại pad, hạn 06-12-2026.
 
-Ngón tay hiếm khi chạm hay nhả một cách dứt khoát, nên tín hiệu cần được xử lý kỹ. Driver của ESP-IDF cung cấp sẵn ba công cụ cho việc này: ngưỡng kích hoạt đi kèm ngưỡng hysteresis để xác định lúc pad được nhả, bộ đếm chống nảy và bộ lọc nhiễu. Nhờ ngưỡng hysteresis, tín hiệu dao động quanh một mức không làm pad bật tắt liên tục. Thiết bị chỉ vào trạng thái sẵn sàng khi cả hai pad cùng chạm liên tục 1,5 giây, đủ lâu để bỏ qua những lần chạm vô tình, và chỉ dừng đồng hồ khi cả hai pad cùng được chạm lại. Cách xử lý này giữ cho mốc bắt đầu và mốc dừng khớp với ý định thật của người chơi.
+Ngón tay hiếm khi chạm hay nhả một cách dứt khoát, nên tín hiệu cần được xử lý kỹ. Driver của ESP-IDF cung cấp sẵn ba công cụ cho việc này: ngưỡng kích hoạt đi kèm ngưỡng hysteresis để xác định lúc pad được nhả, bộ đếm chống nảy và bộ lọc nhiễu~\cite{espressif:idf:touch}. Nhờ ngưỡng hysteresis, tín hiệu dao động quanh một mức không làm pad bật tắt liên tục. Thiết bị chỉ vào trạng thái sẵn sàng khi cả hai pad cùng chạm liên tục 1,5 giây, đủ lâu để bỏ qua những lần chạm vô tình, và chỉ dừng đồng hồ khi cả hai pad cùng được chạm lại. Cách xử lý này giữ cho mốc bắt đầu và mốc dừng khớp với ý định thật của người chơi.
 
 \subsection{Tiêu chí lựa chọn}
 Nhóm cân nhắc bốn phương án cảm biến theo năm tiêu chí của bài giảng: độ chính xác, độ bền, điện năng, chi phí và môi trường \cite[tr.~7--13]{hust:it4735:ch2}. Hàng Môi trường gộp tính linh hoạt với tiêu chí thực tiễn về điều kiện môi trường đặc biệt mà bài giảng nêu. Tính linh hoạt là khả năng chịu biến động của môi trường xung quanh. Các con số về độ trễ lấy từ báo cáo nghiên cứu nền \cite{haitay:priorart} ở mức ước lượng, nên nhóm sẽ đo lại trên thiết bị thật.
@@ -70,18 +70,18 @@ Nhóm cân nhắc bốn phương án cảm biến theo năm tiêu chí của bà
         \textcolor{white}{Tiêu chí} & \textcolor{white}{Lá đồng với chạm có sẵn trong ESP32-S3 (đường chính)} & \textcolor{white}{MPR121 (linh kiện cứu)} & \textcolor{white}{TTP223 (loại)} & \textcolor{white}{Nút bấm bệt (phương án thay thế)} \\
         \midrule
         \rowcolor{haitayblue!8}
-        Độ chính xác & Hàm xử lý lúc chạm và nhả chạy thẳng trong firmware; độ trễ cảm biến 2 đến 10~ms mỗi cạnh (ước lượng), đo và hiệu chỉnh được & Có chân ngắt riêng nhưng thêm một lớp giao tiếp I2C; độ trễ cần đo & Thời gian đáp ứng 60 đến 220~ms, vượt xa độ phân giải 1~ms \cite{tontek:ttp223:ds} & Mỗi lần bấm là một cạnh GPIO rõ ràng, không có ngưỡng nào cần hiệu chuẩn; tiếp điểm nảy nên cần chống nảy bằng phần mềm \\
-        Độ bền & Không có bộ phận chuyển động; cần hiệu chỉnh lại ngưỡng khi độ ẩm đổi & Giống đường chính, có tự theo dõi mức nền & Không có bộ phận chuyển động & Tiếp điểm mòn theo số lần bấm; số chu kỳ tùy loại nút nhóm chọn \\
+        Độ chính xác & Hàm xử lý lúc chạm và nhả chạy thẳng trong firmware; độ trễ cảm biến 2 đến 10~ms mỗi cạnh (ước lượng), đo và hiệu chỉnh được & Có chân ngắt riêng nhưng thêm một lớp giao tiếp I2C~\cite{nxp:mpr121:ds}; độ trễ cần đo & Thời gian đáp ứng tối đa 60~ms (chế độ nhanh) đến 220~ms (chế độ tiết kiệm điện), vượt xa độ phân giải 1~ms \cite{tontek:ttp223:ds} & Mỗi lần bấm là một cạnh GPIO rõ ràng, không có ngưỡng nào cần hiệu chuẩn; tiếp điểm nảy (công tắc xúc giác Omron B3F ghi tối đa 5~ms~\cite{omron:b3f:ds}) nên cần chống nảy bằng phần mềm \\
+        Độ bền & Không có bộ phận chuyển động; cần hiệu chỉnh lại ngưỡng khi độ ẩm đổi & Giống đường chính, có tự theo dõi mức nền~\cite{nxp:mpr121:ds} & Không có bộ phận chuyển động & Tiếp điểm mòn theo số lần bấm; số chu kỳ tùy loại nút nhóm chọn (Omron B3F: từ 50.000 đến 10.000.000 lần tùy model~\cite{omron:b3f:ds}) \\
         \rowcolor{haitayblue!8}
-        Điện năng & Nằm trong chip, không thêm linh kiện & Thêm một chip ngoài, dòng nhỏ & Thấp & Gần như bằng 0 \\
-        Chi phí & Chỉ tốn lá đồng & Khoảng 25.000 đồng mỗi chip & Thấp & Thấp \\
+        Điện năng & Nằm trong chip, không thêm linh kiện & Thêm một chip ngoài, dòng nhỏ (điển hình 29~$\mu$A khi lấy mẫu mỗi 16~ms~\cite{nxp:mpr121:ds}) & Thấp (điển hình 1,5~$\mu$A ở chế độ tiết kiệm điện~\cite{tontek:ttp223:ds}) & Gần như bằng 0 \\
+        Chi phí & Chỉ tốn lá đồng & Khoảng 25.000 đồng mỗi mô-đun~\cite{dientutuyetnga:mpr121} & Thấp & Thấp \\
         \rowcolor{haitayblue!8}
-        Môi trường & Trong nhà, tay có mồ hôi; vỏ nhựa in 3D cách điện; nhiễu từ bộ sạc USB có thể làm lệch ngưỡng & Giống đường chính & Giống đường chính & Không phụ thuộc độ ẩm, nhưng cảm giác tay khác Stackmat \\
+        Môi trường & Trong nhà, tay có mồ hôi; vỏ nhựa in 3D cách điện; nhiễu từ bộ sạc USB có thể làm lệch ngưỡng (datasheet ghi cảm biến chạm chưa qua bài thử nhiễu dẫn Conducted Susceptibility~\cite{espressif:s3wroom1:ds}) & Giống đường chính & Giống đường chính & Ít phụ thuộc độ ẩm (B3F: 35 đến 85\%~\cite{omron:b3f:ds}), nhưng cảm giác tay khác Stackmat \\
         \bottomrule
     \end{tabular}
 \end{table}
 
-Nếu thử nghiệm cho thấy kênh chạm có sẵn kích hoạt sai, nhóm gắn MPR121 vào cùng các miếng lá đồng và nhánh lá đồng giữ nguyên. Ngưỡng chạm lệch theo độ ẩm, nên firmware hiệu chuẩn lại ngưỡng mỗi lần khởi động. Với cách xử lý đó, kênh chạm có sẵn giữ được ba ưu thế: tín hiệu đi qua ít khâu nhất, không tốn thêm linh kiện và cho phép ghi mốc thời gian ngay trong hàm xử lý. Nút bấm bệt đem lại cảm giác bấm cơ học và tín hiệu dứt khoát, nên nhóm giữ nó sống song song để luôn có một pad chạy được. TTP223 bị loại vì thời gian đáp ứng 60 đến 220~ms vượt xa độ phân giải 1~ms.
+Nếu thử nghiệm cho thấy kênh chạm có sẵn kích hoạt sai, nhóm gắn MPR121 vào cùng các miếng lá đồng và nhánh lá đồng giữ nguyên. Ngưỡng chạm lệch theo độ ẩm, nên firmware hiệu chuẩn lại ngưỡng mỗi lần khởi động. Với cách xử lý đó, kênh chạm có sẵn giữ được ba ưu thế: tín hiệu đi qua ít khâu nhất, không tốn thêm linh kiện và cho phép ghi mốc thời gian ngay trong hàm xử lý. Nút bấm bệt đem lại cảm giác bấm cơ học và tín hiệu dứt khoát, nên nhóm giữ nó sống song song để luôn có một pad chạy được. TTP223 bị loại vì thời gian đáp ứng tối đa 60 đến 220~ms, tùy chế độ, vượt xa độ phân giải 1~ms~\cite{tontek:ttp223:ds}.
 
 \subsection{Vi điều khiển}
 Vi điều khiển quyết định thiết bị chạy ổn định được bao lâu, nên nhóm xếp độ bền và độ ổn định lâu dài lên trên giá thành. Bảng~\ref{tab:mcu} đặt ba ứng viên cạnh nhau: ESP32-S3, STM32WB55 và Raspberry Pi Pico 2 W.
@@ -98,19 +98,19 @@ Vi điều khiển quyết định thiết bị chạy ổn định được bao
         \textcolor{white}{Tiêu chí} & \textcolor{white}{ESP32-S3 (chọn)} & \textcolor{white}{STM32WB55 (dự phòng)} & \textcolor{white}{Pico 2 W (loại)} \\
         \midrule
         \rowcolor{haitayblue!8}
-        Cung ứng dài hạn & Cam kết ít nhất 12 năm kể từ 1/1/2021 & Trong danh sách cam kết 10 năm của ST, đến tháng 1 năm 2036 & Sản xuất đến ít nhất tháng 1 năm 2040 \\
-        Cảm biến chạm & Có sẵn, 14 kênh & Có sẵn, tối đa 18 kênh (trừ gói 48 chân UFQFPN) & Không nêu trong thông số, cần thêm MPR121 \\
+        Cung ứng dài hạn & Cam kết ít nhất 12 năm kể từ 1/1/2021~\cite{espressif:longevity} & Trong danh sách cam kết 10 năm của ST, đến tháng 1 năm 2036~\cite{st:longevity} & Sản xuất đến ít nhất tháng 1 năm 2040~\cite{rpi:pico2:product} \\
+        Cảm biến chạm & Có sẵn, 14 kênh~\cite{espressif:s3:ds} & Có sẵn, tối đa 18 kênh (trừ gói 48 chân UFQFPN)~\cite{st:wb55:ds} & Không nêu trong thông số~\cite{rpi:pico2w:ds}, cần thêm MPR121 \\
         \rowcolor{haitayblue!8}
-        Bluetooth LE & Bản 5.0 & Bản 5.4 & Bản 5.2 \\
-        Nhiệt độ làm việc & $-40$ đến 85~$^{\circ}$C (module N8) & $-40$ đến 105~$^{\circ}$C & $-20$ đến 85~$^{\circ}$C \\
+        Bluetooth LE & Bản 5~\cite{espressif:s3:ds} & Bản 5.4~\cite{st:wb55:ds} & Bản 5.2~\cite{rpi:pico2w:ds} \\
+        Nhiệt độ làm việc & $-40$ đến 85~$^{\circ}$C (module N8)~\cite{espressif:s3wroom1:ds} & $-40$ đến 105~$^{\circ}$C~\cite{st:wb55:ds} & $-20$ đến 85~$^{\circ}$C~\cite{rpi:pico2:product}; datasheet khuyến nghị tối đa 70~$^{\circ}$C~\cite{rpi:pico2w:ds} \\
         \rowcolor{haitayblue!8}
-        Pin dự phòng cho đồng hồ thực & Không có chân riêng, cần chip đồng hồ ngoài & Có chân VBAT, nhận pin cúc áo hoặc siêu tụ & Không nêu trong thông số \\
-        Bộ nhớ chương trình & 8~MB flash, 512~KB SRAM & Tối đa 1~MB flash, 256~KB SRAM & 4~MB flash, 520~KB SRAM \\
+        Pin dự phòng cho đồng hồ thực & Không có chân riêng, cần chip đồng hồ ngoài~\cite{espressif:s3:ds} & Có chân VBAT, nhận pin cúc áo hoặc siêu tụ~\cite{st:wb55:ds} & Không nêu trong thông số~\cite{rpi:pico2w:ds} \\
+        Bộ nhớ chương trình & 8~MB flash, 512~KB SRAM~\cite{espressif:s3wroom1:ds} & Tối đa 1~MB flash, 256~KB SRAM~\cite{st:wb55:ds} & 4~MB flash, 520~KB SRAM~\cite{rpi:pico2w:ds} \\
         \bottomrule
     \end{tabular}
 \end{table}
 
-Nhóm chọn module ESP32-S3-WROOM-1 bản N8. Pico 2 W bị loại trước vì cần thêm một chip cảm biến chạm ngoài. Giữa hai ứng viên còn lại, STM32WB55 dẫn trước về cam kết cung ứng, dải nhiệt độ, phiên bản Bluetooth LE và có chân VBAT cho đồng hồ thực. ESP32-S3 được chọn vì hệ sinh thái trưởng thành hơn và đã có các dự án bấm giờ mã nguồn mở dùng chính cặp cảm biến chạm với Bluetooth LE, nên rủi ro tích hợp thấp hơn. Bản N8 làm việc trong dải $-40$ đến 85~$^{\circ}$C, rộng hơn các bản có thêm PSRAM chỉ chịu tới 65~$^{\circ}$C, và cam kết cung ứng 12 năm dài hơn nhiều so với vòng đời của một thiết bị luyện tập. STM32WB55 là phương án thay thế khi nhóm ưu tiên độ bền dài hạn hơn sự thuận tiện khi phát triển.
+Nhóm chọn module ESP32-S3-WROOM-1 bản N8. Pico 2 W bị loại trước vì cần thêm một chip cảm biến chạm ngoài. Giữa hai ứng viên còn lại, STM32WB55 dẫn trước về cam kết cung ứng, dải nhiệt độ, phiên bản Bluetooth LE và có chân VBAT cho đồng hồ thực. ESP32-S3 được chọn vì hệ sinh thái trưởng thành hơn và đã có các dự án bấm giờ mã nguồn mở dùng chính cặp cảm biến chạm với Bluetooth LE, nên rủi ro tích hợp thấp hơn. Bản N8 làm việc trong dải $-40$ đến 85~$^{\circ}$C, rộng hơn các bản có PSRAM Octal (dòng R8 và R16V) chỉ chịu tới 65~$^{\circ}$C~\cite{espressif:s3wroom1:ds}, và cam kết cung ứng 12 năm dài hơn nhiều so với vòng đời của một thiết bị luyện tập. STM32WB55 là phương án thay thế khi nhóm ưu tiên độ bền dài hạn hơn sự thuận tiện khi phát triển.
 
 \subsection{Bộ nhớ lưu trữ}
 Thiết bị không có pin, nên người chơi rút cáp là mất điện ngay, và lượt solve vừa ghi phải sống sót qua khoảnh khắc đó. Nhóm vì vậy chọn bộ nhớ theo khả năng chịu mất điện đột ngột trước, rồi mới đến dung lượng và giá. Yêu cầu dung lượng khá khiêm tốn. Một buổi 210 phút cho 63 lượt theo dự báo, nên năm buổi chưa đồng bộ là 315 lượt, mỗi lượt 16 byte, tức khoảng 5~KB. Bộ nhớ thiết kế cho 512 lượt, tức 8~KB. Bảng~\ref{tab:storage} so sánh ba phương án.
@@ -127,13 +127,13 @@ Thiết bị không có pin, nên người chơi rút cáp là mất điện nga
         \textcolor{white}{Tiêu chí} & \textcolor{white}{Vòng flash trong module ESP32-S3 (chọn)} & \textcolor{white}{FRAM FM24CL64B (loại)} & \textcolor{white}{EEPROM 24LC256 (loại)} \\
         \midrule
         \rowcolor{haitayblue!8}
-        Độ bền ghi & Tối thiểu 100.000 chu kỳ xóa ghi; vòng 3 sector xóa mỗi sector sau 768 bản ghi, tức khoảng 12 buổi & $10^{14}$ lần ghi & 1.000.000 chu kỳ mỗi page \\
-        Lưu giữ dữ liệu & Tối thiểu 20 năm & Tối thiểu 10 năm ở 85~$^{\circ}$C, 151 năm ở 65~$^{\circ}$C & Hơn 200 năm \\
+        Độ bền ghi & Tối thiểu 100.000 chu kỳ xóa ghi~\cite{espressif:s3wroom1:ds}; vòng 3 sector xóa mỗi sector sau 768 bản ghi, tức khoảng 12 buổi & $10^{14}$ lần ghi~\cite{infineon:fm24cl64b:ds} & 1.000.000 chu kỳ ở 25~$^{\circ}$C, 5,5~V, chế độ ghi page~\cite{microchip:24lc256:ds} \\
+        Lưu giữ dữ liệu & Tối thiểu 20 năm~\cite{espressif:s3wroom1:ds} & Tối thiểu 10 năm ở 85~$^{\circ}$C, 151 năm ở 65~$^{\circ}$C~\cite{infineon:fm24cl64b:ds} & Hơn 200 năm~\cite{microchip:24lc256:ds} \\
         \rowcolor{haitayblue!8}
-        Tốc độ ghi & Ghi page 0,8 đến 5~ms; xóa sector 4~KB mất 70 đến 500~ms, chỉ thực hiện lúc thiết bị chờ & Ghi ngay trong lúc truyền, không phải chờ & Chờ tối đa 5~ms mỗi lần ghi \\
+        Tốc độ ghi & Ghi page điển hình 0,8~ms, tối đa 5~ms; xóa sector 4~KB điển hình 70~ms, tối đa 500~ms~\cite{espressif:s3wroom1:ds}, chỉ thực hiện lúc thiết bị chờ & Ghi ngay trong lúc truyền, không phải chờ & Chờ tối đa 5~ms mỗi lần ghi~\cite{microchip:24lc256:ds} \\
         Mất điện đột ngột & Chỉ ghi thêm vào ô trống; rút cáp làm hỏng nhiều nhất bản ghi đang ghi, và CRC phát hiện được & Gần như không có khoảng chờ để dở dang & Mất điện trong 5~ms chờ có thể hỏng page, CRC phát hiện được \\
         \rowcolor{haitayblue!8}
-        Dung lượng & 12~KB, gồm 768 ô 16 byte; chứa tối đa 512 bản ghi chưa đồng bộ & 8~KB, chứa 512 bản ghi & 32~KB \\
+        Dung lượng & 12~KB, gồm 768 ô 16 byte; chứa tối đa 512 bản ghi chưa đồng bộ & 8~KB, chứa 512 bản ghi~\cite{infineon:fm24cl64b:ds} & 32~KB~\cite{microchip:24lc256:ds} \\
         Chi phí và nguồn cung & Không thêm linh kiện, vì flash nằm sẵn trong module & Cao nhất (ước lượng); không bán sẵn trong nước, nhóm loại ngày 13-11-2026 & Thấp \\
         \bottomrule
     \end{tabular}
@@ -164,12 +164,12 @@ Dashboard vẽ tiến bộ theo ngày và theo tháng, nên mỗi lượt solve 
         Chỉ đặt giờ bằng lệnh, không có đồng hồ thực & Không & Bản ghi chưa đồng bộ trước lúc rút cáp mất ngày giờ, chỉ còn thứ tự và thời lượng \\
         \rowcolor{haitayblue!8}
         Siêu tụ điện nuôi đồng hồ & Có, trong thời gian ngắn & Không có bộ phận tiêu hao, nhưng giờ mất khi thiết bị nằm yên lâu \\
-        Đồng hồ thực tích hợp trong vi điều khiển & ESP32-S3: không; STM32WB55: có & ESP32-S3 không có chân pin dự phòng, còn STM32WB55 có chân VBAT cho pin cúc áo hoặc siêu tụ \\
+        Đồng hồ thực tích hợp trong vi điều khiển & ESP32-S3: không; STM32WB55: có & ESP32-S3 không có chân pin dự phòng~\cite{espressif:s3:ds}, còn STM32WB55 có chân VBAT cho pin cúc áo hoặc siêu tụ~\cite{st:wb55:ds} \\
         \bottomrule
     \end{tabular}
 \end{table}
 
-Nhóm chọn DS3231 cùng pin cúc áo CR2032. Pin có điện áp danh định 3~V và dung lượng điển hình 235~mAh theo datasheet của Energizer, và chỉ nuôi đồng hồ chứ không cấp điện cho thiết bị, nên nguồn chính vẫn là USB-C 5~V. DS3231 dùng bộ dao động thạch anh bù nhiệt độ nên giữ giờ chính xác trong dải nhiệt độ trong nhà. Mỗi lần kết nối, máy tính gửi lệnh \texttt{SET\_TIME} để đặt giờ lần đầu và chỉnh sai lệch tích lũy. Nếu nhóm chuyển sang STM32WB55, chân VBAT của chip này thay được chip đồng hồ ngoài.
+Nhóm chọn DS3231 cùng pin cúc áo CR2032. Pin có điện áp danh định 3~V và dung lượng điển hình 240~mAh theo datasheet của Energizer~\cite{energizer:cr2032}, và chỉ nuôi đồng hồ chứ không cấp điện cho thiết bị, nên nguồn chính vẫn là USB-C 5~V. DS3231 dùng bộ dao động thạch anh bù nhiệt độ nên giữ giờ chính xác trong dải nhiệt độ trong nhà~\cite{adi:ds3231:ds}. Mỗi lần kết nối, máy tính gửi lệnh \texttt{SET\_TIME} để đặt giờ lần đầu và chỉnh sai lệch tích lũy. Nếu nhóm chuyển sang STM32WB55, chân VBAT của chip này thay được chip đồng hồ ngoài~\cite{st:wb55:ds}.
 
 \subsection{Thông tin thiết bị gửi}
 \label{sec:device-data}

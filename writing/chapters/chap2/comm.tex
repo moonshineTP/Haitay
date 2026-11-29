@@ -4,7 +4,7 @@
 Thiết bị trên bàn và máy tính phải trao đổi được với nhau thì dữ liệu mới trở thành biểu đồ. Việc chọn công nghệ truyền thông vì vậy bắt đầu từ chính hoàn cảnh sử dụng của Haitay.
 
 \subsection{Sáu câu hỏi sàng lọc}
-Sáu câu hỏi dưới đây thu hẹp danh sách công nghệ trước khi so sánh. Số bản ghi trong câu 3 là dự báo của nhóm. Một buổi dài 210 phút, tức 12.600~s, và mỗi lượt trung bình 200~s, nên một buổi có $12.600 / 200 = 63$ lượt. Năm buổi chưa đồng bộ cho 315 lượt.
+Sáu câu hỏi dưới đây thu hẹp danh sách công nghệ trước khi so sánh, theo bộ câu hỏi sàng lọc của bài giảng \cite[tr.~45]{hust:it4735:ch2}. Số bản ghi trong câu 3 là dự báo của nhóm. Một buổi dài 210 phút, tức 12.600~s, và mỗi lượt trung bình 200~s, nên một buổi có $12.600 / 200 = 63$ lượt. Năm buổi chưa đồng bộ cho 315 lượt.
 
 \begin{table}[H]
     \centering
@@ -30,9 +30,9 @@ Sáu câu hỏi dưới đây thu hẹp danh sách công nghệ trước khi so 
 \end{table}
 
 \subsection{Công nghệ ứng viên}
-Câu trả lời ở Bảng~\ref{tab:screening} loại được các công nghệ không phục vụ bài toán. LTE-M, NB-IoT và LoRaWAN cần nhà mạng hoặc gateway để phủ khoảng cách xa mà Haitay không cần, còn RFID và NFC chỉ đọc được ở khoảng vài centimet và phần lớn máy tính cá nhân không có đầu đọc. Bốn ứng viên còn lại đều dùng được cho một chiếc bàn luyện tập: Bluetooth LE, Wi-Fi, cáp USB và Zigbee, trong đó Zigbee đại diện cho cả Thread vì hai chuẩn cùng dựa trên IEEE 802.15.4 \cite{ieee:802154}.
+Câu trả lời ở Bảng~\ref{tab:screening} loại được các công nghệ không phục vụ bài toán. LTE-M, NB-IoT và LoRaWAN cần nhà mạng hoặc gateway để phủ khoảng cách xa mà Haitay không cần \cite[tr.~36, 39, 41]{hust:it4735:ch2}, còn NFC chỉ hoạt động trong khoảng dưới 0,2~m và RFID chủ yếu phục vụ định danh với tốc độ dữ liệu thấp \cite[tr.~26--27, 43]{hust:it4735:ch2}. Phần lớn máy tính cá nhân cũng không có đầu đọc cho hai chuẩn này\unverified. Bốn ứng viên còn lại đều dùng được cho một chiếc bàn luyện tập: Bluetooth LE, Wi-Fi, cáp USB và Zigbee, trong đó Zigbee đại diện cho cả Thread vì hai chuẩn cùng dựa trên IEEE 802.15.4 \cite{ieee:802154}, \cite[tr.~31, 33]{hust:it4735:ch2}.
 
-Cáp USB đáng được cân nhắc vì Stackmat cũng truyền thời gian qua một cổng dữ liệu có dây, và Haitay đã có sẵn cổng USB-C để cấp nguồn. Theo datasheet, ESP32-S3 tích hợp Wi-Fi 2,4~GHz, Bluetooth LE và giao tiếp USB OTG tốc độ full-speed, nên chỉ Zigbee cần thêm một module \cite{espressif:s3:ds}. Bảng~\ref{tab:comm} so sánh bốn ứng viên để thấy vì sao Bluetooth LE là đường chính và Wi-Fi là phương án thay thế duy nhất.
+Cáp USB đáng được cân nhắc vì Stackmat cũng truyền thời gian qua một cổng dữ liệu có dây \cite{speedstacks:g5}, và Haitay đã có sẵn cổng USB-C để cấp nguồn. Theo datasheet, ESP32-S3 tích hợp Wi-Fi 2,4~GHz, Bluetooth LE và giao tiếp USB OTG tốc độ full-speed, nên chỉ Zigbee cần thêm một module \cite[tr.~2, 4]{espressif:s3:ds}. Bảng~\ref{tab:comm} so sánh bốn ứng viên để thấy vì sao Bluetooth LE là đường chính và Wi-Fi là phương án thay thế duy nhất. Mức phạm vi, điện năng và tốc độ trong bảng lấy từ bảng so sánh các chuẩn của bài giảng \cite[tr.~28--31, 43]{hust:it4735:ch2}.
 
 \begin{table}[H]
     \centering
@@ -71,9 +71,9 @@ Cáp USB đáng được cân nhắc vì Stackmat cũng truyền thời gian qua
     \textbf{Chúng tôi chọn Bluetooth LE vì} thiết bị và máy tính chỉ cách nhau vài mét, dữ liệu mỗi buổi chỉ vài kilobyte, và hạ tầng cần thiết đã có sẵn trên máy tính của người chơi.
 \end{tcolorbox}
 
-Bluetooth LE khớp với cả sáu câu trả lời \cite{bt:core}. Tầm ngắn đủ cho một chiếc bàn luyện tập, và mức điện năng thấp giúp sạc dự phòng dùng được lâu hơn. Kết nối cho phép máy tính gửi lệnh xuống thiết bị và xác nhận từng bản ghi, nên cơ chế xác nhận bằng \texttt{ACK} hoạt động trọn vẹn. Người chơi không cần router hay tên mạng Wi-Fi, vì máy tính chỉ cần có bộ thu Bluetooth. Danh tính và xác thực người dùng, nếu cần, nằm hoàn toàn trên máy tính và là tùy chọn, vì thiết bị chỉ gửi session cùng dữ liệu thời gian. ESP32-S3 đã tích hợp Bluetooth 5 (LE), và đề tài cũng yêu cầu kết nối máy tính qua Bluetooth.
+Bluetooth LE khớp với cả sáu câu trả lời \cite{bt:core}. Tầm ngắn đủ cho một chiếc bàn luyện tập, và mức điện năng thấp giúp sạc dự phòng dùng được lâu hơn. Kết nối cho phép máy tính gửi lệnh xuống thiết bị và xác nhận từng bản ghi, nên cơ chế xác nhận bằng \texttt{ACK} hoạt động trọn vẹn. Người chơi không cần router hay tên mạng Wi-Fi, vì máy tính chỉ cần có bộ thu Bluetooth. Danh tính và xác thực người dùng, nếu cần, nằm hoàn toàn trên máy tính và là tùy chọn, vì thiết bị chỉ gửi session cùng dữ liệu thời gian. ESP32-S3 đã tích hợp Bluetooth 5 (LE)~\cite[tr.~1, 3]{espressif:s3:ds}, và đề tài cũng yêu cầu kết nối máy tính qua Bluetooth.
 
-Wi-Fi là phương án thay thế duy nhất, vì nó đã nằm sẵn trong ESP32-S3 và dùng chung hợp đồng dữ liệu với đường chính \cite{ieee:80211}. Thiết bị gửi cùng khung \texttt{LOG} chở lô bản ghi 16 byte. Máy tính trả cùng \texttt{ACK(seq)} chỉ sau khi đã COMMIT bản ghi xuống đĩa, và hai đường dùng cùng khóa chống trùng \texttt{(device\_id, seq)}. Khác biệt duy nhất là thiết bị gửi thẳng tới dịch vụ nhận dữ liệu trên máy tính, không qua bridge Bluetooth.
+Wi-Fi là phương án thay thế duy nhất, vì nó đã nằm sẵn trong ESP32-S3 \cite[tr.~2]{espressif:s3:ds} và dùng chung hợp đồng dữ liệu với đường chính \cite{ieee:80211}. Thiết bị gửi cùng khung \texttt{LOG} chở lô bản ghi 16 byte. Máy tính trả cùng \texttt{ACK(seq)} chỉ sau khi đã COMMIT bản ghi xuống đĩa, và hai đường dùng cùng khóa chống trùng \texttt{(device\_id, seq)}. Khác biệt duy nhất là thiết bị gửi thẳng tới dịch vụ nhận dữ liệu trên máy tính, không qua bridge Bluetooth.
 
 Hai driver vì vậy nằm sau một lớp \texttt{link}, và đổi đường truyền không đụng tới phần còn lại của hệ thống. Nếu máy tính của người chơi không có bộ thu Bluetooth, đường Wi-Fi thay vào chỗ đó. Cáp USB rút khỏi vai dự phòng vì mỗi khe chỉ giữ một phương án thay thế sống, và Wi-Fi đã chiếm vai ấy.
 

@@ -2,3 +2,239 @@
 % Rule: fetch a source in the session before citing it. Each entry carries its access date in `note`
 % ("Truy cập ngày DD-MM-YYYY") and what was checked in `verified` (BibTeX ignores that field).
 % Keys are lowercase, vendor:part. Quote a value only when the fetched document states it.
+
+@manual{espressif:s3:ds,
+  author   = {{Espressif Systems}},
+  title    = {{ESP32-S3 Series Datasheet}},
+  year     = {2026},
+  url      = {https://documentation.espressif.com/esp32-s3_datasheet_en.pdf},
+  note     = {Phiên bản 2.2, ngày 05-03-2026. Truy cập ngày 29-11-2026},
+  verified = {29-11-2026: PDF (87 pages) downloaded and read with pypdf. Title page "ESP32-S3 Series, Datasheet Version 2.2, 2.4 GHz Wi-Fi (IEEE 802.11b/g/n) and Bluetooth 5 (LE)"; revision history top row "2026-03-05 v2.2". Page 2 Product Overview: SoC with integrated 2.4 GHz Wi-Fi and Bluetooth Low Energy. Page 3 Features: Wi-Fi IEEE 802.11b/g/n; "Bluetooth LE: Bluetooth 5, Bluetooth Mesh". Page 4: "SRAM: 512 KB" and "Full-speed USB OTG" among the connectivity interfaces. Page 5: "14 capacitive touch sensing IOs" and "Four 54-bit general-purpose timers". Pages 59-60 section Touch Sensor: "14 capacitive-sensing GPIOs", plus the note that the touch sensor "has not passed the Conducted Susceptibility (CS) test for now, and thus has limited application scenarios". Section 4.3 Wireless Communication (page 61) has Radio, Wi-Fi and Bluetooth LE subsections only; its intro sentence also names 802.15.4 but the table of contents lists no 802.15.4 subsection, so Zigbee and Thread need an external radio. The whole text holds no VBAT, battery or coin-cell pin (searched), so the chip has no backup-battery input for a real-time clock. The datasheet gives "Bluetooth 5", not "5.0"}
+}
+
+@manual{espressif:s3wroom1:ds,
+  author   = {{Espressif Systems}},
+  title    = {{ESP32-S3-WROOM-1 and ESP32-S3-WROOM-1U Datasheet}},
+  year     = {2026},
+  url      = {https://documentation.espressif.com/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf},
+  note     = {Phiên bản 1.8, ngày 02-03-2026. Truy cập ngày 29-11-2026},
+  verified = {29-11-2026: PDF (53 pages) downloaded and read with pypdf. Title page "Datasheet Version 1.8"; revision history top row "2026-03-02 v1.8". Page 2 Features: Bluetooth LE "Bluetooth 5", 512 KB SRAM, full-speed USB 2.0 OTG, operating ambient temperature "65 C version -40 to 65, 85 C version -40 to 85, 105 C version -40 to 105". Page 3 Table 1-1 (WROOM-1 series): ESP32-S3-WROOM-1-N8 = 8 MB Quad SPI flash, no PSRAM, -40 to 85 C; N4R2, N8R2, N16R2 (2 MB Quad SPI PSRAM) are also -40 to 85 C; only the R8 and R16VA variants (8 MB and 16 MB Octal SPI PSRAM) are -40 to 65 C, and H4 is -40 to 105 C (text: "R8 and R16V series modules operate at -40 to 65 C"). Page 26 section 5.2.2.3: 14 capacitive-sensing GPIOs; same Conducted Susceptibility caveat as the series datasheet. Page 30 Table 6-8 Flash Specifications (section 6.5, "sourced from the memory vendor datasheet"): program/erase cycles min 100,000; data retention min 20 years; page program time typ 0.8 ms, max 5 ms; sector erase time (4 KB) typ 70 ms, max 500 ms (no minimum listed); block erase 32 KB typ 0.2 s, max 2 s; block erase 64 KB typ 0.3 s, max 3 s. The text has no VBAT pin. Confirms the first reader's figures; the sector-erase range is 70 to 500 ms, not 45 to 400 ms (45 and 400 ms are the typical and maximum 4 KB sector erase of the Winbond W25Q128JV, see winbond:w25q128jv:ds)}
+}
+
+@manual{espressif:idf:touch,
+  author   = {{Espressif Systems}},
+  title    = {{Capacitive Touch Sensor - ESP32-S3 - ESP-IDF Programming Guide}},
+  year     = {2026},
+  url      = {https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/cap_touch_sens.html},
+  note     = {ESP-IDF v6.1.1 (nhánh stable). Truy cập ngày 29-11-2026},
+  verified = {29-11-2026: HTML page fetched (page footer "ESP-IDF Programming Guide v6.1.1", copyright 2016-2026). Section Callback: touch_sensor_register_callbacks() registers event callbacks, and once events "like on_active, on_inactive" trigger the callbacks are invoked; a channel is activated (on_active) when its data exceed benchmark plus active_threshold and inactivated (on_inactive) when it falls below, so the driver reports both touch and release. Note in the same section: "active_hysteresis and debounce_cnt can be configured to avoid the frequent triggering that caused by jitter and noise". touch_sensor_channel_config / struct field active_hysteresis: channel activates above active_thresh + hysteresis and inactivates below active_thresh - hysteresis; debounce_cnt: the number of consecutive readings (in slow-clock ticks) needed before the channel changes state. Section Filter Configuration: touch_sensor_config_filter() with touch_sensor_filter_config_t (benchmark IIR or jitter filter, denoise_lvl); section Denoise Channel Configuration: an internal denoise channel suppresses background noise on ESP32-S3. The ESP32-S3 uses touch sensor version 2. The older URL .../touch_pad.html returns 404 in v6.1.1}
+}
+
+@manual{espressif:idf:gptimer,
+  author   = {{Espressif Systems}},
+  title    = {{General Purpose Timer (GPTimer) - ESP32-S3 - ESP-IDF Programming Guide}},
+  year     = {2026},
+  url      = {https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/gptimer.html},
+  note     = {ESP-IDF v6.1.1 (nhánh stable). Truy cập ngày 29-11-2026},
+  verified = {29-11-2026: HTML page fetched (footer "ESP-IDF Programming Guide v6.1.1"). Example creates a timer with resolution_hz = 1 * 1000 * 1000, commented "Resolution is 1 MHz, i.e., 1 tick equals 1 microsecond". gptimer_get_raw_count() returns the count as uint64_t, and the text says the maximum count depends on the hardware timer width, "usually no less than 54 bits". The page also warns that during flash read/write the cache is disabled and a GPTimer interrupt handler not placed in IRAM can be delayed, which matters while the ring erases a sector}
+}
+
+@misc{espressif:longevity,
+  author   = {{Espressif Systems}},
+  title    = {{Longevity Commitment}},
+  year     = {2025},
+  url      = {https://www.espressif.com/en/products/longevity-commitment},
+  note     = {Trang ghi "Last updated: May 20, 2025". Truy cập ngày 29-11-2026},
+  verified = {29-11-2026: page fetched. Table columns Product Series, Product, Commitment, Start Date. Row ESP32-S3: "At Least 12 Years", start "Jan 1, 2021" (so supply to at least 1 January 2033). Same page: ESP32-S2 12 years from Jan 1, 2020; ESP32-C3 12 years from Jan 1, 2021; ESP32 15 years from Jan 1, 2016. Footer: "The commitment years start from the date shown above. Espressif reserves the right to update this information at any time." The commitment is stated per product series (the SoC), and the page does not name the WROOM-1 module}
+}
+
+@manual{adi:ds3231:ds,
+  author   = {{Analog Devices}},
+  title    = {{DS3231 Extremely Accurate I2C-Integrated RTC/TCXO/Crystal}},
+  year     = {2013},
+  url      = {https://www.analog.com/en/products/ds3231.html},
+  note     = {Trang sản phẩm của Analog Devices (datasheet Rev. 10); giá trị đối chiếu với datasheet Maxim Integrated 19-5170 Rev 9, tháng 1 năm 2013. Truy cập ngày 29-11-2026},
+  verified = {29-11-2026: (1) Product page read in the Browser pane: title "Extremely Accurate I2C-Integrated RTC/TCXO/Crystal", status PRODUCTION, features "Accuracy +-2ppm from 0 C to +40 C", "Accuracy +-3.5ppm from -40 C to +85 C", "Fast (400kHz) I2C Interface", "Battery-Backup Input for Continuous Timekeeping"; the Documentation tab lists "Data Sheet (Rev. 10)" and says it is the most up-to-date revision. The Rev. 10 PDF at analog.com/media/en/technical-documentation/data-sheets/ds3231.pdf timed out on curl, Python, WebFetch and the browser (download dialog), so it was not read. (2) Rev 9 PDF read with pypdf from the copy at files.waveshare.com/upload/9/9b/DS3231.pdf (20 pages; page 1 footer "19-5170; Rev 9; 1/13"). Page 1 General Description: low-cost, extremely accurate I2C real-time clock with an integrated temperature-compensated crystal oscillator (TCXO) and crystal; "The device incorporates a battery input, and maintains accurate timekeeping when main power to the device is interrupted". Page 1 Features: "Accuracy +-2ppm from 0 C to +40 C", "Battery Backup Input for Continuous Timekeeping", "Fast (400kHz) I2C Interface", industrial range -40 C to +85 C. Page 2 recommended operating conditions: VBAT 2.3 V min, 3.0 V typ, 5.5 V max. Page 3 electrical characteristics: frequency stability vs temperature +-2 ppm at 0 C to +40 C (VCC or VBAT = 3.3 V, aging offset 00h), +-3.5 ppm outside that band. Arithmetic: 2e-6 x 86,400 s = 0.1728 s per day, matching the report's 0.17 s. Values in Rev 10 beyond the product-page feature list were not compared}
+}
+
+@manual{nxp:mpr121:ds,
+  author   = {{Freescale Semiconductor}},
+  title    = {{MPR121: Proximity Capacitive Touch Sensor Controller, Data Sheet}},
+  year     = {2013},
+  url      = {https://www.nxp.com/docs/en/data-sheet/MPR121.pdf},
+  note     = {Document Number MPR121, Rev. 4, 02/2013; nay do NXP phát hành. Truy cập ngày 29-11-2026},
+  verified = {29-11-2026: PDF (27 pages) downloaded from nxp.com and read with pypdf. Page 1: "Document Number: MPR121, Rev. 4, 02/2013"; features "1.71V to 3.6V operation", "29 uA typical run current at 16 ms sampling interval", "3 uA in scan stop mode current", I2C interface with an IRQ interrupt output; ordering table MPR121QR2 -40 C to +85 C, 12 pads. Page 4: "The capacitance baseline is tracked by MPR121 automatically based on the background capacitance variation"; thresholds and touch/release debounce are configurable; "The MPR121 is an Inter-Integrated Circuit (I2C) compliant device with an interrupt IRQ pin. This pin is triggered any time a touch or release is detected". Page 9 electrical table: average supply current run mode 393 uA at 1 ms down to 8 uA at 128 ms sample period, 29 uA at 16 ms; idle (stop mode) 3 uA}
+}
+
+@manual{tontek:ttp223:ds,
+  author   = {{TonTek}},
+  title    = {{TTP223-HA6 and TTP223N-HA6 TonTouch: 1 Key Touch Pad Detector IC}},
+  year     = {2009},
+  url      = {https://www.tontek.com.tw/uploads/product/245/TTP223-HA6_V1.1_EN.pdf},
+  note     = {Bản Preliminary, Ver 1.1, đề ngày 31-08-2009. Truy cập ngày 29-11-2026},
+  verified = {29-11-2026: PDF (8 pages) downloaded from tontek.com.tw and read with pypdf. Page 1 header "Preliminary, Ver: 1.1" with date 09/08/31; features "Operating voltage 2.0V-5.5V", "operating current at low power mode typical 1.5uA, maximum 3.0uA" (VDD = 3 V, no load), "The response time max 220mS at low power mode @VDD=3V". Page 3 electrical table, parameter Output Response Time TR at VDD = 3 V: 60 ms at fast mode and 220 ms at low power mode, both in the Max column. Page 5: in low power mode the chip switches to fast mode on a touch and returns to low power mode about 12 s after release. So the 60 to 220 ms in the report are maximum response times in the two modes. The document covers the HA6 package; the TTP223-BA6 sold on breakout boards was not fetched from tontek.com.tw}
+}
+
+@manual{winbond:w25q128jv:ds,
+  author   = {{Winbond Electronics}},
+  title    = {{W25Q128JV: 3V 128M-Bit Serial Flash Memory with Dual/Quad SPI}},
+  year     = {2018},
+  url      = {https://www.winbond.com/resource-files/w25q128jv%20revf%2003272018%20plus.pdf},
+  note     = {Revision F, ngày phát hành 27-03-2018. Truy cập ngày 29-11-2026},
+  verified = {29-11-2026: PDF (78 pages) downloaded from winbond.com and read with pypdf. Cover "Publication Release Date: March 27, 2018, Revision F". Page 5 features: "Min. 100K Program-Erase cycles per sector" and "More than 20-year data retention". Page 66 AC characteristics table: Page Program Time tPP typ 0.4 ms, max 3 ms; Sector Erase Time (4KB) tSE typ 45 ms, max 400 ms; Block Erase 32 KB typ 120 ms, max 1,600 ms; Block Erase 64 KB typ 150 ms, max 2,000 ms; Chip Erase typ 40 s, max 200 s. These 45 and 400 ms belong to this external chip, not to the flash inside the ESP32-S3-WROOM-1 module (70 and 500 ms)}
+}
+
+@manual{microchip:24lc256:ds,
+  author   = {{Microchip Technology}},
+  title    = {{24AA256/24LC256/24FC256: 256-Kbit I2C Serial EEPROM}},
+  year     = {2022},
+  url      = {https://ww1.microchip.com/downloads/aemDocuments/documents/MPD/ProductDocuments/DataSheets/24AA256-24LC256-24FC256-256K-I2C-Serial-EEPROM-DS20001203.pdf},
+  note     = {DS20001203Y. Truy cập ngày 29-11-2026},
+  verified = {29-11-2026: PDF (48 pages) downloaded from microchip.com and read with pypdf. Page footers "DS20001203Y-page N, 1998-2022 Microchip Technology Inc." Page 1 features: "Page Write Time: 5 ms, maximum", "Self-Timed Erase/Write Cycle", "64-Byte Page Write Buffer", "More than One Million Erase/Write Cycles", "Data Retention >200 years"; description "32K x 8 (256-Kbit) Serial Electrically Erasable PROM", 2.5 V supply for the 24LC256. Page 5 Table 1-2 AC characteristics: parameter 17 TWC Write Cycle Time (byte or page) max 5 ms; parameter 18 Endurance 1,000,000 cycles at +25 C, 5.5 V, page mode (Note 4: not tested but ensured by characterization). The datasheet does not say the endurance is per page}
+}
+
+@manual{infineon:fm24cl64b:ds,
+  author   = {{Cypress Semiconductor}},
+  title    = {{FM24CL64B: 64-Kbit (8K x 8) Serial (I2C) F-RAM}},
+  year     = {2018},
+  url      = {https://www.infineon.com/assets/row/public/documents/10/49/infineon-fm24cl64b-64-kbit-8-k-8-serial-i2c-f-ram-datasheet-en.pdf},
+  note     = {Document Number 001-84458 Rev. *K, sửa ngày 05-12-2018; nay do Infineon phát hành. Truy cập ngày 29-11-2026},
+  verified = {29-11-2026: PDF (19 pages) downloaded from infineon.com and read with pypdf. Page 1 "Document Number: 001-84458 Rev. *K, Revised December 5, 2018"; features "64-Kbit ferroelectric random access memory (F-RAM) logically organized as 8K x 8", "High-endurance 100 trillion (10^14) read/writes", "151-year data retention", "NoDelay writes". Page 10 table Data Retention and Endurance: TDR data retention 10 years at TA = 85 C and 151 years at TA = 65 C; NVC endurance 10^14 cycles over the operating temperature range. The part is the 2.7 V to 3.65 V non-automotive device}
+}
+
+@misc{st:wb55:ds,
+  author   = {{STMicroelectronics}},
+  title    = {{STM32WB55CG}},
+  year     = {2026},
+  url      = {https://www.st.com/en/microcontrollers-microprocessors/stm32wb55cg.html},
+  note     = {Trang sản phẩm của hãng, trạng thái ACTIVE; tệp datasheet PDF chưa tải được. Truy cập ngày 29-11-2026},
+  verified = {29-11-2026: product page read in the Browser pane (page text and DOM), because curl, Python and WebFetch timed out on st.com and the datasheet PDF would only start a download dialog, so the datasheet itself was not read. Description on the page: radio "compliant with the Bluetooth Low Energy SIG specification 5.4 and with IEEE 802.15.4-2011"; "up to 1 Mbyte of flash memory for STM32WB55xx", "up to 256 Kbytes of SRAM for STM32WB55xx"; "up to 18 capacitive sensing channels are available for STM32WB55xx (not on UFQFPN48 package)"; "operate in the -40 to +105 C (+125 C junction) and -40 to +85 C (+105 C junction) temperature ranges from a 1.71 to 3.6 V power supply" (105 C for STM32WB55xx, 85 C for STM32WB35xx); "A VBAT dedicated supply allows the devices to back up the LSE 32.768 kHz oscillator, the RTC and the backup registers ... through a CR2032-like battery, a Supercap or a small rechargeable battery"; feature list "Touch sensing controller, up to 18 sensors". The page text covers the whole STM32WB55 family, so the values hold for the family and not for one package}
+}
+
+@misc{st:longevity,
+  author   = {{STMicroelectronics}},
+  title    = {{Product Longevity}},
+  year     = {2026},
+  url      = {https://www.st.com/content/st_com/en/about/quality-and-reliability/product-longevity.html},
+  note     = {Danh sách cam kết 10 năm; trang không ghi ngày cập nhật. Truy cập ngày 29-11-2026},
+  verified = {29-11-2026: page read in the Browser pane (page text and DOM; tab clicks were not approved, so the 10 Years tab was identified from the DOM). The page holds four tab panels in the order 7, 10, 15 and 20 years, each with the sentence "STMicroelectronics provides a minimum longevity commitment of N years for the products listed below". The STM32WB55 rows sit in the second panel (10 years), under Microcontrollers and microprocessors, each with status Active and "Available until January 2036": STM32WB55CC, CE, CG, RC, RE, RG, VC, VE, VG and VY. The page states no update date}
+}
+
+@manual{rpi:pico2w:ds,
+  author   = {{Raspberry Pi Ltd}},
+  title    = {{Raspberry Pi Pico 2 W Datasheet}},
+  year     = {2026},
+  url      = {https://datasheets.raspberrypi.com/picow/pico-2-w-datasheet.pdf},
+  note     = {Release 3, ngày dựng 19-11-2026. Truy cập ngày 29-11-2026},
+  verified = {29-11-2026: PDF (24 pages; the URL redirects to pip-assets.raspberrypi.com, file RP-008304-DS-4) downloaded and read with pypdf. Page 2 colophon "Release 3, Build date 19/11/2026". Page 4 key features: "RP2350 microcontroller with 4 MB of flash memory", "On-board single-band 2.4 GHz wireless interfaces (802.11n, Bluetooth 5.2)", Bluetooth LE Central and Peripheral roles; page 5 "520 kB multi-bank high performance SRAM". The text mentions no touch-sensing controller and no battery-backed real-time-clock pin (only a "1 x AON Timer" and the VSYS power input). Page 13: "Recommended maximum ambient temperature of operation is 70 C", which is lower than the 85 C of the product page (see rpi:pico2:product)}
+}
+
+@misc{rpi:pico2:product,
+  author   = {{Raspberry Pi Ltd}},
+  title    = {{Raspberry Pi Pico 2 and Pico 2 W}},
+  year     = {2026},
+  url      = {https://www.raspberrypi.com/products/raspberry-pi-pico-2/},
+  note     = {Trang sản phẩm. Truy cập ngày 29-11-2026},
+  verified = {29-11-2026: page fetched. Specification list: "520 KB on-chip SRAM", "4 MB on-board QSPI flash", "2.4GHz 802.11n wireless LAN and Bluetooth 5.2 (Raspberry Pi Pico 2 W only)", "Operating temperature -20 C to +85 C", "Supported input voltage 1.8-5.5V DC". Section Obsolescence: "Raspberry Pi Pico 2 series will remain in production until at least January 2040". The page covers the Pico 2 series with the W model as an option}
+}
+
+@manual{energizer:cr2032,
+  author   = {{Energizer Holdings}},
+  title    = {{ENERGIZER CR2032 Lithium Coin Product Datasheet}},
+  year     = {chưa rõ năm},
+  url      = {http://www.cr2032.co/cms/prodimages/energizer_cr2032_datasheet.pdf},
+  note     = {Form No. EBC-4120K; bản sao đặt tại cr2032.co. Truy cập ngày 29-11-2026},
+  verified = {29-11-2026: Energizer's own address data.energizer.com/pdfs/cr2032.pdf (and the www.energizer.com product page) answered HTTP 403 to curl and WebFetch, so the sheet was read from a copy at cr2032.co (PDF, 1 page, footer "Energizer Holdings, Inc. ... Form No. EBC-4120K Page 1 of 1"; the copy was not compared with the current Energizer file). Reads: Lithium / Manganese Dioxide (Li/MnO2), designation IEC-CR2032, "Nominal Voltage: 3.0 Volts", "Typical Capacity: 240 mAh (to 2.0 volts) (Rated at 15K ohms at 21 C)", typical weight 3.0 g, 15K ohm continuous drain 0.19 mA at 2.9 V. This copy states 240 mAh, not the 235 mAh that the report gave. Search listings mention that other Energizer revisions print 235 mAh, so the typical capacity differs between sheet versions}
+}
+
+@misc{speedstacks:g5,
+  author   = {{Speed Stacks}},
+  title    = {{G5 StackMat Pro Timer}},
+  year     = {chưa rõ năm},
+  url      = {https://www.speedstacks.com/store/retail/speed-stacks-g5-timer/},
+  note     = {Trang bán hàng của hãng. Truy cập ngày 29-11-2026},
+  verified = {29-11-2026: product page fetched. Product Details: "NEW 4-Pad or 2-Pad mode", "Accuracy to 0.001 seconds", "Data port to connect to external display", "Includes 2 AAA batteries"; description: two operation modes, 4-Pad for stacking and 2-Pad for speed cubing, switched by holding RESET for 5 seconds; "TD cord plugs in underneath the timer"; price 29.99 USD. The page does not describe the cable protocol toward a computer}
+}
+
+@misc{commons:stackmat,
+  author   = {{Protocoldoug}},
+  title    = {{File:Stackmatresized.jpg}},
+  year     = {2011},
+  url      = {https://commons.wikimedia.org/wiki/File:Stackmatresized.jpg},
+  note     = {Wikimedia Commons, giấy phép CC0 1.0. Truy cập ngày 29-11-2026},
+  verified = {29-11-2026: file page fetched. Author "Protocoldoug"; description "A stackmat timer with the memory function"; upload 15:11, 9 April 2011, 1,000 x 746 px (213 KB); "made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication". The image in writing/figures/stackmat.jpg was viewed and matches (Stackmat beside a 4x4 cube, 1,000 px wide). Category StackMat timers on Commons lists three files; the other two, StackMat@9.09.jpg and Sport-Stacking.jpg, are public-domain works of MastaIroh}
+}
+
+@misc{dientutuyetnga:mpr121,
+  author   = {{Điện Tử Tuyết Nga}},
+  title    = {{Cảm Ứng Điện Dung MPR121}},
+  year     = {chưa rõ năm},
+  url      = {https://dientutuyetnga.com/products/cam-ung-dien-dung-mpr121-1},
+  note     = {Trang bán mô-đun trong nước, giá không có ngày niêm yết. Truy cập ngày 29-11-2026},
+  verified = {29-11-2026: shop page fetched. Product "Cảm Ứng Điện Dung MPR121", "Giá bán 25,000 VND" (struck-through 30,000 VND, variant "Default Title - 25,000 VND"); description "giao tiếp I2C với 12 ngõ vào cảm ứng điện dung". The listing is a breakout module and not a bare chip; stock level not stated. The same price (25,000 VND) appears in the prior-art report, line 338}
+}
+
+@manual{omron:b3f:ds,
+  author   = {{Omron}},
+  title    = {{B3F Tactile Switch}},
+  year     = {chưa rõ năm},
+  url      = {https://omronfs.omron.com/en_US/ecb/products/pdf/en-b3f.pdf},
+  note     = {Cat. No. A070-E1-08; dùng làm ví dụ cho nút bấm bệt, nhóm chưa chốt loại nút. Truy cập ngày 29-11-2026},
+  verified = {29-11-2026: PDF (9 pages) downloaded from omronfs.omron.com and read with pypdf; last page "Cat. No. A070-E1-08". Page 3 operating characteristics: "Bounce time 5 ms max."; contact form SPST-NO; ambient operating temperature -25 C to +70 C; durability by model and operating force: B3F-1000, -3000, -6000 from 50,000 operations min (4.9 N) to 1,000,000 min (0.98 N); B3F-4000 up to 3,000,000; B3F-5000/5001 10,000,000 operations min. Used only as one representative tactile switch for bounce and wear; the group has not chosen a push-button part}
+}
+
+@misc{linhkiendientu:bn16hf,
+  author   = {{linhkiendientu.vn}},
+  title    = {{BN16HF - Nút nhấn nhả vỏ kim loại phi 16mm đầu nút phẳng, dây bắt vít}},
+  year     = {2026},
+  url      = {https://linhkiendientu.vn/san-pham/bn16hf-nut-nhan-nha-vo-kim-loai-phi-16mm-dau-nut-phang-day-bat-vit},
+  note     = {Truy cập ngày 29-11-2026},
+  verified = {29-11-2026: page fetched; product name as in the title (brand OEM), retail price 30.000 đ, quantity 400, flat head, momentary type, stainless-steel housing, screw terminals. The page lists no actuation force, travel, rating or life cycles and shows no date, so the year is the access year}
+}
+
+@misc{hshop:st7789,
+  author   = {{HShop}},
+  title    = {{Màn hình LCD TFT 1.54 Inch ST7789 SPI Interface}},
+  year     = {2026},
+  url      = {https://hshop.vn/man-hinh-lcd-tft-ips-1-54-inch-st7789-spi-interface},
+  note     = {Truy cập ngày 29-11-2026},
+  verified = {29-11-2026: page fetched; SKU HS1865V, price 105.000 đ with VAT included, in stock, operating voltage 3.3 V DC, logic TTL 3.3 V; no current or backlight figure is listed. The older URL panel-man-hinh-lcd-tft-ips-1-54-inch-st7789-spi-interface from the prior-art note returns HTTP 404. The page shows no date, so the year is the access year}
+}
+
+@misc{hshop:mkek01,
+  author   = {{HShop}},
+  title    = {{Mạch phát triển mô đun MKE-K01 ESP32-S3 Dev Kit}},
+  year     = {2026},
+  url      = {https://hshop.vn/mach-phat-trien-mke-k01-esp32-s3-dev-kit},
+  note     = {Truy cập ngày 29-11-2026},
+  verified = {29-11-2026: page fetched; SKU HS2247V, brand MakerEdu.vn, in stock; variant prices N4 235.000 đ, N16 265.000 đ, N16R8 295.000 đ, IPEX N16R8 295.000 đ. The VAT label appears only beside the base price. The page shows no date, so the year is the access year}
+}
+
+@misc{lcdwiki:ips154,
+  author   = {{LCDWIKI}},
+  title    = {{1.54inch IPS Module}},
+  year     = {2026},
+  url      = {https://www.lcdwiki.com/1.54inch_IPS_Module},
+  note     = {Truy cập ngày 29-11-2026},
+  verified = {29-11-2026: page fetched; parameter table lists resolution 240*240, controller ST7789, supply voltage 3.3V, backlight LED draw 45.1 mA and power draw 0.265 W. The hshop page for the 1.54 inch ST7789 module lists no current, so this module of the same size stands in for it. The page shows no date, so the year is the access year}
+}
+
+@misc{anker:lowcurrent,
+  author   = {{Anker}},
+  title    = {{How Can I Charge Low-Current Devices Such as Headphones?}},
+  year     = {2026},
+  url      = {https://service.anker.com/article-description/How-Can-I-Charge-Low-Current-Devices-Such-as-Headphones},
+  note     = {Truy cập ngày 29-11-2026},
+  verified = {29-11-2026: page fetched; article heading as in the title. It states that the battery needs connected devices to draw at least 30 to 90 mA to continue operation and that Trickle Charging Mode, with output under 0.5 A, is meant to bypass the automatic shutoff designed for larger devices. The page shows no date (the footer holds an unfilled year placeholder), so the year is the access year}
+}
+
+@misc{anker:silkscreen,
+  author   = {{Anker}},
+  title    = {{Detailed Explanation of Power Bank Silk Screen Details}},
+  year     = {2026},
+  url      = {https://service.anker.com/article-description/Detailed-Explanation-of-Power-Bank-Silk-Screen-Details},
+  note     = {Truy cập ngày 29-11-2026},
+  verified = {29-11-2026: page fetched; article heading as in the title. The mAh rating applies at a rated cell voltage of 3.6 V; "typically, 10-15% is lost" in conversion; cable loss is typically around 5%. The page gives no formula for charge counts and no date (the footer holds an unfilled year placeholder), so the year is the access year}
+}
+
+% Stubs below stand in for the H4b entries during the check build only.
