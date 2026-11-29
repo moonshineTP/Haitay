@@ -20,7 +20,7 @@ Bảng~\ref{tab:bom} là trần số lượng, không phải danh sách phải m
         \textcolor{white}{Linh kiện} & \textcolor{white}{Thông số quyết định} & \textcolor{white}{SL} & \textcolor{white}{Đơn giá (đ)} & \textcolor{white}{Thành tiền (đ)} & \textcolor{white}{Lý do chọn} \\
         \midrule
         \rowcolor{haitayblue!8}
-        Bo phát triển ESP32-S3$^\dagger$ & Bluetooth LE 5.0, 14 kênh chạm, USB-C & 3 & 295.000 & 885.000 & Mục 2.3; bộ não duy nhất \\
+        Bo phát triển ESP32-S3$^\dagger$ & Bluetooth 5 (LE), 14 kênh chạm, USB-C & 3 & 295.000 & 885.000 & Mục 2.3; bộ não duy nhất \\
         Màn hình TFT IPS 1,54 inch ST7789 & 240$\times$240, SPI & 2 & 85.000 & 170.000 & Đọc rõ hơn OLED 0,96 inch, không chiếm bus I2C \\
         \rowcolor{haitayblue!8}
         Phân vùng flash 12~KB trong module & 768 ô, xóa theo sector 4~KB & 3 & 0 & 0 & Có sẵn trong mỗi bo \\
@@ -101,7 +101,7 @@ Dòng 365~mA nhân với 210 phút, tức 3,5 giờ, cho khoảng 1.280~mAh ở 
 Sạc dự phòng có thể tự tắt cổng ra khi tải quá nhẹ. Anker ghi rằng pin cần thiết bị rút ít nhất 30 đến 90~mA để tiếp tục cấp điện \cite{anker:lowcurrent}. Chế độ dòng thấp của hãng bỏ qua cơ chế tắt này. Khi máy chờ ở 80~MHz, bảng 5-9 của datasheet cho 22,0~mA và đèn nền cho 45,1~mA \cite{lcdwiki:ips154}, tổng khoảng 67~mA, nằm trong dải đó. Gói M6 chạy trọn buổi 210 phút trên sạc dự phòng thật và đo dòng bằng ampe kế. Nếu cổng ra tắt giữa buổi, nhóm đổi sang loại sạc có chế độ dòng thấp.
 
 \paragraph{Thang khả thi của pad.}
-Pad là một trong hai khe rủi ro cao nhất của kiến trúc. Nhóm xếp ba bậc thử, và Bảng~\ref{tab:ladder} ghi cho mỗi bậc điều được thử, ngưỡng đạt, người giữ gói việc và việc xảy ra khi bậc trượt. Ngưỡng của lá đồng là đề xuất, trưởng nhóm sẽ chốt số cuối. Loại pad được chốt tại cổng SG3 ngày 06-12-2026.
+Pad là một trong hai khe rủi ro cao nhất của kiến trúc. Nhóm xếp ba bậc thử, và Bảng~\ref{tab:ladder} ghi cho mỗi bậc điều được thử, ngưỡng đạt, người giữ gói việc và việc xảy ra khi bậc trượt. Datasheet ghi cảm biến chạm của ESP32-S3 chưa qua phép thử nhiễu dẫn và có phạm vi ứng dụng hạn chế \cite{espressif:s3:ds}, nên bậc an toàn đi trước. Ngưỡng của lá đồng là đề xuất, trưởng nhóm sẽ chốt số cuối. Loại pad được chốt tại cổng SG3 ngày 06-12-2026.
 
 \begin{table}[H]
     \centering
