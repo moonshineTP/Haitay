@@ -475,7 +475,7 @@ Nhóm chia mã mô phỏng thành hai phần với vai trò khác nhau. Phần l
         \midrule
         \rowcolor{haitayblue!8}
         Đo giờ & Máy trạng thái năm trạng thái, chống nảy ba mẫu, mốc giờ lùi về đầu chuỗi ổn định & Tín hiệu hai pad lấy mẫu 1~kHz; mỗi cạnh trễ ngẫu nhiên 2 đến 10~ms, kèm một mẫu chập chờn \\
-        Lưu trữ & Bố cục bản ghi 16 byte, CRC16, vòng đệm 512 ô, quét khi khởi động, bản ghi sửa ghi thêm & Bộ nhớ nhật ký là tệp ghi từng byte, có thể cắt ở byte bất kỳ; NVS là tệp JSON thay thế nguyên tử \\
+        Lưu trữ & Bố cục bản ghi 16 byte, CRC16, vòng đệm (bộ mô phỏng 512 ô, thiết kế 768 ô), quét khi khởi động, bản ghi sửa ghi thêm & Bộ nhớ nhật ký là tệp ghi từng byte, có thể cắt ở byte bất kỳ; NVS là tệp JSON thay thế nguyên tử \\
         \rowcolor{haitayblue!8}
         Bluetooth LE & Khung LOG và END, bốn lệnh, 11 bản ghi mỗi khung ở MTU 185 & Kênh truyền trong bộ nhớ, có thể rơi kết nối, lật một byte hoặc làm mất một ACK \\
         Máy tính & Lược đồ SQLite, ingest một giao dịch mỗi khung, ACK sau COMMIT, quy đổi giờ, gắn session với người dùng & Bridge và dịch vụ chạy chung một tiến trình, gọi hàm thay cho HTTP \\
@@ -730,7 +730,7 @@ UC2 dựng trên bộ dữ liệu mẫu D1 ở Bảng~\ref{tab:sim-results}, nê
         Loại pad được chốt từ số đo trễ chạm của lá đồng và nút bấm bệt & N1 & M2, M3 \\
         \rowcolor{haitayblue!8}
         \multicolumn{3}{l}{\textcolor{haitayblue}{\textbf{UC2 Theo dõi tiến bộ, trên dữ liệu mẫu}}} \\
-        Dashboard vẽ Ao5, Ao12, Ao100 của bộ D1 qua API đọc & F3, F8 & H7, B3 \\
+        Dashboard vẽ Ao5, Ao12, Ao100 của bộ D1 qua API đọc & F8 & H7, B3 \\
         \rowcolor{haitayblue!8}
         Dịch vụ FastAPI gửi ACK chỉ sau COMMIT; S1 và S2 đạt khi chạy với dịch vụ thật & F6, N3 & B1 \\
         Bridge dùng bleak đọc được Info và State từ thiết bị mẫu & F6 & B2 \\

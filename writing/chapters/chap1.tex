@@ -160,7 +160,7 @@ Haitay cần đáng tin cậy trong từng nhịp luyện tập, vì người ch
 \end{longtable}
 }
 
-Ba chỉ tiêu N4, N5 và N6 xuất phát từ dự báo tải do trưởng nhóm chốt ngày 29-11-2026. Một buổi luyện kéo dài 210 phút, tức 12.600~s. Với chu kỳ trung bình 200~s mỗi lượt trên phân phối lệch phải, một buổi cho $12.600 / 200 = 63$ lượt. Năm buổi chưa đồng bộ cho $5 \times 63 = 315$ lượt, và vòng nhớ thiết kế cho 512 lượt, gấp khoảng 1,6 lần mức dự báo. Phân phối lệch phải cho phép một lượt đơn lẻ dài hơn nhiều chu kỳ trung bình, nên N5 đặt trần 3.600~s. Mọi con số trên là dự báo, và gói M6 đối chiếu chúng bằng buổi chạy 210 phút, gói M7 bằng phép nạp tải năm buổi.
+Ba chỉ tiêu N4, N5 và N6 xuất phát từ dự báo tải do trưởng nhóm chốt ngày 29-11-2026. Một buổi luyện kéo dài 210 phút, tức 12.600~s. Với chu kỳ trung bình 200~s mỗi lượt trên phân phối lệch phải, một buổi cho $12.600 / 200 = 63$ lượt. Năm buổi chưa đồng bộ cho $5 \times 63 = 315$ lượt, và vòng nhớ thiết kế cho 512 lượt, gấp khoảng 1,6 lần mức dự báo. Phân phối lệch phải cho phép một lượt đơn lẻ dài hơn nhiều chu kỳ trung bình, nên N5 đặt trần 3.600~s. Mọi con số trên là dự báo, và gói việc M6 ở Mục~\ref{sec:mgmt} đối chiếu chúng bằng buổi chạy 210 phút, gói M7 bằng phép nạp tải năm buổi.
 
 Để so sánh, quy định A1a1 của WCA đặt giới hạn mặc định 10 phút cho mỗi lượt, còn quy định 9f2 cắt kết quả từ 10 phút trở lên về số giây nguyên \cite{wca:regs}. Trần 60 phút của Haitay rộng gấp sáu lần giới hạn mặc định đó. Đây cũng là giới hạn dài nhất của một lượt bấm giờ mà nhóm đọc được trong luật, ở lượt 3x3x3 Multi-Blind từ 6 khối trở lên \cite[quy định H1b]{wca:regs}. Buổi luyện tự do không chịu giới hạn của vòng đấu, nên người chơi tập chậm hay thử khối khó vẫn ghi trọn thời gian của mình.
 
@@ -222,11 +222,11 @@ Báo cáo dùng thuật ngữ của cộng đồng speedcubing, của lĩnh vự
         Dashboard & Giao diện tổng hợp chỉ số và biểu đồ, giúp người dùng nắm nhanh tình trạng luyện tập. \\
         Đồng bộ & Cập nhật dữ liệu giữa thiết bị và máy tính để hai bên có cùng một bộ dữ liệu. \\
         Sao lưu & Lưu một bản sao dữ liệu ở nơi khác để khôi phục khi thiết bị hỏng hoặc mất dữ liệu. \\
+        \texttt{device\_id} & Mã định danh của mỗi thiết bị Haitay. Cặp \texttt{(device\_id, seq)} là khóa để máy tính loại bản ghi trùng. \\
         \rowcolor{haitayblue!8}
         \multicolumn{2}{l}{\textcolor{haitayblue}{\textbf{IoT và phần cứng}}} \\
         IoT & Mạng lưới các vật có định danh riêng, tích hợp phần mềm thông minh, cảm biến và khả năng kết nối Internet \cite[tr.~6]{hust:it4735:ch1}. ITU-T Y.4000 định nghĩa IoT là hạ tầng toàn cầu của xã hội thông tin. Hạ tầng này kết nối các vật, vật lý lẫn ảo, và cung cấp dịch vụ nâng cao trên công nghệ thông tin và truyền thông liên thông \cite[điều~3.2.2]{itu:y4000}. \\
         Gateway & Trung tâm trung gian, chuyển đổi giao thức giữa mạng công suất thấp như Bluetooth LE và mạng có Internet \cite[tr.~8]{hust:it4735:ch1}. Trong Haitay, bridge chạy trên máy tính giữ vai gateway. \\
-        \texttt{device\_id} & Mã định danh của mỗi thiết bị Haitay. Cặp \texttt{(device\_id, seq)} là khóa để máy tính loại bản ghi trùng. \\
         Thiết bị nhúng & Bài giảng gọi thiết bị IoT là hệ thống nhúng gồm bộ xử lý, cảm biến và phần cứng truyền thông \cite[tr.~8]{hust:it4735:ch1}. Thiếu kết nối, nó chỉ là hệ thống nhúng cục bộ, chưa phải IoT \cite[tr.~6]{hust:it4735:ch1}. \\
         Vi điều khiển & Mạch tích hợp gồm CPU, bộ nhớ và ngoại vi trên một chip, thường chạy firmware của thiết bị. ESP32-S3 của Haitay thuộc nhóm này \cite{espressif:s3:ds}. \\
         Firmware thời gian thực & Phần mềm nhúng xử lý sự kiện đúng hạn, giúp độ trễ đo thời gian ổn định và dự đoán được\unverified. \\
@@ -236,7 +236,7 @@ Báo cáo dùng thuật ngữ của cộng đồng speedcubing, của lĩnh vự
         \multicolumn{2}{l}{\textcolor{haitayblue}{\textbf{Kế hoạch dự án}}} \\
         Đường chính & Hướng dự kiến chạy được ở một khe rủi ro của kiến trúc, tên gốc là happy path. Mục~\ref{sec:slots} nêu hai khe là khe pad và khe truyền thông. \\
         Phương án thay thế & Hướng thứ hai sống song song với đường chính ở cùng khe, tên gốc là alternative. Nó dùng chung hợp đồng giao tiếp, đổi vào được mà phần còn lại giữ nguyên, và có sẵn ít nhất một adapter khi Checkpoint 2 yêu cầu. \\
-        Cổng SG1 đến SG5 & Năm điểm nghiệm thu của dự án trong năm 2026: SG1 chốt đặc tả ngày 29-11, SG2 mua đủ linh kiện ngày 30-11, SG3 chạy prototype ngày 06-12, SG4 tích hợp ngày 13-12 và SG5 nghiệm thu ngày 20-12. Mục~\ref{sec:mgmt} nêu tiêu chí của từng cổng. \\
+        Cổng SG1 đến SG5 & Năm điểm nghiệm thu của dự án trong năm 2026: SG1 chốt đặc tả ngày 29-11, SG2 đặt mua bộ chạy được đầu tiên ngày 30-11, SG3 chạy prototype ngày 06-12, SG4 tích hợp ngày 13-12 và SG5 nghiệm thu ngày 20-12. Mục~\ref{sec:mgmt} nêu tiêu chí của từng cổng. \\
         Mã gói việc & Mã của một khối việc có đúng một chủ. Chữ cái đầu chỉ chủ gói: H là Hưng, G là Giang, B là Bảo, M là Minh, và số theo sau là thứ tự trong phần việc của người đó, ví dụ G2. Mục~\ref{sec:mgmt} có sổ gói việc đầy đủ. \\
         Tuần W48 đến W51 & Bốn sprint dài một tuần: W48 từ 28 đến 30-11, W49 từ 01 đến 06-12, W50 từ 07 đến 13-12 và W51 từ 14 đến 20-12. Mục~\ref{sec:mgmt} gắn mỗi gói việc với tuần của nó. \\
         \bottomrule

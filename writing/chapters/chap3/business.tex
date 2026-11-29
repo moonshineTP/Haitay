@@ -247,6 +247,6 @@ Bảng~\ref{tab:trace} nối từng yêu cầu ở Chương~1 với use case và
         N6 Nguồn, độ ổn định & UC1 đến UC4 & USB-C 5~V từ sạc dự phòng; pin CR2032 chỉ nuôi DS3231 & Chờ gói M6, M7 \\
         \rowcolor{haitayblue!8}
         N7 Phần cứng gọn, bền & UC1 & Thân một thanh; pad nằm sau lớp \texttt{pad}, đổi được giữa lá đồng và nút bấm bệt & Chờ gói M2 \\
-        N8 Tách module firmware & UC1, UC3 & Bảy module ở Bảng~\ref{tab:tasks}; đường đo giờ không gọi \texttt{ui}, \texttt{store}, \texttt{ble} & U1 đến U6 mới kiểm thống kê, CRC bản ghi và khung LOG; các gói firmware G2, G4, G5, G6 thêm kiểm thử trên máy tính cho từng module \\
+        N8 Tách module firmware & UC1, UC3 & Bảy module ở Bảng~\ref{tab:tasks}; đường đo giờ không gọi \texttt{ui}, \texttt{store}, \texttt{ble} & U1 đến U6 mới kiểm thống kê, CRC bản ghi và khung LOG; các gói firmware G2, G4, G5, G6 thêm kiểm thử trên máy tính cho từng module, trong đó G5 kiểm cả \texttt{rtc} qua lệnh \texttt{SET\_TIME} \\
 \end{longtable}
 }

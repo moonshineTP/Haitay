@@ -135,18 +135,18 @@ Ranh giới theo thời gian là bảng người nhân tuần, mỗi ô tối đ
 
 | Mã | Gói việc | Mã | Gói việc |
 |---|---|---|---|
-| H1 | Chốt trần mua và thang tiền khả thi pad | G1 | Lắp mạch breadboard theo bảng chân |
+| H1 | Chốt trần mua và thang khả thi của pad | G1 | Lắp mạch breadboard theo bảng chân |
 | H2 | Định vị IoT và khóa yêu cầu 8+8 | G2 | Chạy máy trạng thái UC1 trên nút bấm bệt |
 | H3 | Dựng chương 3, sắp lại chương 4 và 5 | G3 | Đo lượt giải 60 phút bằng mốc giờ 64 bit |
 | H4 | Thêm trích dẫn, xử lý phản hồi của giảng viên | G4 | Ghi vòng flash có CRC, khôi phục sau cắt điện |
 | H5 | Đóng băng hợp đồng dữ liệu v1 | G5 | Dựng GATT: LOG, ACK, SET_TIME |
-| H6 | Sửa simulator: vòng flash, adapter Wi-Fi, máy ảo | G6 | Tính Ao và vẽ màn hình TFT |
+| H6 | Sửa bộ mô phỏng: vòng flash, Wi-Fi, thiết bị ảo | G6 | Tính Ao và vẽ màn hình TFT |
 | H7 | Dựng dashboard UC2 trên dữ liệu mẫu | G7 | Chuyển user, WIPE sau ACK |
 | H8 | Nối dashboard vào API thật và SSE | G8 | Sửa lỗi QA, đóng băng firmware |
 | H9 | Hoàn thiện chương 4 bằng số đo thật | B1 | Thử FastAPI: ingest, SQLite, ACK sau COMMIT |
 | H10 | Viết chương 5, slide cuối, video dự phòng | B2 | Thử bleak: đọc GATT từ thiết bị mẫu |
 | M1 | Mua một bộ chạy được trước 30-11, trong trần | B3 | Viết API đọc cho dashboard |
-| M2 | Thử pad lá đồng theo thang tiền khả thi | B4 | Nối bridge BLE với thiết bị thật |
+| M2 | Thử pad lá đồng theo thang khả thi | B4 | Nối bridge BLE với thiết bị thật |
 | M3 | Đo trễ chạm bằng máy phân tích logic | B5 | Gắn session với người dùng, PIN tùy chọn |
 | M4 | Thử cắt điện 100 lần | B6 | Đẩy cập nhật bằng SSE |
 | M5 | Thử rơi kết nối 20 đến 50 lần | B7 | Đóng gói chạy một lệnh, sao lưu và khôi phục |
