@@ -9,6 +9,15 @@ LaTeX documents in Vietnamese, sharing one `preamble.tex`:
 - `chapters/chap2.tex` only wraps the section files in `chapters/chap2/`: `general` (2.1), `context` (2.2), `device` (2.3), `comm` (2.4; it sets the section counter to 3 so it keeps its number when homework builds drop 2.2 and 2.3). Each section file must stand alone: do not `\ref` into another section file, since homework builds drop sections. Add later sections as new files and list them in `chap2.tex`.
 - `chapters/chap3.tex` wraps the section files in `chapters/chap3/` the same way: `business` (3.1), `scope` (3.2), `architecture` (3.3), `contribution` (3.4), `management` (3.5) and `preop` (the pre-operation subsection of 3.5, which `management.tex` inputs). Unlike chapter 2, these files `\ref` each other, because no homework build drops them.
 
+## Overleaf
+
+The lead reviews the report in the Overleaf project "IoT-Haitay-Report". This folder is the source of truth, and Overleaf holds a copy of `main.tex`, `preamble.tex`, `titlepage.tex`, `chapters/`, `refs/` and `figures/` at the same paths.
+
+- Sync through the editor's Upload dialog, one folder at a time, and accept Overwrite. Afterwards hash every text file in the editor against the local copy; the import of 30-11-2026 matched all 20 files.
+- The free plan stops a compile after about 10 seconds. A full build here needs about 20, so the whole report cannot compile there.
+- `main.tex` therefore loads `qa.tex` when that file exists. The Overleaf project keeps one, a copy of `overleaf/qa.tex`, holding `\includeonly{titlepage,chapters/chap1,chapters/chap2}`. Change that list on Overleaf to review other chapters. References into chapters left out print `??` there.
+- Never put a `qa.tex` in this folder, or the local build turns partial too.
+
 ## Citations
 
 - Citations use `natbib` (`numbers,sort&compress`) with BibTeX, style `unsrtnat`. Sources live in `refs/standards.bib` and `refs/hardware.bib`.

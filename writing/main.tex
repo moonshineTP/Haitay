@@ -1,5 +1,10 @@
 \input{preamble}
 
+% Gói Overleaf miễn phí chỉ cho khoảng 10 giây mỗi lần dựng, không đủ cho cả báo cáo.
+% Tệp qa.tex chỉ đặt trên Overleaf và chứa \includeonly{...} để dựng vài chương khi soát.
+% Trên máy không có qa.tex, nên báo cáo luôn dựng đủ năm chương.
+\InputIfFileExists{qa}{}{}
+
 \begin{document}
 \begingroup
     \pagestyle{empty}
