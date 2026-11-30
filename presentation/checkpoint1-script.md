@@ -1,6 +1,6 @@
 # Kịch bản trình bày Checkpoint 1
 
-Bài nói dài khoảng 12 phút cho 19 trang của `checkpoint1.pdf` (trang 12 và 17 là phiếu chuyển mục), cộng 1 phút demo mô phỏng. Mỗi trang ghi thời lượng và các ý cần nói, còn số liệu đều lấy từ báo cáo `writing/main.pdf`.
+Bài nói dài khoảng 12 phút cho 18 trang của `checkpoint1.pdf` (trang 12 và 16 là phiếu chuyển mục), cộng 1 phút demo mô phỏng. Mỗi trang ghi thời lượng và các ý cần nói, còn số liệu đều lấy từ báo cáo `writing/main.pdf`.
 
 | Trang | Nội dung | Thời lượng | Người nói |
 |---|---|---|---|
@@ -14,17 +14,16 @@ Bài nói dài khoảng 12 phút cho 19 trang của `checkpoint1.pdf` (trang 12 
 | 8 | 4. Luồng đồng bộ | 0:50 | |
 | 9 | 5. Thiết bị, chi phí | 0:50 | |
 | 10 | 6. Công nghệ | 0:50 | |
-| 11 | 7. Luồng đầu cuối | 0:50 | |
+| 11 | 7. Tiến độ và nguồn lực | 0:50 | |
 | 12 | Phiếu chuyển mục: Mô phỏng (WIP) | 0:00 | |
-| 13 | 7. Kết quả 17/17 | 0:40 | |
+| 13 | 7. Các phép kiểm tra | 0:40 | |
 | (demo) | Chạy mô phỏng | 1:00 | |
 | 14 | 7. Hình kết quả | 0:40 | |
 | 15 | 7. Wokwi | 0:40 | |
-| 16 | 7. Wokwi, một lượt giải UC1 | 0:20 | |
-| 17 | Phiếu chuyển mục: Phân công và dự tính | 0:00 | |
-| 18 | 8. Phân công, khó khăn | 0:50 | |
-| 19 | Cảm ơn | 0:10 | |
-| | **Tổng** | **13:05** | |
+| 16 | Phiếu chuyển mục: Phân công và dự tính | 0:00 | |
+| 17 | 8. Phân công, khó khăn | 0:50 | |
+| 18 | Cảm ơn | 0:10 | |
+| | **Tổng** | **12:45** | |
 
 ## Từng trang
 
@@ -54,8 +53,8 @@ Bài nói dài khoảng 12 phút cho 19 trang của `checkpoint1.pdf` (trang 12 
 - Đặt hai tay lên hai pad, giữ đủ 1,5 giây thì Sẵn sàng; nhả sớm thì quay về Chờ, chống chạm nhầm.
 - Nhấc ít nhất một tay thì đồng hồ chạy (mốc t0), đặt lại hai tay thì dừng (mốc t1), rồi chọn OK, +2 hoặc DNF.
 - Chống nảy cần ba mẫu ổn định, nhưng mốc giờ lùi về mẫu đầu tiên, nên không cộng thêm độ trễ.
-- Chỉ vào dải năm đồng hồ dưới sơ đồ: pad cam là đang chạm, pad xám là chưa chạm; đèn đỏ khi đang giữ, đèn xanh khi đã giữ đủ 1,5 giây.
-- Ở hình Chạy, một pad đã nhả còn một pad vẫn chạm: nhả một tay là đồng hồ đã chạy.
+- Chỉ vào dải năm đồng hồ dưới sơ đồ: pad cam là đang chạm, pad trắng là chưa chạm; đèn đỏ khi đang giữ, đèn xanh khi đã giữ đủ 1,5 giây.
+- Ở hình Chạy, hai đèn chuyển sang màu vàng vì đồng hồ đang tính giờ; chỉ cần nhả một pad là giờ đã chạy.
 
 **Trang 6. Phi chức năng (1:00)**
 - Tám chỉ tiêu N1 đến N8, mỗi chỉ tiêu có con số và cách kiểm chứng.
@@ -86,15 +85,15 @@ Bài nói dài khoảng 12 phút cho 19 trang của `checkpoint1.pdf` (trang 12 
 - Nhật ký trên flash trong chip vì không tốn linh kiện, mua đâu cũng có, và ghi thêm cùng CRC giữ bản ghi khi rút cáp; HTTP/REST thay MQTT vì PUBACK chỉ báo broker đã nhận, chưa báo cơ sở dữ liệu đã lưu.
 - SQLite vì dữ liệu vài MB, cần quan hệ và khóa chống trùng; SSE vì dashboard chỉ cần nhận một chiều.
 
-**Trang 11. Luồng đầu cuối (0:50)**
-- Linh kiện chưa về đủ, nên nhóm chạy toàn bộ luồng cảm biến, giao thức, cơ sở dữ liệu, giao diện bằng mô phỏng Python.
-- Khung xanh là phần đã chạy; logic bản ghi, CRC, đồng bộ và lược đồ là mã thật sẽ chuyển sang firmware và máy chủ.
-- Khung xám là việc còn lại: phần cứng thật, GATT với bleak, FastAPI, Chart.js.
+**Trang 11. Tiến độ và nguồn lực (0:50)**
+- Nhóm đã xong phần đặc tả bài toán, ba chương, đặt trên GitHub.
+- Bốn cột mốc là thiết bị, giao thức, cơ sở dữ liệu, giao diện; khung xanh là phần đã chạy trong mô phỏng.
+- Khung xám là phần chưa có kèm bước đi đầu tiên: mô phỏng Wokwi, học GATT qua prototype, đọc tài liệu FastAPI, dựng wireframe trên dữ liệu giả.
 
 **Trang 12. Phiếu chuyển mục Mô phỏng (0:00)**
 - Trang chỉ có tiêu đề mục; không cần nói, chuyển ngay sang trang 13.
 
-**Trang 13. Kết quả 17/17 (0:40)**
+**Trang 13. Các phép kiểm tra (0:40)**
 - Lần chạy 13/11/2026 đạt cả 17 phép kiểm tra.
 - Đọc nhanh T1, S2, S3: sai lệch trung bình −0,01 ms, rơi Bluetooth không mất không trùng, 100 lần cắt điện không mất bản ghi đã chốt. Nói rõ: S3, S5 dùng mô hình ghi từng byte, chưa mô phỏng xóa sector flash.
 - Chuyển sang demo.
@@ -112,20 +111,16 @@ Bài nói dài khoảng 12 phút cho 19 trang của `checkpoint1.pdf` (trang 12 
 - Nói thẳng: tín hiệu pad được lập trình sẵn (AUTOPLAY) vì Wokwi không giữ được hai phím cùng lúc; nút +2 và Đồng bộ được bấm thật.
 - Link Wokwi công khai: https://wokwi.com/projects/480535692769291265 (mở được khi chưa đăng nhập).
 
-**Trang 16. Wokwi, một lượt giải UC1 (0:20)**
-- Hình động 11 khung: chờ, giữ tay, GO!, đồng hồ chạy, chốt lượt trước, dừng ở 2,42 s, chọn +2, rồi đồng bộ 6 dòng `REC`; OLED hiện Ao5 3,30 s.
-- Hình động chỉ chạy trong Adobe Reader hoặc Okular; nếu máy chiếu dùng trình duyệt, mở GIF trên GitHub hoặc link Wokwi.
+**Trang 16. Phiếu chuyển mục Phân công và dự tính (0:00)**
+- Trang chỉ có tiêu đề mục; không cần nói, chuyển ngay sang trang 17.
 
-**Trang 17. Phiếu chuyển mục Phân công và dự tính (0:00)**
-- Trang chỉ có tiêu đề mục; không cần nói, chuyển ngay sang trang 18.
-
-**Trang 18. Phân công, khó khăn (0:50)**
+**Trang 17. Phân công, khó khăn (0:50)**
 - Phân công theo sổ 36 gói việc, mỗi người 8 đến 10 gói. Hưng giữ vai trưởng nhóm, đặc tả, mô phỏng và dashboard (10 gói); Giang làm firmware: mạch, đo giờ, vòng flash, GATT, adapter Wi-Fi (9 gói).
-- Bảo làm phía máy tính: bridge BLE, ingest, API, SQLite, đồng bộ (8 gói). Minh mua sắm, thử pad, đo trễ chạm, kiểm thử N1 đến N8 và lập biên bản QA (9 gói).
+- Bảo làm phía máy tính: bridge BLE, ingest, API, SQLite, đồng bộ (8 gói). Minh mua sắm, thử pad, đo trễ chạm, kiểm thử N1 đến N8 và bàn giao QA (9 gói).
 - Kho mã chung github.com/moonshineTP/Haitay, nhánh riêng, xem chéo trước khi hợp nhất.
 - Khó khăn và rủi ro lớn nhất: xóa sector flash phải đợi lúc rảnh, Bluetooth LE dễ trễ tiến độ, đo trễ tuyệt đối cần thiết bị tham chiếu, cảm biến chạm có thể kích hoạt sai khi tay ẩm.
 
-**Trang 19. Cảm ơn (0:10)**
+**Trang 18. Cảm ơn (0:10)**
 - Cảm ơn thầy và các bạn, nhóm sẵn sàng nhận câu hỏi.
 
 ## Demo mô phỏng (1 phút)
