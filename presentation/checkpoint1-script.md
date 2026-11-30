@@ -48,7 +48,7 @@ Bài nói dài khoảng 12 phút cho 19 trang của `checkpoint1.pdf` (trang 12 
 - UC1 Bấm giờ lượt giải (trên thiết bị): giữ tay, bấm giờ, chọn OK, +2, DNF, xem Ao, sửa lượt cũ, mở session mới.
 - UC2 Theo dõi tiến bộ là dashboard tương tác trên máy tính; UC3 Sao lưu lịch sử luyện tập đồng bộ thiết bị và máy tính, rồi lưu dài hạn theo người dùng.
 - UC4 Chuyển thiết bị cho người khác luôn gồm UC3: chỉ xóa thiết bị sau khi đã sao lưu.
-- Dòng nhỏ trong mỗi hình elip liệt kê 8 chức năng của Chương 1; Smart Cube là tùy chọn, ngoài phạm vi.
+- Dòng nhỏ trong mỗi hình elip ghi mã F1 đến F8, đúng 8 chức năng của Chương 1; Smart Cube là tùy chọn, ngoài phạm vi.
 
 **Trang 5. Core logic: máy trạng thái bấm giờ (0:40)**
 - Đặt hai tay lên hai pad, giữ đủ 1,5 giây thì Sẵn sàng; nhả sớm thì quay về Chờ, chống chạm nhầm.
@@ -75,6 +75,7 @@ Bài nói dài khoảng 12 phút cho 19 trang của `checkpoint1.pdf` (trang 12 
 **Trang 9. Thiết bị, chi phí (0:50)**
 - Tổng vật tư 1.775.000 đồng là trần mua, không phải danh sách phải mua hết: mỗi loại đã cộng một bản, mọi linh kiện có tối đa hai bản; bo ESP32-S3 và bộ pad có tối đa ba bản vì hỏng một trong hai thì không đo giờ được. Trần tiền là 2.000.000 đồng. Dòng có dấu sao là ước lượng.
 - MPR121 là linh kiện cứu trong nhánh lá đồng. Nút bấm bệt là phương án thay thế của pad, mua thêm 180.000 đồng từ khoảng dư.
+- Theo giá kiểm ngày 29-11 (TFT 105.000, bo bản N16 265.000), nhóm dự kiến mua 1.905.000 đồng, vẫn dưới trần tiền.
 - Tính riêng một bộ và bỏ MPR121, một bộ hoàn chỉnh khoảng 650.000 đồng, mua trước; Stackmat G5 giá 900.000 đến 950.000 đồng và không lưu lịch sử.
 - Lợi ích chính: không nhập tay từ lượt solve tới biểu đồ, dữ liệu ở lại máy người chơi.
 
@@ -117,7 +118,8 @@ Bài nói dài khoảng 12 phút cho 19 trang của `checkpoint1.pdf` (trang 12 
 - Trang chỉ có tiêu đề mục; không cần nói, chuyển ngay sang trang 18.
 
 **Trang 18. Phân công, khó khăn (0:50)**
-- Phân công: Hưng trưởng nhóm, đặc tả, thiết kế, mô phỏng, frontend dashboard, định nghĩa dữ liệu hiển thị; Giang backend phần cứng và triển khai logic thiết bị; Bảo backend phần mềm và triển khai logic; Minh kiểm thử và QA phần cứng.
+- Phân công theo sổ 36 gói việc, mỗi người 8 đến 10 gói. Hưng giữ vai trưởng nhóm, đặc tả, mô phỏng và dashboard (10 gói); Giang làm firmware: mạch, đo giờ, vòng flash, GATT, adapter Wi-Fi (9 gói).
+- Bảo làm phía máy tính: bridge BLE, ingest, API, SQLite, đồng bộ (8 gói). Minh mua sắm, thử pad, đo trễ chạm, kiểm thử N1 đến N8 và lập biên bản QA (9 gói).
 - Kho mã chung github.com/moonshineTP/Haitay, nhánh riêng, xem chéo trước khi hợp nhất.
 - Khó khăn và rủi ro lớn nhất: xóa sector flash phải đợi lúc rảnh, Bluetooth LE dễ trễ tiến độ, đo trễ tuyệt đối cần thiết bị tham chiếu, cảm biến chạm có thể kích hoạt sai khi tay ẩm.
 

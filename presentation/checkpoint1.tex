@@ -125,10 +125,10 @@ Nhiều người dùng chung thiết bị & Chuyển user, dữ liệu tách ri�
 ]
     \draw[sys] (1.2,1.0) rectangle (12.6,-6.65);
     \node[font=\footnotesize\bfseries, text=haitayblue, anchor=north west] at (1.3,0.95) {Hệ thống Haitay};
-    \node[uc] (u1) at (6.8,-0.7)  {\textbf{UC1 Bấm giờ lượt giải}\\{\scriptsize đo thời gian, thống kê nhanh, quản lý lượt, lưu cục bộ}};
-    \node[uc] (u2) at (6.8,-2.3) {\textbf{UC2 Theo dõi tiến bộ}\\{\scriptsize dashboard tương tác}};
-    \node[uc] (u3) at (6.8,-4.0)  {\textbf{UC3 Sao lưu lịch sử luyện tập}\\{\scriptsize đồng bộ thiết bị và máy tính, lưu dài hạn theo người dùng}};
-    \node[uc] (u4) at (6.8,-5.7) {\textbf{UC4 Chuyển thiết bị cho người khác}\\{\scriptsize chuyển user, chỉ xóa sau khi đã sao lưu}};
+    \node[uc] (u1) at (6.8,-0.7)  {\textbf{UC1 Bấm giờ lượt giải}\\{\scriptsize F1 đo thời gian, F2 lưu cục bộ, F3 thống kê nhanh, F4 quản lý lượt}};
+    \node[uc] (u2) at (6.8,-2.3) {\textbf{UC2 Theo dõi tiến bộ}\\{\scriptsize F8 dashboard tương tác}};
+    \node[uc] (u3) at (6.8,-4.0)  {\textbf{UC3 Sao lưu lịch sử luyện tập}\\{\scriptsize F6 đồng bộ thiết bị và máy tính, F7 lưu dài hạn theo người dùng}};
+    \node[uc] (u4) at (6.8,-5.7) {\textbf{UC4 Chuyển thiết bị cho người khác}\\{\scriptsize F5 chuyển user, chỉ xóa sau khi đã sao lưu}};
     \pic at (0.2,-3.0) {actor}; \node[align=center] at (0.2,-3.55) {Người chơi};
     \pic at (13.9,-5.4) {actor}; \node[align=center] at (13.9,-5.95) {Người chơi\\kế tiếp};
     \foreach \i in {1,...,4} { \draw[lnk] (0.45,-2.65) -- (u\i.west); }
@@ -137,7 +137,7 @@ Nhiều người dùng chung thiết bị & Chuyển user, dữ liệu tách ri�
     \node[font=\scriptsize, black!60, anchor=west] at (10.9,-4.85) {«include»};
 \end{tikzpicture}
 
-\footnotesize Dòng nhỏ: 8 chức năng của Chương 1. Smart Cube: tùy chọn, ngoài phạm vi.
+\footnotesize Dòng nhỏ: 8 chức năng F1 đến F8 của Chương 1. Smart Cube: tùy chọn, ngoài phạm vi.
 \end{frame}
 
 % ================================================================ 3a
@@ -289,15 +289,18 @@ DS3231 kèm pin CR2032 & 2 & 44.000 & 88.000 \\
 Lá đồng, dây, ba nút$^\dagger$ & 3 & 130.000* & 390.000 \\
 \srow Vỏ in 3D & 2 & 96.000 & 192.000 \\
 \midrule
-\textbf{Tổng (đồng)} & & & \textbf{1.775.000} \\
+\textbf{Tổng trần (đồng)} & & & \textbf{1.775.000} \\
+\midrule
+Nút bấm bệt (pad thay thế) & 6 & 30.000 & 180.000 \\
+\srow \textbf{Dự kiến mua, giá 29-11} & & & \textbf{1.905.000} \\
 \bottomrule
 \end{tabular}
 
-{\scriptsize Số lượng là trần mua (đã cộng một mỗi loại; $^\dagger$ tối quan trọng, 3 bản), trần tiền 2.000.000 đồng. Nút bấm bệt là phương án thay thế của pad, mua thêm 180.000 đồng từ khoảng dư. Giá tháng 10/2026, chưa gồm vận chuyển; * là ước lượng.}
+{\scriptsize Bảng là trần mua theo giá tháng 10/2026 (đã cộng một mỗi loại; $^\dagger$ tối quan trọng, 3 bản); trần tiền 2.000.000 đồng. Giá kiểm 29-11: TFT 105.000, bo bản N16 265.000. Chưa gồm vận chuyển; * là ước lượng.}
 \column{0.31\textwidth}
 \textbf{Lợi ích dự kiến}
 \begin{itemize}\footnotesize
-\item Một bộ hoàn chỉnh khoảng 650.000 đồng; Stackmat G5 giá 0,9 đến 1,0 triệu (\emph{chưa tính sản xuất hàng loạt.})
+\item Một bộ hoàn chỉnh khoảng 650.000 đồng; Stackmat G5 giá 900.000 đến 950.000 đồng (\emph{chưa tính sản xuất hàng loạt.})
 \item Không nhập tay từ lượt solve tới biểu đồ.
 \item Dữ liệu ở lại máy người chơi, không phí dịch vụ.
 \item Mã nguồn mở, kết nối cộng đồng.
@@ -440,10 +443,10 @@ S7 & Chuyển người dùng A sang B & WIPE bị từ chối khi chưa ACK; A 3
 \toprule
 \hrow \hc{Thành viên} & \hc{Phụ trách} \\
 \midrule
-\srow Phạm Gia Hưng & Trưởng nhóm; đặc tả, thiết kế, mô phỏng; frontend dashboard, định nghĩa dữ liệu \\
-Đỗ Trường Giang & Backend phần cứng: mạch, firmware, triển khai logic thiết bị \\
-\srow Nguyễn Anh Bảo & Backend phần mềm: bridge BLE, API, SQLite, triển khai logic hiển thị \\
-Dương Thanh Minh & Mua thiết bị; kiểm thử và QA phần cứng \\
+\srow Phạm Gia Hưng & Trưởng nhóm; đặc tả, mô phỏng, dashboard (10 gói việc) \\
+Đỗ Trường Giang & Firmware: mạch, đo giờ, vòng flash, GATT, Wi-Fi (9 gói việc) \\
+\srow Nguyễn Anh Bảo & Máy tính: bridge BLE, ingest, API, SQLite, đồng bộ (8 gói việc) \\
+Dương Thanh Minh & Mua sắm; thử pad, đo trễ chạm; kiểm thử N1 đến N8, biên bản QA (9 gói việc) \\
 \bottomrule
 \end{tabular}
 
