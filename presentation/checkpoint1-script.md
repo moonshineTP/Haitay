@@ -116,6 +116,7 @@ Bài nói dài khoảng 12 phút cho 18 trang của `checkpoint1.pdf` (trang 12 
 - 4 dòng `REC`, 0 lỗi CRC; `wokwi_ingest.py` nạp đúng 1 hàng vào SQLite.
 - Một nút nâng cả hai pad, nên một bàn tay chạy trọn lượt giải mà không cần tín hiệu lập trình sẵn.
 - Link Wokwi công khai: https://wokwi.com/projects/482105817749335041 (mạch của mốc này, cùng nội dung với kho mã).
+- Clip dự phòng khi mạng hoặc Wokwi lỗi: `code/wokwi/media/haitay_uc1_run3.mp4` (14,4 s, lần chạy 3 trên cùng mạch). Lượt giải đo 10,03 s, còn cú chạm ngắn bị chặn ở mốc giữ 1,5 s.
 
 **Trang 16. Phiếu chuyển mục Phân công và dự tính (0:00)**
 - Trang chỉ có tiêu đề mục; không cần nói, chuyển ngay sang trang 17.
