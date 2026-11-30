@@ -22,6 +22,25 @@
 \newcommand{\hrow}{\rowcolor{haitayblue}}
 \newcommand{\srow}{\rowcolor{haitayblue!8}}
 \newcommand{\hc}[1]{\textcolor{white}{\textbf{#1}}}
+% Mini Stackmat. #1, #2: left and right pad (1 touched, 0 free);
+% #3: lamp (0 none, 1 red, 2 green); #4: display digits; #5: digit colour.
+\tikzset{
+  pics/stackmat/.style n args={5}{code={
+    \fill[haitayblue!70!black, rounded corners=3pt] (-1.15,-0.42) rectangle (1.15,0.42);
+    \foreach \sx/\on in {-1/#1, 1/#2} {
+      \ifnum\on=1
+        \fill[haitayorange, rounded corners=2pt] (\sx*0.44,-0.33) rectangle (\sx*1.06,0.33);
+        \fill[white] (\sx*0.75,0) circle (0.10);
+      \else
+        \fill[black!15, rounded corners=2pt] (\sx*0.44,-0.33) rectangle (\sx*1.06,0.33);
+      \fi
+    }
+    \fill[black!5, rounded corners=1pt] (-0.36,-0.29) rectangle (0.36,0.07);
+    \node[font=\tiny\ttfamily\bfseries, text=#5, inner sep=0pt] at (0,-0.11) {#4};
+    \ifnum#3=1 \fill[red] (-0.14,0.25) circle (0.06); \else \fill[black!65] (-0.14,0.25) circle (0.06); \fi
+    \ifnum#3=2 \fill[green!80!black] (0.14,0.25) circle (0.06); \else \fill[black!65] (0.14,0.25) circle (0.06); \fi
+  }},
+}
 % Metropolis sizes the title minipage to \paperheight, which overflows the
 % plain frame by about 16pt; the same template one line shorter fits.
 \makeatletter
@@ -154,7 +173,7 @@ Nhiều người dùng chung thiết bị & Chuyển user, dữ liệu tách ri�
     \node[st] (hold) at (3.6,0) {Đang giữ};
     \node[st] (ready) at (7.2,0) {Sẵn sàng};
     \node[st, fill=haitayorange!15, draw=haitayorange] (run) at (10.8,0) {Chạy};
-    \node[st] (stop) at (10.8,-2.8) {Dừng};
+    \node[st] (stop) at (10.8,-2.4) {Dừng};
     \draw[tr] (idle) -- node[lb, above=4pt]{hai pad\\cùng chạm} (hold);
     \draw[tr] (hold) -- node[lb, above=4pt]{giữ đủ\\1,5~s} (ready);
     \draw[tr] (hold) to[bend left=35] (idle);
@@ -162,10 +181,26 @@ Nhiều người dùng chung thiết bị & Chuyển user, dữ liệu tách ri�
     \draw[tr] (ready) -- node[lb, above=4pt]{nhả ít nhất\\một pad: $t_0$} (run);
     \draw[tr] (run) -- node[lb, right=6pt]{hai pad cùng\\chạm lại: $t_1$} (stop);
     \draw[tr] (stop) -| (idle);
-    \node[lb] at (5.4,-3.15) {chọn OK, +2 hoặc DNF; ghi flash; cập nhật Ao5, Ao12, Ao100};
+    \node[lb] at (5.4,-2.75) {chọn OK, +2 hoặc DNF; ghi flash; cập nhật Ao5, Ao12, Ao100};
 \end{tikzpicture}
 
-\bigskip
+\smallskip
+\begin{tikzpicture}[font=\scriptsize, nm/.style={font=\scriptsize\bfseries, text=haitayblue}]
+    \pic at (0,0)    {stackmat={0}{0}{0}{0.00}{black!45}};
+    \pic at (2.8,0)  {stackmat={1}{1}{1}{0.00}{black!85}};
+    \pic at (5.6,0)  {stackmat={1}{1}{2}{0.00}{black!85}};
+    \pic at (8.4,0)  {stackmat={0}{1}{0}{3.27}{haitayorange}};
+    \pic at (11.2,0) {stackmat={1}{1}{0}{8.41}{haitayblue}};
+    \foreach \x in {1.4,4.2,7.0,9.8} { \draw[-{Stealth[length=1.6mm]}, thick, haitayblue] (\x-0.17,0) -- (\x+0.17,0); }
+    \node[nm] at (0,-0.66) {Chờ};
+    \node[nm] at (2.8,-0.66) {Đang giữ};
+    \node[nm] at (5.6,-0.66) {Sẵn sàng};
+    \node[nm, text=haitayorange] at (8.4,-0.66) {Chạy};
+    \node[nm] at (11.2,-0.66) {Dừng};
+    \node[anchor=north] at (5.6,-0.86) {Pad xám: chưa chạm. Pad cam: đang chạm. Đèn đỏ: đang giữ; đèn xanh: đã giữ đủ 1,5~s.};
+\end{tikzpicture}
+
+\medskip
 \raggedright\small
 Thời gian solve $= t_1 - t_0$. Cạnh chạm chỉ được công nhận sau ba mẫu ổn định, nhưng mốc giờ lùi về mẫu đầu tiên, nên chống nảy không cộng thêm độ trễ.
 \end{frame}

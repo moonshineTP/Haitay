@@ -54,6 +54,8 @@ Bài nói dài khoảng 12 phút cho 19 trang của `checkpoint1.pdf` (trang 12 
 - Đặt hai tay lên hai pad, giữ đủ 1,5 giây thì Sẵn sàng; nhả sớm thì quay về Chờ, chống chạm nhầm.
 - Nhấc ít nhất một tay thì đồng hồ chạy (mốc t0), đặt lại hai tay thì dừng (mốc t1), rồi chọn OK, +2 hoặc DNF.
 - Chống nảy cần ba mẫu ổn định, nhưng mốc giờ lùi về mẫu đầu tiên, nên không cộng thêm độ trễ.
+- Chỉ vào dải năm đồng hồ dưới sơ đồ: pad cam là đang chạm, pad xám là chưa chạm; đèn đỏ khi đang giữ, đèn xanh khi đã giữ đủ 1,5 giây.
+- Ở hình Chạy, một pad đã nhả còn một pad vẫn chạm: nhả một tay là đồng hồ đã chạy.
 
 **Trang 6. Phi chức năng (1:00)**
 - Tám chỉ tiêu N1 đến N8, mỗi chỉ tiêu có con số và cách kiểm chứng.
