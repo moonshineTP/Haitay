@@ -1,0 +1,113 @@
+# Wokwi layout
+
+This file explains where every part of `diagram.json` sits and why. The circuit is built like a bench prototype: the ESP32-S3 board is plugged into a full breadboard, the display and the clock sit above it, and the two pads sit far apart on either side, like a Stackmat. Three function buttons form a row underneath, and the presenter button waits alone in the bottom-right corner.
+
+## Placement
+
+Since the ESP32-S3 DevKitC-1 carries every used GPIO on its left header (J1), the board is rotated 270 degrees so that J1 lies along row `i` and faces the parts below. The ids follow `BOM-MAP.md`, so both files name the same parts.
+
+| Part | id | top | left | rotate | Why there |
+|---|---|---|---|---|---|
+| Full breadboard | `bb1` | 0 | 0 | 0 | Origin of the layout; its four rails carry 3V3 and ground |
+| ESP32-S3 DevKitC-1 | `esp` | -30.35 | 156.47 | 270 | Straddles the centre gap, J1 in row `i` and J3 in row `b`, columns 9 to 30, leaving row `j` free below each pin |
+| TFT, ILI9341 standing in for the ST7789 | `lcd1` | -311.2 | 283.4 | 0 | Above the board, near the centre of the whole diagram; VCC, GND and LED drop straight onto the top rails in columns 33, 34 and 40 |
+| RTC, DS1307 standing in for the DS3231 | `rtc1` | -105.23 | 482.72 | 270 | Right of the display, pins turned toward the board; GND and 5V drop onto the top rails in columns 51 and 52 |
+| PAD L | `btn1` | 80 | -110 | 0 | Far left at mid height, mirroring PAD R |
+| PAD R | `btn2` | 80 | 690 | 0 | Far right at mid height, mirroring PAD L |
+| PENALTY | `btn3` | 310 | 185 | 0 | First of the function row under the board |
+| SESSION | `btn4` | 310 | 275 | 0 | Middle of the function row |
+| SYNC | `btn5` | 310 | 365 | 0 | Last of the function row |
+| BOTH PADS | `btn6` | 300 | 690 | 0 | Bottom-right corner, at least 90 px from any other part |
+
+The SSD1306 OLED left the canvas on 30-11-2026 because the purchase table names a colour SPI TFT, and `sketch.ino` now drives the ILI9341 by default. The ILI9341 stays unrotated, since its header already faces the board and a turn would also turn the drawn image.
+
+The top-left corner, where Wokwi draws its own overlay, holds no part: the nearest one is PAD L, about 390 px below the top edge. The three function buttons are the 6 mm part from the BOM, while the pads and BOTH keep the 12 mm part because the presenter clicks them.
+
+## Power and rails
+
+Power enters the board once and spreads along the rails, so no part grounds to an ESP pin.
+
+| Wire | From | To | Purpose |
+|---|---|---|---|
+| Red | `esp:3V3.1` | `bb1:bp.6` | The single 3V3 entry, straight down in column 9 |
+| Black | `esp:GND.1` | `bb1:bn.24` | The single ground entry, straight down in column 30 |
+| Red, black | `bp.48`, `bn.49` | `tp.48`, `tn.49` | Bottom rails feed the top rails at the right end |
+| Red, black | rail hole 25 | rail hole 26, on all four rails | Wokwi's full board appears to split each rail between holes 25 and 26, judging by public diagrams that bridge exactly there |
+
+Each part then grounds to a rail hole of its own. PAD L uses `tn.1` and PAD R uses `tn.50`. The display uses `tn.27`, the RTC `tn.41`, and BOTH `bn.50`. The three function buttons share `bn.11`: their ground wires join under the labels and climb to the rail in column 15, between the PAD R wire and the PENALTY wire.
+
+## Wire colour code
+
+One colour marks one kind of signal, so a reader can trace a function without hovering.
+
+| Colour | Meaning | Wires |
+|---|---|---|
+| Black | Ground | Every GND, including rail bridges |
+| Red | 3V3 | Power entry, rail bridges, module VCC, display backlight |
+| Blue | I2C SDA | GPIO 8 to `rtc1:SDA` |
+| Purple | I2C SCL | GPIO 9 to `rtc1:SCL` |
+| Green | Pad signal | GPIO 4 to PAD L, GPIO 5 to PAD R, GPIO 18 to BOTH, since BOTH drives the same pad bits |
+| Yellow | Function button | GPIO 15, 16, 17 |
+| Orange | SPI | GPIO 10 CS, 11 MOSI, 12 SCK, 13 D/C, 14 RST |
+
+## Keyboard map
+
+Click the canvas once so it holds keyboard focus, then each key presses its button for as long as it is held.
+
+| Key | Label | GPIO | Button colour |
+|---|---|---|---|
+| `a` | PAD L | 4 | green |
+| `l` | PAD R | 5 | green |
+| `1` | PENALTY | 15 | yellow |
+| `2` | SESSION | 16 | blue |
+| `3` | SYNC | 17 | white |
+| `b` | BOTH PADS | 18 | red |
+
+Holding `b` for 1.5 s arms the timer, releasing it starts a solve, and pressing it again stops the solve, so one mouse or one key runs a full demo.
+
+## Routing
+
+Every wire leaves J1 downward and runs in its own horizontal lane under the board, 8 px apart from y 218 to y 298. The lanes are ordered so that nested wires never cross: SPI on top, then I2C, BOTH, and the function staircase. PAD L leaves to the left, and PAD R takes the long cable around the bottom and up the right side, as a real pad cable would.
+
+| Crossings | Where | Cause |
+|---|---|---|
+| 5 | Inside the orange SPI bundle, under the display | The ILI9341 header order CS, RST, D/C, MOSI, SCK is a permutation of the ESP order 10 to 14 |
+| 1 | Blue over purple, under the RTC | The RTC header puts SDA before SCL, while J1 puts GPIO 8 before GPIO 9 |
+
+No other wire crosses another, and no wire passes over a part. GPIO 6 (column 14) stays free for the MPR121 IRQ, which has no Wokwi part; the MPR121 would join SDA and SCL beside the RTC.
+
+## Geometry basis
+
+The positions come from measured geometry, not from dragging in the editor, so a later edit can reuse the same numbers.
+
+| Item | Source | Value |
+|---|---|---|
+| ESP pins | `wokwi-boards/boards/esp32-s3-devkitc-1/board.json` | mm times 3.7795 px; rotation about the element centre |
+| Button, RTC, display pins | `wokwi-elements` pin tables | 12 mm button 67.3 x 45.4 px, 6 mm button 28 x 22.7 px |
+| Breadboard holes | Fitted from about 20 public diagrams with plugged parts | Column c at x = 14.9 + 9.6c; rows `a` to `e` at y 49.2 to 87.6, `f` to `j` at 116.4 to 154.8 |
+| Breadboard rails | Same fit | `tp` 12.6, `tn` 22.2, `bp` 184.8, `bn` 194.4; rail hole k in column k + 2 + floor((k-1)/5) |
+
+Every signal wire starts at an ESP pin, not at a breadboard hole, so the circuit stays electrically correct even if the board is nudged on the site. The `$bb` entries record the 44 header pins as plugged into their holes, exactly as the editor would.
+
+## Checks run
+
+These checks ran on the written file on 30-11-2026.
+
+| Check | Result |
+|---|---|
+| `json.load` | Loads: 10 parts, 78 connections |
+| Every endpoint names an existing part and a valid pin or hole | Pass |
+| Each GPIO carries one wire | Pass: 4, 5, 8 to 18 once each |
+| Bounding boxes, labels included | No overlap |
+| Wires over a foreign part | None |
+| Labels | ASCII English, keys `a`, `l`, `1`, `2`, `3`, `b` |
+
+## To confirm on the site
+
+Three details depend on rendering that only the browser shows, and each has a one-number fix.
+
+| Detail | What to look at | Fix if off |
+|---|---|---|
+| ESP pins in holes | Header pins sit on row `b` and row `i` | Shift `esp` top or left by a few px; wires follow the pins |
+| Rail split at 25/26 | Hover a rail hole to see what lights up | Remove the four mid bridges if the rails run unbroken |
+| 6 mm labels | `PENALTY` and `SESSION` start at the button's left edge and run right | Spacing of 90 px already leaves room for the longest label |
