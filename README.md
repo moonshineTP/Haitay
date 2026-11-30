@@ -1,0 +1,62 @@
+# Haitay — Speedcubing Timer & Local PC Service
+
+Dự án nhóm môn **IT4735 – IoT và ứng dụng** (HUST, lớp 175680, Ts. Đặng Tuấn Linh).
+
+## 1. Phân vai & Quyền sở hữu thư mục (4 thành viên)
+
+Mỗi thành viên sở hữu vùng thư mục riêng để bốn nhánh công việc không giẫm chân nhau trong 4 mốc 10 ngày (`30-11`, `10-12`, `20-12`, `30-12`). Bảng theo thứ tự của Team Feed; người hay thư mục mới được thêm vào cuối.
+
+| Mã | Thành viên | Vai trò chính | Thư mục sở hữu | Gói việc |
+|---|---|---|---|---|
+| `H` | Phạm Gia Hưng | Lead, báo cáo, slide, mô phỏng, web | `writing/`, `presentation/`, `code/sim/`, `code/web/` | `H1`–`H10` |
+| `G` | Đỗ Trường Giang | Firmware ESP32-S3 (ESP-IDF / FreeRTOS) và phần cứng | `code/firmware/`, `code/hardware/` | `G1`–`G9` |
+| `B` | Nguyễn Anh Bảo | Dịch vụ máy tính, API, bench tích hợp phần mềm lên phần cứng | `code/pc/`, `code/api/`, `code/bench/` | `B1`–`B8` |
+| `M` | Dương Thanh Minh | Nghiệm thu, QA, mua sắm và chứng từ | `code/tests/`, `code/qa/`, `code/procurement/` | `M1`–`M9` |
+
+Ngoài bảng: `code/src/` là phần dùng chung, trong đó `code/src/contract/` do Hưng giữ (`H5`); `code/wokwi/`, `ledger/`, `reports/` do Hưng giữ với vai trưởng nhóm. Bench của Bảo chạy kiểm thử tích hợp để hỗ trợ phần nghiệm thu của Minh.
+
+## 2. Cây thư mục dự án
+
+```text
+Haitay/
+├── code/
+│   ├── src/                     # [Dùng chung] Mã nhiều module cùng dùng và mã ghép module
+│   │   ├── contract/            #   [Hưng - H5] Hợp đồng dữ liệu v1 (16B, GATT, /ingest)
+│   │   └── build/               #   Bàn giao cứng: mỗi bản dựng một thư mục kèm MANIFEST.md
+│   ├── firmware/                # [Giang - G1..G9] ESP-IDF + FreeRTOS trên ESP32-S3
+│   │   ├── main/
+│   │   └── components/{pad,storage,transport,display}/
+│   ├── hardware/                # [Giang] Bảng chân, sơ đồ mạch, cách làm pad
+│   ├── pc/                      # [Bảo - B1..B8] Bridge bleak, lớp SQLite
+│   │   └── {bridge,db,test}/
+│   ├── api/                     # [Bảo] FastAPI: /ingest, API đọc, SSE
+│   ├── bench/                   # [Bảo] Bench tích hợp phần mềm lên phần cứng, kiểm thử tích hợp
+│   ├── tests/                   # [Minh - M2..M9] Quy trình nghiệm thu N1–N8
+│   ├── qa/                      # [Minh] Kết quả và bằng chứng kiểm thử
+│   │   ├── pad-eval/            #   M2 thử pad lá đồng vs nút bệt, M3 đo trễ chạm
+│   │   ├── stress-tests/        #   M4 cắt điện 100x, M5 rơi BLE, M6 210p, M7 24h, M8 60p
+│   │   ├── evidence/            #   Ảnh logic analyzer, ảnh chạy 24h, log đo
+│   │   └── reports/             #   M9 biên bản QA cho Chương 5
+│   ├── procurement/             # [Minh - M1] Mua sắm, thiết bị & chứng từ chi tiêu
+│   │   ├── bom_and_expenses.xlsx  # Bảng Excel 4 sheet (Tổng quan, BOM, Chi phí, Bàn giao)
+│   │   ├── invoices/            #   Ảnh hóa đơn, bill chuyển khoản, ảnh đơn hàng làm chứng
+│   │   └── photos/              #   Ảnh kiểm đếm & bàn giao linh kiện thực tế
+│   ├── sim/                     # [Hưng - H6] Bộ mô phỏng Python kiểm chứng bất biến
+│   │   └── test/                #   Kịch bản chạy và kiểm tra lõi
+│   ├── web/                     # [Hưng - H7..H8] Dashboard UC2 cục bộ
+│   └── wokwi/                   # [Hưng, Giang lo mạch] Mạch & sketch mô phỏng Wokwi
+│       └── test/                #   Phép kiểm của sketch Wokwi
+├── writing/                     # [Hưng - H1..H4, H9..H10] Báo cáo LaTeX (Chương 1–5)
+├── presentation/                # [Hưng] Slide bảo vệ & kịch bản demo
+├── ledger/                      # [Hưng] Sổ gói việc, Gantt & sổ tra cứu
+├── reports/                     # [Hưng] Nghiên cứu nền & prior-art
+└── scripts/                     # Script dựng PDF, biểu đồ & tạo file Excel mua sắm
+```
+
+Kiểm thử riêng của một module nằm trong `test/` của module đó; `code/tests/` là thư mục nghiệm thu chung duy nhất.
+
+## 3. Quy tắc Git & Cập nhật nhanh
+
+- **Nhánh Git:** 1 nhánh cho mỗi mốc 10 ngày (`30-11`, `10-12`, `20-12`, `30-12`), mỗi mốc gộp 1 PR vào `main`.
+- **Cập nhật tiến độ:** Đăng bài ngắn append-only ở cuối Google Docs Team Feed theo mẫu `yaml` (`poster: H|G|B|M`).
+- **Riêng Minh (`code/procurement/`):** Chỉ cần cập nhật `code/procurement/bom_and_expenses.xlsx` và thả ảnh bill vào `code/procurement/invoices/`, không cần sửa code.

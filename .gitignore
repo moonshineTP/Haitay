@@ -30,3 +30,7 @@ __pycache__/
 *.key
 presentation.zip
 /renders/
+
+# Hard handoffs stay tracked, firmware images included (code/src/build/README.md)
+!code/src/build/
+!code/src/build/**

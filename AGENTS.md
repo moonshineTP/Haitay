@@ -6,14 +6,29 @@ Haitay is a speedcubing timer (two touch pads, on-device Ao stats, BLE sync) plu
 
 Each folder has its own `AGENTS.md` with the rules for that topic.
 
-- `writing/`: LaTeX report, the graded written deliverable.
-- `reports/`: research notes and the prior-art report; the evidence base for design choices.
-- `code/`: device firmware and PC service. Holds the Python simulator (`code/sim`) and the Wokwi sketch (`code/wokwi`); firmware and PC service are not started.
-- `presentation/`: defense slides and demo script.
-- `scripts/`: project-level helper scripts, including the markdown-to-PDF builders.
+- `writing/`: LaTeX report, the graded written deliverable (Hưng).
+- `reports/`: research notes and the prior-art report; the evidence base for design choices (Hưng).
+- `code/`: all code plus the hardware, test, QA and purchase records, split by member as in "Members" below; `code/AGENTS.md` describes each subfolder. Shared code and module integration live in `code/src/`, and `code/src/build/` holds the hard handoffs.
+- `presentation/`: defense slides and demo script (Hưng).
+- `scripts/`: project-level helper scripts, including the markdown-to-PDF builders and `generate_procurement_xlsx.py`.
 - `ledger/`: the presenter lookup sheet and the weekly milestone packet (`milestone-W48.md`, built to PDF with `python -I scripts/build_md_pdf.py ledger/milestone-W48.md`). The packet holds the work-package register, the Gantt table, and the roles for agent sub-sessions.
 - `tmp/`: scratch; nothing here is a source of truth.
 - `../materials/`: course PDFs (IT4735 Ch1, Ch2.1, Ch5). The Read tool reports them "password-protected" but they are not encrypted; extract text with `pypdf` and print through `sys.stdout.buffer` (the Windows console breaks on Vietnamese).
+
+## Members
+
+The lead's map of 30-11-2026, taken from the header of the Team Feed (a Google Doc where each update is appended at the end, `poster: H|G|B|M`). Keep this order and add a new member or folder at the end of its row or of the table.
+
+| Code | Member | Owns |
+|---|---|---|
+| H | Phạm Gia Hưng | lead, `writing/`, `presentation/`, `code/sim/`, `code/web/` |
+| G | Đỗ Trường Giang | `code/firmware/`, `code/hardware/` |
+| B | Nguyễn Anh Bảo | `code/pc/`, `code/api/`, `code/bench/` |
+| M | Dương Thanh Minh | `code/tests/`, `code/qa/`, `code/procurement/` |
+
+- Bảo's bench integrates the software onto the hardware and carries the integration tests that support Minh's acceptance tests.
+- Outside the map: `code/src/` is shared, with `code/src/contract/` held by Hưng (H5); `code/wokwi/`, `ledger/` and `reports/` stay with Hưng as lead.
+- Test folders: `code/tests/` is the one project-wide acceptance folder; a module keeps its own tests in `test/` (`code/pc/test/`, `code/sim/test/`, `code/wokwi/test/`).
 
 ## Course mapping
 
