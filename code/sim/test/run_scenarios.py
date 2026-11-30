@@ -1,6 +1,6 @@
 """Run the Haitay simulation scenarios and write results plus report figures.
 
-Usage (from Haitay/):  python -I code/sim/run_scenarios.py
+Usage (from Haitay/):  python -I code/sim/test/run_scenarios.py
 State files go to tmp/sim/<run>/, results to code/sim/out/, figures to writing/figures/.
 """
 import json
@@ -12,8 +12,9 @@ import sys
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
-sys.path.insert(0, HERE)
+SIM = os.path.abspath(os.path.join(HERE, ".."))   # code/sim, which holds the haitay package
+ROOT = os.path.abspath(os.path.join(SIM, "..", ".."))
+sys.path.insert(0, SIM)
 
 from haitay import proto, stats  # noqa: E402
 from haitay.device import LogFull, PowerCut, TimingCore, VirtualDevice, hand_trace  # noqa: E402
@@ -21,7 +22,7 @@ from haitay.pc import Link, PcService  # noqa: E402
 
 RUN = time.strftime("%Y%m%d-%H%M%S")
 WORK = os.path.join(ROOT, "tmp", "sim", RUN)
-OUT = os.path.join(HERE, "out")
+OUT = os.path.join(SIM, "out")
 FIG = os.path.join(ROOT, "writing", "figures")
 T0 = 1_791_849_600  # 2026-10-13 00:00 UTC, start of the seeded dataset
 results = {}

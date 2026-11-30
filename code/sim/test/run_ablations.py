@@ -1,6 +1,6 @@
 """Mechanism ablations: remove one design mechanism at a time and measure what breaks.
 
-Usage (from Haitay/):  python -I code/sim/run_ablations.py
+Usage (from Haitay/):  python -I code/sim/test/run_ablations.py
 Each ablation reuses the scenario of run_scenarios.py that exercises the mechanism.
 Results go to code/sim/out/ablations.json.
 """
@@ -12,8 +12,9 @@ import sys
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
-sys.path.insert(0, HERE)
+SIM = os.path.abspath(os.path.join(HERE, ".."))   # code/sim, which holds the haitay package
+ROOT = os.path.abspath(os.path.join(SIM, "..", ".."))
+sys.path.insert(0, SIM)
 sys.stdout.reconfigure(encoding="utf-8")  # Vietnamese labels on a cp1252 console
 
 from haitay import proto  # noqa: E402
@@ -170,8 +171,8 @@ def main():
     os.makedirs(WORK, exist_ok=True)
     for fn in (a1_no_debounce, a2_ack_first, a3_inplace_edit, a4_no_crc, a5_no_key, a6_no_rtc):
         fn(rng)
-    os.makedirs(os.path.join(HERE, "out"), exist_ok=True)
-    with open(os.path.join(HERE, "out", "ablations.json"), "w", encoding="utf-8") as f:
+    os.makedirs(os.path.join(SIM, "out"), exist_ok=True)
+    with open(os.path.join(SIM, "out", "ablations.json"), "w", encoding="utf-8") as f:
         json.dump({"run": RUN, "ablations": out}, f, ensure_ascii=False, indent=1)
 
 

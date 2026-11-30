@@ -1,10 +1,10 @@
 """Replay the Haitay core logic with no hardware, one case at a time.
 
 Usage (from Haitay/):
-    python -I code/sim/run_core_demo.py --list
-    python -I code/sim/run_core_demo.py --path happy
-    python -I code/sim/run_core_demo.py --path alt --case short-touch
-    python -I code/sim/run_core_demo.py --path all
+    python -I code/sim/test/run_core_demo.py --list
+    python -I code/sim/test/run_core_demo.py --path happy
+    python -I code/sim/test/run_core_demo.py --path alt --case short-touch
+    python -I code/sim/test/run_core_demo.py --path all
 
 Every decision comes from the modules under haitay/. TimingCore owns debounce, back-dating,
 the arming hold and the start and stop instants; VirtualDevice owns the ring, the 16-byte CRC
@@ -25,8 +25,9 @@ import sys
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
-sys.path.insert(0, HERE)
+SIM = os.path.abspath(os.path.join(HERE, ".."))   # code/sim, which holds the haitay package
+ROOT = os.path.abspath(os.path.join(SIM, "..", ".."))
+sys.path.insert(0, SIM)
 
 from haitay import proto, stats  # noqa: E402
 from haitay.device import LogFull, PowerCut, TimingCore, VirtualDevice, hand_trace  # noqa: E402
@@ -521,9 +522,9 @@ def show_list():
     for c in ALT:
         print(f"  {'alt':<7} {c:<13} {CASES[c]}")
     print()
-    print("  python -I code/sim/run_core_demo.py --path happy")
-    print("  python -I code/sim/run_core_demo.py --path alt --case short-touch")
-    print("  python -I code/sim/run_core_demo.py --path all")
+    print("  python -I code/sim/test/run_core_demo.py --path happy")
+    print("  python -I code/sim/test/run_core_demo.py --path alt --case short-touch")
+    print("  python -I code/sim/test/run_core_demo.py --path all")
     print()
     print("  --with-display  list every panel redraw instead of one summary line; the table")
     print("                  hides them by default because at 4 Hz they bury the solve")

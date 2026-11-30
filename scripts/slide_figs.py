@@ -9,7 +9,7 @@ Writes into presentation/figures/:
     sim_solve_events.png  one solve traced by the core demo, plus event counts
     sim_longrun.png       60 min session: ring occupancy and power-bank draw
 Inputs: the reference simulator in code/sim, run with fixed seeds, and the event traces
-that code/sim/run_core_demo.py writes to tmp/sim/core_demo/. Scratch device state goes
+that code/sim/test/run_core_demo.py writes to tmp/sim/core_demo/. Scratch device state goes
 to tmp/slide_figs/<run>/. Each PNG records run time, seed and firmware in its metadata.
 """
 import glob
@@ -31,6 +31,7 @@ from scipy.stats import gaussian_kde  # noqa: E402
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 SIM = os.path.join(ROOT, "code", "sim")
 sys.path.insert(0, SIM)  # -I drops the script folder from sys.path, so add the simulator
+sys.path.insert(0, os.path.join(SIM, "test"))  # the scenario suite lives under test/
 import run_scenarios  # noqa: E402  main() is guarded; the import only defines functions
 from haitay.device import TimingCore, VirtualDevice  # noqa: E402
 from haitay.pc import Link, PcService  # noqa: E402
