@@ -58,7 +58,7 @@ Two observations for the report, both inferred from the data rather than from Wo
 
 ## Review findings (critic and verify pass)
 
-A persona critic (embedded firmware reviewer, speedcubing timer expert, via the named-persona-adversarial-review skill) read the sketch, diagram, log and ingest script. A separate verify agent re-ran the ingest and checked every number above, decoded all 6 records by hand, and compared the sketch with `proto.py` and `stats.py`. Every number matched, the wire format matched, and 15,000 random windows gave identical averages. The firmware findings below are **unresolved**; none affects run 1, which lasted under a minute of simulated time.
+A persona critic (embedded firmware reviewer, speedcubing timer expert, via the named-persona-adversarial-review skill) read the sketch, diagram, log and ingest script. A separate verify agent re-ran the ingest and checked every number above, decoded all 6 records by hand, and compared the sketch with `proto.py` and `stats.py`. Every number matched, the wire format matched, and 15,000 random windows gave identical averages. None of the findings below affects run 1, which lasted under a minute of simulated time. The section after the table records which ones the milestone of 30-11-2026 closed.
 
 | Severity | Where | Finding | Suggested fix |
 |---|---|---|---|
@@ -72,6 +72,26 @@ A persona critic (embedded firmware reviewer, speedcubing timer expert, via the 
 | Minor | sketch and PC | Averages span sessions | Team decision on per-session stats |
 | Minor | `sketch.ino` `Wire.setClock` | 400 kHz exceeds a real DS1307 (the DS3231 design is fine) | Note only |
 | Minor | `device.py` (sim) | `boot_id << 20` lacks a 12-bit mask and fails at boot 4096 | Mask with `& 0xFFF` on both sides |
+
+## Changes after run 1, on 30-11-2026
+
+The milestone of 30-11-2026 rebuilt the circuit and closed the blocker with the three firmware majors. Every number above still belongs to run 1, because run 2 is waiting for a turn on the site.
+
+| Finding | What landed | Commit |
+|---|---|---|
+| Blocker, `later()` on signed 32-bit stamps | Stamps are `int64_t`, `later()` and `laterOf()` are gone, and each edge comes from the sample that confirmed it | `b47a9cd` |
+| Major, `ts` read at commit | Captured at the RUNNING to STOPPED transition | `b47a9cd` |
+| Major, the last solve waits in RAM | Appended at the stop; a penalty chosen afterwards writes an `F_EDIT` record pointing at the stored seq | `b47a9cd` |
+| Major, `wokwi_ingest.py` seq restart and gap handling | Open, since the ingest script stayed out of scope | |
+| Minor, sync queue overflow, memory ordering, cross-session averages, I2C clock | Open | |
+
+The circuit changed with it. A full breadboard carries the parts, the two pads sit far apart, the three function buttons use the 6 mm part, and a sixth button on GPIO 18 drives both pad bits at once. The display follows the purchase table and is now a colour SPI panel, the `wokwi-ili9341` standing in for the ST7789 that Wokwi documents no part for. `AUTOPLAY` is commented out, so the pad trace is no longer scripted.
+
+Three things only a run on the site can settle, and run 2 reports each one:
+
+- The sketch compiles against the real Adafruit libraries on the ESP32 core. The local check built it with g++ against stub headers, which proves the C++ and the logic, not the library API.
+- The ESP32-S3 header pins land in the breadboard holes that `diagram.json` names, and the four rail bridges at holes 25 and 26 match how Wokwi splits a full board.
+- The 240 by 320 panel redraws fast enough at 4 Hz with dirty rectangles that the simulation keeps a usable speed.
 
 ## Files
 

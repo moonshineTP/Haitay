@@ -1,26 +1,45 @@
 # Haitay on Wokwi (ESP32-S3)
 
-Wokwi cannot simulate capacitive touch or BLE, so the two pads are pushbuttons and the FRAM log is a RAM ring with the real record layout. Every committed solve prints `REC <32 hex chars>` on the serial port, and `sim/wokwi_ingest.py` feeds those lines into the PC simulation.
+Wokwi simulates neither capacitive touch nor Bluetooth LE, so the two pads are pushbuttons and the flash ring is a RAM ring with the real record layout. Every committed solve prints `REC <32 hex chars>` on the serial port, and `sim/wokwi_ingest.py` feeds those lines into the PC simulation. `BOM-MAP.md` maps each row of the purchase table to the part that represents it, and `LAYOUT.md` explains where every part sits.
 
 ## Set up on wokwi.com
 
 1. Create a new ESP32-S3 project (board DevKitC-1, Arduino).
 2. Replace `sketch.ino` and `diagram.json` with the files in this folder.
-3. Open the Library Manager and add the three entries of `libraries.txt` (Adafruit SSD1306, Adafruit GFX Library, RTClib), or paste the file into the project's `libraries.txt`.
-4. Press Start. The serial monitor prints `# crc selftest 29b1 OK`.
+3. Open the Library Manager and add the three entries of `libraries.txt` (Adafruit ILI9341, Adafruit GFX Library, RTClib), or paste the file into the project's `libraries.txt`.
+4. Press Start. The serial monitor opens with the boot banner, which names the firmware version, the pin map, the ring capacity and the clock source.
 
 ## Play
 
-| Button | GPIO | Action |
-|---|---|---|
-| Pad trai / Pad phai | 4 / 5 | Hold both 1.5 s (state READY), release one to start, press both to stop |
-| Chon | 15 | In STOPPED, cycle penalty OK, +2, DNF |
-| Session | 16 | Commit a pending solve, then start a new session |
-| Dong bo | 17 | Commit a pending solve, then resend all unsynced records as `REC` lines |
+Click the canvas once so it holds keyboard focus. Each key presses its button for as long as it is held.
 
-After a stop, release a pad and touch both again (or press Dong bo) to commit the solve and print its `REC` line. Keyboard bindings in `diagram.json` let you hold both pads at once: A = left pad, L = right pad, 1 = Chon, 2 = Session, 3 = Dong bo. Click the canvas first so it has keyboard focus.
+| Button | GPIO | Key | Action |
+|---|---|---|---|
+| PAD L, PAD R | 4, 5 | `a`, `l` | Hold both for 1.5 s to arm, lift one to start, land both to stop |
+| BOTH PADS | 18 | `b` | Drives both pad bits at once, so one mouse runs a whole solve |
+| PENALTY | 15 | `1` | Cycles OK, +2 and DNF, and writes an edit record for the solve just stored |
+| SESSION | 16 | `2` | Starts a new session |
+| SYNC | 17 | `3` | Resends every unsynced record as `REC` lines |
 
-`sketch.ino` ships with `#define AUTOPLAY` on: six scripted solves of known length drive the pad samples, while the real pad buttons stay OR-ed in. Comment the define out for fully manual play. `RESULTS.md` records why and what the run showed.
+BOTH PADS is the presenter button. A browser holds only one key at a time, which is why earlier runs scripted the pad trace with `#define AUTOPLAY`. Holding `b` now ORs both pad bits into the 1 kHz sampler, so the demo passes through the real debounce and back-dating path and the measured time stays honest. `AUTOPLAY` remains in `sketch.ino`, commented out, for a hands-free run.
+
+The solve is committed the moment it stops, so unplugging the board keeps it. A penalty chosen afterwards appends an `F_EDIT` record that points at the stored seq, which is how the PC replays it. `SERIAL-FORMAT.md` documents every line the sketch prints, with one example each.
+
+## The display
+
+The purchase table names a colour TFT ST7789 of 240 by 240 pixels. Wokwi documents no ST7789 part, so the circuit carries the official `wokwi-ili9341`, a colour SPI panel of 240 by 320 pixels, and the sketch drives it through Adafruit GFX. Building with `-DDISPLAY_SSD1306` returns to the monochrome OLED that ran on 13-11-2026.
+
+## Replay the core logic without hardware
+
+The same timing core runs on the PC, which is faster to read than a serial monitor. From `Haitay/`:
+
+```
+python -I code/sim/run_core_demo.py --list
+python -I code/sim/run_core_demo.py --path happy
+python -I code/sim/run_core_demo.py --path alt --case short-touch
+```
+
+Each case prints an ASCII timeline and a verdict, and writes a JSON trace to `tmp/sim/core_demo/`. The alternatives cover a touch released before 1.5 s, a late +2, a DNF, a full log, a power cut during a write, and a link drop in the middle of a sync.
 
 ## Ingest the serial output
 
@@ -36,3 +55,5 @@ The script prints the parsed record count, CRC failures, rows in SQLite, and Ao5
 ## Public project
 
 https://wokwi.com/projects/480535692769291265 (saved public 13-11-2026 08:31 +07, loads without sign-in)
+
+That saved project still holds the circuit of 13-11-2026: one OLED, five buttons and no breadboard. Load the two files above into it, or into a fresh project, to see the current circuit. `RESULTS.md` records what each run showed.
