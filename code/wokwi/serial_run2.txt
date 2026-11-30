@@ -1,0 +1,34 @@
+# fw name=haitay-wokwi version=0.2.0 recfmt=1 device=HT-WOKWI
+# pins padL=4 padR=5 both=18 select=15 session=16 sync=17 sda=8 scl=9
+# ring slots=512 bytes=8192 rec_bytes=16 head=0 unsynced=0
+# build autoplay=off both_button=on debounce=3 arm_ms=1500 sample_hz=1000 queue=256 clock_bits=64
+# crc selftest=29b1 expect=29b1 result=OK
+# display kind=ili9341 bus=spi cs=10 dc=13 rst=14 sck=12 mosi=11 w=240 h=240 state=started
+# note the panel redraws one changed line at a time, so a colour frame never delays the pads
+# clock source=DS1307 set=yes unix=1796054956
+# note hold GPIO18 to drive both pads at once, so one hand can run the whole demo
+# note a solve commits at the stop, so unplugging the board never loses it
+# edge pad=L dir=on t=16018 raw=16020 back=2
+# edge pad=R dir=on t=16018 raw=16020 back=2
+# state IDLE->ARMING t=16021 at=16018 why=both-pads-on
+# state ARMING->READY t=17518 at=17518 why=held-1500ms
+# edge pad=L dir=off t=18019 raw=18021 back=2
+# edge pad=R dir=off t=18019 raw=18021 back=2
+# state READY->RUNNING t=18022 at=18019 why=first-pad-off
+# edge pad=L dir=on t=23385 raw=23387 back=2
+# edge pad=R dir=on t=23385 raw=23387 back=2
+# state RUNNING->STOPPED t=23388 at=23385 why=both-pads-on
+# solve ms=5366 text=5.36 start=18019 stop=23385
+REC 01000000f614000013a00d6b01003dca
+# commit seq=1 kind=solve target=0 crc=ca3d ts=1796055059 flags=0x00 ring=1/512 unsynced=1
+# ao n5=- n12=- n100=-
+# edge pad=L dir=off t=23719 raw=23721 back=2
+# edge pad=R dir=off t=23719 raw=23721 back=2
+# penalty seq=1 value=+2 via=edit
+REC 020000000100000029a00d6b01115e04
+# commit seq=2 kind=edit target=1 crc=045e ts=1796055081 flags=0x11 ring=2/512 unsynced=2
+# ao n5=- n12=- n100=-
+# sync resend=2 from=1 to=2 ring=2/512
+REC 01000000f614000013a00d6b01003dca
+REC 020000000100000029a00d6b01115e04
+# sync done unsynced=0 head=2

@@ -93,11 +93,32 @@ Three things only a run on the site can settle, and run 2 reports each one:
 - The ESP32-S3 header pins land in the breadboard holes that `diagram.json` names, and the four rail bridges at holes 25 and 26 match how Wokwi splits a full board.
 - The 240 by 320 panel redraws fast enough at 4 Hz with dirty rectangles that the simulation keeps a usable speed.
 
+## Run 2 results, 30-11-2026
+
+Run 2 took this milestone's circuit to wokwi.com at about 16:12 +07, in a fresh unsaved ESP32-S3 project, so the team's saved public project kept its own content. Verdict: **pass**. One solve ran from arming through sync with no scripted input, and `serial_run2.txt` holds the whole log of 34 lines.
+
+| What | Result |
+|---|---|
+| Build with the real libraries | Compiled with Adafruit ILI9341, Adafruit GFX Library and RTClib, which the host g++ check could not cover; simulation speed 27 to 49 percent of real time |
+| Presenter button | Holding GPIO 18 raised both pads in the same millisecond, armed at 1,500 ms, started the solve on release and stopped it on the next press |
+| Timing | Solve 5,366 ms, both edges back-dated 2 ms from the sample that confirmed them |
+| Commit at the stop | `seq 1` appended at the stop with CRC `ca3d`, ring 1 of 512 |
+| Penalty after the commit | `+2` wrote `seq 2` as an edit record targeting seq 1, flags `0x11` |
+| Sync | Resent both records, ending at `unsynced=0 head=2` |
+| Ingest on the PC | 4 records parsed, 0 CRC failures, 2 new, 0 duplicates, and 1 row in SQLite holding 5,366 ms with penalty 1 and `edit_seq` 2 |
+| Panel | `STOPPED S1 #2`, `5.36+2` in cyan, and `Last 7.36`, which is the solve plus the two second penalty |
+
+That settles the three open details. The build works against the real libraries, the parts sit in the breadboard holes `diagram.json` names with every net behaving, and the panel keeps up at 4 Hz.
+
+One rendering quirk is worth recording. A screenshot of the Wokwi canvas shows the ILI9341 bezel black at the zoom levels tried, while the part's own framebuffer holds the drawn text, read back pixel by pixel from its canvas. `presentation/figures/wokwi_display_v2.png` is that framebuffer at twice size, so the panel content stands on record beside the circuit photograph.
+
 ## Files
 
 - `Haitay/code/wokwi/sketch.ino`, `diagram.json`, `README.md`: synced with the browser copy that ran
 - `Haitay/code/wokwi/serial_run1.txt`: full serial monitor text
 - `Haitay/code/wokwi/ingest_run1.txt`: `wokwi_ingest.py` output plus the SQLite rows
+- `Haitay/code/wokwi/serial_run2.txt`: the whole serial log of run 2, 34 lines
+- `Haitay/presentation/figures/wokwi_circuit_v2.png`, `wokwi_display_v2.png`: the circuit and the panel of run 2
 - `Haitay/writing/figures/wokwi_circuit.png`, `wokwi_serial.png`
 
 ## Share link
