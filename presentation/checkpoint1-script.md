@@ -108,14 +108,14 @@ Bài nói dài khoảng 12 phút cho 18 trang của `checkpoint1.pdf` (trang 12 
 - Trên phải: một cạnh chạm cần ba mẫu 1 ms ổn định mới được xác nhận, rồi mốc giờ ghi lùi về mẫu đầu; qua 400 lượt chạy, sai số nằm trong ±7 ms, độ lệch chuẩn 3,26 ms.
 - Dưới trái: một lượt giải đi qua ARMING, READY, RUNNING, STOPPED, rồi ghi bản ghi 16 B có CRC, tính Ao5, Ao12, và chỉ nhận ACK sau khi máy tính COMMIT.
 - Dưới phải: trong buổi tập 60 phút, vòng ghi lên đỉnh 13 trên 512 khe rồi xả khi đồng bộ; với dòng tối đa 365 mA, buổi 210 phút tốn khoảng 1.280 mAh, 44% dung lượng dùng được của sạc dự phòng 5.000 mAh.
-- Câu cuối trang: dữ liệu mẫu 90 ngày, 3.443 lượt vẫn chạy qua giao thức thật vào SQLite, và Ao khớp giữa thiết bị với máy tính.
+- Câu cuối trang: dữ liệu Stub mô phỏng 90 ngày, 3.443 lượt giải của một Profile, đủ để trải nghiệm hai use case đầu tiên.
 
 **Trang 15. Wokwi (0:40)**
-- Sketch ESP32-S3 chạy trên Wokwi sáng nay; hai pad thay bằng nút nhấn vì trang tài liệu Wokwi ghi Bluetooth chưa được cài đặt và không nhắc tới cảm ứng điện dung.
-- 6 lượt solve sinh 12 dòng `REC` (6 khi chốt, 6 gửi lại khi bấm Đồng bộ), 0 lỗi CRC; `wokwi_ingest.py` nạp đúng 6 hàng vào SQLite.
-- Ao5 bằng 3,30 s cả trên thiết bị lẫn trên máy tính.
-- Nói thẳng: tín hiệu pad được lập trình sẵn (AUTOPLAY) vì Wokwi không giữ được hai phím cùng lúc; nút +2 và Đồng bộ được bấm thật.
-- Link Wokwi công khai: https://wokwi.com/projects/480535692769291265 (mở được khi chưa đăng nhập).
+- Mạch dựng lại trên breadboard cho khớp bảng vật tư: ESP32-S3, TFT màu đứng thay ST7789, DS1307, hai pad và bốn nút. Hai pad là nút nhấn, vì trang tài liệu Wokwi ghi Bluetooth chưa được cài đặt và không nhắc tới cảm ứng điện dung.
+- Lần chạy 2 ngày 30-11: một lượt giải thật đo 5,366 s và được chốt ngay lúc dừng; phạt +2 chọn sau đó thành bản ghi sửa, nên màn hình hiện 5,36+2 và Last 7,36.
+- 4 dòng `REC`, 0 lỗi CRC; `wokwi_ingest.py` nạp đúng 1 hàng vào SQLite.
+- Một nút nâng cả hai pad, nên một bàn tay chạy trọn lượt giải mà không cần tín hiệu lập trình sẵn.
+- Link Wokwi công khai: https://wokwi.com/projects/482105817749335041 (mạch của mốc này, cùng nội dung với kho mã).
 
 **Trang 16. Phiếu chuyển mục Phân công và dự tính (0:00)**
 - Trang chỉ có tiêu đề mục; không cần nói, chuyển ngay sang trang 17.

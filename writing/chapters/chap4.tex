@@ -491,11 +491,15 @@ Bộ mô phỏng vẫn mô hình kho ghi từng byte 512 ô, chưa có vòng fla
 \subsection{Cấu trúc mã nguồn}
 Mã mô phỏng nằm trong thư mục \texttt{code/sim} của kho mã, viết bằng Python 3.11 và chỉ dùng thư viện chuẩn cùng matplotlib để vẽ hình. Mỗi tệp ứng với đúng một module của chương này, nên người đọc có thể đối chiếu từng bảng thiết kế với từng dòng mã.
 
+\noindent\begin{minipage}{\linewidth}
 \begin{lstlisting}[style=treeStyle]
 code/sim/
-|-- run_scenarios.py   # runs every scenario, writes out/results.json and figures
 |-- wokwi_ingest.py    # feeds Wokwi serial output into PcService
 |-- out/results.json   # latest run
+|-- test/
+|   |-- run_scenarios.py  # runs every scenario, writes out/results.json and figures
+|   |-- run_ablations.py  # removes one mechanism at a time, writes out/ablations.json
+|   `-- run_core_demo.py  # replays the core logic case by case, no hardware needed
 `-- haitay/
     |-- proto.py       # 16-byte record, CRC16, LOG/END frames, commands
     |-- stats.py       # csTimer-style Ao5, Ao12, Ao100
@@ -503,11 +507,12 @@ code/sim/
     |-- pc.py          # Link (simulated BLE), PcService (ingest, queries)
     `-- schema.sql     # SQLite schema from chapter 4
 \end{lstlisting}
+\end{minipage}
 
 Toàn bộ mô phỏng chạy bằng một lệnh từ thư mục gốc của dự án. Bộ sinh số ngẫu nhiên dùng hạt giống cố định, nên hai lần chạy cho cùng một kết quả.
 
 \begin{lstlisting}[style=treeStyle]
-python -I code/sim/run_scenarios.py
+python -I code/sim/test/run_scenarios.py
 \end{lstlisting}
 
 Đoạn mã tiêu biểu nhất là vòng nhận khung trên máy tính. Nó cho thấy cách bất biến thứ hai được hiện thực: khung nào sai CRC hoặc lệch seq thì bị bỏ và vòng lặp dừng, còn khung đúng chỉ được ACK sau khi giao dịch đã COMMIT.
@@ -633,9 +638,9 @@ Kịch bản D1 tạo ra một người chơi luyện tập 90 ngày liền, m�
 Hình~\ref{fig:sim-rolling} được vẽ từ chính hàm truy vấn mà điểm cuối \texttt{/stats/rolling} sẽ dùng. Ao5 dao động mạnh theo từng buổi, Ao12 mượt hơn, còn Ao100 cho thấy rõ xu hướng tiến bộ. Đây đúng là lý do dashboard đặt ba đường trên cùng một trục: người chơi vừa thấy phong độ hôm nay, vừa thấy hướng đi của cả quý. Ở giai đoạn này hình được xuất ra tệp tĩnh, và dashboard web sẽ dùng lại bộ dữ liệu mẫu này khi trình diễn.
 
 \subsection{Mô phỏng phần cứng trên Wokwi}
-Mô phỏng Python kiểm chứng giao thức, nhưng chưa chạy mã trên vi điều khiển. Để lấp khoảng trống ấy trước khi có phần cứng, nhóm chuyển máy trạng thái, bộ chống nảy, bản ghi CRC và phép tính Ao sang C++ cho Arduino, rồi chạy trên trình mô phỏng Wokwi với bo ESP32-S3 (Hình~\ref{fig:wokwi-circuit}). Wokwi không có TFT ST7789 và DS3231 như thiết kế, nên OLED SSD1306 và DS1307 đứng thay. Sketch này là bản chuyển ngữ của mô phỏng Python, còn firmware ESP-IDF cho thiết bị thật là Mốc 2 ở Bảng~\ref{tab:milestones}.
+Mô phỏng Python kiểm chứng giao thức, nhưng chưa chạy mã trên vi điều khiển. Để lấp khoảng trống ấy trước khi có phần cứng, nhóm chuyển máy trạng thái, bộ chống nảy, bản ghi CRC và phép tính Ao sang C++ cho Arduino, rồi chạy trên trình mô phỏng Wokwi với bo ESP32-S3 (Hình~\ref{fig:wokwi-circuit}). Wokwi không có TFT ST7789 và DS3231 như thiết kế, nên TFT ILI9341 240$\times$320 và DS1307 đứng thay tấm 240$\times$240 của thiết kế. Sketch này là bản chuyển ngữ của mô phỏng Python, còn firmware ESP-IDF cho thiết bị thật là Mốc 2 ở Bảng~\ref{tab:milestones}.
 
-Trang tài liệu của Wokwi ghi Bluetooth chưa được cài đặt và không nhắc tới cảm biến điện dung \cite{wokwi:esp32}. Vì vậy hai pad được thay bằng nút nhấn, còn mỗi bản ghi 16 byte có CRC được in ra cổng nối tiếp dưới dạng một dòng \texttt{REC}. Công cụ trình duyệt không giữ được hai phím cùng lúc, vì vậy tín hiệu pad của sáu lượt giải được sinh theo kịch bản với thời lượng biết trước. Nút phạt +2 và nút đồng bộ vẫn được bấm thật. Máy trạng thái, bộ chống nảy và phép đo thời gian chạy trên vi điều khiển mô phỏng mà không có đường tắt nào, nên thời gian đo được khớp kịch bản đến từng mili giây.
+Trang tài liệu của Wokwi ghi Bluetooth chưa được cài đặt và không nhắc tới cảm biến điện dung \cite{wokwi:esp32}. Vì vậy hai pad được thay bằng nút nhấn, còn mỗi bản ghi 16 byte có CRC được in ra cổng nối tiếp dưới dạng một dòng \texttt{REC}. Lần chạy đầu phải sinh tín hiệu pad theo kịch bản, vì công cụ trình duyệt không giữ nổi hai phím cùng lúc. Mạch hiện nay có thêm một nút nối GPIO 18, và nút ấy nâng cả hai bit pad ngay trong vòng lấy mẫu 1 kHz, nên một bàn tay chạy trọn lượt giải. Nút phạt +2 và nút đồng bộ vẫn được bấm thật. Máy trạng thái, bộ chống nảy và phép đo thời gian chạy trên vi điều khiển mô phỏng mà không có đường tắt nào, nên thời gian đo được khớp kịch bản đến từng mili giây.
 
 \begin{table}[H]
     \centering
@@ -664,8 +669,8 @@ Sáu dòng gửi lại giống hệt sáu dòng lúc chốt, nên script nạp g
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.92\textwidth]{figures/wokwi_circuit.png}
-    \caption{Mạch Haitay trên Wokwi: ESP32-S3, OLED hiển thị lượt cuối 4,42~s (2,42~s cộng phạt +2) và Ao5 3,30~s}
+    \includegraphics[width=0.92\textwidth]{figures/wokwi_circuit_v2.png}
+    \caption{Mạch Haitay trên Wokwi ở lần chạy 2: breadboard, ESP32-S3, TFT ILI9341 đứng thay ST7789, hai pad ở hai đầu và nút gộp hai pad ở góc phải}
     \label{fig:wokwi-circuit}
 \end{figure}
 
@@ -674,6 +679,16 @@ Sáu dòng gửi lại giống hệt sáu dòng lúc chốt, nên script nạp g
     \includegraphics[width=0.78\textwidth]{figures/wokwi_serial.png}
     \caption{Cổng nối tiếp Wokwi: phạt +2, Ao5 trên thiết bị và sáu dòng \texttt{REC} gửi lại khi đồng bộ}
     \label{fig:wokwi-serial}
+\end{figure}
+
+\subsubsection*{Lần chạy 2, ngày 30-11-2026}
+Mạch được dựng lại trên breadboard cho khớp bảng vật tư, và một nút nối GPIO 18 nâng cả hai bit pad ngay trong vòng lấy mẫu 1 kHz. Nhờ vậy lần chạy 2 đi trọn một lượt giải mà không còn kịch bản nào. Bản ghi được chốt ngay lúc dừng, nên rút cáp giữa chừng cũng giữ được lượt vừa đo, và phạt chọn sau đó đi vào log dưới dạng một bản ghi sửa trỏ về lượt cũ. Bốn dòng \texttt{REC} của lần chạy này qua \texttt{wokwi\_ingest.py} cho 0 lỗi CRC và đúng một hàng trong bảng solve, giữ 5.366~ms với phạt +2. Mạch của lần chạy 2 được công khai tại \url{https://wokwi.com/projects/482105817749335041}, cùng nội dung với kho mã.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.45\textwidth]{figures/wokwi_display_v2.png}
+    \caption{Màn hình thiết bị sau khi chốt lượt 5,36~s và nhận phạt +2, nên thời gian hiệu dụng bằng 7,36~s}
+    \label{fig:wokwi-panel}
 \end{figure}
 
 \subsection{Đánh giá và bước tiếp theo}
