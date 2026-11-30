@@ -40,7 +40,7 @@ Bài nói dài khoảng 12 phút cho 18 trang của `checkpoint1.pdf` (trang 12 
 - Vì vậy người chơi muốn thấy tiến bộ phải tự nhập, tự tính Ao5, Ao12, Ao100.
 - Người dùng chính là người tự luyện tại bàn; thiết bị cũng hỗ trợ nhiều người dùng chung nhờ chuyển user, còn PIN trên máy tính là tùy chọn.
 - Haitay là timer luyện tập, bổ trợ cho timer thi đấu.
-- Hướng mở rộng: kiểm định kết quả giải câu lạc bộ 10 đến 200 người, các trạm nộp theo lô sau mỗi lượt giải. Nói rõ đây chỉ là hướng mở rộng, không thêm use case hay yêu cầu.
+- Hướng mở rộng: kiểm định kết quả giải câu lạc bộ 10 đến 200 người, các trạm gửi kết quả qua broker với độ trễ thấp sau mỗi lượt giải. Nói rõ đây chỉ là hướng mở rộng, không thêm use case hay yêu cầu.
 
 **Trang 4. Bốn use case (0:45)**
 - Mỗi use case là một nhu cầu của người dùng, đặt tên theo động từ cộng tân ngữ; tác nhân chính là Người chơi, tác nhân phụ là Người chơi kế tiếp.

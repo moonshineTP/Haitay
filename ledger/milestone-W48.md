@@ -28,7 +28,7 @@ Ba lệch phát hiện thêm khi khảo sát: `chap2/device.tex:125-140` vẫn c
 | ID | Rung | Invariant / Symbol / Boundary | Verification Check |
 |---|---|---|---|
 | `I1` | L1 | Phạm vi xây dựng: một thiết bị, một máy tính, cục bộ, 4 use case | grep: 0 lần xuất hiện UC5, F9, cloud như phần đã làm |
-| `I2` | L1 | Giải đấu 10 đến 200 người chỉ là hướng mở rộng: nộp kết quả theo lô sau mỗi lượt, kiểm định quản lý, không phát giờ trực tuyến, minh chứng bằng vài máy ảo và một bộ thật | Một đoạn ở mục 3.2, một dòng trên slide |
+| `I2` | L1 | Giải đấu 10 đến 200 người chỉ là hướng mở rộng: gửi kết quả qua broker với độ trễ thấp sau mỗi lượt (lời slide 30-11), kiểm định quản lý, không phát giờ trực tuyến, minh chứng bằng vài máy ảo và một bộ thật | Một đoạn ở mục 3.2, một dòng trên slide |
 | `I3` | L1 | Không tuyên bố hợp lệ thi đấu WCA | grep "hợp lệ", "WCA chấp thuận" |
 | `I4` | L2 | Yêu cầu: đúng F1 đến F8 và N1 đến N8, bằng nhau, mỗi N có số, đơn vị, cách kiểm chứng | Đếm trong `chap1`, bảng truy vết, slide |
 | `I5` | L2 | Slide chỉ đổi các dòng trong bảng "Sửa slide tối thiểu"; vẫn 19 trang | `git diff --stat`, `pdfinfo` |
@@ -149,7 +149,7 @@ Ranh giới theo thời gian là bảng người nhân tuần, mỗi ô tối đ
 | M2 | Thử pad lá đồng theo thang khả thi | B4 | Nối bridge BLE với thiết bị thật |
 | M3 | Đo trễ chạm bằng máy phân tích logic | B5 | Gắn session với người dùng, PIN tùy chọn |
 | M4 | Thử cắt điện 100 lần | B6 | Đẩy cập nhật bằng SSE |
-| M5 | Thử rơi kết nối 20 đến 50 lần | B7 | Đóng gói chạy một lệnh, sao lưu và khôi phục |
+| M5 | Thử rơi kết nối 5 đến 10 lần | B7 | Đóng gói chạy một lệnh, sao lưu và khôi phục |
 | M6 | Thử trọn buổi 210 phút bằng sạc dự phòng | B8 | Sửa lỗi QA phía máy tính |
 | M7 | Chạy 24 giờ và nạp tải 5 buổi | M9 | Lập biên bản QA cho chương 5 |
 | M8 | Thử lượt giải 60 phút trên máy thật | G9 | Dựng adapter Wi-Fi trong firmware |

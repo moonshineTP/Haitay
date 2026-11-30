@@ -68,9 +68,9 @@ Kế hoạch dựa trên vài giả định về cách người chơi dùng máy
 
 \subsection{Hướng mở rộng}
 \label{sec:extension}
-Hướng mở rộng gần nhất là giải đấu cấp câu lạc bộ cho 10 đến 200 người chơi. Hướng này nằm ngoài phần cam kết ở Bảng~\ref{tab:scope}, nên nó không thêm use case hay yêu cầu nào. Giải như vậy là giải nội bộ, không phải giải chính thức của WCA. Mỗi trạm thi là một thiết bị Haitay, và sau mỗi lượt giải, trạm nộp kết quả theo lô lên máy tính của ban tổ chức. Máy tính kiểm định từng kết quả rồi xếp hạng, nhờ đó ban tổ chức có bảng điểm ngay sau mỗi lượt mà không cần phát giờ trực tuyến.
+Hướng mở rộng gần nhất là giải đấu cấp câu lạc bộ cho 10 đến 200 người chơi. Hướng này nằm ngoài phần cam kết ở Bảng~\ref{tab:scope}, nên nó không thêm use case hay yêu cầu nào. Giải như vậy là giải nội bộ, không phải giải chính thức của WCA. Mỗi trạm thi là một thiết bị Haitay. Sau mỗi lượt giải, trạm gửi kết quả lên máy tính của ban tổ chức qua một broker, tức máy trung chuyển bản tin giữa nhiều bên gửi và một bên nhận. Nhờ broker, kết quả tới nơi với độ trễ thấp dù nhiều trạm cùng gửi. Máy tính kiểm định từng kết quả rồi xếp hạng, nhờ đó ban tổ chức có bảng điểm ngay sau mỗi lượt mà không cần phát giờ trực tuyến.
 
-Phần lớn hệ thống giữ nguyên khi mở rộng, vì giao thức đồng bộ vốn đã nhận lô bản ghi phân biệt theo \texttt{(device\_id, seq)}. Bảng~\ref{tab:extension} đặt phần giữ nguyên cạnh phần phải thêm ở từng thành phần.
+Phần lớn hệ thống giữ nguyên khi mở rộng, vì mỗi bản ghi vốn đã mang khóa \texttt{(device\_id, seq)} để tách bạch từng trạm. Xác nhận \texttt{ACK(seq)} sau COMMIT vẫn đi từ máy tính về trạm, nên việc broker đã nhận bản tin chưa được tính là đã lưu. Bảng~\ref{tab:extension} đặt phần giữ nguyên cạnh phần phải thêm ở từng thành phần.
 
 \begin{table}[H]
     \centering
@@ -84,13 +84,13 @@ Phần lớn hệ thống giữ nguyên khi mở rộng, vì giao thức đồng
         \textcolor{white}{Thành phần} & \textcolor{white}{Giữ nguyên} & \textcolor{white}{Thêm vào} \\
         \midrule
         \rowcolor{haitayblue!8}
-        Thiết bị & Firmware đo giờ, bản ghi 16 byte, vòng flash & Chế độ trạm: nộp lô ngay sau mỗi lượt \\
+        Thiết bị & Firmware đo giờ, bản ghi 16 byte, vòng flash & Chế độ trạm: gửi kết quả ngay sau mỗi lượt \\
         Giao thức & Khung LOG, \texttt{ACK(seq)} sau COMMIT, khóa \texttt{(device\_id, seq)} & Không thêm gì \\
         \rowcolor{haitayblue!8}
         Máy tính & Dịch vụ ingest, SQLite, thống kê Ao & Bảng thí sinh và lượt thi; màn hình kiểm định cho trọng tài; bảng xếp hạng \\
-        Kết nối & Bluetooth LE qua bridge, hoặc Wi-Fi tới ingest & Một máy tính đón nhiều trạm cùng lúc \\
+        Kết nối & Bluetooth LE qua bridge, hoặc Wi-Fi tới ingest & Một broker trung chuyển, để một máy tính đón nhiều trạm cùng lúc với độ trễ thấp \\
         \bottomrule
     \end{tabular}
 \end{table}
 
-Hướng mở rộng có hai lớp bằng chứng. Bộ mô phỏng chạy vài thiết bị ảo nộp lô song song vào cùng một dịch vụ ingest, và việc này thuộc gói H6. Một bộ thật chạy chung với các thiết bị ảo đó, để cho thấy trạm thật và trạm ảo đi cùng một hợp đồng dữ liệu. Hai lớp này đủ để đánh giá hướng mở rộng bằng số liệu, với chi phí phần cứng chỉ là một bộ Haitay.
+Hướng mở rộng có hai lớp bằng chứng. Bộ mô phỏng chạy vài thiết bị ảo gửi kết quả song song vào cùng một dịch vụ ingest, và việc này thuộc gói H6. Một bộ thật chạy chung với các thiết bị ảo đó, để cho thấy trạm thật và trạm ảo đi cùng một hợp đồng dữ liệu. Hai lớp này đủ để đánh giá hướng mở rộng bằng số liệu, với chi phí phần cứng chỉ là một bộ Haitay.
