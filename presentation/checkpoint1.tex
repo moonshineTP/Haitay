@@ -278,7 +278,7 @@ N8 & Module firmware kiểm thử riêng được \\
 
 \smallskip
 {\footnotesize
-Kiểm chứng: máy phân tích logic, relay cắt nguồn, ngắt Bluetooth 5 đến 10 lần.
+Kiểm chứng bên-thứ-ba có thể gồm: máy đo thời gian riêng, test suites, các kịch bản nguồn điện và Bluetooth (ví dụ: ngắt/mở Bluetooth 5 đến 10 lần).
 }
 \end{frame}
 
@@ -517,23 +517,29 @@ Chuyển người dùng A sang B & WIPE bị từ chối khi chưa ACK; A 30 lư
 
 
 % ================================================================ 7c
-\begin{frame}{7. Kết quả mô phỏng: đo giờ và dữ liệu mẫu}
-\begin{columns}[T]
-
-
-\column{0.45\textwidth}
+\begin{frame}{7. Kết quả mô phỏng: tín hiệu, đo giờ và buổi tập}
 \centering
-\includegraphics[width=\linewidth,height=0.62\textheight,keepaspectratio]{sim_timing.png}\\
-\footnotesize Logic đo giờ không cộng sai số ngoài độ trễ giả định; chưa đo trên pad thật
+\begin{minipage}[t]{0.49\textwidth}\centering
+\includegraphics[width=\linewidth,height=0.31\textheight,keepaspectratio]{sim_pad_signal.png}\\[-1pt]
+\scriptsize\textbf{Mô hình.} Dải trễ giữ kích hoạt qua cú nhấn nhẹ.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}\centering
+\includegraphics[width=\linewidth,height=0.31\textheight,keepaspectratio]{sim_timing_chain.png}\\[-1pt]
+\scriptsize\textbf{Mô hình, 400 lượt chạy.} Sai số đo giờ trong $\pm 7$~ms.
+\end{minipage}
 
+\vspace{5pt}
+\begin{minipage}[t]{0.49\textwidth}\centering
+\includegraphics[width=\linewidth,height=0.31\textheight,keepaspectratio]{sim_solve_events.png}\\[-1pt]
+\scriptsize\textbf{Chạy mô phỏng.} Sự kiện của một lượt giải qua lõi.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}\centering
+\includegraphics[width=\linewidth,height=0.31\textheight,keepaspectratio]{sim_longrun.png}\\[-1pt]
+\scriptsize\textbf{Mô hình.} Vòng ghi xả khi đồng bộ, sạc đủ 210 phút.
+\end{minipage}
 
-\column{0.5\textwidth}
-\centering
-\includegraphics[width=\linewidth,height=0.62\textheight,keepaspectratio]{sim_rolling.png}\\
-\footnotesize Dữ liệu sinh 90 ngày, 3.443 lượt, qua khung giao thức thật trên BLE ảo, truy vấn từ SQLite
-
-
-\end{columns}
+\vspace{3pt}
+{\scriptsize Dữ liệu mẫu 90 ngày, 3.443 lượt qua giao thức thật vào SQLite; Ao khớp giữa thiết bị và máy tính.\par}
 \end{frame}
 
 
@@ -560,7 +566,7 @@ Chuyển người dùng A sang B & WIPE bị từ chối khi chưa ACK; A 30 lư
 
 \medskip
 \begin{itemize}
-\tiny
+\scriptsize
 \item 6 lượt, 12 dòng \texttt{REC}, 0 lỗi CRC, 6 hàng SQLite.
 \item Ao5 3,30~s trên thiết bị và máy tính.
 \item Pad lập trình sẵn (AUTOPLAY) vì Wokwi không giữ hai phím; nút +2 và Đồng bộ bấm thật.

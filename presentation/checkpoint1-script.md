@@ -18,12 +18,12 @@ Bài nói dài khoảng 12 phút cho 18 trang của `checkpoint1.pdf` (trang 12 
 | 12 | Phiếu chuyển mục: Mô phỏng (WIP) | 0:00 | |
 | 13 | 7. Các phép kiểm tra | 0:40 | |
 | (demo) | Chạy mô phỏng | 1:00 | |
-| 14 | 7. Hình kết quả | 0:40 | |
+| 14 | 7. Tín hiệu, đo giờ, buổi tập | 0:50 | |
 | 15 | 7. Wokwi | 0:40 | |
 | 16 | Phiếu chuyển mục: Phân công và dự tính | 0:00 | |
 | 17 | 8. Phân công, khó khăn | 0:50 | |
 | 18 | Cảm ơn | 0:10 | |
-| | **Tổng** | **12:45** | |
+| | **Tổng** | **12:55** | |
 
 ## Từng trang
 
@@ -102,9 +102,13 @@ Bài nói dài khoảng 12 phút cho 18 trang của `checkpoint1.pdf` (trang 12 
 
 **Demo mô phỏng (1:00)**, xem mục dưới.
 
-**Trang 14. Hình kết quả (0:40)**
-- Hình trái: sai lệch đo giờ đối xứng quanh 0, firmware không cộng thêm sai số ngoài độ trễ cảm biến.
-- Hình phải: 90 ngày, 3.443 lượt đã đi qua giao thức thật vào SQLite; Ao100 cho thấy rõ xu hướng tiến bộ.
+**Trang 14. Tín hiệu, đo giờ và buổi tập (0:50)**
+- Nhãn góc mỗi hình cho biết nguồn: "Mô hình" là mô hình dựng từ thông số, "Chạy mô phỏng" là vết thật của lõi đo giờ trong simulator.
+- Trên trái: ngưỡng chạm 0,60 và ngưỡng nhả 0,40 tạo dải trễ, nên khi pad phải tụt nhẹ lúc đang giữ, thời gian giữ 1,5 giây vẫn liền mạch.
+- Trên phải: một cạnh chạm cần ba mẫu 1 ms ổn định mới được xác nhận, rồi mốc giờ ghi lùi về mẫu đầu; qua 400 lượt chạy, sai số nằm trong ±7 ms, độ lệch chuẩn 3,26 ms.
+- Dưới trái: một lượt giải đi qua ARMING, READY, RUNNING, STOPPED, rồi ghi bản ghi 16 B có CRC, tính Ao5, Ao12, và chỉ nhận ACK sau khi máy tính COMMIT.
+- Dưới phải: trong buổi tập 60 phút, vòng ghi lên đỉnh 13 trên 512 khe rồi xả khi đồng bộ; với dòng tối đa 365 mA, buổi 210 phút tốn khoảng 1.280 mAh, 44% dung lượng dùng được của sạc dự phòng 5.000 mAh.
+- Câu cuối trang: dữ liệu mẫu 90 ngày, 3.443 lượt vẫn chạy qua giao thức thật vào SQLite, và Ao khớp giữa thiết bị với máy tính.
 
 **Trang 15. Wokwi (0:40)**
 - Sketch ESP32-S3 chạy trên Wokwi sáng nay; hai pad thay bằng nút nhấn vì trang tài liệu Wokwi ghi Bluetooth chưa được cài đặt và không nhắc tới cảm ứng điện dung.
@@ -134,5 +138,5 @@ Chuẩn bị trước khi lên: mở terminal ở thư mục `Haitay/`, phóng t
    python -I code/sim/run_scenarios.py
    ```
 2. Khi kết quả hiện ra, chỉ vào dòng tổng `17/17` và ba dòng T1, S2, S3.
-3. Mở `code/sim/out/results.json` nếu thầy muốn xem số liệu thô, hoặc quay lại trang 14 để xem hai hình vừa được vẽ lại.
-4. Phương án dự phòng: nếu máy lỗi, chiếu trang 13 và 14, vì cả hai lấy từ lần chạy 13/11/2026.
+3. Mở `code/sim/out/results.json` nếu thầy muốn xem số liệu thô, rồi chuyển sang trang 14.
+4. Phương án dự phòng: nếu máy lỗi, chiếu trang 13 và 14. Trang 13 lấy từ lần chạy 13/11/2026, còn bốn hình trang 14 do `python -I scripts/slide_figs.py` vẽ ngày 30/11/2026 với hạt giống cố định.
