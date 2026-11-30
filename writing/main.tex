@@ -3,18 +3,18 @@
 \begin{document}
 \begingroup
     \pagestyle{empty}
-    % Nếu chưa có file titlepage.tex, bạn hãy comment dòng bên dưới lại
-    \include{titlepage} 
+    \include{titlepage}
 \endgroup
 
 \begingroup
+    \hypersetup{linkcolor=black}
     \tableofcontents
     \thispagestyle{empty}
 \endgroup
 
 \pagestyle{fancy}
-\include{chapters/chap1} % Đã include file Giới thiệu đề tài vào đây
-\include{chapters/chap2} % Mở comment khi bạn có các file này
+\include{chapters/chap1}
+\include{chapters/chap2}
 \include{chapters/chap3}
 \include{chapters/chap4}
 \include{chapters/chap5}
