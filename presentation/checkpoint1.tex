@@ -209,18 +209,18 @@ Nhiều người dùng chung thiết bị & Chuyển user, tách khối dữ li�
     \node[st] (hold) at (3.6,0) {Đang giữ};
     \node[st] (ready) at (7.2,0) {Sẵn sàng};
     \node[st, fill=haitayorange!15, draw=haitayorange] (run) at (10.8,0) {Chạy};
-    \node[st] (stop) at (10.8,-2.4) {Dừng};
-    \draw[tr] (idle) -- node[lb, above=4pt]{hai pad\\cùng chạm} (hold);
+    \node[st] (stop) at (10.8,-1.9) {Dừng};
+    \draw[tr] (idle) -- node[lb, above=4pt]{hai pad cùng\\chạm: $t_{\mathrm{reg}}$} (hold);
     \draw[tr] (hold) -- node[lb, above=4pt]{giữ đủ\\1,5~s} (ready);
     \draw[tr] (hold) to[bend left=35] (idle);
     \node[lb] at (1.8,-1.25) {nhả trước 1,5~s};
     \draw[tr] (ready) -- node[lb, above=4pt]{nhả ít nhất\\một pad: $t_0$} (run);
     \draw[tr] (run) -- node[lb, right=6pt]{hai pad cùng\\chạm lại: $t_1$} (stop);
     \draw[tr] (stop) -| (idle);
-    \node[lb] at (5.4,-2.75) {chọn OK, +2 hoặc DNF; ghi flash; cập nhật Ao5, Ao12, Ao100};
+    \node[lb] at (5.4,-2.25) {chọn OK, +2 hoặc DNF; ghi flash; cập nhật Ao5, Ao12, Ao100};
 \end{tikzpicture}
 
-\smallskip
+\medskip
 \begin{tikzpicture}[font=\scriptsize, nm/.style={font=\scriptsize\bfseries, text=haitayblue}]
 \pic at (0,0)    {stackmat={0}{0}{0}{0.00}{black!45}};
 \pic at (2.8,0)  {stackmat={1}{1}{1}{0.00}{black!85}};
@@ -228,6 +228,12 @@ Nhiều người dùng chung thiết bị & Chuyển user, tách khối dữ li�
 \pic at (8.4,0)  {stackmat={0}{1}{3}{3.27}{haitayorange}};
 \pic at (11.2,0) {stackmat={1}{1}{0}{8.41}{haitayblue}};
 \foreach \x in {1.4,4.2,7.0,9.8} { \draw[-{Stealth[length=1.6mm]}, thick, haitayblue] (\x-0.17,0) -- (\x+0.17,0); }
+\draw[haitayblue, densely dashed, {Stealth[length=1.3mm]}-{Stealth[length=1.3mm]}] (1.4,0.57) -- node[above, inner sep=1.5pt, text=haitayblue] {giữ đủ 1,5~s} (4.2,0.57);
+\draw[haitayorange, thick, {Stealth[length=1.4mm]}-{Stealth[length=1.4mm]}] (7.0,0.57) -- node[above, inner sep=1.5pt, text=haitayorange] {\textbf{thời gian solve}} (9.8,0.57);
+\foreach \x/\tm/\cl in {1.4/t_{\mathrm{reg}}/haitayblue, 7.0/t_0/haitayorange, 9.8/t_1/haitayorange} {
+  \draw[\cl, thick] (\x,0.44) -- (\x,0.72);
+  \node[text=\cl, anchor=south, inner sep=1pt] at (\x,0.72) {$\tm$};
+}
 \node[nm] at (0,-0.66) {Chờ};
 \node[nm] at (2.8,-0.66) {Đang giữ};
 \node[nm] at (5.6,-0.66) {Sẵn sàng};
@@ -236,10 +242,10 @@ Nhiều người dùng chung thiết bị & Chuyển user, tách khối dữ li�
 \node[anchor=north] at (5.6,-0.86) {Pad trắng: chưa chạm; cam: đang chạm. Đèn đỏ: đang giữ; xanh: đủ 1,5~s; vàng: đang tính giờ.};
 \end{tikzpicture}
 
-\medskip
 \raggedright\small
 Thời gian solve $= t_1 - t_0$. Cạnh chạm chỉ được công nhận sau ba mẫu ổn định, nhưng mốc giờ lùi về mẫu đầu tiên, nên chống nảy không cộng thêm độ trễ.
 \end{frame}
+
 
 % ================================================================ 3b
 \begin{frame}{3. Yêu cầu phi chức năng đo được}

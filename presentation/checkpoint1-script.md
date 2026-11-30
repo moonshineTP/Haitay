@@ -55,6 +55,8 @@ Bài nói dài khoảng 12 phút cho 18 trang của `checkpoint1.pdf` (trang 12 
 - Chống nảy cần ba mẫu ổn định, nhưng mốc giờ lùi về mẫu đầu tiên, nên không cộng thêm độ trễ.
 - Chỉ vào dải năm đồng hồ dưới sơ đồ: pad cam là đang chạm, pad trắng là chưa chạm; đèn đỏ khi đang giữ, đèn xanh khi đã giữ đủ 1,5 giây.
 - Ở hình Chạy, hai đèn chuyển sang màu vàng vì đồng hồ đang tính giờ; chỉ cần nhả một pad là giờ đã chạy.
+- Ba mốc trên dải hình: t_reg là lúc hai pad cùng chạm, từ đó giữ đủ 1,5 giây thì sẵn sàng; t0 là lúc nhả pad, t1 là lúc chạm lại.
+- Kết quả một lượt là đoạn tô cam từ t0 đến t1; đoạn giữ trước đó chỉ để vào thế sẵn sàng.
 
 **Trang 6. Phi chức năng (1:00)**
 - Tám chỉ tiêu N1 đến N8, mỗi chỉ tiêu có con số và cách kiểm chứng.
