@@ -1,0 +1,35 @@
+// Minimal host stubs so sketch.ino compiles and runs under g++. Scratch only.
+#pragma once
+#include <cstdarg>
+#include <cstdint>
+#include <cstdio>
+#include <cstring>
+#include <cstdlib>
+
+#define IRAM_ATTR
+#define LOW 0
+#define HIGH 1
+#define INPUT_PULLUP 2
+
+extern int64_t g_now_us;
+extern uint8_t g_pin[64];
+extern bool g_rtc_ok, g_oled_ok;
+extern uint32_t g_rtc_unix;
+
+inline void pinMode(uint8_t, uint8_t) {}
+inline int digitalRead(uint8_t pin) { return g_pin[pin]; }
+inline uint32_t millis() { return (uint32_t)(g_now_us / 1000); }
+inline uint32_t micros() { return (uint32_t)g_now_us; }
+inline void delay(uint32_t) {}
+
+struct SerialStub {
+  void begin(unsigned long) {}
+  void println(const char *s) { std::printf("%s\n", s); }
+  void printf(const char *f, ...) {
+    va_list a;
+    va_start(a, f);
+    std::vprintf(f, a);
+    va_end(a);
+  }
+};
+extern SerialStub Serial;
