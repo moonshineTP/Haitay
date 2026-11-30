@@ -9,7 +9,7 @@ Defense slides and demo script, in Vietnamese. Slides derive from the report in 
 
 The Checkpoint 1 deck is one text kept in two places. The group edits and presents it on Overleaf, in the project "IoT-Haitay-Presentation". The file `checkpoint1.tex` here is an exact copy of that text for the repository, so both homes show the same 18 pages.
 
-- The copy of 30-11-2026 matches Overleaf byte for byte: 623 lines, SHA-256 `53b93fbc5061adec…`. It replaced the older 19-page repo lineage.
+- Each import commit names the Overleaf line count and SHA-256 that the copy matched byte for byte. The first import, on 30-11-2026, replaced the older 19-page repo lineage.
 - Edit on Overleaf first, in place and one exact line at a time, only where the old line matches exactly once. Members type there during work sessions, so line-level edits keep their changes intact.
 - After each Overleaf change, recompile there and look at the changed pages. Overfull warnings cover boxes only, so the eye catches TikZ overlaps and text near the slide edge.
 - Bring changes back by re-reading the Overleaf text and comparing the whole-file hash before the copy is committed. Wording typed by a member on Overleaf wins.
