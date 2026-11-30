@@ -95,7 +95,7 @@ Three things only a run on the site can settle, and run 2 reports each one:
 
 ## Run 2 results, 30-11-2026
 
-Run 2 took this milestone's circuit to wokwi.com at about 16:12 +07, in a fresh unsaved ESP32-S3 project, so the team's saved public project kept its own content. Verdict: **pass**. One solve ran from arming through sync with no scripted input, and `serial_run2.txt` holds the whole log of 34 lines.
+Run 2 took this milestone's circuit to wokwi.com at about 16:12 +07, in a new ESP32-S3 project rather than the saved one, so the record of run 1 stayed intact. The lead then had it saved public at 16:26 +07 as **Haitay-IT4735**, https://wokwi.com/projects/482105817749335041, which is the link the deck and chapter 4 should carry. Verdict: **pass**. One solve ran from arming through sync with no scripted input, and `serial_run2.txt` holds the whole log of 34 lines.
 
 | What | Result |
 |---|---|

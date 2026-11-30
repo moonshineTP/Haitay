@@ -34,9 +34,9 @@ The purchase table names a colour TFT ST7789 of 240 by 240 pixels. Wokwi documen
 The same timing core runs on the PC, which is faster to read than a serial monitor. From `Haitay/`:
 
 ```
-python -I code/sim/run_core_demo.py --list
-python -I code/sim/run_core_demo.py --path happy
-python -I code/sim/run_core_demo.py --path alt --case short-touch
+python -I code/sim/test/run_core_demo.py --list
+python -I code/sim/test/run_core_demo.py --path happy
+python -I code/sim/test/run_core_demo.py --path alt --case short-touch
 ```
 
 Each case prints an ASCII timeline and a verdict, and writes a JSON trace to `tmp/sim/core_demo/`. The alternatives cover a touch released before 1.5 s, a late +2, a DNF, a full log, a power cut during a write, and a link drop in the middle of a sync.
@@ -54,6 +54,6 @@ The script prints the parsed record count, CRC failures, rows in SQLite, and Ao5
 
 ## Public project
 
-https://wokwi.com/projects/480535692769291265 (saved public 13-11-2026 08:31 +07, loads without sign-in)
+**Haitay-IT4735**, https://wokwi.com/projects/482105817749335041 (saved public 30-11-2026 16:26 +07)
 
-That saved project still holds the circuit of 13-11-2026: one OLED, five buttons and no breadboard. Load the two files above into it, or into a fresh project, to see the current circuit. `RESULTS.md` records what each run showed.
+That project holds the circuit of this milestone: a breadboard, the colour TFT, the two pads at opposite ends, the three function buttons and the presenter button on GPIO 18. The older project https://wokwi.com/projects/480535692769291265 stays as the record of run 1 on 13-11-2026, with its OLED and five buttons. `RESULTS.md` records what each run showed.
