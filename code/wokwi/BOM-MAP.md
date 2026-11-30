@@ -61,12 +61,12 @@ Wokwi runs the timing logic, the record format and the clock on a virtual ESP32-
 
 | What | Evidence from the Wokwi docs | Measured on hardware by |
 |---|---|---|
-| Capacitive touch on the ESP32-S3 channels | The ESP32 peripheral table lists no touch sensor [S3]; the pads are pushbuttons | M2, Minh, W49: 100 touches on copper foil (`tab:ladder`) |
+| Capacitive touch on the ESP32-S3 channels | The ESP32 peripheral table lists no touch sensor [S3]; the pads are pushbuttons | M5, Minh, W49: 100 touches on copper foil (`tab:ladder`) |
 | Bluetooth LE | The same table marks Bluetooth unsupported on ESP32-S3 [S3] | G5, Giang, W50: NimBLE bridge with LOG, ACK and SET_TIME (`tab:learn`) |
 | Flash wear and sector erase timing | The guide documents only `flashSize` and `firmwareOffset` [S3]; the sketch logs to RAM | The real board's 12 KB ring of 768 slots and 4 KB sectors (`tab:bom`); no package in preop.tex names this test yet |
-| Real current draw | No part page reports supply current; the NeoPixel Meter measures WS2812 LEDs only [S9] | M6: ammeter over a full 210-minute run on a power bank, against the 365 mA ceiling of `tab:power` |
+| Real current draw | No part page reports supply current; the NeoPixel Meter measures WS2812 LEDs only [S9] | M7: ammeter over a full 210-minute run on a power bank, against the 365 mA ceiling of `tab:power` |
 | 3D printed case | No enclosure part exists in the parts index [S9] | Printed in buy steps 1 and 3 (`tab:buyorder`) |
-| MPR121 rescue tier | Docs search finds no MPR121 part [S5] | M2, Minh, W49, run only when the copper-foil tier fails (`tab:ladder`) |
+| MPR121 rescue tier | Docs search finds no MPR121 part [S5] | M5, Minh, W49, run only when the copper-foil tier fails (`tab:ladder`) |
 
 Caption line, ready to quote: "Wokwi chạy logic đo giờ, khung bản ghi và đồng hồ trên ESP32-S3 ảo; cảm ứng điện dung, Bluetooth LE, độ mòn flash, dòng điện thật và vỏ in 3D được kiểm trên phần cứng."
 
@@ -80,7 +80,7 @@ Each display or sensor part keeps one library line for the simulation and one sw
 | `board-ssd1306` (fallback build) | `Adafruit SSD1306` and `Adafruit GFX Library` | `-DDISPLAY_SSD1306`, then `Adafruit_SSD1306 oled(128, 64, &Wire, -1);` | Same ST7789 swap |
 | `wokwi-ds1307` for DS3231 | `RTClib` (already listed) | `RTC_DS1307 rtc;` | Same library: `RTC_DS3231 rtc;` |
 | MPR121 (hardware only) | none | none | `Adafruit MPR121`: `cap.begin(0x5A)`, the library default address [S10] |
-| Pads and buttons | none | `digitalRead` with `INPUT_PULLUP` | ESP-IDF touch driver for copper foil (`tab:learn`, M2) |
+| Pads and buttons | none | `digitalRead` with `INPUT_PULLUP` | ESP-IDF touch driver for copper foil (`tab:learn`, M5) |
 
 `libraries.txt` now holds `Adafruit ILI9341`, `Adafruit GFX Library` and `RTClib`. Should the team adopt `board-st7789`, the hardware swap column becomes the simulation line too, and the display needs no swap at all.
 

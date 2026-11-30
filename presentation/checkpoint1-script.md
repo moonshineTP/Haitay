@@ -122,7 +122,7 @@ Bài nói dài khoảng 12 phút cho 18 trang của `checkpoint1.pdf` (trang 12 
 
 **Trang 17. Phân công, khó khăn (0:50)**
 - Phân công theo sổ 36 gói việc, mỗi người 8 đến 10 gói. Hưng giữ vai trưởng nhóm, đặc tả, mô phỏng và dashboard (10 gói); Giang làm firmware: mạch, đo giờ, vòng flash, GATT, adapter Wi-Fi (9 gói).
-- Bảo làm phía máy tính: bridge BLE, ingest, API, SQLite, đồng bộ (8 gói). Minh mua sắm, thử pad, đo trễ chạm, kiểm thử N1 đến N8 và bàn giao QA (9 gói).
+- Bảo làm phía máy tính: bridge BLE, ingest, API, SQLite, đồng bộ, và tối ưu bench tích hợp (9 gói). Minh mua trước, kiểm sau: bốn gói đầu chỉ căn giá, đặt hàng và lưu chứng từ, rồi kiểm thiết bị, thử pad, đo trễ chạm, nghiệm thu N1 đến N8 và gate bàn giao (8 gói). Mỗi gói làm xong trong 90 phút.
 - Kho mã chung github.com/moonshineTP/Haitay, nhánh riêng, xem chéo trước khi hợp nhất.
 - Khó khăn và rủi ro lớn nhất: xóa sector flash phải đợi lúc rảnh, Bluetooth LE dễ trễ tiến độ, đo trễ tuyệt đối cần thiết bị tham chiếu, cảm biến chạm có thể kích hoạt sai khi tay ẩm.
 
@@ -135,7 +135,7 @@ Chuẩn bị trước khi lên: mở terminal ở thư mục `Haitay/`, phóng t
 
 1. Gõ lệnh, vừa chạy vừa nói "toàn bộ luồng từ cú chạm tới SQLite chạy trong một lệnh, hạt giống cố định":
    ```bash
-   python -I code/sim/run_scenarios.py
+   python -I code/sim/test/run_scenarios.py
    ```
 2. Khi kết quả hiện ra, chỉ vào dòng tổng `17/17` và ba dòng T1, S2, S3.
 3. Mở `code/sim/out/results.json` nếu thầy muốn xem số liệu thô, rồi chuyển sang trang 14.

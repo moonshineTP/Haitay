@@ -10,10 +10,10 @@ Mỗi thành viên sở hữu vùng thư mục riêng để bốn nhánh công v
 |---|---|---|---|---|
 | `H` | Phạm Gia Hưng | Lead, báo cáo, slide, mô phỏng, web | `writing/`, `presentation/`, `code/sim/`, `code/web/` | `H1`–`H10` |
 | `G` | Đỗ Trường Giang | Firmware ESP32-S3 (ESP-IDF / FreeRTOS) và phần cứng | `code/firmware/`, `code/hardware/` | `G1`–`G9` |
-| `B` | Nguyễn Anh Bảo | Dịch vụ máy tính, API, bench tích hợp phần mềm lên phần cứng | `code/pc/`, `code/api/`, `code/bench/` | `B1`–`B8` |
-| `M` | Dương Thanh Minh | Nghiệm thu, QA, mua sắm và chứng từ | `code/tests/`, `code/qa/`, `code/procurement/` | `M1`–`M9` |
+| `B` | Nguyễn Anh Bảo | Dịch vụ máy tính, API, tối ưu bench tích hợp phần mềm lên phần cứng | `code/pc/`, `code/api/`, `code/bench/` | `B1`–`B9` |
+| `M` | Dương Thanh Minh | Mua sắm và chứng từ (`M1`–`M4`), kiểm thiết bị (`M5`, `M6`), nghiệm thu và QA (`M7`, `M8`) | `code/tests/`, `code/qa/`, `code/procurement/` | `M1`–`M8` |
 
-Ngoài bảng: `code/src/` là phần dùng chung, trong đó `code/src/contract/` do Hưng giữ (`H5`); `code/wokwi/`, `ledger/`, `reports/` do Hưng giữ với vai trưởng nhóm. Bench của Bảo chạy kiểm thử tích hợp để hỗ trợ phần nghiệm thu của Minh.
+Ngoài bảng: `code/src/` là phần dùng chung, trong đó `code/src/contract/` do Hưng giữ (`H5`); `code/wokwi/`, `ledger/`, `reports/` do Hưng giữ với vai trưởng nhóm. Bảo chỉ dựng và tối ưu bench; mọi phép thử và QA thuộc Minh. Mỗi gói việc làm xong trong 90 phút công sức.
 
 ## 2. Cây thư mục dự án
 
@@ -30,14 +30,14 @@ Haitay/
 │   ├── pc/                      # [Bảo - B1..B8] Bridge bleak, lớp SQLite
 │   │   └── {bridge,db,test}/
 │   ├── api/                     # [Bảo] FastAPI: /ingest, API đọc, SSE
-│   ├── bench/                   # [Bảo] Bench tích hợp phần mềm lên phần cứng, kiểm thử tích hợp
-│   ├── tests/                   # [Minh - M2..M9] Quy trình nghiệm thu N1–N8
-│   ├── qa/                      # [Minh] Kết quả và bằng chứng kiểm thử
-│   │   ├── pad-eval/            #   M2 thử pad lá đồng vs nút bệt, M3 đo trễ chạm
-│   │   ├── stress-tests/        #   M4 cắt điện 100x, M5 rơi BLE, M6 210p, M7 24h, M8 60p
+│   ├── bench/                   # [Bảo - B9] Bench tích hợp phần mềm lên phần cứng
+│   ├── tests/                   # [Minh - M7] Quy trình nghiệm thu N1–N8
+│   ├── qa/                      # [Minh - M5..M8] Kết quả và bằng chứng kiểm thử
+│   │   ├── pad-eval/            #   M5 thử pad lá đồng vs nút bệt, đo trễ chạm
+│   │   ├── stress-tests/        #   M7 cắt điện 100x, rơi BLE, 210p, 24h, 60p
 │   │   ├── evidence/            #   Ảnh logic analyzer, ảnh chạy 24h, log đo
-│   │   └── reports/             #   M9 biên bản QA cho Chương 5
-│   ├── procurement/             # [Minh - M1] Mua sắm, thiết bị & chứng từ chi tiêu
+│   │   └── reports/             #   M8 biên bản QA, gate tiền bàn giao
+│   ├── procurement/             # [Minh - M1..M4] Mua sắm, căn giá & chứng từ chi tiêu
 │   │   ├── bom_and_expenses.xlsx  # Bảng Excel 4 sheet (Tổng quan, BOM, Chi phí, Bàn giao)
 │   │   ├── invoices/            #   Ảnh hóa đơn, bill chuyển khoản, ảnh đơn hàng làm chứng
 │   │   └── photos/              #   Ảnh kiểm đếm & bàn giao linh kiện thực tế

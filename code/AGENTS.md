@@ -11,10 +11,10 @@ Everything the group builds or records, split by member so two people never writ
 | `hardware/` | Giang | Pin map, schematic, wiring, pad builds |
 | `pc/` | Bảo (`B1`–`B8`) | `bleak` bridge, SQLite layer, unit tests: `bridge/`, `db/`, `test/` |
 | `api/` | Bảo | FastAPI app: `/ingest`, read API for the dashboard, SSE |
-| `bench/` | Bảo | Integration bench: flash a build from `src/build/`, drive the pads, run device to SQLite end to end; its integration tests support Minh |
-| `tests/` | Minh (`M2`–`M9`) | Acceptance procedures for N1 to N8, one file per target |
-| `qa/` | Minh | Results and evidence: pad evaluation, stress runs, logic-analyser captures, the M9 QA report |
-| `procurement/` | Minh (`M1`) | `bom_and_expenses.xlsx` (built by `scripts/generate_procurement_xlsx.py`), invoices, handover photos |
+| `bench/` | Bảo (`B9`) | Integration bench that Bảo builds and optimises: flash a build from `src/build/`, drive the pads, run device to SQLite end to end with one command. Minh writes and runs the tests on it |
+| `tests/` | Minh (`M5`–`M8`) | Acceptance procedures for N1 to N8, one file per target |
+| `qa/` | Minh | Results and evidence: pad evaluation, stress runs, logic-analyser captures, the M8 QA report |
+| `procurement/` | Minh (`M1`–`M4`) | `bom_and_expenses.xlsx` (built by `scripts/generate_procurement_xlsx.py`), invoices, handover photos |
 | `sim/` | Hưng (`H6`) | Python simulator verifying sync and storage invariants; runners in `sim/test/` |
 | `web/` | Hưng (`H7`–`H8`) | Local UC2 dashboard |
 | `wokwi/` | Hưng, with Giang for the circuit | Wokwi schematic and prototype sketch; checks in `wokwi/test/` |

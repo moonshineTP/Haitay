@@ -43,7 +43,7 @@ Sổ chất lượng & \texttt{.jidoka/} (gate G1 đến G6, rủi ro \texttt{ri
 5 & Thiết bị, chi phí, lợi ích & S9 / 3.5.8 (tr.~50) & Trần số lượng 1.775.000 đ (mọi linh kiện tối đa 2 bản, ESP32-S3 và pad tối đa 3 bản) dưới trần tiền 2.000.000 đ; dự kiến mua 1.905.000 đ theo giá 29-11; một bộ 650.000 đ; G5 900.000 đến 950.000 đ\\
 6 & Lựa chọn công nghệ & S10 / 2.4, 3.3.2, 4.3 (tr.~24, 39, 63) & Ứng viên, ngân sách, độ đơn giản, ablation, stack ở điểm gãy; Wi-Fi là phương án thay thế của BLE\\
 7 & Tiến độ, luồng dữ liệu & S11 đến S15 / 4.4 (tr.~67 đến 77) & Mô phỏng 17/17, ablation A1 đến A6, Wokwi tới SQLite\\
-8 & Phân công, repo, khó khăn & S17 / 3.5.4, 3.5.5, 5.3 (tr.~47, 48, 81) & Chia theo lớp, 36 gói việc (10, 9, 8, 9); xóa flash chỉ lúc Chờ; BLE dễ trễ\\
+8 & Phân công, repo, khó khăn & S17 / 3.5.4, 3.5.5, 5.3 (tr.~47, 48, 81) & Chia theo lớp, 36 gói việc (10, 9, 9, 8), mỗi gói 90 phút; xóa flash chỉ lúc Chờ; BLE dễ trễ\\
 \bottomrule
 \end{tabular}
 
@@ -123,7 +123,7 @@ Pin? & Không có pin nuôi; USB-C 5~V; CR2032 chỉ giữ đồng hồ thực\\
 
 \blk{Còn mở}
 \begin{itemize}
-\item Phân công: Hưng trưởng nhóm, đặc tả, mô phỏng, dashboard (10 gói); Giang firmware: mạch, đo giờ, vòng flash, GATT, Wi-Fi (9 gói); Bảo máy tính: bridge BLE, ingest, API, SQLite, đồng bộ (8 gói); Minh mua sắm, thử pad, đo trễ chạm, kiểm thử N1 đến N8, bàn giao QA (9 gói).
+\item Phân công: Hưng trưởng nhóm, đặc tả, mô phỏng, dashboard (10 gói); Giang firmware: mạch, đo giờ, vòng flash, GATT, Wi-Fi (9 gói); Bảo máy tính: bridge BLE, ingest, API, SQLite, đồng bộ, tối ưu bench (9 gói); Minh mua sắm và căn giá (M1 đến M4), kiểm thiết bị, thử pad, đo trễ chạm (M5, M6), nghiệm thu N1 đến N8 và gate bàn giao (M7, M8), tổng 8 gói.
 \item Quyết định chờ, gói việc từng người và lịch: xem \texttt{ledger/milestone-W48.md}.
 \item Wokwi sketch, một blocker: \texttt{later()} so sánh có dấu 32 bit, nên sau 36 phút nhàn rỗi lượt đầu có thể sai; demo dưới 1 phút không bị ảnh hưởng. Bốn lỗi major xem \texttt{code/wokwi/RESULTS.md}.
 \item Slide: chưa so với timer Bluetooth giá rẻ (QiYi, GAN); chữ trong hình use case và biểu đồ hơi nhỏ trên máy chiếu.

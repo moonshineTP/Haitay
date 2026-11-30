@@ -38,29 +38,30 @@ Bảng~\ref{tab:bom} là trần số lượng, không phải danh sách phải m
 
 Ba bo ESP32-S3 có ba chủ: một bo ở bàn hàn của Giang, một bo cho Minh kiểm thử, một bo giữ nguyên cho buổi demo. Bo hoặc bộ pad hỏng thì UC1 dừng hẳn, nên hai thứ này có bản thứ ba. Màn hình mất thì thời gian vẫn hiện trên dashboard, và DS3231 mất thì mốc giờ chỉ phải ước lượng, nên hai thứ này dừng ở hai bản.
 
-Tính riêng một bộ chạy được và bỏ MPR121, Haitay tốn khoảng 650.000 đồng. Stackmat G5 có giá 900.000 đến 950.000 đồng và chỉ lưu thời gian tốt nhất \cite{haitay:priorart}. Dụng cụ đo cho N1, N3, N5 và gói M6 nằm ngoài bảng vật tư. Đó là máy phân tích logic, rơ-le cắt nguồn và ampe kế, và Bảng~\ref{tab:consensus} ghi việc chốt nguồn của chúng.
+Tính riêng một bộ chạy được và bỏ MPR121, Haitay tốn khoảng 650.000 đồng. Stackmat G5 có giá 900.000 đến 950.000 đồng và chỉ lưu thời gian tốt nhất \cite{haitay:priorart}. Dụng cụ đo cho N1, N3, N5 và gói M7 nằm ngoài bảng vật tư. Đó là máy phân tích logic, rơ-le cắt nguồn và ampe kế, và Bảng~\ref{tab:consensus} ghi việc chốt nguồn của chúng.
 
 Quy định WCA đòi timer thi đấu nằm trong danh sách được chấp thuận \cite{wca:regs}. Theo bài đăng của WCA, danh sách hiện đòi chế độ hai pad và cho dùng StackMat Pro G4 lẫn G3 \cite{wca:timers}. Haitay là timer luyện tập, nên nó bổ trợ Stackmat chứ không thay Stackmat trong thi đấu. Giá trị của máy nằm ở thời gian người chơi: mỗi lượt solve đi thẳng tới biểu đồ, không cần nhập tay hay tự tính trung bình. Dữ liệu ở lại trên máy tính của người chơi, nên hệ thống không phát sinh phí dịch vụ.
 
 \paragraph{Thứ tự mua.}
-Nhóm mua theo ba bước, mỗi bước đều nằm dưới trần tiền. Bước đầu là một bộ chạy được, khoảng 650.000 đồng, gồm một bo ESP32-S3, một màn TFT, một DS3231, một bộ pad và một vỏ in. Phân vùng flash nằm sẵn trong bo, còn MPR121 chưa mua ở bước này. Minh đặt bộ đầu cùng hai nút bấm bệt trước ngày 30-11-2026 theo gói M1, để cổng SG2 đạt và Giang có linh kiện dựng G2 từ ngày 01-12-2026. Bước hai thêm hai bo và hai bộ pad, tức bản thứ hai và thứ ba của hai linh kiện trên đường đo giờ. Bước ba mua phần còn lại của bảng.
+Minh mua theo bốn gói M1 đến M4, và cộng dồn của từng gói đều nằm dưới trần tiền. Mỗi gói chỉ làm ba việc: căn giá ở ít nhất hai shop, đặt hàng, rồi lưu hóa đơn và ảnh nhận hàng vào \texttt{code/procurement/}. Gói M1 là một bộ chạy được, khoảng 650.000 đồng, gồm một bo ESP32-S3, một màn TFT, một DS3231, một bộ pad và một vỏ in, cộng hai nút bấm bệt. Phân vùng flash nằm sẵn trong bo, còn MPR121 chưa mua ở gói này. Minh đặt bộ đầu trước ngày 30-11-2026, để cổng SG2 đạt và Giang có linh kiện dựng G2 từ ngày 01-12-2026. Gói M2 và M3 thêm hai bo và hai bộ pad, tức bản thứ hai và thứ ba của hai linh kiện trên đường đo giờ. Gói M4 mua phần còn lại sau cổng SG3, nên MPR121 chỉ được mua khi bậc cứu của thang pad cần đến. Việc kiểm thiết bị vừa nhận thuộc hai gói sau, M5 và M6.
 
 \begin{table}[H]
     \centering
     \small
     \renewcommand{\arraystretch}{1.35}
-    \caption{Ba bước mua trong trần 2.000.000 đồng, tính theo giá của Bảng~\ref{tab:bom}}
+    \caption{Bốn gói mua trong trần 2.000.000 đồng, tính theo giá của Bảng~\ref{tab:bom}}
     \label{tab:buyorder}
     \begin{tabular}{>{\centering\arraybackslash}m{0.9cm} >{\raggedright\arraybackslash}m{6.2cm} >{\raggedleft\arraybackslash}m{1.9cm} >{\raggedleft\arraybackslash}m{2.1cm} >{\raggedright\arraybackslash}m{2.6cm}}
         \toprule
         \rowcolor{haitayblue}
-        \textcolor{white}{Bước} & \textcolor{white}{Mua gì (đồng)} & \textcolor{white}{Tiền (đ)} & \textcolor{white}{Cộng dồn (đ)} & \textcolor{white}{Mốc} \\
+        \textcolor{white}{Gói} & \textcolor{white}{Mua gì (đồng)} & \textcolor{white}{Tiền (đ)} & \textcolor{white}{Cộng dồn (đ)} & \textcolor{white}{Mốc} \\
         \midrule
         \rowcolor{haitayblue!8}
-        1 & Một bộ chạy được (650.000) và 2 nút bấm bệt (60.000) & 710.000 & 710.000 & 30-11-2026, gói M1, cổng SG2 \\
-        2 & 2 bo ESP32-S3 (590.000), 2 bộ pad (260.000), 4 nút bấm bệt (120.000) & 970.000 & 1.680.000 & Tuần W49 \\
+        M1 & Một bộ chạy được (650.000) và 2 nút bấm bệt (60.000) & 710.000 & 710.000 & 30-11-2026, cổng SG2 \\
+        M2 & 2 bo ESP32-S3 (590.000) & 590.000 & 1.300.000 & Tuần W49 \\
         \rowcolor{haitayblue!8}
-        3 & Màn TFT (85.000), DS3231 (44.000), vỏ in (96.000), 2 MPR121 (50.000) & 275.000 & 1.955.000 & Tuần W49 đến W50 \\
+        M3 & 2 bộ pad (260.000), 4 nút bấm bệt (120.000) & 380.000 & 1.680.000 & Tuần W49 \\
+        M4 & Màn TFT (85.000), DS3231 (44.000), vỏ in (96.000), 2 MPR121 khi cần (50.000) & 275.000 & 1.955.000 & Tuần W50, sau SG3 \\
         \midrule
         \multicolumn{3}{l}{\textbf{Tổng, dưới trần 2.000.000}} & \textbf{1.955.000} & Dư 45.000 \\
         \bottomrule
@@ -104,7 +105,7 @@ Buổi tập dài 210 phút, nên sạc dự phòng phải cấp đủ điện t
 
 Dòng 365~mA nhân với 210 phút, tức 3,5 giờ, cho khoảng 1.280~mAh ở 5~V. Dung lượng ghi trên sạc dự phòng tính theo cell 3,6~V. Anker nêu mức hao khoảng 10 đến 15\% khi chuyển đổi và khoảng 5\% trên dây \cite{anker:silkscreen}. Lấy 15\% và 5\%, một mAh ghi trên vỏ cho khoảng 0,58~mAh ở 5~V, nên buổi tập cần sạc dự phòng ghi từ khoảng 2.200~mAh. Loại 5.000~mAh cho biên hơn 2,2 lần, còn loại 10.000~mAh cho biên hơn 4,5 lần. Nhóm chọn loại từ 5.000~mAh, cổng ra 5~V từ 1~A.
 
-Sạc dự phòng có thể tự tắt cổng ra khi tải quá nhẹ. Anker ghi rằng pin cần thiết bị rút ít nhất 30 đến 90~mA để tiếp tục cấp điện \cite{anker:lowcurrent}. Khi máy chờ ở 80~MHz, bảng 5-9 của datasheet cho 22,0~mA \cite{espressif:s3:ds} và đèn nền cho 45,1~mA \cite{lcdwiki:ips154}, tổng khoảng 67~mA, nằm trong dải đó. Nếu cổng ra vẫn tắt giữa buổi, nhóm đổi sang loại sạc có chế độ dòng thấp, vì chế độ ấy của hãng bỏ qua cơ chế tắt này \cite{anker:lowcurrent}. Gói M6 chạy trọn buổi 210 phút trên sạc dự phòng thật và đo dòng bằng ampe kế.
+Sạc dự phòng có thể tự tắt cổng ra khi tải quá nhẹ. Anker ghi rằng pin cần thiết bị rút ít nhất 30 đến 90~mA để tiếp tục cấp điện \cite{anker:lowcurrent}. Khi máy chờ ở 80~MHz, bảng 5-9 của datasheet cho 22,0~mA \cite{espressif:s3:ds} và đèn nền cho 45,1~mA \cite{lcdwiki:ips154}, tổng khoảng 67~mA, nằm trong dải đó. Nếu cổng ra vẫn tắt giữa buổi, nhóm đổi sang loại sạc có chế độ dòng thấp, vì chế độ ấy của hãng bỏ qua cơ chế tắt này \cite{anker:lowcurrent}. Gói M7 chạy trọn buổi 210 phút trên sạc dự phòng thật và đo dòng bằng ampe kế.
 
 \paragraph{Thang khả thi của pad.}
 Pad là một trong hai khe rủi ro cao nhất của kiến trúc. Nhóm xếp ba bậc thử, và Bảng~\ref{tab:ladder} ghi cho mỗi bậc điều được thử, ngưỡng đạt, người giữ gói việc và việc xảy ra khi bậc trượt. Datasheet ghi cảm biến chạm của ESP32-S3 chưa qua phép thử nhiễu dẫn và có phạm vi ứng dụng hạn chế \cite{espressif:s3:ds}, nên bậc an toàn đi trước. Ngưỡng của lá đồng là đề xuất, và trưởng nhóm chốt số cuối tại cổng SG3 ngày 06-12-2026, cùng lúc nhóm chốt loại pad.
@@ -123,14 +124,14 @@ Pad là một trong hai khe rủi ro cao nhất của kiến trúc. Nhóm xếp 
         \rowcolor{haitayblue!8}
         An toàn: nút bấm bệt & Hai nút BN16HF nối GPIO, chạy máy trạng thái UC1 có chống nảy & 12 lượt solve liên tiếp đúng sơ đồ; 20 lần chạm dưới 1,5~s không làm máy sẵn sàng; 20 lần đặt tay giữ 1,5~s đều sẵn sàng & Giang, G2, tuần W49 & Nếu khoảng dư còn đủ, đổi sang nút nắp lớn hơn và chạy lại G2 trước SG3 \\
 % TODO(human): trưởng nhóm chốt ngưỡng đạt của bậc lá đồng (số lần kích hoạt sai và bỏ sót trên 100 lần chạm, trễ tối đa).
-        Đích: lá đồng trên kênh chạm & Hai tấm lá đồng nối hai trong 14 kênh chạm của ESP32-S3 \cite{espressif:s3:ds}; 100 lần chạm, nửa tay khô, nửa tay ẩm; đo trễ bằng máy phân tích logic & Đề xuất: tối đa 2 lần kích hoạt sai và 2 lần bỏ sót trên 100 lần chạm; trễ tối đa 10~ms & Minh, M2, tuần W49; đo trễ ở M3 & Chuyển sang bậc cứu \\
+        Đích: lá đồng trên kênh chạm & Hai tấm lá đồng nối hai trong 14 kênh chạm của ESP32-S3 \cite{espressif:s3:ds}; 100 lần chạm, nửa tay khô, nửa tay ẩm; đo trễ bằng máy phân tích logic & Đề xuất: tối đa 2 lần kích hoạt sai và 2 lần bỏ sót trên 100 lần chạm; trễ tối đa 10~ms & Minh, M5, tuần W49; đo trễ cũng ở M5 & Chuyển sang bậc cứu \\
         \rowcolor{haitayblue!8}
-        Cứu: MPR121 trong nhánh lá đồng & Cùng hai tấm lá, đọc qua MPR121 trên I2C, chu kỳ lấy mẫu 1~ms và 4 mẫu lọc nên trạng thái cập nhật mỗi 4~ms \cite{nxp:mpr121:ds}. Lặp 100 lần chạm & Như bậc đích; trễ gồm cả 4~ms cập nhật và vẫn tối đa 10~ms & Minh, M2, tuần W49 & Lá đồng rời prototype; nút bấm bệt giữ vai pad tại SG3 \\
+        Cứu: MPR121 trong nhánh lá đồng & Cùng hai tấm lá, đọc qua MPR121 trên I2C, chu kỳ lấy mẫu 1~ms và 4 mẫu lọc nên trạng thái cập nhật mỗi 4~ms \cite{nxp:mpr121:ds}. Lặp 100 lần chạm & Như bậc đích; trễ gồm cả 4~ms cập nhật và vẫn tối đa 10~ms & Minh, M5, tuần W49 & Lá đồng rời prototype; nút bấm bệt giữ vai pad tại SG3 \\
         \bottomrule
     \end{tabular}
 \end{table}
 
-Hai đường chạy song song trong tuần W49, nên nhóm đến cổng SG3 với số đo của cả hai. Giang dựng UC1 trên nút bấm bệt ở gói G2, còn Minh thử lá đồng ở gói M2, và bậc cứu chỉ chạy khi bậc đích trượt. Nếu bậc đích đạt, lá đồng trên kênh chạm là đường chính của pad. Nếu bậc đích trượt mà bậc cứu đạt, pad là lá đồng nối MPR121. Nếu cả hai bậc trượt, nút bấm bệt ở lại làm pad vì nó đã chạy UC1 từ tuần W49. Hai driver cùng nằm sau lớp \texttt{pad} ở Bảng~\ref{tab:slots}, nên module \texttt{timing} nhận cùng một dòng sự kiện chạm và nhả dù pad thuộc loại nào.
+Hai đường chạy song song trong tuần W49, nên nhóm đến cổng SG3 với số đo của cả hai. Giang dựng UC1 trên nút bấm bệt ở gói G2, còn Minh thử lá đồng ở gói M5, và bậc cứu chỉ chạy khi bậc đích trượt. Nếu bậc đích đạt, lá đồng trên kênh chạm là đường chính của pad. Nếu bậc đích trượt mà bậc cứu đạt, pad là lá đồng nối MPR121. Nếu cả hai bậc trượt, nút bấm bệt ở lại làm pad vì nó đã chạy UC1 từ tuần W49. Hai driver cùng nằm sau lớp \texttt{pad} ở Bảng~\ref{tab:slots}, nên module \texttt{timing} nhận cùng một dòng sự kiện chạm và nhả dù pad thuộc loại nào.
 
 \paragraph{Kế hoạch học.}
 Cả nhóm làm lần đầu với năm công cụ, nên mọi người học mỗi công cụ ngay trong gói việc dùng nó. Bảng~\ref{tab:learn} nối từng công cụ với gói việc mang nó và với bằng chứng cho thấy người học đã nắm. Bằng chứng là một việc chạy được và nằm trong kho mã.
@@ -153,7 +154,7 @@ Cả nhóm làm lần đầu với năm công cụ, nên mọi người học m�
         NimBLE GATT \cite{nimble:docs} & G5, Giang, tuần W50 & Bridge nhận khung LOG, trả ACK và gửi SET\_TIME cho bo thật \\
         Chart.js với SSE \cite{chartjs:docs,whatwg:sse} & H7, Hưng, tuần W49; H8, tuần W50 & H7: dashboard vẽ Ao5 từ bộ dữ liệu mẫu 90 ngày. H8: một sự kiện SSE cập nhật biểu đồ mà không tải lại trang \\
         \rowcolor{haitayblue!8}
-        ESP-IDF touch driver \cite{espressif:idf:touch} & M2, Minh, tuần W49 & Chương trình in sự kiện chạm và nhả của hai kênh kèm mốc giờ, rồi cho số đo của bậc đích ở Bảng~\ref{tab:ladder} \\
+        ESP-IDF touch driver \cite{espressif:idf:touch} & M5, Minh, tuần W49 & Chương trình in sự kiện chạm và nhả của hai kênh kèm mốc giờ, rồi cho số đo của bậc đích ở Bảng~\ref{tab:ladder} \\
         \bottomrule
     \end{tabular}
 \end{table}

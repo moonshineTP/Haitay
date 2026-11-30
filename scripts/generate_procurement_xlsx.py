@@ -1,13 +1,22 @@
 """Generate code/procurement/bom_and_expenses.xlsx for Minh (Haitay IoT project).
 
-Creates a 4-sheet formula-driven workbook aligned with Chapter 3 (tab:bom,
+Creates a 5-sheet formula-driven workbook aligned with Chapter 3 (tab:bom,
 tab:buyorder) and the 2,000,000 VND project ceiling:
-  1. Tong_Quan          - Budget dashboard, 3-step progress, settlement
+  1. Tong_Quan          - Budget dashboard, 4-package progress (M1-M4), settlement
   2. BOM_Ke_Hoach       - Ceiling BOM (1,775,000) + BN16HF (180,000) = 1,955,000
-  3. Chi_Phi_Hoa_Don    - Expense log linked to code/procurement/invoices/ photos
-  4. Ban_Giao_Thiet_Bi  - Hardware custody & condition tracker
+  3. Nguon_Cung         - Supply and price check: two quotes per BOM line
+  4. Chi_Phi_Hoa_Don    - Expense log linked to code/procurement/invoices/ photos
+  5. Ban_Giao_Thiet_Bi  - Hardware custody & condition tracker
+
+Purchasing runs as four packages M1-M4 (plan of 30-11-2026). Each package means:
+compare prices in at least two shops, order, then file evidence. Device checks
+belong to the later packages M5 and M6, not to M1-M4.
+
+Usage: python -I scripts/generate_procurement_xlsx.py
 """
 
+import datetime
+import math
 from pathlib import Path
 from openpyxl import Workbook
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
@@ -47,6 +56,34 @@ FILL_AMBER = PatternFill("solid", fgColor=AMBER_BG)
 
 VND_FMT = '#,##0'
 INT_FMT = '#,##0'
+DATE_FMT = 'DD-MM-YYYY'
+
+FONT_LINK = Font(name="Calibri", size=10, color="0563C1", underline="single")
+FILL_NA = PatternFill("solid", fgColor="EDEDED")
+
+# Package codes of the purchase plan (30-11-2026). "Phát sinh" covers extras.
+PACKAGES = "M1,M2,M3,M4,Phát sinh"
+
+# One source for the BOM lines, read by BOM_Ke_Hoach and Nguon_Cung.
+# (code, name, spec, packages, ceiling qty, estimated unit price, note)
+BOM_ROWS = [
+    ("BOM-01", "Bo phát triển ESP32-S3", "Bluetooth 5 LE, 14 kênh chạm, USB-C", "M1 -> M2", 3, 295000, "Đề xuất bản N16 (265k, chịu 85°C) thay N16R8 (295k, 65°C)"),
+    ("BOM-02", "Màn hình TFT IPS 1,54 inch ST7789", "240x240, SPI", "M1 -> M4", 2, 85000, "Giá Hshop 29-11 là 105k; đọc rõ hơn OLED, không chiếm I2C"),
+    ("BOM-03", "Phân vùng flash 12 KB trong module", "768 ô, xóa theo sector 4 KB", "Có sẵn", 3, 0, "Có sẵn trong mỗi bo ESP32-S3 (không dùng FRAM)"),
+    ("BOM-04", "Module DS3231 kèm pin CR2032", "±2 ppm, I2C", "M1 -> M4", 2, 44000, "Giữ giờ thực khi rút cáp USB-C"),
+    ("BOM-05", "Module MPR121 (linh kiện cứu)", "12 kênh chạm, I2C", "M4", 2, 25000, "Chỉ dùng nếu kênh chạm nội ESP32-S3 nhiễu"),
+    ("BOM-06", "Lá đồng, dây nối, 3 nút nhấn", "Lá đồng dán, nút lõm 6 mm", "M1 -> M3", 3, 130000, "Hai pad chạm chính + 3 nút chức năng"),
+    ("BOM-07", "Vỏ in 3D", "~120 g nhựa mỗi lần in", "M1 -> M4", 2, 96000, "Thân máy dạng thanh ngang"),
+    ("BOM-08", "Nút bấm bệt BN16HF (pad thay thế)", "Vỏ kim loại phi 16 mm, đầu phẳng", "M1 -> M3", 6, 30000, "2 nút/máy x 3 máy; dựng UC1 trước, chốt tại cổng SG3 ngày 06-12"),
+]
+
+
+def add_note_row(ws, row_idx: int, end_col: int, text: str, height: float = 20) -> None:
+    ws.merge_cells(start_row=row_idx, start_column=1, end_row=row_idx, end_column=end_col)
+    cell = ws.cell(row=row_idx, column=1, value=text)
+    cell.font = FONT_SUB
+    cell.alignment = Alignment(horizontal="left", vertical="center", wrap_text=True, indent=1)
+    ws.row_dimensions[row_idx].height = height
 
 
 def style_banner(ws, end_col: int, title: str, subtitle: str) -> None:
@@ -128,25 +165,28 @@ def build_tong_quan(wb: Workbook) -> None:
             if fill:
                 cell.fill = fill
 
-    # Section 2: 3-step plan
-    ws.cell(row=14, column=1, value="2. TIẾN ĐỘ THEO 3 BƯỚC MUA HÀNG").font = FONT_SEC
-    style_header_row(ws, 15, ["Bước mua", "Nội dung chính", "Dự toán (đ)", "Thực chi (đ)", "Chênh lệch (đ)", "Mốc / Cổng"])
+    # Section 2: four purchase packages M1-M4 (+ extras row)
+    ws.cell(row=14, column=1, value="2. TIẾN ĐỘ THEO 4 GÓI MUA (M1 - M4)").font = FONT_SEC
+    style_header_row(ws, 15, ["Gói mua", "Nội dung chính", "Dự toán (đ)", "Thực chi (đ)", "Chênh lệch (đ)", "Mốc / Cổng"])
 
-    steps = [
-        ("Bước 1", "1 bộ chạy được (650k) + 2 nút bệt BN16HF (60k)", 710000, "30-11 (M1, SG2)"),
-        ("Bước 2", "2 ESP32-S3 (590k) + 2 bộ pad (260k) + 4 nút bệt (120k)", 970000, "10-12 (W49)"),
-        ("Bước 3", "1 TFT (85k) + 1 DS3231 (44k) + 1 vỏ in (96k) + 2 MPR121 (50k)", 275000, "10-12 -> 20-12"),
+    packages = [
+        ("M1", "1 ESP32-S3 (295k) + 1 TFT (85k) + 1 DS3231 (44k) + 1 bộ pad (130k) + 1 vỏ in (96k) + 2 nút bệt BN16HF (60k)", 710000, "W48, trước 30-11 (SG2)"),
+        ("M2", "2 ESP32-S3 cho máy QA và máy dự phòng (530k nếu chốt bản N16)", 590000, "W49"),
+        ("M3", "2 bộ pad (260k) + 4 nút bệt BN16HF (120k)", 380000, "W49"),
+        ("M4", "TFT + DS3231 + vỏ in bản thứ hai (225k) + 2 MPR121 (50k, chỉ mua khi SG3 cần bậc cứu)", 275000, "W50 (SG3 ngày 06-12)"),
         ("Phát sinh", "Phí vận chuyển / vật tư tiêu hao ngoài bảng (nếu có)", 0, "Theo thực tế"),
     ]
-    for idx, (step_name, desc, budget, ms) in enumerate(steps):
-        r = 16 + idx
-        ws.row_dimensions[r].height = 22
-        ws.cell(row=r, column=1, value=step_name).alignment = Alignment(horizontal="center", vertical="center")
-        ws.cell(row=r, column=2, value=desc)
+    r_first = 16
+    r_last = r_first + len(packages) - 1
+    for idx, (pkg_code, desc, budget, ms) in enumerate(packages):
+        r = r_first + idx
+        ws.row_dimensions[r].height = 46 if len(desc) > 80 else 34
+        ws.cell(row=r, column=1, value=pkg_code).alignment = Alignment(horizontal="center", vertical="center")
+        ws.cell(row=r, column=2, value=desc).alignment = Alignment(vertical="center", wrap_text=True)
         c_bud = ws.cell(row=r, column=3, value=budget)
         c_act = ws.cell(row=r, column=4, value=f'=SUMIF(Chi_Phi_Hoa_Don!$C$5:$C$100,A{r},Chi_Phi_Hoa_Don!$I$5:$I$100)')
         c_dif = ws.cell(row=r, column=5, value=f"=D{r}-C{r}")
-        ws.cell(row=r, column=6, value=ms).alignment = Alignment(horizontal="center", vertical="center")
+        ws.cell(row=r, column=6, value=ms).alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
         for c in (c_bud, c_act, c_dif):
             c.number_format = VND_FMT
             c.alignment = Alignment(horizontal="right", vertical="center")
@@ -157,13 +197,12 @@ def build_tong_quan(wb: Workbook) -> None:
             if idx % 2 == 1:
                 cell.fill = FILL_ALT
 
-    r_tot = 20
+    r_tot = r_last + 1
     ws.row_dimensions[r_tot].height = 24
     ws.cell(row=r_tot, column=1, value="Tổng cộng").alignment = Alignment(horizontal="center", vertical="center")
     ws.cell(row=r_tot, column=2, value="Đối chiếu tổng dự toán và tổng thực chi")
-    ws.cell(row=r_tot, column=3, value="=SUM(C16:C19)").number_format = VND_FMT
-    ws.cell(row=r_tot, column=4, value="=SUM(D16:D19)").number_format = VND_FMT
-    ws.cell(row=r_tot, column=5, value="=SUM(E16:E19)").number_format = VND_FMT
+    for col, letter in ((3, "C"), (4, "D"), (5, "E")):
+        ws.cell(row=r_tot, column=col, value=f"=SUM({letter}{r_first}:{letter}{r_last})").number_format = VND_FMT
     ws.cell(row=r_tot, column=6, value="Trần: 2.000.000 đ").alignment = Alignment(horizontal="center", vertical="center")
     for col in range(1, 7):
         cell = ws.cell(row=r_tot, column=col)
@@ -171,9 +210,19 @@ def build_tong_quan(wb: Workbook) -> None:
         cell.fill = FILL_SUB
         cell.border = TOTAL_BORDER
 
+    add_note_row(
+        ws,
+        r_tot + 1,
+        6,
+        "Mỗi gói vừa 90 phút làm việc của người phụ trách: căn giá ở ít nhất hai shop (sheet Nguon_Cung), "
+        "đặt hàng, rồi lưu chứng từ. Kiểm thiết bị không thuộc M1 - M4; gói M5 và M6 làm việc đó.",
+        height=34,
+    )
+
     # Section 3: Member settlement
-    ws.cell(row=22, column=1, value="3. THEO DÕI ỨNG TRẢ & QUYẾT TOÁN THEO THÀNH VIÊN").font = FONT_SEC
-    style_header_row(ws, 23, ["Thành viên", "Vai trò", "Đã ứng trả (đ)", "Mức chia đều (nếu chia 4)", "Chênh lệch (+ nhận lại)", "Ghi chú"])
+    r_sec3 = r_tot + 3
+    ws.cell(row=r_sec3, column=1, value="3. THEO DÕI ỨNG TRẢ & QUYẾT TOÁN THEO THÀNH VIÊN").font = FONT_SEC
+    style_header_row(ws, r_sec3 + 1, ["Thành viên", "Vai trò", "Đã ứng trả (đ)", "Mức chia đều (nếu chia 4)", "Chênh lệch (+ nhận lại)", "Ghi chú"])
 
     members = [
         ("Minh", "QA & Mua sắm (chính)"),
@@ -182,7 +231,7 @@ def build_tong_quan(wb: Workbook) -> None:
         ("Bảo", "PC Service"),
     ]
     for idx, (name, role) in enumerate(members):
-        r = 24 + idx
+        r = r_sec3 + 2 + idx
         ws.row_dimensions[r].height = 22
         ws.cell(row=r, column=1, value=name).alignment = Alignment(horizontal="center", vertical="center")
         ws.cell(row=r, column=2, value=role)
@@ -202,7 +251,7 @@ def build_tong_quan(wb: Workbook) -> None:
             elif idx % 2 == 1:
                 cell.fill = FILL_ALT
 
-    set_col_widths(ws, {1: 30, 2: 36, 3: 18, 4: 20, 5: 20, 6: 26})
+    set_col_widths(ws, {1: 30, 2: 46, 3: 18, 4: 20, 5: 20, 6: 26})
 
 
 def build_bom_ke_hoach(wb: Workbook) -> None:
@@ -218,7 +267,7 @@ def build_bom_ke_hoach(wb: Workbook) -> None:
         "Mã BOM",
         "Tên linh kiện",
         "Thông số quyết định",
-        "Bước ưu tiên",
+        "Gói mua",
         "SL trần",
         "Đơn giá dự toán (đ)",
         "Thành tiền dự toán (đ)",
@@ -229,24 +278,13 @@ def build_bom_ke_hoach(wb: Workbook) -> None:
     ]
     style_header_row(ws, 4, headers)
 
-    bom_rows = [
-        ("BOM-01", "Bo phát triển ESP32-S3", "Bluetooth 5 LE, 14 kênh chạm, USB-C", "Bước 1 -> 2", 3, 295000, "Đề xuất bản N16 (265k, chịu 85°C) thay N16R8 (295k, 65°C)"),
-        ("BOM-02", "Màn hình TFT IPS 1,54 inch ST7789", "240x240, SPI", "Bước 1 -> 3", 2, 85000, "Giá Hshop 29-11 là 105k; đọc rõ hơn OLED, không chiếm I2C"),
-        ("BOM-03", "Phân vùng flash 12 KB trong module", "768 ô, xóa theo sector 4 KB", "Có sẵn", 3, 0, "Có sẵn trong mỗi bo ESP32-S3 (không dùng FRAM)"),
-        ("BOM-04", "Module DS3231 kèm pin CR2032", "±2 ppm, I2C", "Bước 1 -> 3", 2, 44000, "Giữ giờ thực khi rút cáp USB-C"),
-        ("BOM-05", "Module MPR121 (linh kiện cứu)", "12 kênh chạm, I2C", "Bước 3", 2, 25000, "Chỉ dùng nếu kênh chạm nội ESP32-S3 nhiễu"),
-        ("BOM-06", "Lá đồng, dây nối, 3 nút nhấn", "Lá đồng dán, nút lõm 6 mm", "Bước 1 -> 2", 3, 130000, "Hai pad chạm chính + 3 nút chức năng"),
-        ("BOM-07", "Vỏ in 3D", "~120 g nhựa mỗi lần in", "Bước 1 -> 3", 2, 96000, "Thân máy dạng thanh ngang"),
-        ("BOM-08", "Nút bấm bệt BN16HF (pad thay thế)", "Vỏ kim loại phi 16 mm, đầu phẳng", "Bước 1 -> 2", 6, 30000, "2 nút/máy x 3 máy; dựng UC1 trước, chốt cuối mốc 10-12"),
-    ]
-
-    for idx, (code, name, spec, step, qty, price, note) in enumerate(bom_rows):
+    for idx, (code, name, spec, pkg, qty, price, note) in enumerate(BOM_ROWS):
         r = 5 + idx
         ws.row_dimensions[r].height = 24
         ws.cell(row=r, column=1, value=code).alignment = Alignment(horizontal="center", vertical="center")
         ws.cell(row=r, column=2, value=name)
         ws.cell(row=r, column=3, value=spec)
-        ws.cell(row=r, column=4, value=step).alignment = Alignment(horizontal="center", vertical="center")
+        ws.cell(row=r, column=4, value=pkg).alignment = Alignment(horizontal="center", vertical="center")
         c_qty = ws.cell(row=r, column=5, value=qty)
         c_prc = ws.cell(row=r, column=6, value=price)
         c_tot = ws.cell(row=r, column=7, value=f"=E{r}*F{r}")
@@ -299,19 +337,124 @@ def build_bom_ke_hoach(wb: Workbook) -> None:
     set_col_widths(ws, {1: 10, 2: 32, 3: 28, 4: 14, 5: 9, 6: 16, 7: 18, 8: 11, 9: 11, 10: 15, 11: 44})
 
 
+# Verified quotes (all checked 29-11-2026, from writing/refs/hardware.bib).
+# Only these cells are pre-filled; every other shop, link and price stays empty.
+QUOTE_DATE = datetime.date(2026, 11, 29)
+QUOTES_1 = {
+    "BOM-01": (
+        "hshop.vn",
+        "https://hshop.vn/mach-phat-trien-mke-k01-esp32-s3-dev-kit",
+        295000,
+        "MKE-K01 (SKU HS2247V). Giá 1 là bản N16R8. Bản N16 giá 265.000 đ; nhóm chưa chốt bản, nếu chọn N16 thì gói M2 còn 530.000 đ.",
+    ),
+    "BOM-02": (
+        "hshop.vn",
+        "https://hshop.vn/man-hinh-lcd-tft-ips-1-54-inch-st7789-spi-interface",
+        105000,
+        "Giá đã gồm VAT (SKU HS1865V). Dự toán BOM đang ghi 85.000 đ.",
+    ),
+    "BOM-08": (
+        "linhkiendientu.vn",
+        "https://linhkiendientu.vn/san-pham/bn16hf-nut-nhan-nha-vo-kim-loai-phi-16mm-dau-nut-phang-day-bat-vit",
+        30000,
+        "Giá bán lẻ 1 nút.",
+    ),
+}
+NO_QUOTE_NOTES = {"BOM-03": "Có sẵn trong bo ESP32-S3, không mua riêng nên không cần báo giá."}
+
+
+def build_nguon_cung(wb: Workbook) -> None:
+    ws = wb.create_sheet("Nguon_Cung")
+    style_banner(
+        ws,
+        14,
+        "NGUỒN CUNG & CĂN GIÁ - HAITAY",
+        "Mỗi dòng cần đủ 2 báo giá từ 2 shop trước khi đặt hàng (gói M1 - M4). Ô trống là việc của Minh; chỉ điền giá đã tự kiểm.",
+    )
+    add_note_row(
+        ws,
+        3,
+        14,
+        "Giá chọn tự lấy giá thấp nhất trong hai giá đã điền. Ngày kiểm viết theo DD-MM-YYYY. "
+        "Báo giá điền sẵn lấy từ writing/refs/hardware.bib, kiểm ngày 29-11-2026.",
+    )
+
+    headers = [
+        "Mã BOM", "Linh kiện", "Gói mua", "SL",
+        "Shop 1", "Link 1", "Giá 1 (đ)", "Ngày kiểm 1",
+        "Shop 2", "Link 2", "Giá 2 (đ)", "Ngày kiểm 2",
+        "Giá chọn (đ)", "Ghi chú",
+    ]
+    style_header_row(ws, 4, headers)
+
+    centered = Alignment(horizontal="center", vertical="center")
+    for idx, (code, name, _spec, pkg, qty, _price, _note) in enumerate(BOM_ROWS):
+        r = 5 + idx
+        ws.row_dimensions[r].height = 24
+        ws.cell(row=r, column=1, value=code)
+        ws.cell(row=r, column=2, value=name)
+        ws.cell(row=r, column=3, value=pkg)
+        ws.cell(row=r, column=4, value=qty)
+
+        note = NO_QUOTE_NOTES.get(code, "")
+        if code in QUOTES_1:
+            shop, link, price, note = QUOTES_1[code]
+            ws.cell(row=r, column=5, value=shop)
+            ws.cell(row=r, column=6, value=link).hyperlink = link
+            ws.cell(row=r, column=7, value=price)
+            ws.cell(row=r, column=8, value=QUOTE_DATE)
+
+        ws.cell(row=r, column=13, value=f'=IF(COUNT(G{r},K{r})=0,"",MIN(G{r},K{r}))')
+        ws.cell(row=r, column=14, value=note)
+
+        for col in range(1, 15):
+            cell = ws.cell(row=r, column=col)
+            cell.font = FONT_LINK if (col == 6 and cell.value) else FONT_BODY
+            cell.border = CELL_BORDER
+            if code in NO_QUOTE_NOTES and 5 <= col <= 12:
+                cell.fill = FILL_NA
+            elif idx % 2 == 1:
+                cell.fill = FILL_ALT
+        for col in (1, 3, 4, 8, 12):
+            ws.cell(row=r, column=col).alignment = centered
+        for col in (7, 11, 13):
+            ws.cell(row=r, column=col).number_format = VND_FMT
+            ws.cell(row=r, column=col).alignment = Alignment(horizontal="right", vertical="center")
+        for col in (8, 12):
+            ws.cell(row=r, column=col).number_format = DATE_FMT
+        ws.cell(row=r, column=14).alignment = Alignment(vertical="center", wrap_text=True)
+        ws.row_dimensions[r].height = max(24, 14 * math.ceil(len(note) / 55) + 4)
+
+    dv_price = DataValidation(
+        type="decimal",
+        operator="greaterThanOrEqual",
+        formula1="0",
+        allow_blank=True,
+        showErrorMessage=True,
+        errorTitle="Giá không hợp lệ",
+        error="Nhập giá là số (đồng), ví dụ 295000.",
+    )
+    ws.add_data_validation(dv_price)
+    dv_price.add("G5:G12")
+    dv_price.add("K5:K12")
+
+    ws.freeze_panes = "C5"
+    set_col_widths(ws, {1: 10, 2: 32, 3: 11, 4: 6, 5: 18, 6: 38, 7: 13, 8: 13, 9: 18, 10: 38, 11: 13, 12: 13, 13: 14, 14: 54})
+
+
 def build_chi_phi_hoa_don(wb: Workbook) -> None:
     ws = wb.create_sheet("Chi_Phi_Hoa_Don")
     style_banner(
         ws,
         13,
         "SỔ CHI TIÊU THỰC TẾ & ĐỐI CHIẾU ẢNH HÓA ĐƠN (MINH ĐIỀN TẠI ĐÂY)",
-        "Mỗi lần mua hàng: lưu ảnh bill vào code/procurement/invoices/ rồi điền 1 dòng vào bảng dưới (cột Thành tiền tự tính)",
+        "Mỗi gói mua: lưu ảnh bill vào code/procurement/invoices/ rồi điền 1 dòng vào bảng dưới (cột Thành tiền tự tính). Cột Gói mua nhận M1 - M4 hoặc Phát sinh",
     )
 
     headers = [
         "Mã đơn",
         "Ngày mua",
-        "Bước mua",
+        "Gói mua",
         "Mã BOM",
         "Tên linh kiện / Mô tả",
         "SL mua",
@@ -352,16 +495,16 @@ def build_chi_phi_hoa_don(wb: Workbook) -> None:
                 cell.fill = FILL_ALT
 
     # Dropdown validations
-    dv_step = DataValidation(type="list", formula1='"Bước 1,Bước 2,Bước 3,Phát sinh"', allow_blank=True)
+    dv_pkg = DataValidation(type="list", formula1=f'"{PACKAGES}"', allow_blank=True)
     dv_bom = DataValidation(type="list", formula1='"BOM-01,BOM-02,BOM-03,BOM-04,BOM-05,BOM-06,BOM-07,BOM-08,KHAC"', allow_blank=True)
     dv_payer = DataValidation(type="list", formula1='"Minh,Hưng,Giang,Bảo"', allow_blank=True)
     dv_pay = DataValidation(type="list", formula1='"Đã thanh toán,Chờ thanh toán,Đã hoàn tiền"', allow_blank=True)
 
-    ws.add_data_validation(dv_step)
+    ws.add_data_validation(dv_pkg)
     ws.add_data_validation(dv_bom)
     ws.add_data_validation(dv_payer)
     ws.add_data_validation(dv_pay)
-    dv_step.add("C5:C100")
+    dv_pkg.add("C5:C100")
     dv_bom.add("D5:D100")
     dv_payer.add("J5:J100")
     dv_pay.add("K5:K100")
@@ -379,6 +522,14 @@ def build_ban_giao_thiet_bi(wb: Workbook) -> None:
         "SỔ THEO DÕI & BÀN GIAO THIẾT BỊ — HAITAY",
         "Theo dõi từng bộ phần cứng: ai đang giữ (Giang bàn hàn / Minh bàn QA / Dự phòng demo) và tình trạng thực tế",
     )
+    add_note_row(
+        ws,
+        3,
+        8,
+        "Gói M5 kiểm nhận bộ đầu (hàng gói M1). Gói M6 kiểm nhận bộ 2 và 3 (hàng gói M2 đến M4), gắn mã thiết bị và bàn giao. "
+        "Hai gói này điền cột Tình trạng; gói M1 - M4 chỉ mua và lưu chứng từ.",
+        height=34,
+    )
 
     headers = [
         "Mã thiết bị",
@@ -393,22 +544,22 @@ def build_ban_giao_thiet_bi(wb: Workbook) -> None:
     style_header_row(ws, 4, headers)
 
     assets = [
-        ("ESP32-01", "BOM-01", "Bo ESP32-S3 #1", "Bàn hàn / phát triển firmware (Giang)", "Chưa mua", "", "Chưa mua", "Ưu tiên mua Bước 1 (M1)"),
-        ("ESP32-02", "BOM-01", "Bo ESP32-S3 #2", "Bàn kiểm thử QA (Minh)", "Chưa mua", "", "Chưa mua", "Mua Bước 2"),
-        ("ESP32-03", "BOM-01", "Bo ESP32-S3 #3", "Giữ nguyên dự phòng buổi demo", "Chưa mua", "", "Chưa mua", "Mua Bước 2"),
-        ("TFT-01", "BOM-02", "Màn TFT IPS 1,54\" ST7789 #1", "Lắp máy chính #1", "Chưa mua", "", "Chưa mua", "Mua Bước 1"),
-        ("TFT-02", "BOM-02", "Màn TFT IPS 1,54\" ST7789 #2", "Dự phòng / máy QA #2", "Chưa mua", "", "Chưa mua", "Mua Bước 3"),
-        ("DS3231-01", "BOM-04", "Module DS3231 + CR2032 #1", "Lắp máy chính #1", "Chưa mua", "", "Chưa mua", "Mua Bước 1"),
-        ("DS3231-02", "BOM-04", "Module DS3231 + CR2032 #2", "Dự phòng / máy QA #2", "Chưa mua", "", "Chưa mua", "Mua Bước 3"),
-        ("MPR121-01", "BOM-05", "Module MPR121 #1", "Linh kiện cứu nhánh lá đồng", "Chưa mua", "", "Chưa mua", "Mua Bước 3 nếu cần"),
-        ("MPR121-02", "BOM-05", "Module MPR121 #2", "Dự phòng nhánh lá đồng", "Chưa mua", "", "Chưa mua", "Mua Bước 3 nếu cần"),
-        ("PAD-01", "BOM-06", "Bộ lá đồng + dây + 3 nút #1", "Thử pad lá đồng & máy #1", "Chưa mua", "", "Chưa mua", "Mua Bước 1"),
-        ("PAD-02", "BOM-06", "Bộ lá đồng + dây + 3 nút #2", "Máy QA #2", "Chưa mua", "", "Chưa mua", "Mua Bước 2"),
-        ("PAD-03", "BOM-06", "Bộ lá đồng + dây + 3 nút #3", "Dự phòng demo #3", "Chưa mua", "", "Chưa mua", "Mua Bước 2"),
-        ("BN16HF-SET1", "BOM-08", "2 nút bấm bệt BN16HF (cặp #1)", "Dựng UC1 đầu tiên (Giang G2)", "Chưa mua", "", "Chưa mua", "Mua Bước 1 (60.000 đ)"),
-        ("BN16HF-SET2", "BOM-08", "4 nút bấm bệt BN16HF (cặp #2-3)", "Máy QA & dự phòng demo", "Chưa mua", "", "Chưa mua", "Mua Bước 2 (120.000 đ)"),
-        ("CASE-01", "BOM-07", "Vỏ in 3D #1", "Thân máy thanh ngang #1", "Chưa mua", "", "Chưa mua", "In Bước 1"),
-        ("CASE-02", "BOM-07", "Vỏ in 3D #2", "Thân máy dự phòng #2", "Chưa mua", "", "Chưa mua", "In Bước 3"),
+        ("ESP32-01", "BOM-01", "Bo ESP32-S3 #1", "Bàn hàn / phát triển firmware (Giang)", "Chưa mua", "", "Chưa mua", "Mua gói M1; M5 kiểm nhận"),
+        ("ESP32-02", "BOM-01", "Bo ESP32-S3 #2", "Bàn kiểm thử QA (Minh)", "Chưa mua", "", "Chưa mua", "Mua gói M2; M6 kiểm nhận"),
+        ("ESP32-03", "BOM-01", "Bo ESP32-S3 #3", "Giữ nguyên dự phòng buổi demo", "Chưa mua", "", "Chưa mua", "Mua gói M2; M6 kiểm nhận"),
+        ("TFT-01", "BOM-02", "Màn TFT IPS 1,54\" ST7789 #1", "Lắp máy chính #1", "Chưa mua", "", "Chưa mua", "Mua gói M1; M5 kiểm nhận"),
+        ("TFT-02", "BOM-02", "Màn TFT IPS 1,54\" ST7789 #2", "Dự phòng / máy QA #2", "Chưa mua", "", "Chưa mua", "Mua gói M4; M6 kiểm nhận"),
+        ("DS3231-01", "BOM-04", "Module DS3231 + CR2032 #1", "Lắp máy chính #1", "Chưa mua", "", "Chưa mua", "Mua gói M1; M5 kiểm nhận"),
+        ("DS3231-02", "BOM-04", "Module DS3231 + CR2032 #2", "Dự phòng / máy QA #2", "Chưa mua", "", "Chưa mua", "Mua gói M4; M6 kiểm nhận"),
+        ("MPR121-01", "BOM-05", "Module MPR121 #1", "Linh kiện cứu nhánh lá đồng", "Chưa mua", "", "Chưa mua", "Mua gói M4 nếu SG3 cần; M6 kiểm nhận"),
+        ("MPR121-02", "BOM-05", "Module MPR121 #2", "Dự phòng nhánh lá đồng", "Chưa mua", "", "Chưa mua", "Mua gói M4 nếu SG3 cần; M6 kiểm nhận"),
+        ("PAD-01", "BOM-06", "Bộ lá đồng + dây + 3 nút #1", "Thử pad lá đồng & máy #1", "Chưa mua", "", "Chưa mua", "Mua gói M1; M5 kiểm nhận"),
+        ("PAD-02", "BOM-06", "Bộ lá đồng + dây + 3 nút #2", "Máy QA #2", "Chưa mua", "", "Chưa mua", "Mua gói M3; M6 kiểm nhận"),
+        ("PAD-03", "BOM-06", "Bộ lá đồng + dây + 3 nút #3", "Dự phòng demo #3", "Chưa mua", "", "Chưa mua", "Mua gói M3; M6 kiểm nhận"),
+        ("BN16HF-SET1", "BOM-08", "2 nút bấm bệt BN16HF (cặp #1)", "Dựng UC1 đầu tiên (Giang G2)", "Chưa mua", "", "Chưa mua", "Mua gói M1 (60.000 đ); M5 kiểm nhận"),
+        ("BN16HF-SET2", "BOM-08", "4 nút bấm bệt BN16HF (cặp #2-3)", "Máy QA & dự phòng demo", "Chưa mua", "", "Chưa mua", "Mua gói M3 (120.000 đ); M6 kiểm nhận"),
+        ("CASE-01", "BOM-07", "Vỏ in 3D #1", "Thân máy thanh ngang #1", "Chưa mua", "", "Chưa mua", "Mua gói M1 (vỏ in); M5 kiểm nhận"),
+        ("CASE-02", "BOM-07", "Vỏ in 3D #2", "Thân máy dự phòng #2", "Chưa mua", "", "Chưa mua", "Mua gói M4 (vỏ in); M6 kiểm nhận"),
     ]
 
     for idx, row_vals in enumerate(assets):
@@ -432,7 +583,7 @@ def build_ban_giao_thiet_bi(wb: Workbook) -> None:
 
     ws.freeze_panes = "A5"
     ws.auto_filter.ref = "A4:H50"
-    set_col_widths(ws, {1: 14, 2: 10, 3: 30, 4: 32, 5: 15, 6: 14, 7: 16, 8: 34})
+    set_col_widths(ws, {1: 14, 2: 10, 3: 30, 4: 32, 5: 15, 6: 14, 7: 16, 8: 42})
 
 
 def main() -> None:
@@ -440,10 +591,11 @@ def main() -> None:
     wb = Workbook()
     build_tong_quan(wb)
     build_bom_ke_hoach(wb)
+    build_nguon_cung(wb)
     build_chi_phi_hoa_don(wb)
     build_ban_giao_thiet_bi(wb)
     wb.save(OUT_PATH)
-    print(f"Generated: {OUT_PATH}")
+    print(f"Generated: {OUT_PATH.relative_to(HAITAY_ROOT).as_posix()}")
 
 
 if __name__ == "__main__":

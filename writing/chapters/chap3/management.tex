@@ -49,7 +49,7 @@ PMI định nghĩa gói việc là mức thấp nhất của cấu trúc phân r
         \midrule
         \rowcolor{haitayblue!8}
         Mã và tên & Chữ cái đầu tên chủ cộng số; tên là động từ cộng tân ngữ, tối đa 50 ký tự & G2 Chạy máy trạng thái UC1 trên nút bấm bệt \\
-        Chủ, người soát & Đúng một chủ; người soát là người dùng sản phẩm & Giang; Minh soát vì gói M3 đo trễ trên chính bo này \\
+        Chủ, người soát & Đúng một chủ; người soát là người dùng sản phẩm & Giang; Minh soát vì gói M5 đo trễ trên chính bo này \\
         \rowcolor{haitayblue!8}
         Cổng và tuần & Thuộc một cổng, làm trong một tuần & SG3, tuần W49 \\
         Đầu vào & Mã gói việc hoặc quyết định đã khóa & G1; quyết định dựng UC1 trên nút bấm bệt trước \\
@@ -57,7 +57,7 @@ PMI định nghĩa gói việc là mức thấp nhất của cấu trúc phân r
         Sản phẩm & Đường dẫn tệp sản phẩm & Mã nguồn trong \texttt{code/firmware/} \\
         Nghiệm thu & Tối đa ba phép kiểm đo được & 12 lượt solve đi đúng sơ đồ ở Hình~\ref{fig:fsm}. 20 lần chạm dưới 1,5~s không làm máy sẵn sàng. 20 lần giữ 1,5~s đều làm máy sẵn sàng \\
         \rowcolor{haitayblue!8}
-        Cỡ & S là 2 giờ, M là 4 giờ, L là 8 giờ; lớn hơn thì tách & L \\
+        Cỡ & Làm xong trong 90 phút công sức của chủ gói, với agent và công cụ lập trình; lớn hơn thì tách. Thời gian máy tự chạy ghi riêng & 90 phút \\
         Độ đảo ngược & Khó đảo hoặc dễ đảo; kèm phương án lùi & Dễ đảo; lùi về sketch Wokwi nạp lên bo thật \\
         \bottomrule
     \end{tabular}
@@ -92,19 +92,19 @@ Sổ gói việc gồm 36 gói cho bốn thành viên, ghi ở Bảng~\ref{tab:w
         H8 & Nối dashboard vào API thật và SSE & W50 & G8 & Sửa lỗi QA, đóng băng firmware & W51 \\
         \rowcolor{haitayblue!8}
         H9 & Hoàn thiện chương 4 bằng số đo thật & W50 & G9 & Dựng adapter Wi-Fi trong firmware & W51 \\
-        H10 & Viết chương 5, slide cuối, video dự phòng & W51 & M1 & Mua một bộ chạy được trước 30-11, trong trần & W48 \\
+        H10 & Viết chương 5, slide cuối, video dự phòng & W51 & M1 & Mua bộ chạy được đầu tiên và 2 nút bấm bệt & W48 \\
         \rowcolor{haitayblue!8}
-        B1 & Thử FastAPI: ingest, SQLite, ACK sau COMMIT & W49 & M2 & Thử pad lá đồng theo thang khả thi & W49 \\
-        B2 & Thử bleak: đọc GATT từ thiết bị mẫu & W49 & M3 & Đo trễ chạm bằng máy phân tích logic & W49 \\
+        B1 & Thử FastAPI: ingest, SQLite, ACK sau COMMIT & W49 & M2 & Mua 2 bo ESP32-S3 cho máy QA và máy dự phòng & W49 \\
+        B2 & Thử bleak: đọc GATT từ thiết bị mẫu & W49 & M3 & Mua 2 bộ pad và 4 nút bấm bệt & W49 \\
         \rowcolor{haitayblue!8}
-        B3 & Viết API đọc cho dashboard & W49 & M4 & Thử cắt điện 100 lần & W50 \\
-        B4 & Nối bridge BLE với thiết bị thật & W50 & M5 & Thử rơi kết nối 5 đến 10 lần & W50 \\
+        B3 & Viết API đọc cho dashboard & W49 & M4 & Mua màn, DS3231, vỏ in bản hai; MPR121 khi cần & W50 \\
+        B4 & Nối bridge BLE với thiết bị thật & W50 & M5 & Kiểm bộ đầu, thử pad lá đồng, đo trễ chạm & W49 \\
         \rowcolor{haitayblue!8}
-        B5 & Gắn session với người dùng, PIN tùy chọn & W50 & M6 & Thử trọn buổi 210 phút bằng sạc dự phòng & W50 \\
-        B6 & Đẩy cập nhật bằng SSE & W50 & M7 & Chạy 24 giờ và nạp tải 5 buổi & W51 \\
+        B5 & Gắn session với người dùng, PIN tùy chọn & W50 & M6 & Kiểm nhận bộ 2 và 3, gắn mã thiết bị, bàn giao & W50 \\
+        B6 & Đẩy cập nhật bằng SSE & W50 & M7 & Chạy nghiệm thu N1 đến N8 trên bench & W51 \\
         \rowcolor{haitayblue!8}
-        B7 & Đóng gói chạy một lệnh, sao lưu và khôi phục & W51 & M8 & Thử lượt giải 60 phút trên máy thật & W51 \\
-        B8 & Sửa lỗi QA phía máy tính & W51 & M9 & Lập biên bản QA cho chương 5 & W51 \\
+        B7 & Đóng gói chạy một lệnh, sao lưu và khôi phục & W51 & M8 & Lập biên bản QA, gate tiền bàn giao & W51 \\
+        B8 & Sửa lỗi QA phía máy tính & W51 & B9 & Tối ưu bench tích hợp phần mềm lên phần cứng & W50 \\
         \bottomrule
     \end{tabular}
 \end{table}
@@ -121,18 +121,18 @@ Sổ gói việc gồm 36 gói cho bốn thành viên, ghi ở Bảng~\ref{tab:w
         \textcolor{white}{Người (thư mục)} & \textcolor{white}{W48, 28-11 đến 30-11} & \textcolor{white}{W49, 01-12 đến 06-12} & \textcolor{white}{W50, 07-12 đến 13-12} & \textcolor{white}{W51, 14-12 đến 20-12} & \textcolor{white}{Tổng} \\
         \midrule
         \rowcolor{haitayblue!8}
-        Hưng (\texttt{writing}, \texttt{presentation}, \texttt{code/sim}, web) & H1 H2 H3 H4 & H5 H6 H7 & H8 H9 & H10 & 10 \\
-        Giang (\texttt{code/firmware}) & & G1 G2 G3 & G4 G5 G6 & G7 G8 G9 & 9 \\
+        Hưng (\texttt{writing}, \texttt{presentation}, \texttt{code/sim}, \texttt{code/web}) & H1 H2 H3 H4 & H5 H6 H7 & H8 H9 & H10 & 10 \\
+        Giang (\texttt{code/firmware}, \texttt{code/hardware}) & & G1 G2 G3 & G4 G5 G6 & G7 G8 G9 & 9 \\
         \rowcolor{haitayblue!8}
-        Bảo (\texttt{code/pc}) & & B1 B2 B3 & B4 B5 B6 & B7 B8 & 8 \\
-        Minh (\texttt{qa}, mua sắm) & M1 & M2 M3 & M4 M5 M6 & M7 M8 M9 & 9 \\
+        Bảo (\texttt{code/pc}, \texttt{code/api}, \texttt{code/bench}) & & B1 B2 B3 & B4 B5 B6 B9 & B7 B8 & 9 \\
+        Minh (\texttt{code/tests}, \texttt{code/qa}, \texttt{code/procurement}) & M1 & M2 M3 M5 & M4 M6 & M7 M8 & 8 \\
         \midrule
         Cổng & SG1 Đặc tả 29-11; SG2 Mua đủ 30-11 & SG3 Prototype 06-12 & SG4 Tích hợp 13-12 & SG5 Nghiệm thu 20-12 & \\
         \bottomrule
     \end{tabular}
 \end{table}
 
-Sổ gói việc này đạt cả hai giới hạn mà nhóm tự đặt ra. Hưng giữ nhiều gói nhất với 10 gói, đúng mức trần cả dự án, và có 4 gói ở tuần W48, đúng mức trần mỗi tuần. Ba người còn lại giữ 8 hoặc 9 gói, và không tuần nào của họ quá 3 gói. Việc của Hưng dồn vào tuần đầu vì đặc tả phải xong trước khi linh kiện về, rồi nhẹ dần khi firmware và phần mềm máy tính vào nhịp.
+Sổ gói việc này đạt cả hai giới hạn mà nhóm tự đặt ra. Hưng giữ nhiều gói nhất với 10 gói, đúng mức trần cả dự án, và có 4 gói ở tuần W48, đúng mức trần mỗi tuần. Giang và Bảo giữ 9 gói, Minh giữ 8 gói, và tuần nặng nhất của họ là W50 của Bảo với 4 gói, vừa đúng mức trần. Việc của Hưng dồn vào tuần đầu vì đặc tả phải xong trước khi linh kiện về, rồi nhẹ dần khi firmware và phần mềm máy tính vào nhịp. Từ ngày 30-11, mỗi gói làm xong trong 90 phút công sức, vì nhóm làm cùng agent và công cụ lập trình. Phần của Minh đi theo nhịp mua trước, kiểm sau: bốn gói M1 đến M4 chỉ căn giá, đặt hàng và lưu chứng từ, hai gói M5, M6 kiểm thiết bị vừa nhận, còn M7, M8 chạy nghiệm thu và gate trước khi bàn giao.
 
 \subsection{Phân công theo lớp kiến trúc}
 Nhóm chia việc theo bốn lớp của Hình~\ref{fig:arch}, để mỗi người sở hữu một ranh giới giao tiếp rõ ràng. Cột cuối ghi sản phẩm mà mỗi vai trò chịu trách nhiệm nộp.
@@ -152,8 +152,8 @@ Nhóm chia việc theo bốn lớp của Hình~\ref{fig:arch}, để mỗi ngư�
         Phạm Gia Hưng & Trưởng nhóm, frontend & Đặc tả, thiết kế, mô phỏng, dashboard web, định nghĩa dữ liệu để luồng thông suốt và dashboard dễ đọc & Báo cáo, bộ mô phỏng, dashboard, đặc tả dữ liệu hiển thị \\
         Đỗ Trường Giang & Backend phần cứng & Lắp mạch, firmware ESP-IDF, triển khai logic đo giờ, lưu trữ và Bluetooth LE & Bảng chân kết nối, mã firmware \\
         \rowcolor{haitayblue!8}
-        Nguyễn Anh Bảo & Backend phần mềm & Bridge BLE, dịch vụ ingest, API REST, SQLite, triển khai logic đồng bộ & Danh sách API, bridge, lược đồ CSDL \\
-        Dương Thanh Minh & Kiểm thử và QA phần cứng & Đo độ trễ, cắt điện, rơi kết nối, chạy thử 24 giờ trên thiết bị & Biên bản kiểm thử, nhật ký đo \\
+        Nguyễn Anh Bảo & Backend phần mềm & Bridge BLE, dịch vụ ingest, API REST, SQLite, triển khai logic đồng bộ, tối ưu bench tích hợp & Danh sách API, bridge, lược đồ CSDL, bench \\
+        Dương Thanh Minh & Mua sắm, kiểm thử và QA & Căn giá và mua linh kiện, kiểm nhận thiết bị; đo độ trễ, cắt điện, rơi kết nối, chạy thử 24 giờ & Chứng từ mua, biên bản kiểm thử, nhật ký đo \\
         \bottomrule
     \end{tabular}
 \end{table}

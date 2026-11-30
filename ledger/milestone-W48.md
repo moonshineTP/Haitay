@@ -36,7 +36,7 @@ Ba lệch phát hiện thêm khi khảo sát: `chap2/device.tex:125-140` vẫn c
 | `I7` | L2 | BOM: bảng hiện tại là trần số lượng (đã +1 mỗi loại), tổng 1,775,000 đ; trần tiền 2,000,000 đ; một bộ chạy được 650,000 đ mua trước | Cộng lại ở report, slide, sổ tra cứu |
 | `I8` | L2 | Mọi mục thư mục tham khảo được tải kiểm trong phiên; mỗi mục ghi ngày truy cập trong `note` và điều đã đối chiếu trong trường `verified` | Đếm mục thiếu `verified` bằng 0 |
 | `I9` | L2 | Quy tắc ngôn ngữ của `AGENTS.md`: không gạch dài, không từ cấm, văn tiếng Việt tự nhiên | grep và `viet-ai-humanizer` |
-| `I10` | L2 | Mỗi người tối đa 10 WP cả dự án và tối đa 4 WP mỗi tuần | Đếm trong sổ gói việc |
+| `I10` | L2 | Mỗi người tối đa 10 WP cả dự án và tối đa 4 WP mỗi tuần; mỗi WP làm xong trong 90 phút (luật của trưởng nhóm ngày 30-11) | Đếm trong sổ gói việc |
 | `I11` | L1 | Quy trình lai là Agile-Stage-Gate: cổng trùng mốc môn học, sprint 1 tuần (chọn 28-11) | Mục 3.5 nêu đúng tên và có nguồn |
 | `I12` | L2 | "Turn" là một lượt giải, dài tới 3,600 s; mốc giờ tính bằng số 64 bit | Dòng N5 và mục quyết định nhóm |
 | `I13` | L2 | Dự báo tải của trưởng nhóm: trung bình 200 s mỗi lượt trên phân phối lệch phải, buổi 210 phút bằng sạc dự phòng. Suy ra 63 lượt mỗi buổi và 315 lượt cho 5 buổi. Sức chứa 512 lượt chưa đồng bộ và vòng flash 12 KB giữ nguyên | Dòng N4; phép tính 12,600 / 200 = 63 |
@@ -118,7 +118,7 @@ Mỗi WP là một thẻ tám trường, một chủ, một sản phẩm có đ�
 | Requires | Mã WP hoặc bất biến đã khóa |
 | Provides | Đường dẫn tệp sản phẩm |
 | Nghiệm thu | Tối đa ba phép kiểm đo được |
-| Cỡ | S 2 giờ, M 4 giờ, L 8 giờ; lớn hơn thì tách |
+| Cỡ | Làm xong trong 90 phút công sức của chủ gói, với agent và công cụ lập trình; lớn hơn thì tách. Thời gian máy tự chạy, như buổi 210 phút hay thử 24 giờ, ghi riêng trong gói |
 | Cửa | 1-Way hoặc 2-Way, kèm phương án lùi |
 
 ## Mẫu ranh giới Gantt
@@ -127,10 +127,10 @@ Ranh giới theo thời gian là bảng người nhân tuần, mỗi ô tối đ
 
 | Người (thư mục) | W48 28-30/11 | W49 01-06/12 | W50 07-13/12 | W51 14-20/12 | Tổng |
 |---|---|---|---|---|---|
-| Hưng (`writing`, `presentation`, `code/sim`, web) | H1 H2 H3 H4 | H5 H6 H7 | H8 H9 | H10 | 10 |
-| Giang (`code/firmware`) | | G1 G2 G3 | G4 G5 G6 | G7 G8 G9 | 9 |
-| Bảo (`code/pc`) | | B1 B2 B3 | B4 B5 B6 | B7 B8 | 8 |
-| Minh (`qa`, mua sắm) | M1 | M2 M3 | M4 M5 M6 | M7 M8 M9 | 9 |
+| Hưng (`writing`, `presentation`, `code/sim`, `code/web`) | H1 H2 H3 H4 | H5 H6 H7 | H8 H9 | H10 | 10 |
+| Giang (`code/firmware`, `code/hardware`) | | G1 G2 G3 | G4 G5 G6 | G7 G8 G9 | 9 |
+| Bảo (`code/pc`, `code/api`, `code/bench`) | | B1 B2 B3 | B4 B5 B6 B9 | B7 B8 | 9 |
+| Minh (`code/tests`, `code/qa`, `code/procurement`) | M1 | M2 M3 M5 | M4 M6 | M7 M8 | 8 |
 | Cổng | SG1 Đặc tả 29-11; SG2 Mua đủ 30-11 | SG3 Prototype 06-12 | SG4 Tích hợp 13-12 | SG5 Nghiệm thu 20-12 | |
 
 | Mã | Gói việc | Mã | Gói việc |
@@ -145,14 +145,16 @@ Ranh giới theo thời gian là bảng người nhân tuần, mỗi ô tối đ
 | H8 | Nối dashboard vào API thật và SSE | G8 | Sửa lỗi QA, đóng băng firmware |
 | H9 | Hoàn thiện chương 4 bằng số đo thật | B1 | Thử FastAPI: ingest, SQLite, ACK sau COMMIT |
 | H10 | Viết chương 5, slide cuối, video dự phòng | B2 | Thử bleak: đọc GATT từ thiết bị mẫu |
-| M1 | Mua một bộ chạy được trước 30-11, trong trần | B3 | Viết API đọc cho dashboard |
-| M2 | Thử pad lá đồng theo thang khả thi | B4 | Nối bridge BLE với thiết bị thật |
-| M3 | Đo trễ chạm bằng máy phân tích logic | B5 | Gắn session với người dùng, PIN tùy chọn |
-| M4 | Thử cắt điện 100 lần | B6 | Đẩy cập nhật bằng SSE |
-| M5 | Thử rơi kết nối 5 đến 10 lần | B7 | Đóng gói chạy một lệnh, sao lưu và khôi phục |
-| M6 | Thử trọn buổi 210 phút bằng sạc dự phòng | B8 | Sửa lỗi QA phía máy tính |
-| M7 | Chạy 24 giờ và nạp tải 5 buổi | M9 | Lập biên bản QA cho chương 5 |
-| M8 | Thử lượt giải 60 phút trên máy thật | G9 | Dựng adapter Wi-Fi trong firmware |
+| M1 | Mua bộ chạy được đầu tiên và 2 nút bấm bệt | B3 | Viết API đọc cho dashboard |
+| M2 | Mua 2 bo ESP32-S3 cho máy QA và máy dự phòng | B4 | Nối bridge BLE với thiết bị thật |
+| M3 | Mua 2 bộ pad và 4 nút bấm bệt | B5 | Gắn session với người dùng, PIN tùy chọn |
+| M4 | Mua màn, DS3231, vỏ in bản hai; MPR121 khi cần | B6 | Đẩy cập nhật bằng SSE |
+| M5 | Kiểm bộ đầu, thử pad lá đồng, đo trễ chạm | B7 | Đóng gói chạy một lệnh, sao lưu và khôi phục |
+| M6 | Kiểm nhận bộ 2 và 3, gắn mã thiết bị, bàn giao | B8 | Sửa lỗi QA phía máy tính |
+| M7 | Chạy nghiệm thu N1 đến N8 trên bench | B9 | Tối ưu bench tích hợp phần mềm lên phần cứng |
+| M8 | Lập biên bản QA, gate tiền bàn giao | G9 | Dựng adapter Wi-Fi trong firmware |
+
+Ngày 30-11, trưởng nhóm sắp lại phần của Minh thành 8 gói, vì phần mua cần gói riêng. Bốn gói đầu chỉ mua: căn giá ở ít nhất hai shop, đặt hàng, rồi lưu chứng từ vào `code/procurement/`. Hai gói giữa kiểm thiết bị vừa nhận, còn hai gói cuối chạy nghiệm thu và gate tiền bàn giao. Các phép thử cũ M2 đến M8 (pad, trễ chạm, cắt điện, rơi kết nối, 210 phút, 24 giờ, 60 phút) dồn vào M5 và M7, biên bản cũ M9 thành M8. Bảo nhận thêm B9 để tối ưu bench, còn mọi phép thử và QA vẫn thuộc Minh.
 
 ## Mẫu happy path và alternative
 
@@ -160,7 +162,7 @@ Mỗi khe rủi ro mang hai đường sống song song ngay trong kế hoạch, 
 
 | Khe | Happy path | Alternative | Hợp đồng chung | Adapter tối thiểu và WP mang | Bỏ |
 |---|---|---|---|---|---|
-| Pad | Lá đồng với kênh chạm của ESP32-S3; MPR121 là linh kiện cứu trong nhánh này | Nút bấm bệt | Cạnh chạm và nhả đã chống nảy, kèm mốc giờ, đi vào cùng máy trạng thái | Lớp `pad` hai driver: GPIO ở G2, cảm ứng ở M2 | TTP223 |
+| Pad | Lá đồng với kênh chạm của ESP32-S3; MPR121 là linh kiện cứu trong nhánh này | Nút bấm bệt | Cạnh chạm và nhả đã chống nảy, kèm mốc giờ, đi vào cùng máy trạng thái | Lớp `pad` hai driver: GPIO ở G2, cảm ứng ở M5 | TTP223 |
 | Truyền thông | Bluetooth LE qua bridge | Wi-Fi gửi thẳng tới ingest | Cùng khung LOG, cùng `ACK(seq)` sau COMMIT, cùng khóa `(device_id, seq)` | Lớp `link`: Wi-Fi trong simulator ở H6, BLE ở G5, Wi-Fi firmware ở G9 | Zigbee, LTE-M, NB-IoT, LoRaWAN, RFID, NFC; cáp USB rút khỏi vai dự phòng |
 | Trích dẫn | `natbib` với BibTeX | `bibtexu`, rồi `biblatex` với `biber` | Cùng tệp `.bib` và cùng khóa trích dẫn | Hai dòng trong `preamble.tex`, thử ở W0 | |
 | Dời nhà chương | Dời từng khối theo bảng cấu trúc chương | Dời cả khối: chương 3 cũ thành chương 4 nguyên vẹn | Nhãn `\label` giữ nguyên, `main.tex` vẫn năm chương | Kiểm kê nhãn của H3 dùng cho cả hai đường | |
