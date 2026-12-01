@@ -45,11 +45,11 @@ Since `wokwi-layout` owns placement, every `top` and `left` below is `0`. The id
 The display wiring for the `connections` array uses the pin names from [S1], with `D/C` spelled as the docs spell it:
 
 ```json
-[ "lcd1:SCK", "esp:12", "", [] ],
+[ "lcd1:SCK", "esp:10", "", [] ],
 [ "lcd1:MOSI", "esp:11", "", [] ],
-[ "lcd1:CS", "esp:10", "", [] ],
-[ "lcd1:D/C", "esp:13", "", [] ],
-[ "lcd1:RST", "esp:14", "", [] ],
+[ "lcd1:CS", "esp:14", "", [] ],
+[ "lcd1:D/C", "esp:12", "", [] ],
+[ "lcd1:RST", "esp:13", "", [] ],
 [ "lcd1:VCC", "esp:3V3.1", "", [] ],
 [ "lcd1:LED", "esp:3V3.1", "", [] ],
 [ "lcd1:GND", "esp:GND.1", "", [] ]
