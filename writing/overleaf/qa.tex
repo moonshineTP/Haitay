@@ -1,4 +1,7 @@
 % Chọn phần để dựng trên Overleaf, vì gói miễn phí chỉ cho khoảng 10 giây mỗi lần dựng.
-% Giữ titlepage trong danh sách; đổi chương để soát phần khác, ví dụ chapters/chap3.
+% Giữ titlepage trong danh sách. Chương 4 và 5 nối lại khi nhóm nâng gói Overleaf.
 % Tham chiếu sang chương không được dựng sẽ hiện ??; bản đủ năm chương dựng trên máy.
-\includeonly{titlepage,chapters/chap1,chapters/chap2}
+% Chỉ trên Overleaf, microtype thôi giãn chữ: mỗi lượt dựng nhanh hơn khoảng một phần ba,
+% đổi lại vài chỗ ngắt dòng khác bản dựng trên máy, nên số trang có thể lệch một hai trang.
+\microtypesetup{expansion=false}
+\includeonly{titlepage,chapters/chap1,chapters/chap2,chapters/chap3}
