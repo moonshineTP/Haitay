@@ -110,7 +110,7 @@ Run 2 took this milestone's circuit to wokwi.com at about 16:12 +07, in a new ES
 
 That settles the three open details. The build works against the real libraries, the parts sit in the breadboard holes `diagram.json` names with every net behaving, and the panel keeps up at 4 Hz.
 
-One rendering quirk is worth recording. A screenshot of the Wokwi canvas shows the ILI9341 bezel black at the zoom levels tried, while the part's own framebuffer holds the drawn text, read back pixel by pixel from its canvas. `presentation/figures/wokwi_display_v2.png` is that framebuffer at twice size, so the panel content stands on record beside the circuit photograph.
+One rendering detail is worth recording, and run 3 settled it. During run 2 a screenshot of the Wokwi canvas showed the ILI9341 bezel black, while the part's own framebuffer held the drawn text, read back pixel by pixel from its canvas. Reloading the project cleared that: every frame of run 3 shows the panel drawing on the canvas itself, `READY S1 #0` with `GO!` in `media/f03.png` and `STOPPED S1 #1` with `10.03` in `media/f06.png`. The black bezel was therefore a stale render inside one browser session, not a limit of the part. `presentation/figures/wokwi_display_v2.png` stays as the framebuffer at twice size, which remains the sharpest view of the panel.
 
 ## Files
 
