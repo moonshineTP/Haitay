@@ -119,6 +119,7 @@ Bài nói dài khoảng 12 phút cho 18 trang của `checkpoint1.pdf` (trang 12 
 - Clip dự phòng khi mạng hoặc Wokwi lỗi: `code/wokwi/runs/20261202_run6/haitay_uc1_run6.mp4` (14,4 s, lần chạy 6 ngày 02-12 trên mạch hiện tại, có đèn trạng thái; mọi lần bấm đều đi qua nút trên mạch mô phỏng). Lượt giải đo 10,03 s, phạt +2 thành 12,03 s, còn cú chạm ngắn 0,4 s bị chặn ở mốc giữ 1,5 s.
 - Nếu bấm trực tiếp trên Wokwi: giữ BOTH PADS thì màn hình hiện `ARMING` cùng chữ `HOLD` vàng, quá 1,5 s thành `READY` cùng `GO!` xanh; nhả để chạy, bấm lại để dừng ở `STOPPED`.
 - PENALTY chỉ nhận khi màn hình còn hiện `STOPPED`, và đi vào log thành bản ghi sửa vì lượt đã chốt lúc dừng. Sau khi dừng, nhả nút rồi mới vào lượt mới được; giữ liền tay sẽ không vào lượt, vì thiết kế chặn tay vừa dừng khởi động nhầm lượt sau.
+- Bấm SYNC thì cổng nối tiếp in lại các dòng `REC` rồi `# sync done unsynced=1`: bản ghi vẫn được giữ vì chưa có máy tính xác nhận, và đó là quy tắc đang chạy chứ không phải lỗi. Gõ `ACK 1` vào cổng nối tiếp, thay cho máy tính, thì dòng `# ack seq=1 unsynced=0` hiện ra và ô nhớ được giải phóng. Sau nhiều lượt, gõ seq của lượt cuối.
 
 **Trang 16. Phiếu chuyển mục Phân công và dự tính (0:00)**
 - Trang chỉ có tiêu đề mục; không cần nói, chuyển ngay sang trang 17.

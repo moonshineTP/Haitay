@@ -496,6 +496,11 @@
           "problems": [
             "L3-7: refuted, blocker B2"
           ]
+        },
+        {
+          "t": "2026-12-01T20:37:00Z",
+          "resolved": "Superseded by a fix before the merge: d903909 moves lastAck only on an 'ACK <seq>' serial line, and run 7 (311442a) shows the ring holding an unacknowledged record until the typed ACK. The waiver above no longer covers any behaviour; L3-7 now waits only on the auditor's re-check.",
+          "problems": []
         }
       ],
       "waived_edge": null
