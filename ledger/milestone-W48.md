@@ -139,7 +139,7 @@ Ranh giới theo thời gian là bảng người nhân tuần, mỗi ô tối đ
 | H2 | Định vị IoT và khóa yêu cầu 8+8 | G2 | Chạy lõi UC1 của sketch trên bo thật |
 | H3 | Dựng chương 3, sắp lại chương 4 và 5 | G3 | Dựng lớp pad hai driver chung một hợp đồng |
 | H4 | Thêm trích dẫn, xử lý phản hồi của giảng viên | G4 | Ghi vòng flash có CRC, khôi phục sau cắt điện |
-| H5 | Đóng băng hợp đồng v1 và adapter `link` chung | G5 | Dựng GATT: LOG, ACK, SET_TIME |
+| H5 | Đóng băng hợp đồng v1 và adapter `link` chung | G5 | Dựng GATT: SYNC, ACK, SET_TIME |
 | H6 | Sửa bộ mô phỏng: vòng flash, Wi-Fi, thiết bị ảo | G6 | Đo thời gian xóa sector trên bo thật |
 | H7 | Dựng dashboard UC2 trên dữ liệu mẫu | G7 | Chuyển user, WIPE sau ACK, giao bản RC |
 | H8 | Nối dashboard vào API thật và SSE | G8 | Sửa lỗi QA, đóng băng firmware |

@@ -103,11 +103,11 @@ Bài nói dài khoảng 12 phút cho 18 trang của `checkpoint1.pdf` (trang 12 
 **Demo mô phỏng (1:00)**, xem mục dưới.
 
 **Trang 14. Tín hiệu, đo giờ và buổi tập (0:50)**
-- Nhãn góc mỗi hình cho biết nguồn: "Mô hình" là mô hình dựng từ thông số, "Chạy mô phỏng" là vết thật của lõi đo giờ trong simulator.
-- Trên trái: ngưỡng chạm 0,60 và ngưỡng nhả 0,40 tạo dải trễ, nên khi pad phải tụt nhẹ lúc đang giữ, thời gian giữ 1,5 giây vẫn liền mạch.
-- Trên phải: một cạnh chạm cần ba mẫu 1 ms ổn định mới được xác nhận, rồi mốc giờ ghi lùi về mẫu đầu; qua 400 lượt chạy, sai số nằm trong ±7 ms, độ lệch chuẩn 3,26 ms.
-- Dưới trái: một lượt giải đi qua ARMING, READY, RUNNING, STOPPED, rồi ghi bản ghi 16 B có CRC, tính Ao5, Ao12, và chỉ nhận ACK sau khi máy tính COMMIT.
-- Dưới phải: trong buổi tập 60 phút, vòng ghi lên đỉnh 13 trên 512 khe rồi xả khi đồng bộ; với dòng tối đa 365 mA, buổi 210 phút tốn khoảng 1.280 mAh, 44% dung lượng dùng được của sạc dự phòng 5.000 mAh.
+- Hàng trên là một lần giải Rubik, hàng dưới là một buổi tập 210 phút. Mọi số trên trang đến từ bộ mô phỏng chạy với seed cố định.
+- Trên trái: trên 0,60 tính là chạm, dưới 0,40 tính là nhả, ở giữa thì giữ trạng thái trước. Giữ hai tay 1,5 giây thì sẵn sàng, nhấc tay thì bắt đầu tính, đặt hai tay lại thì dừng; lượt này giải 4,353 giây. Nếu chỉ có một ngưỡng, lượt này không bắt đầu được.
+- Trên phải: một cạnh chạm cần ba mẫu 1 ms ổn định mới được xác nhận, rồi mốc giờ ghi lùi về mẫu đầu; qua 400 lần giải giả lập, lệch giờ thật tối đa 7 ms, độ lệch chuẩn 3,26 ms.
+- Dưới trái: hai người chơi giải 63 lượt trong 210 phút, đúng dự báo 63 lượt mỗi buổi. Thiết bị đồng bộ ba lần, xóa một sector lúc rảnh, và xóa phần của người đầu khi đổi người sau ACK. Lần rút cáp giữa lúc ghi chỉ mất lượt đang ghi dở; mọi bản ghi đã chốt còn nguyên, và cuối buổi không còn bản nào chưa đồng bộ.
+- Dưới phải: theo mô hình dòng của từng trạng thái, buổi 210 phút tốn khoảng 607 mAh và sạc dự phòng còn 79% dung lượng dùng được. Ngay cả ở cận trên 365 mA, buổi tập tốn khoảng 1.280 mAh và sạc còn 56%. Dưới 90 mA, sạc có thể tự ngắt.
 - Câu cuối trang: dữ liệu Stub mô phỏng 90 ngày, 3.443 lượt giải của một Profile, đủ để trải nghiệm hai use case đầu tiên.
 
 **Trang 15. Wokwi (0:40)**

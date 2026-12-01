@@ -21,5 +21,5 @@ Thư mục này thuộc quyền sở hữu của **Đỗ Trường Giang (`G`)**
 Lõi đo giờ đã chạy trong sketch Wokwi (`code/wokwi/sketch.ino`), nên chuỗi gói bắt đầu bằng việc chuyển lõi ấy lên bo thật. Mỗi gói sau trả lời một câu hỏi mà chỉ phần cứng trả lời được.
 
 - **W49, tới SG3 ngày 06-12:** `G1` lắp mạch theo bảng chân, ghi pinmap -> `G2` chạy lõi UC1 của sketch trên bo thật (ST7789, DS3231, nút bấm bệt; bản `fw01`) -> `G3` lớp pad hai driver chung một hợp đồng.
-- **W50, tới SG4 ngày 13-12:** `G4` vòng flash 12 KB có CRC trên phân vùng thật -> `G5` GATT (`LOG`, `ACK`, `SET_TIME`) -> `G6` đo thời gian xóa sector, `sample_drops` bằng 0 -> `G7` chuyển user, `WIPE` sau `ACK`, giao bản RC vào `code/src/build/`.
+- **W50, tới SG4 ngày 13-12:** `G4` vòng flash 12 KB có CRC trên phân vùng thật -> `G5` GATT (`SYNC`, `ACK`, `SET_TIME`) -> `G6` đo thời gian xóa sector, `sample_drops` bằng 0 -> `G7` chuyển user, `WIPE` sau `ACK`, giao bản RC vào `code/src/build/`.
 - **W51, tới SG5 ngày 20-12:** `G8` sửa lỗi từ biên bản `M7`, đóng băng `fw10`; `G9` gắn Wi-Fi vào adapter `link` chung, chạy trên bo 1 trong lúc `M7` giữ bench.
