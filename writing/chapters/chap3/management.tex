@@ -175,7 +175,7 @@ Rủi ro lớn nhất của Haitay nằm ở phần cứng và Bluetooth, vì m�
         \textcolor{white}{Mã} & \textcolor{white}{Rủi ro} & \textcolor{white}{Mức} & \textcolor{white}{Biện pháp} \\
         \midrule
         \rowcolor{haitayblue!8}
-        R1 & Lệnh xóa sector flash làm treo task điển hình 70~ms, tối đa 500~ms \cite{espressif:s3wroom1:ds} & Trung bình & Chỉ xóa sector đã ACK lúc thiết bị Chờ; ngắt chạm và GPTimer đặt trong IRAM \\
+        R1 & Lệnh xóa sector flash làm treo task điển hình 70~ms, tối đa 500~ms \cite{espressif:s3wroom1:ds} & Trung bình & Chỉ xóa sector đã ACK lúc thiết bị Chờ; ngắt chạm và GPTimer đặt trong IRAM. Vì lệnh xóa dài nhất 500~ms còn nhịp giữ hai pad để vào Sẵn sàng dài 1.500~ms, một lệnh xóa bắt đầu từ trạng thái Chờ luôn xong trước lúc nhấc tay bấm giờ ít nhất 1.000~ms \\
         R2 & Bluetooth LE mất nhiều thời gian hơn dự kiến & Cao & Giao thức đã chốt và kiểm thử bằng mô phỏng; dựng GATT tối thiểu trong tuần đầu; Wi-Fi gửi thẳng tới ingest là phương án thay thế, adapter ở gói H6 và G9 \\
         \rowcolor{haitayblue!8}
         R3 & Cảm biến chạm kích hoạt sai khi tay ẩm hoặc gần bộ sạc & Trung bình & Hiệu chuẩn ngưỡng khi khởi động, hysteresis, chống nảy; MPR121 là linh kiện cứu trong nhánh lá đồng, còn nút bấm bệt là phương án thay thế \\
