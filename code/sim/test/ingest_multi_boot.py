@@ -22,7 +22,9 @@ from haitay import proto  # noqa: E402
 import wokwi_ingest  # noqa: E402
 
 WORK = os.path.join(ROOT, "tmp", "sim", "ingest-check")
-LOGS = {n: os.path.join(ROOT, "code", "wokwi", f"serial_run{n}.txt") for n in (1, 2, 3)}
+FIXTURES = os.path.join(HERE, "fixtures")   # real Wokwi logs, kept after their runs retired
+LOGS = {n: os.path.join(FIXTURES, name) for n, name in
+        ((1, "20261113_run1.txt"), (2, "20261130_run2.txt"), (3, "20261130_run3.txt"))}
 fails, ran = [], []
 
 
@@ -67,7 +69,7 @@ def main():
     for n, path in LOGS.items():
         boots, bad, parsed = wokwi_ingest.parse(path)
         with_recs = [b for b in boots if b["records"]]
-        check(f"I1.{n} serial_run{n}.txt parses as exactly one boot",
+        check(f"I1.{n} {os.path.basename(path)} parses as exactly one boot",
               len(with_recs) == 1 and bad == 0,
               f"{len(with_recs)} boot(s), {parsed} records, {bad} CRC failures")
 

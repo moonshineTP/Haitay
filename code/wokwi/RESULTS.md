@@ -114,11 +114,11 @@ Run 2 took this milestone's circuit to wokwi.com at about 16:12 +07, in a new ES
 
 That settles the three open details. The build works against the real libraries, the parts sit in the breadboard holes `diagram.json` names with every net behaving, and the panel keeps up at 4 Hz.
 
-One rendering detail is worth recording, and run 3 settled it. During run 2 a screenshot of the Wokwi canvas showed the ILI9341 bezel black, while the part's own framebuffer held the drawn text, read back pixel by pixel from its canvas. Reloading the project cleared that: every frame of run 3 shows the panel drawing on the canvas itself, `READY S1 #0` with `GO!` in `media/f03.png` and `STOPPED S1 #1` with `10.03` in `media/f06.png`. The black bezel was therefore a stale render inside one browser session, not a limit of the part. `presentation/figures/wokwi_display_v2.png` stays as the framebuffer at twice size, which remains the sharpest view of the panel.
+One rendering detail is worth recording, and run 3 settled it. During run 2 a screenshot of the Wokwi canvas showed the ILI9341 bezel black, while the part's own framebuffer held the drawn text, read back pixel by pixel from its canvas. Reloading the project cleared that: every frame of run 3 shows the panel drawing on the canvas itself, `READY S1 #0` with `GO!` and `STOPPED S1 #1` with `10.03`, and run 6 shows the same in `runs/20261202_run6/frames/f03.png` and `f06.png`. The black bezel was therefore a stale render inside one browser session, not a limit of the part. `presentation/figures/wokwi_display_v2.png` stays as the framebuffer at twice size, which remains the sharpest view of the panel.
 
 ## Run 4 results, 01-12-2026
 
-Run 4 exists because the circuit changed after run 3. The drawing carried six wire crossings, five inside the orange SPI bundle and one where blue passed over purple, all caused by the module headers ordering their pins differently from J1. Reordering each bus inside the GPIOs it already used removes every crossing, so the display now reads `cs=14 dc=12 rst=13 sck=10 mosi=11` and the clock `sda=9 scl=8`. Since a changed circuit makes the earlier runs evidence for a circuit that no longer exists, the new one needed a run of its own. It took place at 21:19 +07 in the same public project **Haitay-IT4735**, loaded from commit `e0a196d`, and `serial_run4.txt` holds all 56 lines. Verdict: **pass**.
+Run 4 exists because the circuit changed after run 3. The drawing carried six wire crossings, five inside the orange SPI bundle and one where blue passed over purple, all caused by the module headers ordering their pins differently from J1. Reordering each bus inside the GPIOs it already used removes every crossing, so the display now reads `cs=14 dc=12 rst=13 sck=10 mosi=11` and the clock `sda=9 scl=8`. Since a changed circuit makes the earlier runs evidence for a circuit that no longer exists, the new one needed a run of its own. It took place at 21:19 +07 in the same public project **Haitay-IT4735**, loaded from commit `e0a196d`, and its log of 56 lines, `serial_run4.txt`, was retired on 02-12-2026, as "Files" records. Verdict: **pass**.
 
 | What | Result |
 |---|---|
@@ -132,15 +132,15 @@ Run 4 exists because the circuit changed after run 3. The drawing carried six wi
 | Ingest on the PC | 4 records parsed, 0 CRC failures, 1 boot, 2 new and 2 acked, 1 row in SQLite holding 6,598 ms with penalty 1 and `edit_seq` 2 |
 | Panel | Drew `6.59+2` in cyan with `Last 8.59` beneath, so the penalty arithmetic shows on the device as well as in SQLite. This row needed looking at the canvas, because `state=started` says only that the driver returned, never that a panel answered |
 
-One consequence of run 4 is still open, and it is the reason the reorder cannot be called finished. `writing/chapters/chap5.tex` carries the hardware pin table, and its rows give CS on GPIO 10, MOSI on 11, SCLK on 12, DC on 13 and RST on 14, with SDA on 8 and SCL on 9. That is the map the simulation used until today, so the old wiring was not arbitrary: it mirrored the board Giang is to build. Removing the crossings made the drawing tidier and the simulation different from the documented board, which matters because the deck shows this circuit as the circuit. Run 4 does prove the reorder is electrically free, since the ESP32-S3 routes SPI through a GPIO matrix and the panel drew normally on the new pins. So the question is only which document moves. Either `chap5.tex` adopts the new map, which costs one table edit and belongs to Giang as the owner of the hardware pin map, or the simulation returns to the documented map and keeps its six crossings. The lead decides; until then `diagram.json` and `chap5.tex` disagree on five rows.
+One consequence of run 4 stayed open until 02-12-2026. `writing/chapters/chap5.tex` carries the hardware pin table, and its rows give CS on GPIO 10, MOSI on 11, SCLK on 12, DC on 13 and RST on 14, with SDA on 8 and SCL on 9. That is the map the simulation used until today, so the old wiring was not arbitrary: it mirrored the board Giang is to build. Removing the crossings made the drawing tidier and the simulation different from the documented board, which matters because the deck shows this circuit as the circuit. Run 4 does prove the reorder is electrically free, since the ESP32-S3 routes SPI through a GPIO matrix and the panel drew normally on the new pins. So the question is only which document moves. Either `chap5.tex` adopts the new map, which costs one table edit and belongs to Giang as the owner of the hardware pin map, or the simulation returns to the documented map and keeps its six crossings. On 02-12-2026 the lead chose the first, and confirmed it at 01:57 +07 when the choice was questioned: `chap5.tex` adopts the new map, which closes the six rows that differed, GPIO 8, 9, 10, 12, 13 and 14 (an earlier count here said five).
 
-The frames `media/f01.png` to `f11.png` and `haitay_uc1_run3.mp4` show the wiring of run 3, so they picture the crossed layout rather than the current one, and no recapture is owed for that. The lead settled the criterion on 02-12-2026: the clip has to show the core-logic frame of the deck, that a stored solve is safe, that the pad signal is handled, and that the happy path of use case 1 completes. A pin reorder and a status lamp change none of those four, so the clip remains valid evidence of what it claims. The script now dates it and names what changed afterwards, which is all the honesty it needs.
+The frames `media/f01.png` to `f11.png` and `haitay_uc1_run3.mp4` show the wiring of run 3, so they picture the crossed layout rather than the current one, and no recapture was owed for that. The lead settled the criterion on 02-12-2026: the clip has to show the core-logic frame of the deck, that a stored solve is safe, that the pad signal is handled, and that the happy path of use case 1 completes. A pin reorder and a status lamp change none of those four, so the clip remained valid evidence of what it claims. Run 6 then recorded the same use case 1 path on the current circuit, so under the lean rule run 3's media retired, as "Files" records.
 
 Two further details are worth keeping. First, the refused holds are evidence rather than noise: they show the 1,500 ms gate rejecting a short touch twice in the same session that later accepts a proper one, which is the arming requirement working in both directions. They happened because the simulation ran at about half real time, so a two-second press of the presenter button reaches the firmware as roughly one second. Second, `sample_drops=0` across the whole run says the renumbered SPI bus costs the 1 kHz sampler nothing, which was the one risk in moving the panel onto different pins.
 
 ## Run 5 results, 02-12-2026
 
-Run 5 exists to see the status lamp light, after the lead asked for the deck's lamp to be real rather than symbolic. It ran at about 01:25 +07 in the public project, loaded from commit `8d10f78`, with the editor model hashed against the pushed file at 28,774 chars and `dc9a510274f5`. Verdict: **pass**, and the whole of it is the lamp.
+Run 5 exists to see the status lamp light, after the lead asked for the deck's lamp to be real rather than symbolic. It ran between 00:54 and 01:00 +07 in the public project, after loading commit `8d10f78` and before `bc46492` reported it, with the editor model hashed against the pushed file at 28,774 chars and `dc9a510274f5`. Verdict: **pass**, and the whole of it is the lamp.
 
 | What | Result |
 |---|---|
@@ -149,15 +149,33 @@ Run 5 exists to see the status lamp light, after the lead asked for the deck's l
 | Lamp, five states | Dark at boot, red while BOTH was held, green once the 1.5 s hold was met, amber while timing, dark again at the stop |
 | Solve | 4,301 ms, committed as `seq 1` with CRC `f219`, ring 1 of 512 |
 
-Two notes on what this run does and does not record. Its evidence is the rendered LED read off the canvas, not a log line, because the board part is drawn as SVG rather than as a custom element, so nothing in the page reports the lamp's colour to a script. And no `serial_run5.txt` is kept, since the textual output repeats run 4 apart from the banner, and a near-duplicate log would add bytes rather than evidence. The run 4 log stays the reference for the serial grammar.
+Two notes on what this run does and does not record. Its evidence is the rendered LED read off the canvas, not a log line, because the board part is drawn as SVG rather than as a custom element, so nothing in the page reports the lamp's colour to a script. And no `serial_run5.txt` is kept, since the textual output repeats run 4 apart from the banner, and a near-duplicate log would add bytes rather than evidence. Run 6 later became the reference log for the serial grammar.
+
+## Run 6 results, 02-12-2026
+
+Run 6 exists because the lamp of run 5 and the pin decision of 02-12 left the backup clip and the reference log describing circuits that no longer exist. It ran from 01:24 to 01:35 +07 in the public project, whose editor models matched HEAD `dfdcfe5` before the start: `sketch.ino` 28,774 chars `dc9a510274f5`, `diagram.json` 5,087 chars `9134fb120fb4`. Nothing was saved on the site. Verdict: **pass**, and everything it produced sits in one dated bin, `runs/20261202_run6/`.
+
+| What | Result |
+|---|---|
+| Banner | `sda=9 scl=8 lamp=38`, `cs=14 dc=12 rst=13 sck=10 mosi=11`, CRC self-test `29b1` as expected |
+| Arming | Held from the edge at 17,185 ms to `ARMING->READY t=18685`, exactly 1,500 ms |
+| Timing | Solve 10,035 ms (`10.03`), `start=19118 stop=29153`, every edge back-dated 2 ms |
+| Commit at the stop | `seq 1` with CRC `ef39`, ring 1 of 512 |
+| Penalty after the commit | `+2` wrote `seq 2` as an edit record, flags `0x11`, CRC `21a3`; the panel drew `10.03+2` with `Last 12.03` |
+| Sync | Resent both records, ending `unsynced=0 head=2 sample_drops=0` |
+| Guard | After SESSION, a 400 ms touch went `IDLE->ARMING->IDLE` with `why=released-before-1500ms` and wrote no record |
+| Lamp | Read from the frames' pixels: off in f01 and f06 to f09 and f11, red in f02 and f10, green in f03, amber in f04 and f05 |
+| Ingest on the PC | 4 records parsed, 0 CRC failures, 1 boot, 2 new and 2 acked, 1 row in SQLite |
+| Clip | 11 frames at 2880x1530, each four native tiles taken while paused with every overlap at 0.000 difference; the 14.4 s MP4 matches each frame at 33.9 to 34.8 dB against at most 20.9 dB for a neighbour, except f04 and f05, two frames of the same running solve at 33.2 dB, which the panel crop still tells apart at 34.0 against 26.7 dB |
+
+The solve reads 10,035 ms, the same figure as run 3, and the coincidence has a mechanism rather than a copy behind it. Both stops were pressed by the same page script when the toolbar clock reached start plus 10,000 ms, and the 35 ms is that script's polling plus the toolbar's refresh lag. The records still differ where they must, CRC `ef39` against run 3's `5bc2` and a `ts` two days later. The log equals the monitor byte for byte (SHA-256 `754ac8be…7dc2`, 51 lines), so running `code/sim/wokwi_ingest.py` on it reproduces the ingest row. The capture kit stayed in local scratch, which git ignores.
 
 ## Files
 
 - `Haitay/code/wokwi/sketch.ino`, `diagram.json`, `README.md`: synced with the browser copy that ran
-- `Haitay/code/wokwi/serial_run1.txt`: full serial monitor text
-- `Haitay/code/wokwi/ingest_run1.txt`: `wokwi_ingest.py` output plus the SQLite rows
-- `Haitay/code/wokwi/serial_run2.txt`: the whole serial log of run 2, 34 lines
-- `Haitay/code/wokwi/serial_run4.txt`: the whole serial log of run 4, 56 lines, the first on the pin map of 01-12-2026
+- `Haitay/code/wokwi/runs/20261202_run6/`: the current run's bin, holding `serial_run6.txt` (51 lines), `frames/f01.png` to `f11.png` and `haitay_uc1_run6.mp4`
+- Moved on 02-12-2026, once run 6 covered the current circuit: `serial_run1.txt` to `serial_run3.txt` became `code/sim/test/fixtures/20261113_run1.txt`, `20261130_run2.txt` and `20261130_run3.txt`, because `ingest_multi_boot.py` checks multi-boot ingest on real logs
+- Retired the same day under the lean rule: `ingest_run1.txt`, `serial_run4.txt` and run 3's `media/`. The commit before this one holds them all under their old names
 - `Haitay/presentation/figures/wokwi_circuit_v2.png`, `wokwi_display_v2.png`: the circuit and the panel of run 2
 - `Haitay/writing/figures/wokwi_circuit.png`, `wokwi_serial.png`
 
