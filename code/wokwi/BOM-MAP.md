@@ -22,6 +22,7 @@ Since docs.wokwi.com documents no ST7789, DS3231 or MPR121 part, three rows use 
 | Nút bấm bệt BN16HF (paragraph after `tab:buyorder`) | 6, outside `tab:bom` | `wokwi-pushbutton` x2, the same two pad parts | as for the pads | PAD_L 4, PAD_R 5 | A faithful model of the safety tier, since both are momentary switches to a pulled-up GPIO. The 16 mm metal flat head and its press force sit outside the model. |
 | BOTH (simulation aid) | no BOM row | `wokwi-pushbutton` | `key` "b", `label` "BOTH PADS" | BOTH 18, other contact to GND | Presenter button: holding it drives both pads, so one hand runs the demo (`PIN_BOTH` in `sketch.ino`). It exists only in the simulation. |
 | Breadboard | no row in `tab:bom`, though chap5 builds the prototype on one ("bo mạch cắm", line 9) | `wokwi-breadboard` | none | the board sits in its holes; `3V3.1` feeds rail `bp` and `GND.1` rail `bn`, and jumpers carry both to the top rails `tp` and `tn` (`diagram.json`) | Wokwi lists the breadboard in standard, half and mini sizes [S9]. Every module draws power from a rail, so the drawing follows the breadboard build of chap5. |
+| Đèn trạng thái (the lamp drawn in `presentation/checkpoint1.tex`, lines 225 to 242) | no row in `tab:bom` | on-board `rgb1` of `board-esp32-s3-devkitc-1`, type `ws2812` [S4] | none; colours live in `LAMP_RGB` in `sketch.ino` | DI on GPIO 38 in Wokwi's board model [S4]; some board revisions use GPIO 48 [UNVERIFIED], so Giang reads the bought board | The lamp costs no part, because it sits on the dev board. It shows the clock state only: red while the hands hold, green once the 1.5 s hold is met, yellow while timing, dark when idle or stopped (`presentation/AGENTS.md`). Inside the printed case it needs a window or a light pipe. |
 
 ## Parts block
 
@@ -95,7 +96,7 @@ One line in `setup()` of `sketch.ino` guards GPIO 12 and 13, on hardware and in 
 | S1 | docs.wokwi.com/parts/wokwi-ili9341 |
 | S2 | docs.wokwi.com/parts/wokwi-ds1307 |
 | S3 | docs.wokwi.com/guides/esp32 (boards, peripheral table, flash attrs) |
-| S4 | github.com/wokwi/wokwi-boards, `boards/esp32-s3-devkitc-1/board.json` (pin list) |
+| S4 | github.com/wokwi/wokwi-boards, `boards/esp32-s3-devkitc-1/board.json` (pin list; `leds` holds `rgb1`, type `ws2812`, DI 38, and a red power LED; read 02-12-2026) |
 | S5 | docs.wokwi.com/search for "st7789", "ds3231", "mpr121": no results; "ds1307" returns its page |
 | S6 | docs.wokwi.com/chips-api/i2c |
 | S7 | docs.wokwi.com/parts/wokwi-pushbutton |

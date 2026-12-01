@@ -96,7 +96,7 @@ def main():
                                   "# clock source=", "# build autoplay=off", "both_button=on",
                                   "# crc selftest=29b1", "result=OK",
                                   "# display kind=ili9341 bus=spi cs=14 dc=12 rst=13 sck=10 mosi=11",
-                                  "sda=9 scl=8")))
+                                  "sda=9 scl=8 lamp=38")))
     check("C3 every non-record line starts with '# '",
           all(l.startswith("# ") for l in lines if l and not l.startswith(("REC ", "@@@ "))))
 

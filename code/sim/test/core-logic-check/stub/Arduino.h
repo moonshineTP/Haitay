@@ -22,6 +22,12 @@ inline uint32_t millis() { return (uint32_t)(g_now_us / 1000); }
 inline uint32_t micros() { return (uint32_t)g_now_us; }
 inline void delay(uint32_t) {}
 
+// Status lamp. Silent unless LAMP_TRACE is set, so the record and timing checks see no change.
+#define ESP_ARDUINO_VERSION_MAJOR 3
+inline void rgbLedWrite(uint8_t pin, uint8_t r, uint8_t g, uint8_t b) {
+  if (std::getenv("LAMP_TRACE")) std::printf("# lamp pin=%u r=%u g=%u b=%u\n", pin, r, g, b);
+}
+
 struct SerialStub {
   void begin(unsigned long) {}
   void println(const char *s) { std::printf("%s\n", s); }

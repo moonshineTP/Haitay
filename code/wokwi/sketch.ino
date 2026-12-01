@@ -40,6 +40,9 @@ const uint8_t REC_FORMAT = 1;
 const uint8_t PIN_PAD_L = 4, PIN_PAD_R = 5;
 const uint8_t PIN_SELECT = 15, PIN_SESSION = 16, PIN_SYNC = 17;
 const uint8_t PIN_BOTH = 18;  // presenter button: one hand stands in for both pads
+// Status lamp: the on-board WS2812 of the ESP32-S3-DevKitC-1, whose DI is GPIO 38 in Wokwi's
+// board model. Some board revisions wire it to GPIO 48, so read the bought board first.
+const uint8_t PIN_LAMP = 38;
 const uint8_t PIN_SDA = 9, PIN_SCL = 8;  // mirrors the RTC header, so the drawn I2C pair never crosses
 #ifdef DISPLAY_ILI9341
 // GPIO 10 to 14 mirror the panel header (CS, RST, D/C, MOSI, SCK), so the drawn SPI wires
@@ -273,10 +276,24 @@ uint32_t lastTimeMs = UNDEF;  // effective time of the last committed solve
 RTC_DS1307 rtc;
 bool rtcOk = false;
 
+// The lamp shows the clock state only (presentation/AGENTS.md): red while the hands hold,
+// green once the 1.5 s hold is met, yellow while timing, dark when idle or stopped.
+// Rows follow enum State: IDLE, ARMING, READY, RUNNING, STOPPED.
+const uint8_t LAMP_RGB[5][3] = {{0, 0, 0}, {255, 0, 0}, {0, 255, 0}, {255, 160, 0}, {0, 0, 0}};
+
+void showLamp(State s) {
+#if ESP_ARDUINO_VERSION_MAJOR >= 3
+  rgbLedWrite(PIN_LAMP, LAMP_RGB[s][0], LAMP_RGB[s][1], LAMP_RGB[s][2]);
+#else
+  neopixelWrite(PIN_LAMP, LAMP_RGB[s][0], LAMP_RGB[s][1], LAMP_RGB[s][2]);
+#endif
+}
+
 void setState(State s, int64_t atUs, const char *why) {
   Serial.printf("# state %s->%s t=%lu at=%lu why=%s\n", STATE_NAME[state], STATE_NAME[s],
                 (unsigned long)msOf(esp_timer_get_time()), (unsigned long)msOf(atUs), why);
   state = s;
+  showLamp(s);  // one 24-bit write from the loop; the stamp `atUs` came from the sampler already
 }
 
 void printAverages() {
@@ -599,8 +616,9 @@ void drawScreen() {
 void banner() {
   Serial.printf("# fw name=%s version=%s recfmt=%u device=%s\n",
                 FW_NAME, FW_VERSION, REC_FORMAT, DEVICE_ID);
-  Serial.printf("# pins padL=%u padR=%u both=%u select=%u session=%u sync=%u sda=%u scl=%u\n",
-                PIN_PAD_L, PIN_PAD_R, PIN_BOTH, PIN_SELECT, PIN_SESSION, PIN_SYNC, PIN_SDA, PIN_SCL);
+  Serial.printf("# pins padL=%u padR=%u both=%u select=%u session=%u sync=%u sda=%u scl=%u "
+                "lamp=%u\n", PIN_PAD_L, PIN_PAD_R, PIN_BOTH, PIN_SELECT, PIN_SESSION, PIN_SYNC,
+                PIN_SDA, PIN_SCL, PIN_LAMP);
   Serial.printf("# ring slots=%u bytes=%lu rec_bytes=%u head=%lu unsynced=%lu\n",
                 SLOTS, (unsigned long)SLOTS * REC_BYTES, REC_BYTES,
                 (unsigned long)head, (unsigned long)(head - lastAck));
@@ -627,6 +645,7 @@ void setup() {
   pinMode(PIN_SELECT, INPUT_PULLUP);
   pinMode(PIN_SESSION, INPUT_PULLUP);
   pinMode(PIN_SYNC, INPUT_PULLUP);
+  showLamp(IDLE);  // the first write sets up the LED driver here, not during a solve
 
   Wire.begin(PIN_SDA, PIN_SCL);
   Wire.setClock(400000);
