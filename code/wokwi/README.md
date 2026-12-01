@@ -23,6 +23,8 @@ Click the canvas once so it holds keyboard focus. Each key presses its button fo
 
 BOTH PADS is the presenter button. A browser holds only one key at a time, which is why earlier runs scripted the pad trace with `#define AUTOPLAY`. Holding `b` now ORs both pad bits into the 1 kHz sampler, so the demo passes through the real debounce and back-dating path and the measured time stays honest. `AUTOPLAY` remains in `sketch.ino`, commented out, for a hands-free run.
 
+While you play, watch the small RGB LED on the board beside the USB end. It is the status lamp, driven on GPIO 38, and it shows the clock state only: dark when idle, red while the hands hold, green once the 1.5 s hold is met, amber while timing, dark again at the stop. Those are the colours the deck draws on page 6, which is where they come from. The LED belongs to Wokwi's board model, so `diagram.json` carries no part for it; on real hardware some ESP32-S3-DevKitC-1 revisions wire it to GPIO 48 instead, so check the board before trusting the number.
+
 The solve is committed the moment it stops, so unplugging the board keeps it. A penalty chosen afterwards appends an `F_EDIT` record that points at the stored seq, which is how the PC replays it. `SERIAL-FORMAT.md` documents every line the sketch prints, with one example each.
 
 ## The display
