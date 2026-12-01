@@ -26,16 +26,16 @@ Nhóm chia ngoại vi thành hai bus để màn hình không chiếm bus của �
         4 & TOUCH4 & Pad trái & Dây ngắn, đi xa đường SPI \\
         5 & TOUCH5 & Pad phải & Như trên \\
         \rowcolor{haitayblue!8}
-        8 & I2C0 SDA & DS3231 & Điện trở kéo lên 4,7~k$\Omega$ lên 3,3~V \\
-        9 & I2C0 SCL & DS3231 & 400~kHz; DS3231 địa chỉ 0x68 \\
+        8 & I2C0 SCL & DS3231 & 400~kHz; DS3231 địa chỉ 0x68 \\
+        9 & I2C0 SDA & DS3231 & Điện trở kéo lên 4,7~k$\Omega$ lên 3,3~V \\
         \rowcolor{haitayblue!8}
-        10 & SPI2 CS & TFT CS & \\
+        10 & SPI2 SCLK & TFT SCL & \\
         11 & SPI2 MOSI & TFT SDA & 40~MHz \\
         \rowcolor{haitayblue!8}
-        12 & SPI2 SCLK & TFT SCL & \\
-        13 & GPIO ra & TFT DC & Chọn lệnh hoặc dữ liệu \\
+        12 & GPIO ra & TFT DC & Chọn lệnh hoặc dữ liệu \\
+        13 & GPIO ra & TFT RST & \\
         \rowcolor{haitayblue!8}
-        14 & GPIO ra & TFT RST & \\
+        14 & SPI2 CS & TFT CS & \\
         21 & GPIO ra & TFT BLK & Đèn nền, có thể điều chế độ rộng xung \\
         \rowcolor{haitayblue!8}
         15 & GPIO vào & Nút Chọn & Kéo lên trong, mức thấp khi nhấn; OK, +2, DNF \\
