@@ -1,4 +1,4 @@
-# Wokwi run 1 results
+# Wokwi run results
 
 Run date 13-11-2026, about 08:13 to 08:22 +07 (first record 08:13:48, log saved 08:20:18), on wokwi.com (new unsaved ESP32-S3 project, Arduino core, libraries Adafruit SSD1306, Adafruit GFX Library, RTClib). Verdict: **pass**. The sketch compiled and simulated, and all 6 unique records it emitted reached SQLite through the real `PcService.sync` with zero CRC failures.
 
@@ -75,7 +75,7 @@ A persona critic (embedded firmware reviewer, speedcubing timer expert, via the 
 
 ## Changes after run 1, on 30-11-2026
 
-The milestone of 30-11-2026 rebuilt the circuit and closed the blocker with the three firmware majors. Every number above still belongs to run 1, because run 2 is waiting for a turn on the site.
+The milestone of 30-11-2026 rebuilt the circuit and closed the blocker with the three firmware majors. Every number above still belongs to run 1; runs 2 to 6 follow in their own sections below.
 
 | Finding | What landed | Commit |
 |---|---|---|
@@ -118,7 +118,7 @@ One rendering detail is worth recording, and run 3 settled it. During run 2 a sc
 
 ## Run 4 results, 01-12-2026
 
-Run 4 exists because the circuit changed after run 3. The drawing carried six wire crossings, five inside the orange SPI bundle and one where blue passed over purple, all caused by the module headers ordering their pins differently from J1. Reordering each bus inside the GPIOs it already used removes every crossing, so the display now reads `cs=14 dc=12 rst=13 sck=10 mosi=11` and the clock `sda=9 scl=8`. Since a changed circuit makes the earlier runs evidence for a circuit that no longer exists, the new one needed a run of its own. It took place at 21:19 +07 in the same public project **Haitay-IT4735**, loaded from commit `e0a196d`, and its log of 56 lines, `serial_run4.txt`, was retired on 02-12-2026, as "Files" records. Verdict: **pass**.
+Run 4 exists because the circuit changed after run 3. The drawing carried six wire crossings, five inside the orange SPI bundle and one where blue passed over purple, all caused by the module headers ordering their pins differently from J1. Reordering each bus inside the GPIOs it already used removes every crossing, so the display now reads `cs=14 dc=12 rst=13 sck=10 mosi=11` and the clock `sda=9 scl=8`. Since a changed circuit makes the earlier runs evidence for a circuit that no longer exists, the new one needed a run of its own. It took place at 21:19 +07 in the same public project **Haitay-IT4735**, loaded from commit `e0a196d`, and its log of 55 lines, `serial_run4.txt`, was retired on 02-12-2026, as "Files" records. Verdict: **pass**.
 
 | What | Result |
 |---|---|
