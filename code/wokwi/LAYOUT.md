@@ -102,12 +102,12 @@ These checks ran on the written file on 30-11-2026.
 | Wires over a foreign part | None |
 | Labels | ASCII English, keys `a`, `l`, `1`, `2`, `3`, `b` |
 
-## To confirm on the site
+## Confirmed on the site
 
-Three details depend on rendering that only the browser shows, and each has a one-number fix.
+Runs 2 and 3 on wokwi.com settled the three details that only the browser could show, so this section records evidence rather than questions. `RESULTS.md` carries the same facts under "Run 2 results" and "Changes after run 1".
 
-| Detail | What to look at | Fix if off |
+| Detail | Evidence | If a part moves later |
 |---|---|---|
-| ESP pins in holes | Header pins sit on row `b` and row `i` | Shift `esp` top or left by a few px; wires follow the pins |
-| Rail split at 25/26 | Hover a rail hole to see what lights up | Remove the four mid bridges if the rails run unbroken |
-| 6 mm labels | `PENALTY` and `SESSION` start at the button's left edge and run right | Spacing of 90 px already leaves room for the longest label |
+| ESP pins in holes | Run 2, 30-11-2026 at about 16:12 +07: `diagram.json` loaded as written, and every net carried its signal through a full solve. Frame `media/f03.png` shows the header seated on rows `b` and `i` | Shift `esp` top or left by a few px; the wires start at ESP pins, so they follow |
+| Rail bridges at holes 25 and 26 | Run 2: the display and the clock drew power from the top rails, a path that runs through the bottom bridges and the right-end feed | Keep all four bridges; the top pair also carries the ground of PAD L |
+| 6 mm labels | Run 3 frames `media/f03.png` and `media/f06.png`: PENALTY, SESSION and SYNC read cleanly beside the red BOTH PADS | The 90 px spacing already fits the longest label |
