@@ -116,7 +116,7 @@ Bài nói dài khoảng 12 phút cho 18 trang của `checkpoint1.pdf` (trang 12 
 - 4 dòng `REC`, 0 lỗi CRC; `wokwi_ingest.py` nạp đúng 1 hàng vào SQLite.
 - Một nút nâng cả hai pad, nên một bàn tay chạy trọn lượt giải mà không cần tín hiệu lập trình sẵn.
 - Link Wokwi công khai: https://wokwi.com/projects/482105817749335041 (mạch của mốc này, cùng nội dung với kho mã).
-- Clip dự phòng khi mạng hoặc Wokwi lỗi: `code/wokwi/media/haitay_uc1_run3.mp4` (14,4 s, lần chạy 3 trên cùng mạch, mọi lần bấm đều thật). Lượt giải đo 10,03 s, còn cú chạm ngắn bị chặn ở mốc giữ 1,5 s.
+- Clip dự phòng khi mạng hoặc Wokwi lỗi: `code/wokwi/media/haitay_uc1_run3.mp4` (14,4 s, lần chạy 3 ngày 30-11 trên mạch của ngày đó, trước khi sắp lại chân và thêm đèn trạng thái; mọi lần bấm đều thật). Lượt giải đo 10,03 s, còn cú chạm ngắn bị chặn ở mốc giữ 1,5 s.
 - Nếu bấm trực tiếp trên Wokwi: giữ BOTH PADS thì màn hình hiện `ARMING` cùng chữ `HOLD` vàng, quá 1,5 s thành `READY` cùng `GO!` xanh; nhả để chạy, bấm lại để dừng ở `STOPPED`.
 - PENALTY chỉ nhận khi màn hình còn hiện `STOPPED`, và đi vào log thành bản ghi sửa vì lượt đã chốt lúc dừng. Sau khi dừng, nhả nút rồi mới vào lượt mới được; giữ liền tay sẽ không vào lượt, vì thiết kế chặn tay vừa dừng khởi động nhầm lượt sau.
 
