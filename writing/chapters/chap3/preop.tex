@@ -123,8 +123,7 @@ Pad là một trong hai khe rủi ro cao nhất của kiến trúc. Nhóm xếp 
         \midrule
         \rowcolor{haitayblue!8}
         An toàn: nút bấm bệt & Hai nút BN16HF nối GPIO, chạy máy trạng thái UC1 có chống nảy & 12 lượt solve liên tiếp đúng sơ đồ; 20 lần chạm dưới 1,5~s không làm máy sẵn sàng; 20 lần đặt tay giữ 1,5~s đều sẵn sàng & Giang, G2, tuần W49 & Nếu khoảng dư còn đủ, đổi sang nút nắp lớn hơn và chạy lại G2 trước SG3 \\
-% TODO(human): trưởng nhóm chốt ngưỡng đạt của bậc lá đồng (số lần kích hoạt sai và bỏ sót trên 100 lần chạm, trễ tối đa).
-        Đích: lá đồng trên kênh chạm & Hai tấm lá đồng nối hai trong 14 kênh chạm của ESP32-S3 \cite{espressif:s3:ds}; 100 lần chạm, nửa tay khô, nửa tay ẩm; đo trễ bằng máy phân tích logic & Đề xuất: tối đa 2 lần kích hoạt sai và 2 lần bỏ sót trên 100 lần chạm; trễ tối đa 10~ms & Minh, M5, tuần W49; đo trễ cũng ở M5 & Chuyển sang bậc cứu \\
+        Đích: lá đồng trên kênh chạm & Hai tấm lá đồng nối hai trong 14 kênh chạm của ESP32-S3 \cite{espressif:s3:ds}; 100 lần chạm, nửa tay khô, nửa tay ẩm; đo trễ bằng máy phân tích logic & Tối đa 2 lần kích hoạt sai và 2 lần bỏ sót trên 100 lần chạm; trễ tối đa 10~ms & Minh, M5, tuần W49; đo trễ cũng ở M5 & Chuyển sang bậc cứu \\
         \rowcolor{haitayblue!8}
         Cứu: MPR121 trong nhánh lá đồng & Cùng hai tấm lá, đọc qua MPR121 trên I2C, chu kỳ lấy mẫu 1~ms và 4 mẫu lọc nên trạng thái cập nhật mỗi 4~ms \cite{nxp:mpr121:ds}. Lặp 100 lần chạm & Như bậc đích; trễ gồm cả 4~ms cập nhật và vẫn tối đa 10~ms & Minh, M5, tuần W49 & Lá đồng rời prototype; nút bấm bệt giữ vai pad tại SG3 \\
         \bottomrule
