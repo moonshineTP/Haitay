@@ -14,6 +14,7 @@ Run every command from `Haitay/`.
 | `python -I code/sim/test/run_ablations.py` | What breaks when one mechanism is removed? Writes `code/sim/out/ablations.json`. |
 | `python -I code/sim/test/run_core_demo.py --list` | Which core-logic cases can be replayed without hardware? Then `--path happy`, or `--path alt --case short-touch`. Writes JSON traces to `tmp/sim/core_demo/`. |
 | `python -I code/sim/test/core-logic-check/check.py` | Does the Wokwi firmware agree with the Python reference? Compiles `code/wokwi/sketch.ino` on the host and compares records, timings and averages. |
+| `python -I code/sim/test/ingest_multi_boot.py` | Does the serial parser survive a log holding two runs? Checks the boot split, the resend case and the gap rule against the real logs and synthetic ones. |
 
 ## The host firmware check
 

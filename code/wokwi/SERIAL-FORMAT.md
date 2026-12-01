@@ -40,6 +40,32 @@ A fresh board with no real date adds one note, because an operator should know w
 # note records carry TIME_UNSET until the PC sends SET_TIME, which the PC converts at sync
 ```
 
+## Two boots in one file
+
+Running the demo twice and pasting both monitor dumps into one file is the obvious thing to do, and the banner is what makes it safe. On Wokwi the ring lives in RAM rather than in flash, so a reset restarts `seq` at 1 and the same number then names two different solves. The parser reads the banner as a boundary and treats each run separately, which keeps both.
+
+| Situation | What `code/sim/wokwi_ingest.py` does |
+|---|---|
+| One banner, one run | Ingests under device id `HT-WOKWI`, exactly as before |
+| Two or more banners | Reports `boots detected: N` and ingests each boot under `HT-WOKWI-b1`, `HT-WOKWI-b2` and so on, so the PC's `(device_id, seq)` key stays unique |
+| A repeated `seq` whose 16 bytes are identical | Treats it as the resend a sync produces and keeps one copy |
+| A repeated `seq` whose bytes differ, with no banner between | Starts a new boot there, which is what a dump pasted without its header looks like |
+| A gap in `seq` | Keeps the contiguous run ending at the highest `seq` and warns how many earlier records it skipped |
+
+Keeping the newest run after a gap matters because the solves a user just made are the ones they came to see. A hole in the sequence stalls the PC's resume logic, so exactly one run can be ingested, and the warning names both the first kept `seq` and the number dropped.
+
+```
+records parsed: 8
+CRC failures: 0
+boots detected: 2
+note: seq restarts at 1 on every Wokwi reset, so each boot is ingested under its own device id and no run overwrites another
+boot 1 (HT-WOKWI-b1) seq 1-2: sync: new 2, dup 0, bad frames 0, acked 2
+boot 2 (HT-WOKWI-b2) seq 1-2: sync: new 2, dup 0, bad frames 0, acked 2
+rows in SQLite: 2
+```
+
+`code/sim/test/ingest_multi_boot.py` holds twelve checks over this behaviour, including the two real logs concatenated and a synthetic gap.
+
 ## One solve, line by line
 
 Each solve reads as a short narrative: the hands land, the hold matures, one hand lifts, both hands land again, and the result reaches the ring. Stamps are milliseconds since boot, so any two lines in a run subtract cleanly.
