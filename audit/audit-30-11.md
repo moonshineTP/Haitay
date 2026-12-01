@@ -229,6 +229,19 @@ Two readings stay open beside the locked wording, and the ledger records both. L
 | L6-2 | `L6-overleaf-report.txt`, `L6-overleaf-report.live.txt` |
 | L3-22, L5-4, L5-5 | none; the row says what would settle it |
 
+## Hand-over and errata
+
+The ledger closed at 02:50 +07 on 02-12-2026, and this section is the only text added after that. The rows above stand as they closed.
+
+| When (+07) | Event | Evidence |
+|---|---|---|
+| 02:51 | The Wokwi host committed `audit/` unchanged by pathspec as `a0540e4` and pushed it, after `sha256sum -c audit/MANIFEST.sha256` printed OK for all 37 files in its working tree | `git show --stat a0540e4` lists 37 files, all under `audit/` |
+| 02:52 | Erratum of the auditor, found by the host: nine evidence files (`L0-C1`, `L0-C8`, `L0-C13`, `L2-1` to `L2-6`) were hashed with CRLF endings, and git stored them with LF, so a clone of `a0540e4` fails nine manifest lines | `python -I audit/checks/verify_manifest.py a0540e4` prints nine FAILED lines and "28 of 37" |
+| 02:53 | Fix: the nine files were rewritten with LF, byte for byte the committed blobs; the manifest was rebuilt; `checks/verify_manifest.py` now proves a hand-over on the bytes git stores | the same command on the next commit of this folder must print every line as matching |
+| 02:52 | L3-7: the host read the three places and agrees with the blocker; it put both exits to the lead and recommends the serial acknowledgement | the host's message of 02-12-2026 |
+| 02:52 | L5-4: the host states that it wrote the goal, scope, deliverable and stopping condition of each child session, and offers that message as its admission | by the evidence rule the row stays UNVERIFIED by command; the admission settles the fact, and the host itself asks that the QA seat stay outside its reach at the next milestone |
+| 02:52 | L3-4: the host will fix `RESULTS.md` in one pathspec commit; the pin keeps the record, so nothing needs to stay broken for a re-check | closes when the grep of the row passes at a later SHA |
+
 ## Open items
 
 Every row that is neither confirmed nor closed sits here with one owner. A blocker waits on the merge of PR #3, a major on gate SG3, whose own date is item L3-14.

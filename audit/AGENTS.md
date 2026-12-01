@@ -3,7 +3,8 @@
 The ledger of the QA seat, which is independent of the lead session. Only the QA session writes here, and every other session reads.
 
 - One ledger per milestone, `audit-<milestone>.md`, with raw command output in `evidence/` and the helper scripts of its checks in `checks/`. The ledger's evidence index maps each finding ID to its files.
-- `MANIFEST.sha256` lists every other file of this folder; `sha256sum -c audit/MANIFEST.sha256` from `Haitay/` proves that a commit carries the ledger as written.
+- `MANIFEST.sha256` lists every other file of this folder. The repository stores text with LF, so the manifest hashes LF bytes: before it is built, `grep -rlU $'\r' audit` must print nothing.
+- A hand-over is proved on the committed bytes with `python -I audit/checks/verify_manifest.py <commit>`, and on a checkout with `sha256sum -c audit/MANIFEST.sha256`, both from `Haitay/`.
 - A verdict word answers the claim cell: a row whose claim is a rule reads REFUTED when the rule was broken, and a CONFIRMED row carries no severity.
 - Gate-end: one critic on Opus tries to overturn the draft before it goes out, and the ledger records what moved.
 - Pin rule: an audit judges one pushed SHA of the milestone branch, exported with `git archive` into `tmp/audit/<sha>/`. The live tree is never the target.
