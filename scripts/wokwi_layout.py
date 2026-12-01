@@ -316,7 +316,13 @@ def check(text):
                 gp.setdefault(e, []).append(c[1] if e == c[0] else c[0])
     print("GPIOs wired:", ", ".join(sorted((k[4:] for k in gp), key=int)))
     report("GPIO wired twice", {k: v for k, v in gp.items() if len(v) > 1})
-    report("sketch pins left unwired", sorted(n for n, g in PIN.items() if E(g) not in gp))
+    # PIN_LAMP drives rgb1, the WS2812 that belongs to the board model itself, so the diagram
+    # carries no wire for it. The exemption is printed rather than silent, so a reader can see
+    # the check was applied and not forgotten.
+    ON_BOARD = {"LAMP"}
+    print("sketch pins on the board itself:", ", ".join(sorted(ON_BOARD)) or "none")
+    report("sketch pins left unwired",
+           sorted(n for n, g in PIN.items() if E(g) not in gp and n not in ON_BOARD))
     boxes = {p["id"]: bbox(p["geo"], p["left"], p["top"], p["rotate"]) for p in PARTS}
     hits = []
     for a, b in itertools.combinations(boxes, 2):

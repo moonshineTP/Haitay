@@ -101,7 +101,7 @@ Every signal wire starts at an ESP pin, not at a breadboard hole, so the circuit
 |---|---|
 | `json.load` | Loads: 10 parts, 78 connections |
 | Every endpoint names an existing part and a valid pin or hole | Pass |
-| Each GPIO carries one wire, and every `PIN_*` of the sketch is wired | Pass: 4, 5, 8 to 18 once each |
+| Each GPIO carries one wire, and every `PIN_*` of the sketch is wired | Pass: 4, 5, 8 to 18 once each. `PIN_LAMP` on GPIO 38 is exempt and the generator says so, because it drives `rgb1`, the WS2812 belonging to the board model, which no wire reaches |
 | Bounding boxes, labels included | No overlap |
 | Wire crossings | None |
 | Wires over a foreign part | None |
