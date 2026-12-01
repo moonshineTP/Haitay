@@ -13,3 +13,4 @@ The ledger of the QA seat, which is independent of the lead session. Only the QA
 - Verdict words are CONFIRMED, REFUTED and UNVERIFIED. Severity words are blocker, major and minor.
 - Additive only: an audit creates files in this folder and changes nothing else. The Wokwi host commits this folder by pathspec, and the hand-over quotes the SHA-256 of each file.
 - Findings reach an auditee as one batch message per ledger.
+- A closed ledger stays as it closed. Rows that later commits close are re-run and recorded in `recheck-<milestone>.md`.
