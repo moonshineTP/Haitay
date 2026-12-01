@@ -139,7 +139,7 @@ Nguyễn Anh Bảo & 20220014 \\
 \end{itemize}
 
 \medskip
-\fbox{\parbox{\textwidth}{
+\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{
    \textbf{Haitay}: mỗi lượt solve tự đi tới biểu đồ, không cần nhập tay.
 }}
 
@@ -288,8 +288,8 @@ Kiểm chứng bên-thứ-ba có thể gồm: máy đo thời gian riêng, test 
 \begin{frame}{4. Kiến trúc bốn lớp và giao thức từng chặng}
 \centering
 
-\vspace{0.5cm}
-\resizebox{\linewidth}{!}{%
+\vspace{0.25cm}
+\resizebox{0.95\linewidth}{!}{%
 \begin{tikzpicture}[
     font=\footnotesize,
     own/.style={draw=haitayblue, fill=haitayblue!22, rounded corners=3pt, minimum height=0.85cm, text width=3.3cm, align=center},
@@ -412,7 +412,7 @@ Nút bấm bệt (pad thay thế) & 6 & 30.000 \\
 \footnotesize
 \setlength{\tabcolsep}{4pt}
 \renewcommand{\arraystretch}{0.9}
-\begin{tabular}{L{2.3cm} L{2.2cm} L{2.5cm} L{6.5cm}}
+\begin{tabular}{L{2.3cm} L{2.2cm} L{2.5cm} L{5.8cm}}
 \toprule
 \hrow \hc{Hạng mục} & \hc{Chọn} & \hc{Không chọn} & \hc{Lý do} \\
 \midrule
@@ -507,7 +507,7 @@ Chuyển người dùng A sang B & WIPE bị từ chối khi chưa ACK; A 30 lư
 
 
 \medskip
-\small Mã chạy: \texttt{python -I code/sim/run\_scenarios.py} (xem Github)
+\small Mã chạy: \texttt{python -I code/sim/test/run\_scenarios.py} (xem Github)
 
 \smallskip
 \scriptsize \emph{Lưu dữ liệu phía ESP32 dùng mô hình ghi từng byte; logic xử lý sector flash hướng dữ liệu chưa được mô phỏng.}
@@ -611,7 +611,7 @@ Dương Thanh Minh & Mua sắm, căn giá; kiểm thiết bị, thử pad, đo t
 
 \begin{itemize}
 \scriptsize
-\item Xử lý sector flash treo task 45 đến 400~ms. Có thể cần memory ngoài.
+\item Xử lý sector flash treo task điển hình 70~ms, tối đa 500~ms. Có thể cần memory ngoài.
 \item Bluetooth LE dễ trễ tiến độ; kết nối 4 tầng cần sự phân công hỗ trợ tốt.
 \item Đo độ trễ tuyệt đối cần thiết bị tham chiếu.
 \item Cảm biến lá đồng dễ hỏng, có thể kích hoạt sai khi tay ẩm hoặc gần bộ sạc.
@@ -619,7 +619,7 @@ Dương Thanh Minh & Mua sắm, căn giá; kiểm thiết bị, thử pad, đo t
 
 
 \smallskip
-\fbox{\parbox{\textwidth}{\scriptsize Kho mã: \newline \url{https://github.com/moonshineTP/Haitay}}}
+\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\scriptsize Kho mã: \newline \url{https://github.com/moonshineTP/Haitay}}}
 \end{columns}
 \end{frame}
 
