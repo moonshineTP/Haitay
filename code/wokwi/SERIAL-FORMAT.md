@@ -138,13 +138,14 @@ Three further kinds cover the buttons an operator presses and the three ways the
 
 ## Notes
 
-The log explains itself rather than leaving a reader to infer intent from a stamp. A note always follows the line it justifies, holds one short English sentence, and never carries a value a program needs.
+The log explains itself rather than leaving a reader to infer intent from a stamp. A note always follows the line it justifies, holds one short English sentence, and never carries a value a program needs. Because the colour panel is a compile-time choice, the first note below reaches the log only on the ILI9341 branch, and the clock note shown earlier joins the list whenever the date is unset.
 
 ```
+# note the panel redraws one changed line at a time, so a colour frame never delays the pads
 # note hold GPIO18 to drive both pads at once, so one hand can run the whole demo
 # note a solve commits at the stop, so unplugging the board never loses it
 # note the ring keeps every unsynced record, so press Dong bo (GPIO17) to free slots
-# note sync waits for the solve to end, so the 1 kHz queue never overflows mid-solve
+# note printing the log blocks the sample drain, so the dump waits for the solve to end
 ```
 
 ## Record bytes
