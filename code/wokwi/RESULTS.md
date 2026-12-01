@@ -138,6 +138,19 @@ The frames `media/f01.png` to `f11.png` and `haitay_uc1_run3.mp4` show the wirin
 
 Two further details are worth keeping. First, the refused holds are evidence rather than noise: they show the 1,500 ms gate rejecting a short touch twice in the same session that later accepts a proper one, which is the arming requirement working in both directions. They happened because the simulation ran at about half real time, so a two-second press of the presenter button reaches the firmware as roughly one second. Second, `sample_drops=0` across the whole run says the renumbered SPI bus costs the 1 kHz sampler nothing, which was the one risk in moving the panel onto different pins.
 
+## Run 5 results, 02-12-2026
+
+Run 5 exists to see the status lamp light, after the lead asked for the deck's lamp to be real rather than symbolic. It ran at about 01:25 +07 in the public project, loaded from commit `8d10f78`, with the editor model hashed against the pushed file at 28,774 chars and `dc9a510274f5`. Verdict: **pass**, and the whole of it is the lamp.
+
+| What | Result |
+|---|---|
+| Banner | `# pins ... sda=9 scl=8 lamp=38`, so the line is a complete GPIO map again |
+| Build | Compiled with no diagnostic, so Wokwi's core accepts the `rgbLedWrite` branch |
+| Lamp, five states | Dark at boot, red while BOTH was held, green once the 1.5 s hold was met, amber while timing, dark again at the stop |
+| Solve | 4,301 ms, committed as `seq 1` with CRC `f219`, ring 1 of 512 |
+
+Two notes on what this run does and does not record. Its evidence is the rendered LED read off the canvas, not a log line, because the board part is drawn as SVG rather than as a custom element, so nothing in the page reports the lamp's colour to a script. And no `serial_run5.txt` is kept, since the textual output repeats run 4 apart from the banner, and a near-duplicate log would add bytes rather than evidence. The run 4 log stays the reference for the serial grammar.
+
 ## Files
 
 - `Haitay/code/wokwi/sketch.ino`, `diagram.json`, `README.md`: synced with the browser copy that ran
