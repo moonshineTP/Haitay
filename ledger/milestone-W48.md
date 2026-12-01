@@ -128,20 +128,20 @@ Ranh giới theo thời gian là bảng người nhân tuần, mỗi ô tối đ
 | Người (thư mục) | W48 28-30/11 | W49 01-06/12 | W50 07-13/12 | W51 14-20/12 | Tổng |
 |---|---|---|---|---|---|
 | Hưng (`writing`, `presentation`, `code/sim`, `code/web`) | H1 H2 H3 H4 | H5 H6 H7 | H8 H9 | H10 | 10 |
-| Giang (`code/firmware`, `code/hardware`) | | G1 G2 G3 | G4 G5 G6 | G7 G8 G9 | 9 |
+| Giang (`code/firmware`, `code/hardware`) | | G1 G2 G3 | G4 G5 G6 G7 | G8 G9 | 9 |
 | Bảo (`code/pc`, `code/api`, `code/bench`) | | B1 B2 B3 | B4 B5 B6 B9 | B7 B8 | 9 |
 | Minh (`code/tests`, `code/qa`, `code/procurement`) | M1 | M2 M3 M5 | M4 M6 | M7 M8 | 8 |
 | Cổng | SG1 Đặc tả 29-11; SG2 Mua đủ 30-11 | SG3 Prototype 06-12 | SG4 Tích hợp 13-12 | SG5 Nghiệm thu 20-12 | |
 
 | Mã | Gói việc | Mã | Gói việc |
 |---|---|---|---|
-| H1 | Chốt trần mua và thang khả thi của pad | G1 | Lắp mạch breadboard theo bảng chân |
-| H2 | Định vị IoT và khóa yêu cầu 8+8 | G2 | Chạy máy trạng thái UC1 trên nút bấm bệt |
-| H3 | Dựng chương 3, sắp lại chương 4 và 5 | G3 | Đo lượt giải 60 phút bằng mốc giờ 64 bit |
+| H1 | Chốt trần mua và thang khả thi của pad | G1 | Lắp mạch theo bảng chân, ghi pinmap |
+| H2 | Định vị IoT và khóa yêu cầu 8+8 | G2 | Chạy lõi UC1 của sketch trên bo thật |
+| H3 | Dựng chương 3, sắp lại chương 4 và 5 | G3 | Dựng lớp pad hai driver chung một hợp đồng |
 | H4 | Thêm trích dẫn, xử lý phản hồi của giảng viên | G4 | Ghi vòng flash có CRC, khôi phục sau cắt điện |
-| H5 | Đóng băng hợp đồng dữ liệu v1 | G5 | Dựng GATT: LOG, ACK, SET_TIME |
-| H6 | Sửa bộ mô phỏng: vòng flash, Wi-Fi, thiết bị ảo | G6 | Tính Ao và vẽ màn hình TFT |
-| H7 | Dựng dashboard UC2 trên dữ liệu mẫu | G7 | Chuyển user, WIPE sau ACK |
+| H5 | Đóng băng hợp đồng v1 và adapter `link` chung | G5 | Dựng GATT: LOG, ACK, SET_TIME |
+| H6 | Sửa bộ mô phỏng: vòng flash, Wi-Fi, thiết bị ảo | G6 | Đo thời gian xóa sector trên bo thật |
+| H7 | Dựng dashboard UC2 trên dữ liệu mẫu | G7 | Chuyển user, WIPE sau ACK, giao bản RC |
 | H8 | Nối dashboard vào API thật và SSE | G8 | Sửa lỗi QA, đóng băng firmware |
 | H9 | Hoàn thiện chương 4 bằng số đo thật | B1 | Thử FastAPI: ingest, SQLite, ACK sau COMMIT |
 | H10 | Viết chương 5, slide cuối, video dự phòng | B2 | Thử bleak: đọc GATT từ thiết bị mẫu |
@@ -149,12 +149,16 @@ Ranh giới theo thời gian là bảng người nhân tuần, mỗi ô tối đ
 | M2 | Mua 2 bo ESP32-S3 cho máy QA và máy dự phòng | B4 | Nối bridge BLE với thiết bị thật |
 | M3 | Mua 2 bộ pad và 4 nút bấm bệt | B5 | Gắn session với người dùng, PIN tùy chọn |
 | M4 | Mua màn, DS3231, vỏ in bản hai; MPR121 khi cần | B6 | Đẩy cập nhật bằng SSE |
-| M5 | Kiểm bộ đầu, thử pad lá đồng, đo trễ chạm | B7 | Đóng gói chạy một lệnh, sao lưu và khôi phục |
+| M5 | Thử pad lá đồng, đo trễ chạm trên bo 2 | B7 | Đóng gói chạy một lệnh, sao lưu và khôi phục |
 | M6 | Kiểm nhận bộ 2 và 3, gắn mã thiết bị, bàn giao | B8 | Sửa lỗi QA phía máy tính |
 | M7 | Chạy nghiệm thu N1 đến N8 trên bench | B9 | Tối ưu bench tích hợp phần mềm lên phần cứng |
-| M8 | Lập biên bản QA, gate tiền bàn giao | G9 | Dựng adapter Wi-Fi trong firmware |
+| M8 | Lập biên bản QA, gate tiền bàn giao | G9 | Gắn Wi-Fi vào adapter `link` chung |
 
 Ngày 30-11, trưởng nhóm sắp lại phần của Minh thành 8 gói, vì phần mua cần gói riêng. Bốn gói đầu chỉ mua: căn giá ở ít nhất hai shop, đặt hàng, rồi lưu chứng từ vào `code/procurement/`. Hai gói giữa kiểm thiết bị vừa nhận, còn hai gói cuối chạy nghiệm thu và gate tiền bàn giao. Các phép thử cũ M2 đến M8 (pad, trễ chạm, cắt điện, rơi kết nối, 210 phút, 24 giờ, 60 phút) dồn vào M5 và M7, biên bản cũ M9 thành M8. Bảo nhận thêm B9 để tối ưu bench, còn mọi phép thử và QA vẫn thuộc Minh.
+
+Ngày 02-12, trưởng nhóm duyệt luồng mới cho phần của Giang và cho kiểm lại phần của Minh, vì hai luồng chạy song song và không được chờ nhau hay cùng giữ một bo. Lõi đo giờ đã chạy trong sketch Wokwi, nên G2 chuyển nguyên lõi ấy lên bo thật cùng màn ST7789 và DS3231. Hai gói cũ "Đo lượt giải 60 phút" và "Tính Ao và vẽ màn hình TFT" vì thế bị bỏ: phép đo 60 phút ở lại M7, còn Ao và driver màn hình đi vào G2. Hai chỗ trống nhận lớp pad hai driver (G3) và phép đo thời gian xóa sector trên bo thật (G6), việc mà trước đó chưa gói nào giữ. G6 đứng sau G5, vì thiết bị chỉ xóa sector đã được ACK. Gói giao bản RC gộp vào G7, bởi gói nào bàn giao cũng phải đặt bản dựng vào `code/src/build/` kèm `MANIFEST.md`, nên tổng vẫn là 36 gói.
+
+Bên Minh, M1 ghi biên nhận khi giao bộ 1 cho Giang, nên G1 bật nguồn bộ 1 ngay mà không chờ M5. M5 thử lá đồng và đo trễ chạm trên bo 2, còn M8 chạy lại 12 lượt và kịch bản S2 trên bản đóng băng trước khi ký gate. Ba bo chia như sau: bo 1 thuộc Giang từ W49 đến W51, bo 2 thuộc Minh ở W49 rồi về bench của Bảo từ W50, bo 3 để dự phòng buổi demo. Máy phân tích logic phục vụ M5 ở W49, G6 ở W50 và M7 ở W51, nên một chiếc đủ cho cả ba gói.
 
 ## Mẫu happy path và alternative
 
@@ -162,13 +166,15 @@ Mỗi khe rủi ro mang hai đường sống song song ngay trong kế hoạch, 
 
 | Khe | Happy path | Alternative | Hợp đồng chung | Adapter tối thiểu và WP mang | Bỏ |
 |---|---|---|---|---|---|
-| Pad | Lá đồng với kênh chạm của ESP32-S3; MPR121 là linh kiện cứu trong nhánh này | Nút bấm bệt | Cạnh chạm và nhả đã chống nảy, kèm mốc giờ, đi vào cùng máy trạng thái | Lớp `pad` hai driver: GPIO ở G2, cảm ứng ở M5 | TTP223 |
-| Truyền thông | Bluetooth LE qua bridge | Wi-Fi gửi thẳng tới ingest | Cùng khung LOG, cùng `ACK(seq)` sau COMMIT, cùng khóa `(device_id, seq)` | Lớp `link`: Wi-Fi trong simulator ở H6, BLE ở G5, Wi-Fi firmware ở G9 | Zigbee, LTE-M, NB-IoT, LoRaWAN, RFID, NFC; cáp USB rút khỏi vai dự phòng |
+| Pad | Lá đồng với kênh chạm của ESP32-S3; MPR121 là linh kiện cứu trong nhánh này | Nút bấm bệt | Cạnh chạm và nhả đã chống nảy, kèm mốc giờ, đi vào cùng máy trạng thái | Lớp `pad` ở G3: driver GPIO và driver cảm ứng sau một giao diện; số đo lá đồng từ M5 | TTP223 |
+| Truyền thông | Bluetooth LE qua bridge | Wi-Fi gửi thẳng tới ingest | Cùng khung LOG, cùng `ACK(seq)` sau COMMIT, cùng khóa `(device_id, seq)` | Adapter `link` chung ở H5; BLE ở G5, Wi-Fi firmware ở G9, Wi-Fi mô phỏng ở H6 | Zigbee, LTE-M, NB-IoT, LoRaWAN, RFID, NFC; cáp USB rút khỏi vai dự phòng |
 | Trích dẫn | `natbib` với BibTeX | `bibtexu`, rồi `biblatex` với `biber` | Cùng tệp `.bib` và cùng khóa trích dẫn | Hai dòng trong `preamble.tex`, thử ở W0 | |
 | Dời nhà chương | Dời từng khối theo bảng cấu trúc chương | Dời cả khối: chương 3 cũ thành chương 4 nguyên vẹn | Nhãn `\label` giữ nguyên, `main.tex` vẫn năm chương | Kiểm kê nhãn của H3 dùng cho cả hai đường | |
 | Dựng PDF mốc | Edge không giao diện | Chrome không giao diện | Cùng tệp HTML và cùng cờ `--print-to-pdf` | Danh sách trình duyệt trong `build_md_pdf.py` | pandoc (máy chưa cài) |
 
 Với pad, Giang dựng UC1 trên nút bấm bệt ngay tuần W49, còn Minh thử lá đồng song song theo ngưỡng đạt đo được. Nhóm chốt loại pad tại cổng SG3, và cả hai driver cùng tồn tại sau lớp `pad`.
+
+Adapter của mỗi khe là một giao diện dùng chung kèm vài tiện ích, không phải mã riêng cho từng đường (trưởng nhóm, 02-12). Lớp `link` đóng khung LOG, tính CRC và giữ sổ seq với ACK, nên BLE, Wi-Fi của firmware và Wi-Fi của bộ mô phỏng chỉ cài phần gửi và nhận. Lớp `pad` làm điều tương tự với chống nảy và mốc giờ.
 
 ## Vai điều phối
 
@@ -230,7 +236,7 @@ H4 phải chèn `\cite` vào tệp của ba gói kia, nên nó chạy hai nhịp
 | ID | Item | Disposition | Wake-Up Trigger / Graveyard Reason |
 |---|---|---|---|
 | `Q1` | Simulator vẫn mô hình FRAM 512 ô | QUARANTINED | Wake trigger: WP H6 tuần W49 |
-| `Q2` | Lỗi `later()` 32 bit và 4 lỗi major của sketch Wokwi | QUARANTINED | Wake trigger: WP G3 tuần W49 |
+| `Q2` | Lỗi `later()` 32 bit và 4 lỗi major của sketch Wokwi | QUARANTINED | Wake trigger: WP G2 tuần W49 |
 | `Q3` | Hình knee còn dùng mốc 1,066,000 đ | QUARANTINED | Wake trigger: WP H9 khi viết lại chương 4 |
 | `Q4` | So sánh với timer Bluetooth QiYi, GAN | QUARANTINED | Wake trigger: slide cuối, WP H10 |
 | `Q5` | `code/AGENTS.md` ghi sai khóa chống trùng | QUARANTINED | Wake trigger: WP B1 khi bắt đầu mã máy tính |

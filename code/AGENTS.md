@@ -5,7 +5,7 @@ Everything the group builds or records, split by member so two people never writ
 | Folder | Owner | Holds |
 |---|---|---|
 | `src/` | shared | Code used by two or more modules, and the code that wires modules together |
-| `src/contract/` | Hưng (`H5`) | Frozen v1 data contract: 16-byte record, 12 KB flash ring with CRC, GATT `SYNC`/`ACK`/`SET_TIME`/`WIPE`, Wi-Fi `/ingest`, `(device_id, seq)` dedup |
+| `src/contract/` | Hưng (`H5`) | Frozen v1 data contract: 16-byte record, 12 KB flash ring with CRC, GATT `SYNC`/`ACK`/`SET_TIME`/`WIPE`, Wi-Fi `/ingest`, `(device_id, seq)` dedup, and the universal `link` adapter (one interface plus helpers) that BLE and Wi-Fi both implement |
 | `src/build/` | whoever hands off | Hard handoffs: one frozen folder per build with a `MANIFEST.md`; tracked in git, `.bin` included |
 | `firmware/` | Giang (`G1`–`G9`) | ESP32-S3 on ESP-IDF and FreeRTOS: `main/`, `components/{pad,storage,transport,display}/` |
 | `hardware/` | Giang | Pin map, schematic, wiring, pad builds |

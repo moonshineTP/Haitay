@@ -190,7 +190,7 @@ Mỗi dòng nhật ký ghi một lỗi theo bảy trường ở Bảng~\ref{tab:
         \textcolor{white}{Mã} & \textcolor{white}{Ngày} & \textcolor{white}{Triệu chứng} & \textcolor{white}{Nguyên nhân} & \textcolor{white}{Khắc phục} & \textcolor{white}{Gói} & \textcolor{white}{Trạng thái} \\
         \midrule
         \rowcolor{haitayblue!8}
-        L1 & 13-11 & Lượt đầu sau một lúc nghỉ dài đo ra khoảng 40 phút, hoặc máy bỏ qua bước giữ 1,5~s & Hàm \texttt{later()} so sánh mốc micro giây 32 bit có dấu, nên mốc pad cũ từ 35,8 đến 71,6 phút bị coi là mới hơn & Lấy mốc từ cạnh đã xác nhận ở mẫu hiện tại; firmware dùng mốc 64 bit & G3 & Mở \\
+        L1 & 13-11 & Lượt đầu sau một lúc nghỉ dài đo ra khoảng 40 phút, hoặc máy bỏ qua bước giữ 1,5~s & Hàm \texttt{later()} so sánh mốc micro giây 32 bit có dấu, nên mốc pad cũ từ 35,8 đến 71,6 phút bị coi là mới hơn & Lấy mốc từ cạnh đã xác nhận ở mẫu hiện tại; firmware dùng mốc 64 bit & G2 & Mở \\
         L2 & 13-11 & Rút cáp ngay sau khi dừng đồng hồ làm mất lượt cuối & Lượt cuối nằm trong RAM tới lần giữ tay kế tiếp mới được ghi & Ghi bản ghi ngay lúc dừng, áp phạt sau bằng bản ghi sửa & G4 & Mở \\
         \bottomrule
     \end{tabular}

@@ -243,10 +243,10 @@ Bảng~\ref{tab:trace} nối từng yêu cầu ở Chương~1 với use case và
         N3 Toàn vẹn dữ liệu & UC1, UC3 & Ghi thêm có CRC; ba bất biến của luồng đồng bộ (Bảng~\ref{tab:invariants}) & S2 đến S4, A2 đến A5 \\
         N4 Sức chứa, thời gian đồng bộ & UC1, UC3 & Vòng flash 12~KB giữ 512 bản ghi chưa đồng bộ; 11 bản ghi mỗi khung, 47 khung cho bộ nhớ đầy & S5 \\
         \rowcolor{haitayblue!8}
-        N5 Lượt giải 60 phút & UC1 & Mốc giờ 64 bit; trường \texttt{time\_ms} 32 bit dư chỗ cho 3.600.000~ms & Chờ gói G3, M7 \\
+        N5 Lượt giải 60 phút & UC1 & Mốc giờ 64 bit; trường \texttt{time\_ms} 32 bit dư chỗ cho 3.600.000~ms & Chờ gói G2, M7 \\
         N6 Nguồn, độ ổn định & UC1 đến UC4 & USB-C 5~V từ sạc dự phòng; pin CR2032 chỉ nuôi DS3231 & Chờ gói M7 \\
         \rowcolor{haitayblue!8}
         N7 Phần cứng gọn, bền & UC1 & Thân một thanh; pad nằm sau lớp \texttt{pad}, đổi được giữa lá đồng và nút bấm bệt & Chờ gói M5 \\
-        N8 Tách module firmware & UC1, UC3 & Bảy module ở Bảng~\ref{tab:tasks}; đường đo giờ không gọi \texttt{ui}, \texttt{store}, \texttt{ble} & U1 đến U6 mới kiểm thống kê, CRC bản ghi và khung LOG; các gói firmware G2, G4, G5, G6 thêm kiểm thử trên máy tính cho từng module, trong đó G5 kiểm cả \texttt{rtc} qua lệnh \texttt{SET\_TIME} \\
+        N8 Tách module firmware & UC1, UC3 & Bảy module ở Bảng~\ref{tab:tasks}; đường đo giờ không gọi \texttt{ui}, \texttt{store}, \texttt{ble} & U1 đến U6 mới kiểm thống kê, CRC bản ghi và khung LOG; các gói firmware G2, G3, G4, G5 thêm kiểm thử trên máy tính cho từng module, trong đó G5 kiểm cả \texttt{rtc} qua lệnh \texttt{SET\_TIME} \\
 \end{longtable}
 }

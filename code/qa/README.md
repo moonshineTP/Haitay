@@ -8,10 +8,10 @@ Mỗi gói làm xong trong 90 phút công sức của Minh, với agent và côn
 
 | Tuần | Gói | Nội dung | Chỉ tiêu liên quan | Nơi lưu kết quả |
 |---|---|---|---|---|
-| W49 | `M5` | Kiểm bộ đầu khi nhận hàng; thử pad lá đồng theo thang khả thi, so với nút bấm bệt BN16HF; đo trễ chạm bằng máy phân tích logic (mục tiêu 2–10 ms) | `N1`, `N2`, `N7` | `pad-eval/`, `evidence/` |
+| W49 | `M5` | Thử pad lá đồng trên bo 2 theo thang khả thi, so với nút bấm bệt BN16HF; đo trễ chạm bằng máy phân tích logic (mục tiêu 2–10 ms) | `N1`, `N2`, `N7` | `pad-eval/`, `evidence/` |
 | W50 | `M6` | Kiểm nhận bộ 2 và 3: bật nguồn từng linh kiện, gắn mã thiết bị, ghi sheet `Ban_Giao_Thiet_Bi`, bàn giao | Thiết bị | `evidence/` |
 | W51 | `M7` | Nghiệm thu trên bench của Bảo: 100 lần cắt điện, rơi BLE 5–10 lần khi đồng bộ, đồng bộ 512 bản ghi, lượt giải 60 phút, buổi 210 phút bằng sạc dự phòng, chạy bền 24 giờ | `N1`–`N8` | `stress-tests/`, `evidence/` |
-| W51 | `M8` | Biên bản QA và gate tiền bàn giao (SG5, 20-12) | `N1`–`N8` | `reports/` |
+| W51 | `M8` | Chạy lại 12 lượt và kịch bản S2 trên bản đóng băng `fw10`, rồi lập biên bản QA và gate tiền bàn giao (SG5, 20-12) | `N1`–`N8` | `reports/` |
 
 ## 2. Cấu trúc thư mục
 

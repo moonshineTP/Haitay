@@ -20,11 +20,11 @@ Trưởng nhóm chốt kế hoạch bốn gói ngày 30-11-2026. Mỗi gói vừ
 | M3 | 2 bộ pad (`260.000`) + 4 nút bấm bệt BN16HF (`120.000`) | 380.000 | 1.680.000 | W49 |
 | M4 | Màn TFT, DS3231, vỏ in bản thứ hai (`225.000`); 2 MPR121 (`50.000`) chỉ mua khi cổng SG3 ngày `06-12` cần bậc cứu | 275.000 | 1.955.000 | W50 |
 
-Các gói sau không phải gói mua. M5 và M6 kiểm nhận hàng của M1 - M4, rồi điền cột `Tình trạng` ở sheet `Ban_Giao_Thiet_Bi`.
+Các gói sau không phải gói mua. Bộ 1 của M1 đi thẳng tới Giang kèm một dòng biên nhận ở sheet `Ban_Giao_Thiet_Bi`, và Giang bật nguồn nó ở gói G1. M6 kiểm nhận hàng của M2 - M4 rồi điền cột `Tình trạng`.
 
 | Gói | Việc | Tuần |
 |---|---|---|
-| M5 | Kiểm bộ đầu, thử pad lá đồng, đo trễ chạm | W49 |
+| M5 | Thử pad lá đồng, đo trễ chạm trên bo 2 | W49 |
 | M6 | Kiểm nhận bộ 2 và 3, gắn mã thiết bị, bàn giao | W50 |
 | M7 | Nghiệm thu N1 đến N8 trên bench | W51 |
 | M8 | Biên bản QA và gate tiền bàn giao | W51 |
@@ -38,7 +38,7 @@ Các gói sau không phải gói mua. M5 và M6 kiểm nhận hàng của M1 - M
   2. `BOM_Ke_Hoach`: Bảng linh kiện chuẩn theo báo cáo Chương 3, có cột `Gói mua` (ví dụ `M1 -> M2` cho bo ESP32-S3), tự động đối chiếu số lượng đã mua so với trần.
   3. `Nguon_Cung`: Sheet căn giá. Mỗi dòng BOM-01 đến BOM-08 có chỗ cho hai báo giá (shop, link, giá, ngày kiểm). Cột `Giá chọn` tự lấy giá thấp nhất trong các giá đã điền. Mỗi dòng cần đủ hai báo giá trước khi đặt hàng. BOM-03 có sẵn trong bo nên không cần báo giá.
   4. `Chi_Phi_Hoa_Don`: Sổ ghi từng lần mua hàng (gói mua `M1` - `M4` hoặc `Phát sinh`, đơn giá thực tế, phí ship, người trả tiền, tên file ảnh hóa đơn).
-  5. `Ban_Giao_Thiet_Bi`: Theo dõi ai đang giữ bo ESP32-S3, màn hình, cảm biến nào (Giang bàn hàn / Minh bàn QA / dự phòng demo). Gói M5 và M6 kiểm nhận thiết bị và điền cột `Tình trạng`.
+  5. `Ban_Giao_Thiet_Bi`: Theo dõi ai đang giữ bo ESP32-S3, màn hình, cảm biến nào (Giang bàn hàn / Minh bàn QA / dự phòng demo). M1 ghi biên nhận bộ 1, M6 kiểm nhận bộ 2 và 3 rồi điền cột `Tình trạng`.
 - `invoices/` - Lưu **ảnh chụp hóa đơn, bill chuyển khoản, ảnh đơn Shopee/Hshop** làm chứng từ quyết toán.
 - `photos/` - Lưu ảnh chụp thực tế linh kiện lúc nhận hàng hoặc bàn giao cho Giang/Bảo/Hưng.
 
@@ -53,4 +53,4 @@ Sheet `Nguon_Cung` đã điền sẵn ba báo giá kiểm ngày 29-11-2026 (ngu�
    - Điền 1 dòng vào sheet `Chi_Phi_Hoa_Don`: mã đơn (`INV-001`, `INV-002`...), cột `Gói mua` (`M1` - `M4`), mã BOM, số lượng, đơn giá, phí ship và tên file ảnh hóa đơn. Sheet `Tong_Quan` và `BOM_Ke_Hoach` sẽ tự cập nhật.
    - Đặt ảnh nhận hàng vào `code/procurement/photos/`.
 
-Sau mỗi gói, nhắn 1 bài ngắn lên Google Docs Team Feed (gắn `poster: M`, `wp: [M1]`, với `M1` đổi theo gói vừa xong). Khi đưa linh kiện cho Giang hoặc nhóm, ghi vào sheet `Ban_Giao_Thiet_Bi`; việc kiểm thiết bị thuộc gói M5 và M6.
+Sau mỗi gói, nhắn 1 bài ngắn lên Google Docs Team Feed (gắn `poster: M`, `wp: [M1]`, với `M1` đổi theo gói vừa xong). Khi đưa linh kiện cho Giang hoặc nhóm, ghi vào sheet `Ban_Giao_Thiet_Bi`; việc kiểm thiết bị thuộc gói M6, còn bộ 1 được Giang bật nguồn ở gói G1.

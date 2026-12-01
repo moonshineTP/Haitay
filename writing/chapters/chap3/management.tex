@@ -25,7 +25,7 @@ Nhóm đặt cổng trùng mốc của môn học, nên mỗi lần qua cổng c
         SG1 Đặc tả & 29-11 & 1 đến 4 & Chương 1 đến 3 hoàn chỉnh; F1 đến F8 và N1 đến N8 đã khóa; báo cáo dựng sạch & Không có \\
         SG2 Mua đủ & 30-11 & 2 & Một bộ chạy được, khoảng 650.000 đồng, đã đặt mua trong trần 2.000.000 đồng & Mốc 1 \\
         \rowcolor{haitayblue!8}
-        SG3 Prototype & 06-12 & 5 đến 7 & UC1 chạy trên nút bấm bệt; loại pad đã chốt; adapter Wi-Fi chạy trong bộ mô phỏng; dự kiến trùng Checkpoint 2 & Mốc 2 \\
+        SG3 Prototype & 06-12 & 5 đến 7 & UC1 chạy trên nút bấm bệt; loại pad đã chốt; Wi-Fi của bộ mô phỏng chạy qua adapter \texttt{link} chung; dự kiến trùng Checkpoint 2 & Mốc 2 \\
         SG4 Tích hợp & 13-12 & 5 đến 8 & Luồng thật từ pad tới SQLite và dashboard qua SSE; kịch bản S2 ở Bảng~\ref{tab:sim-results} chạy lại trên thiết bị thật & Mốc 3, 4 \\
         \rowcolor{haitayblue!8}
         SG5 Nghiệm thu & 20-12 & 8 đến 10 & Biên bản kiểm thử N1 đến N8; hệ thống chạy bằng một lệnh; chương 5, slide cuối và video dự phòng & Mốc 5 \\
@@ -48,13 +48,13 @@ PMI định nghĩa gói việc là mức thấp nhất của cấu trúc phân r
         \textcolor{white}{Trường} & \textcolor{white}{Quy tắc} & \textcolor{white}{Ví dụ G2} \\
         \midrule
         \rowcolor{haitayblue!8}
-        Mã và tên & Chữ cái đầu tên chủ cộng số; tên là động từ cộng tân ngữ, tối đa 50 ký tự & G2 Chạy máy trạng thái UC1 trên nút bấm bệt \\
-        Chủ, người soát & Đúng một chủ; người soát là người dùng sản phẩm & Giang; Minh soát vì gói M5 đo trễ trên chính bo này \\
+        Mã và tên & Chữ cái đầu tên chủ cộng số; tên là động từ cộng tân ngữ, tối đa 50 ký tự & G2 Chạy lõi UC1 của sketch trên bo thật \\
+        Chủ, người soát & Đúng một chủ; người soát là người dùng sản phẩm & Giang; Bảo soát vì bench B9 nạp chính bản dựng này \\
         \rowcolor{haitayblue!8}
         Cổng và tuần & Thuộc một cổng, làm trong một tuần & SG3, tuần W49 \\
         Đầu vào & Mã gói việc hoặc quyết định đã khóa & G1; quyết định dựng UC1 trên nút bấm bệt trước \\
         \rowcolor{haitayblue!8}
-        Sản phẩm & Đường dẫn tệp sản phẩm & Mã nguồn trong \texttt{code/firmware/} \\
+        Sản phẩm & Đường dẫn tệp sản phẩm & Mã nguồn trong \texttt{code/firmware/}, bản dựng \texttt{fw01} trong \texttt{code/src/build/} \\
         Nghiệm thu & Tối đa ba phép kiểm đo được & 12 lượt solve đi đúng sơ đồ ở Hình~\ref{fig:fsm}. 20 lần chạm dưới 1,5~s không làm máy sẵn sàng. 20 lần giữ 1,5~s đều làm máy sẵn sàng \\
         \rowcolor{haitayblue!8}
         Cỡ & Làm xong trong 90 phút công sức của chủ gói, với agent và công cụ lập trình; lớn hơn thì tách. Thời gian máy tự chạy ghi riêng & 90 phút \\
@@ -79,26 +79,26 @@ Sổ gói việc gồm 36 gói cho bốn thành viên, ghi ở Bảng~\ref{tab:w
         \textcolor{white}{Mã} & \textcolor{white}{Gói việc} & \textcolor{white}{Tuần} & \textcolor{white}{Mã} & \textcolor{white}{Gói việc} & \textcolor{white}{Tuần} \\
         \midrule
         \rowcolor{haitayblue!8}
-        H1 & Chốt trần mua và thang khả thi của pad & W48 & G1 & Lắp mạch breadboard theo bảng chân & W49 \\
-        H2 & Định vị IoT và khóa yêu cầu 8+8 & W48 & G2 & Chạy máy trạng thái UC1 trên nút bấm bệt & W49 \\
+        H1 & Chốt trần mua và thang khả thi của pad & W48 & G1 & Lắp mạch theo bảng chân, ghi pinmap & W49 \\
+        H2 & Định vị IoT và khóa yêu cầu 8+8 & W48 & G2 & Chạy lõi UC1 của sketch trên bo thật & W49 \\
         \rowcolor{haitayblue!8}
-        H3 & Dựng chương 3, sắp lại chương 4 và 5 & W48 & G3 & Đo lượt giải 60 phút bằng mốc giờ 64 bit & W49 \\
+        H3 & Dựng chương 3, sắp lại chương 4 và 5 & W48 & G3 & Dựng lớp pad hai driver chung một hợp đồng & W49 \\
         H4 & Thêm trích dẫn, xử lý phản hồi của giảng viên & W48 & G4 & Ghi vòng flash có CRC, khôi phục sau cắt điện & W50 \\
         \rowcolor{haitayblue!8}
-        H5 & Đóng băng hợp đồng dữ liệu v1 & W49 & G5 & Dựng GATT: LOG, ACK, SET\_TIME & W50 \\
-        H6 & Sửa bộ mô phỏng: vòng flash, Wi-Fi, thiết bị ảo & W49 & G6 & Tính Ao và vẽ màn hình TFT & W50 \\
+        H5 & Đóng băng hợp đồng v1 và adapter \texttt{link} chung & W49 & G5 & Dựng GATT: LOG, ACK, SET\_TIME & W50 \\
+        H6 & Sửa bộ mô phỏng: vòng flash, Wi-Fi, thiết bị ảo & W49 & G6 & Đo thời gian xóa sector trên bo thật & W50 \\
         \rowcolor{haitayblue!8}
-        H7 & Dựng dashboard UC2 trên dữ liệu mẫu & W49 & G7 & Chuyển user, WIPE sau ACK & W51 \\
+        H7 & Dựng dashboard UC2 trên dữ liệu mẫu & W49 & G7 & Chuyển user, WIPE sau ACK, giao bản RC & W50 \\
         H8 & Nối dashboard vào API thật và SSE & W50 & G8 & Sửa lỗi QA, đóng băng firmware & W51 \\
         \rowcolor{haitayblue!8}
-        H9 & Hoàn thiện chương 4 bằng số đo thật & W50 & G9 & Dựng adapter Wi-Fi trong firmware & W51 \\
+        H9 & Hoàn thiện chương 4 bằng số đo thật & W50 & G9 & Gắn Wi-Fi vào adapter \texttt{link} chung & W51 \\
         H10 & Viết chương 5, slide cuối, video dự phòng & W51 & M1 & Mua bộ chạy được đầu tiên và 2 nút bấm bệt & W48 \\
         \rowcolor{haitayblue!8}
         B1 & Thử FastAPI: ingest, SQLite, ACK sau COMMIT & W49 & M2 & Mua 2 bo ESP32-S3 cho máy QA và máy dự phòng & W49 \\
         B2 & Thử bleak: đọc GATT từ thiết bị mẫu & W49 & M3 & Mua 2 bộ pad và 4 nút bấm bệt & W49 \\
         \rowcolor{haitayblue!8}
         B3 & Viết API đọc cho dashboard & W49 & M4 & Mua màn, DS3231, vỏ in bản hai; MPR121 khi cần & W50 \\
-        B4 & Nối bridge BLE với thiết bị thật & W50 & M5 & Kiểm bộ đầu, thử pad lá đồng, đo trễ chạm & W49 \\
+        B4 & Nối bridge BLE với thiết bị thật & W50 & M5 & Thử pad lá đồng, đo trễ chạm trên bo 2 & W49 \\
         \rowcolor{haitayblue!8}
         B5 & Gắn session với người dùng, PIN tùy chọn & W50 & M6 & Kiểm nhận bộ 2 và 3, gắn mã thiết bị, bàn giao & W50 \\
         B6 & Đẩy cập nhật bằng SSE & W50 & M7 & Chạy nghiệm thu N1 đến N8 trên bench & W51 \\
@@ -122,7 +122,7 @@ Sổ gói việc gồm 36 gói cho bốn thành viên, ghi ở Bảng~\ref{tab:w
         \midrule
         \rowcolor{haitayblue!8}
         Hưng (\texttt{writing}, \texttt{presentation}, \texttt{code/sim}, \texttt{code/web}) & H1 H2 H3 H4 & H5 H6 H7 & H8 H9 & H10 & 10 \\
-        Giang (\texttt{code/firmware}, \texttt{code/hardware}) & & G1 G2 G3 & G4 G5 G6 & G7 G8 G9 & 9 \\
+        Giang (\texttt{code/firmware}, \texttt{code/hardware}) & & G1 G2 G3 & G4 G5 G6 G7 & G8 G9 & 9 \\
         \rowcolor{haitayblue!8}
         Bảo (\texttt{code/pc}, \texttt{code/api}, \texttt{code/bench}) & & B1 B2 B3 & B4 B5 B6 B9 & B7 B8 & 9 \\
         Minh (\texttt{code/tests}, \texttt{code/qa}, \texttt{code/procurement}) & M1 & M2 M3 M5 & M4 M6 & M7 M8 & 8 \\
@@ -132,7 +132,9 @@ Sổ gói việc gồm 36 gói cho bốn thành viên, ghi ở Bảng~\ref{tab:w
     \end{tabular}
 \end{table}
 
-Sổ gói việc này đạt cả hai giới hạn mà nhóm tự đặt ra. Hưng giữ nhiều gói nhất với 10 gói, đúng mức trần cả dự án, và có 4 gói ở tuần W48, đúng mức trần mỗi tuần. Giang và Bảo giữ 9 gói, Minh giữ 8 gói, và tuần nặng nhất của họ là W50 của Bảo với 4 gói, vừa đúng mức trần. Việc của Hưng dồn vào tuần đầu vì đặc tả phải xong trước khi linh kiện về, rồi nhẹ dần khi firmware và phần mềm máy tính vào nhịp. Từ ngày 30-11, mỗi gói làm xong trong 90 phút công sức, vì nhóm làm cùng agent và công cụ lập trình. Phần của Minh đi theo nhịp mua trước, kiểm sau: bốn gói M1 đến M4 chỉ căn giá, đặt hàng và lưu chứng từ, hai gói M5, M6 kiểm thiết bị vừa nhận, còn M7, M8 chạy nghiệm thu và gate trước khi bàn giao.
+Sổ gói việc này đạt cả hai giới hạn mà nhóm tự đặt ra. Hưng giữ nhiều gói nhất với 10 gói, đúng mức trần cả dự án, và có 4 gói ở tuần W48, đúng mức trần mỗi tuần. Giang và Bảo giữ 9 gói, Minh giữ 8 gói, và tuần nặng nhất của họ là W50, khi Giang và Bảo cùng có 4 gói, vừa đúng mức trần. Việc của Hưng dồn vào tuần đầu vì đặc tả phải xong trước khi linh kiện về, rồi nhẹ dần khi firmware và phần mềm máy tính vào nhịp. Từ ngày 30-11, mỗi gói làm xong trong 90 phút công sức, vì nhóm làm cùng agent và công cụ lập trình.
+
+Phần của Giang đi theo một chuỗi thẳng. Lõi đo giờ đã chạy trong sketch Wokwi, nên G2 chuyển nó lên bo thật, rồi mỗi gói sau trả lời một câu hỏi mà chỉ phần cứng trả lời được: vòng flash thật ở G4, Bluetooth LE ở G5 và thời gian xóa sector ở G6. Phần của Minh đi theo nhịp mua trước, kiểm sau: bốn gói M1 đến M4 chỉ căn giá, đặt hàng và lưu chứng từ, M5 thử lá đồng trên bo thứ hai, M6 kiểm nhận bộ 2 và 3, còn M7, M8 chạy nghiệm thu và gate trước khi bàn giao. Bộ đầu đi thẳng tới Giang kèm biên nhận của M1, nên hai luồng không phải chờ nhau.
 
 \subsection{Phân công theo lớp kiến trúc}
 Nhóm chia việc theo bốn lớp của Hình~\ref{fig:arch}, để mỗi người sở hữu một ranh giới giao tiếp rõ ràng. Cột cuối ghi sản phẩm mà mỗi vai trò chịu trách nhiệm nộp.
@@ -176,7 +178,7 @@ Rủi ro lớn nhất của Haitay nằm ở phần cứng và Bluetooth, vì m�
         \midrule
         \rowcolor{haitayblue!8}
         R1 & Lệnh xóa sector flash làm treo task điển hình 70~ms, tối đa 500~ms \cite{espressif:s3wroom1:ds} & Trung bình & Chỉ xóa sector đã ACK lúc thiết bị Chờ; ngắt chạm và GPTimer đặt trong IRAM. Vì lệnh xóa dài nhất 500~ms còn nhịp giữ hai pad để vào Sẵn sàng dài 1.500~ms, một lệnh xóa bắt đầu từ trạng thái Chờ luôn xong trước lúc nhấc tay bấm giờ ít nhất 1.000~ms \\
-        R2 & Bluetooth LE mất nhiều thời gian hơn dự kiến & Cao & Giao thức đã chốt và kiểm thử bằng mô phỏng; dựng GATT tối thiểu trong tuần đầu; Wi-Fi gửi thẳng tới ingest là phương án thay thế, adapter ở gói H6 và G9 \\
+        R2 & Bluetooth LE mất nhiều thời gian hơn dự kiến & Cao & Giao thức đã chốt và kiểm thử bằng mô phỏng; dựng GATT tối thiểu trong tuần đầu; Wi-Fi gửi thẳng tới ingest là phương án thay thế; hai đường cùng cài adapter \texttt{link} chung của gói H5, Wi-Fi ở gói G9 \\
         \rowcolor{haitayblue!8}
         R3 & Cảm biến chạm kích hoạt sai khi tay ẩm hoặc gần bộ sạc & Trung bình & Hiệu chuẩn ngưỡng khi khởi động, hysteresis, chống nảy; MPR121 là linh kiện cứu trong nhánh lá đồng, còn nút bấm bệt là phương án thay thế \\
         R4 & Đo độ trễ tuyệt đối cần thiết bị tham chiếu & Trung bình & Dùng máy phân tích logic giá rẻ và camera 240 hình mỗi giây \\
@@ -235,7 +237,7 @@ Báo cáo này đóng vai trò bản đặc tả chung của nhóm. Những đi�
         Chặng gateway tới server & HTTP/REST thay MQTT & Backend, bài lab của môn \\
         \rowcolor{haitayblue!8}
         Kho mã & Một kho chung, nhánh riêng, xem chéo trước khi hợp nhất & Quy trình làm việc \\
-        Dụng cụ đo & Máy phân tích logic, rơ-le cắt nguồn và ampe kế mà N1, N3, N5 và gói M6 cần nằm ngoài bảng vật tư; nhóm chốt nguồn của chúng, mượn hay mua & Kiểm thử, ngân sách \\
+        Dụng cụ đo & Máy phân tích logic, rơ-le cắt nguồn và ampe kế mà các gói M5, G6 và M7 cần nằm ngoài bảng vật tư; nhóm chốt nguồn của chúng, mượn hay mua, và máy phân tích logic phải có trước ngày 04-12 & Kiểm thử, ngân sách \\
         \rowcolor{haitayblue!8}
         Bản bo ESP32-S3 & Mua bản N16, giá 265.000 đồng, không có PSRAM và chịu 85~$^{\circ}$C, thay cho bản N16R8 mà Bảng~\ref{tab:bom} đang lấy giá & Danh mục vật tư, tổng tiền \\
         \bottomrule

@@ -9,8 +9,8 @@ tab:buyorder) and the 2,000,000 VND project ceiling:
   5. Ban_Giao_Thiet_Bi  - Hardware custody & condition tracker
 
 Purchasing runs as four packages M1-M4 (plan of 30-11-2026). Each package means:
-compare prices in at least two shops, order, then file evidence. Device checks
-belong to the later packages M5 and M6, not to M1-M4.
+compare prices in at least two shops, order, then file evidence. Set 1 goes to Giang
+on M1's handover receipt and is powered up in G1; M6 checks sets 2 and 3.
 
 Usage: python -I scripts/generate_procurement_xlsx.py
 """
@@ -215,7 +215,7 @@ def build_tong_quan(wb: Workbook) -> None:
         r_tot + 1,
         6,
         "Mỗi gói vừa 90 phút làm việc của người phụ trách: căn giá ở ít nhất hai shop (sheet Nguon_Cung), "
-        "đặt hàng, rồi lưu chứng từ. Kiểm thiết bị không thuộc M1 - M4; gói M5 và M6 làm việc đó.",
+        "đặt hàng, rồi lưu chứng từ. Kiểm thiết bị không thuộc M1 - M4: bộ 1 được bật nguồn ở G1, bộ 2 và 3 được kiểm ở M6.",
         height=34,
     )
 
@@ -526,8 +526,8 @@ def build_ban_giao_thiet_bi(wb: Workbook) -> None:
         ws,
         3,
         8,
-        "Gói M5 kiểm nhận bộ đầu (hàng gói M1). Gói M6 kiểm nhận bộ 2 và 3 (hàng gói M2 đến M4), gắn mã thiết bị và bàn giao. "
-        "Hai gói này điền cột Tình trạng; gói M1 - M4 chỉ mua và lưu chứng từ.",
+        "Gói M1 ghi biên nhận khi giao bộ đầu cho Giang, và Giang bật nguồn nó ở G1. Gói M6 kiểm nhận bộ 2 và 3 (hàng gói M2 đến M4), gắn mã thiết bị và bàn giao. "
+        "M1 và M6 điền cột Tình trạng; ngoài biên nhận, gói M1 - M4 chỉ mua và lưu chứng từ.",
         height=34,
     )
 
@@ -544,21 +544,21 @@ def build_ban_giao_thiet_bi(wb: Workbook) -> None:
     style_header_row(ws, 4, headers)
 
     assets = [
-        ("ESP32-01", "BOM-01", "Bo ESP32-S3 #1", "Bàn hàn / phát triển firmware (Giang)", "Chưa mua", "", "Chưa mua", "Mua gói M1; M5 kiểm nhận"),
-        ("ESP32-02", "BOM-01", "Bo ESP32-S3 #2", "Bàn kiểm thử QA (Minh)", "Chưa mua", "", "Chưa mua", "Mua gói M2; M6 kiểm nhận"),
+        ("ESP32-01", "BOM-01", "Bo ESP32-S3 #1", "Bàn hàn / phát triển firmware (Giang)", "Chưa mua", "", "Chưa mua", "Mua gói M1; biên nhận M1, G1 bật nguồn"),
+        ("ESP32-02", "BOM-01", "Bo ESP32-S3 #2", "Bàn QA của Minh ở W49, bench của Bảo từ W50", "Chưa mua", "", "Chưa mua", "Mua gói M2; M6 kiểm nhận"),
         ("ESP32-03", "BOM-01", "Bo ESP32-S3 #3", "Giữ nguyên dự phòng buổi demo", "Chưa mua", "", "Chưa mua", "Mua gói M2; M6 kiểm nhận"),
-        ("TFT-01", "BOM-02", "Màn TFT IPS 1,54\" ST7789 #1", "Lắp máy chính #1", "Chưa mua", "", "Chưa mua", "Mua gói M1; M5 kiểm nhận"),
+        ("TFT-01", "BOM-02", "Màn TFT IPS 1,54\" ST7789 #1", "Lắp máy chính #1", "Chưa mua", "", "Chưa mua", "Mua gói M1; biên nhận M1, G1 bật nguồn"),
         ("TFT-02", "BOM-02", "Màn TFT IPS 1,54\" ST7789 #2", "Dự phòng / máy QA #2", "Chưa mua", "", "Chưa mua", "Mua gói M4; M6 kiểm nhận"),
-        ("DS3231-01", "BOM-04", "Module DS3231 + CR2032 #1", "Lắp máy chính #1", "Chưa mua", "", "Chưa mua", "Mua gói M1; M5 kiểm nhận"),
+        ("DS3231-01", "BOM-04", "Module DS3231 + CR2032 #1", "Lắp máy chính #1", "Chưa mua", "", "Chưa mua", "Mua gói M1; biên nhận M1, G1 bật nguồn"),
         ("DS3231-02", "BOM-04", "Module DS3231 + CR2032 #2", "Dự phòng / máy QA #2", "Chưa mua", "", "Chưa mua", "Mua gói M4; M6 kiểm nhận"),
         ("MPR121-01", "BOM-05", "Module MPR121 #1", "Linh kiện cứu nhánh lá đồng", "Chưa mua", "", "Chưa mua", "Mua gói M4 nếu SG3 cần; M6 kiểm nhận"),
         ("MPR121-02", "BOM-05", "Module MPR121 #2", "Dự phòng nhánh lá đồng", "Chưa mua", "", "Chưa mua", "Mua gói M4 nếu SG3 cần; M6 kiểm nhận"),
-        ("PAD-01", "BOM-06", "Bộ lá đồng + dây + 3 nút #1", "Thử pad lá đồng & máy #1", "Chưa mua", "", "Chưa mua", "Mua gói M1; M5 kiểm nhận"),
-        ("PAD-02", "BOM-06", "Bộ lá đồng + dây + 3 nút #2", "Máy QA #2", "Chưa mua", "", "Chưa mua", "Mua gói M3; M6 kiểm nhận"),
+        ("PAD-01", "BOM-06", "Bộ lá đồng + dây + 3 nút #1", "Lắp máy chính #1 (Giang)", "Chưa mua", "", "Chưa mua", "Mua gói M1; biên nhận M1, G1 bật nguồn"),
+        ("PAD-02", "BOM-06", "Bộ lá đồng + dây + 3 nút #2", "Thử lá đồng ở M5 trên bo 2, rồi máy QA #2", "Chưa mua", "", "Chưa mua", "Mua gói M3; M6 kiểm nhận"),
         ("PAD-03", "BOM-06", "Bộ lá đồng + dây + 3 nút #3", "Dự phòng demo #3", "Chưa mua", "", "Chưa mua", "Mua gói M3; M6 kiểm nhận"),
-        ("BN16HF-SET1", "BOM-08", "2 nút bấm bệt BN16HF (cặp #1)", "Dựng UC1 đầu tiên (Giang G2)", "Chưa mua", "", "Chưa mua", "Mua gói M1 (60.000 đ); M5 kiểm nhận"),
+        ("BN16HF-SET1", "BOM-08", "2 nút bấm bệt BN16HF (cặp #1)", "Dựng UC1 đầu tiên (Giang G2)", "Chưa mua", "", "Chưa mua", "Mua gói M1 (60.000 đ); biên nhận M1, G1 bật nguồn"),
         ("BN16HF-SET2", "BOM-08", "4 nút bấm bệt BN16HF (cặp #2-3)", "Máy QA & dự phòng demo", "Chưa mua", "", "Chưa mua", "Mua gói M3 (120.000 đ); M6 kiểm nhận"),
-        ("CASE-01", "BOM-07", "Vỏ in 3D #1", "Thân máy thanh ngang #1", "Chưa mua", "", "Chưa mua", "Mua gói M1 (vỏ in); M5 kiểm nhận"),
+        ("CASE-01", "BOM-07", "Vỏ in 3D #1", "Thân máy thanh ngang #1", "Chưa mua", "", "Chưa mua", "Mua gói M1 (vỏ in); biên nhận M1, G1 bật nguồn"),
         ("CASE-02", "BOM-07", "Vỏ in 3D #2", "Thân máy dự phòng #2", "Chưa mua", "", "Chưa mua", "Mua gói M4 (vỏ in); M6 kiểm nhận"),
     ]
 

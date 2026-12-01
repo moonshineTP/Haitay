@@ -130,7 +130,7 @@ Nhóm chỉ nhận một phương án thay thế khi nó thay vào đúng vị t
         Hợp đồng chung & Cạnh chạm và nhả đã chống nảy, kèm mốc giờ, đi vào cùng máy trạng thái ở Hình~\ref{fig:fsm} & Cùng khung LOG, cùng \texttt{ACK(seq)} sau COMMIT, cùng khóa \texttt{(device\_id, seq)} \\
         Điểm thay thế & Lớp \texttt{pad}, mở rộng module \texttt{touch} ở Bảng~\ref{tab:tasks} & Lớp \texttt{link}, mở rộng module \texttt{ble}; điểm cuối \texttt{/ingest} trên máy tính \\
         \rowcolor{haitayblue!8}
-        Adapter và gói việc & Driver GPIO ở gói G2; driver cảm ứng ở gói M5 & Wi-Fi trong bộ mô phỏng ở gói H6; BLE ở gói G5; Wi-Fi trong firmware ở gói G9 \\
+        Adapter và gói việc & Lớp \texttt{pad} ở gói G3, gồm driver GPIO và driver cảm ứng; số đo lá đồng ở gói M5 & Adapter \texttt{link} chung ở gói H5; BLE ở gói G5; Wi-Fi trong firmware ở gói G9 và trong bộ mô phỏng ở gói H6 \\
         Hướng đã bỏ & TTP223 & Zigbee, LTE-M, NB-IoT, LoRaWAN, RFID, NFC; cáp USB (chỉ cấp nguồn và nạp firmware) \\
         \bottomrule
     \end{tabular}
@@ -138,4 +138,6 @@ Nhóm chỉ nhận một phương án thay thế khi nó thay vào đúng vị t
 
 Ở khe pad, nút bấm bệt đi trước vì nó cho tín hiệu rõ ràng. Nhóm thử lá đồng song song theo thang khả thi của pad ở Bảng~\ref{tab:ladder}. Hai driver cùng nằm sau lớp \texttt{pad}, nên module \texttt{timing} nhận một dòng sự kiện duy nhất, và nhóm chốt loại pad tại cổng SG3 ngày 06-12-2026.
 
-Ở khe truyền thông, Wi-Fi bỏ qua bridge và gửi lô bản ghi thẳng tới điểm cuối \texttt{/ingest}, còn cáp USB chỉ cấp nguồn và nạp firmware. Ranh giới REST trong Bảng~\ref{tab:hops} vì thế là điểm thay thế phía máy tính, còn lớp \texttt{link} là điểm thay thế phía thiết bị. Dịch vụ ingest kiểm CRC, tính liên tục của seq và khóa chống trùng như nhau cho cả hai đường. Vì vậy ba bất biến ở Bảng~\ref{tab:invariants} vẫn đứng vững. Đường Wi-Fi buộc dịch vụ nghe trên mạng nội bộ thay cho 127.0.0.1, nên nó cần xác thực thiết bị trước khi mở cổng. Gói G9 mang việc xác thực thiết bị ấy cùng adapter Wi-Fi trong firmware.
+Ở khe truyền thông, Wi-Fi bỏ qua bridge và gửi lô bản ghi thẳng tới điểm cuối \texttt{/ingest}, còn cáp USB chỉ cấp nguồn và nạp firmware. Ranh giới REST trong Bảng~\ref{tab:hops} vì thế là điểm thay thế phía máy tính, còn lớp \texttt{link} là điểm thay thế phía thiết bị. Lớp ấy là một giao diện kèm vài tiện ích dùng chung: đóng khung LOG, tính CRC, giữ sổ seq và ACK. Mỗi đường truyền vì vậy chỉ cài phần gửi và nhận của nó. Dịch vụ ingest kiểm CRC, tính liên tục của seq và khóa chống trùng như nhau cho cả hai đường. Vì vậy ba bất biến ở Bảng~\ref{tab:invariants} vẫn đứng vững.
+
+Đường Wi-Fi buộc dịch vụ nghe trên mạng nội bộ thay cho 127.0.0.1, nên nó cần xác thực thiết bị trước khi mở cổng. Gói G9 mang việc xác thực ấy khi gắn Wi-Fi vào adapter \texttt{link} chung.
