@@ -84,7 +84,8 @@ The milestone of 30-11-2026 rebuilt the circuit and closed the blocker with the 
 | Major, the last solve waits in RAM | Appended at the stop; a penalty chosen afterwards writes an `F_EDIT` record pointing at the stored seq | `b47a9cd` |
 | Major, `wokwi_ingest.py` `parse()` seq restart | Closed 01-12-2026. A boot starts at the firmware banner, or at a repeated seq whose sixteen bytes differ, and each boot ingests under its own device id, so `(device_id, seq)` stays unique. Runs 2 and 3 concatenated gave 1 SQLite row before and 2 after | `073a701` |
 | Major, `wokwi_ingest.py` gap handling | Closed 01-12-2026. Keeps the contiguous run ending at `max(seq)` and warns with the first kept seq and the number of earlier records skipped | `073a701` |
-| Minor, sync queue overflow, memory ordering, cross-session averages, I2C clock | Open | |
+| Minor, `sketch.ino` `onSync` queue overflow | Closed 01-12-2026. The dump is refused outside IDLE and STOPPED, printing `# refused kind=sync reason=solve-in-progress state=<state>`, and the sampler's running drop count now closes the `# sync done` line as `sample_drops`. Covered by harness checks C13 to C15 | `88a9109` |
+| Minor, memory ordering, cross-session averages, I2C clock | Open. The ordering one waits on a decision about which core owns the queue, and the averages one waits on the team | |
 
 The circuit changed with it. A full breadboard carries the parts, the two pads sit far apart, the three function buttons use the 6 mm part, and a sixth button on GPIO 18 drives both pad bits at once. The display follows the purchase table and is now a colour SPI panel, the `wokwi-ili9341` standing in for the ST7789 that Wokwi documents no part for. `AUTOPLAY` is commented out, so the pad trace is no longer scripted.
 
