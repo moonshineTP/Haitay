@@ -170,6 +170,19 @@ Run 6 exists because the lamp of run 5 and the pin decision of 02-12 left the ba
 
 The solve reads 10,035 ms, the same figure as run 3, and the coincidence has a mechanism rather than a copy behind it. Both stops were pressed by the same page script when the toolbar clock reached start plus 10,000 ms, and the 35 ms is that script's polling plus the toolbar's refresh lag. The records still differ where they must, CRC `ef39` against run 3's `5bc2` and a `ts` two days later. The log equals the monitor byte for byte (SHA-256 `754ac8be…7dc2`, 51 lines), so running `code/sim/wokwi_ingest.py` on it reproduces the ingest row. The capture kit stayed in local scratch, which git ignores.
 
+## Run 7 results, 02-12-2026
+
+Run 7 answers the QA audit's blocker, row L3-7, which found that printing a record counted as the PC acknowledging it. The firmware now moves `lastAck` only on an `ACK <seq>` line read from the serial input, so the question is whether the ring really holds an unacknowledged record on the site rather than only in the host harness. It ran at about 03:40 +07 from commit `d903909`, with the editor model hashed against the pushed file at 30,578 chars and `76e7bdbf144a55d8`. Verdict: **pass**, on all four behaviours.
+
+| What | Serial output |
+|---|---|
+| The dump frees nothing | `# sync resend=1 from=1 to=1 ring=1/512`, then `# sync done unsynced=1 head=1 sample_drops=0`. Before this change that line always read `unsynced=0` |
+| The acknowledgement frees it | Typing `ACK 1` gave `# ack seq=1 unsynced=0 ring=1/512` |
+| A repeat is refused | `# refused kind=ack reason=not-newer seq=1 last_ack=1` |
+| A mistyped line is refused | `# refused kind=input reason=not-ack text=hello` |
+
+The operator types the line into Wokwi's serial input and stands in for the PC, since the simulation gives the board no link to one. That substitution is the honest part of this run: it makes the simulation obey the invariant rather than assert it, and the refusals show that a wrong line cannot move the mark by accident.
+
 ## Files
 
 - `Haitay/code/wokwi/sketch.ino`, `diagram.json`, `README.md`: synced with the browser copy that ran
