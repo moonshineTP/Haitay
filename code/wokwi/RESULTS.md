@@ -128,6 +128,7 @@ Run 4 exists because the circuit changed after run 3. The drawing carried six wi
 | Penalty after the commit | `+2` wrote `seq 2` as an edit record targeting seq 1, flags `0x11`, CRC `5ff2` |
 | Sync | Resent both records, ending `unsynced=0 head=2 sample_drops=0` |
 | Ingest on the PC | 4 records parsed, 0 CRC failures, 1 boot, 2 new and 2 acked, 1 row in SQLite holding 6,598 ms with penalty 1 and `edit_seq` 2 |
+| Panel | Drew `6.59+2` in cyan with `Last 8.59` beneath, so the penalty arithmetic shows on the device as well as in SQLite. This row needed looking at the canvas, because `state=started` says only that the driver returned, never that a panel answered |
 
 Two details are worth keeping. First, the refused holds are evidence rather than noise: they show the 1,500 ms gate rejecting a short touch twice in the same session that later accepts a proper one, which is the arming requirement working in both directions. They happened because the simulation ran at about half real time, so a two-second press of the presenter button reaches the firmware as roughly one second. Second, `sample_drops=0` across the whole run says the renumbered SPI bus costs the 1 kHz sampler nothing, which was the one risk in moving the panel onto different pins.
 
