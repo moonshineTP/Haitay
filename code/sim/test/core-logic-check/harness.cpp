@@ -85,6 +85,18 @@ int main(int argc, char **argv) {
   std::printf("@@@ phase sync\n");
   onSync();
 
+  // Printing is sending, not acknowledging. After the dump the backlog must still stand, and
+  // only an ACK line from the PC may clear it, which is the hard invariant of code/AGENTS.md.
+  std::printf("@@@ phase ackhold unsynced=%lu\n", (unsigned long)(head - lastAck));
+  Serial.feed("ACK 1\n");          // partial: the PC committed the solve but not the edit
+  readAck();
+  std::printf("@@@ phase ackpart unsynced=%lu\n", (unsigned long)(head - lastAck));
+  Serial.feed("ACK 1\n");          // repeat: no longer newer, so it is refused
+  Serial.feed("NOPE\n");           // not an ACK line at all
+  Serial.feed("ACK 99\n");         // past the end: means all of it
+  readAck();
+  std::printf("@@@ phase ackall unsynced=%lu\n", (unsigned long)(head - lastAck));
+
   // The regression that a 60 minute demo hits: with 32-bit micros() the gap between a fresh
   // edge and a stamp left over from boot exceeds 2^31 us after 35.8 min, the signed compare
   // flips, and the stale stamp wins. This solve must still read 5000 ms.

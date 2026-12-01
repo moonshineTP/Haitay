@@ -77,11 +77,13 @@ def main():
     out = subprocess.run([exe, "traces.txt"], capture_output=True, text=True, cwd=HERE).stdout
     lines = out.splitlines()
 
-    phases, cur = {}, None
+    phases, pattrs, cur = {}, {}, None
     for line in lines:
         if line.startswith("@@@ phase "):
-            cur = line[len("@@@ phase "):].split()[0]
+            parts = line[len("@@@ phase "):].split()
+            cur = parts[0]
             phases.setdefault(cur, [])
+            pattrs[cur] = dict(p.split("=", 1) for p in parts[1:] if "=" in p)
         elif line.startswith("@@@ "):
             continue
         elif cur:
@@ -171,10 +173,28 @@ def main():
 
     # --- sync --------------------------------------------------------------------
     sync_recs = recs("sync")
-    cleared = [l for l in phases.get("sync", []) if l.startswith("# sync done unsynced=0")]
-    check("C11 sync resends every unsynced record and clears the backlog",
-          len(sync_recs) == len(got) + 2 and bool(cleared),
-          f"{len(sync_recs)} resent, {cleared[0][2:] if cleared else 'backlog not cleared'}")
+    held = int(pattrs.get("ackhold", {}).get("unsynced", -1))
+    done = [l for l in phases.get("sync", []) if l.startswith("# sync done")]
+    check("C11 sync resends every unsynced record and frees nothing by itself",
+          len(sync_recs) == len(got) + 2 and held == len(got) + 2
+          and bool(done) and f"unsynced={held}" in done[0],
+          f"{len(sync_recs)} resent, backlog still {held} after the dump")
+
+    # The hard invariant of code/AGENTS.md: only the PC's ACK, strictly after its own commit,
+    # may let the ring reuse a slot. These two checks are the reason the firmware no longer
+    # treats printing as acknowledging.
+    part = int(pattrs.get("ackpart", {}).get("unsynced", -1))
+    allk = int(pattrs.get("ackall", {}).get("unsynced", -1))
+    check("C19 one ACK frees exactly the records it names, and no more",
+          held > 0 and part == held - 1,
+          f"backlog {held} before, {part} after ACK 1")
+    acks = [l for l in phases.get("ackpart", []) + phases.get("ackall", [])
+            if l.startswith(("# ack ", "# refused kind=ack", "# refused kind=input"))]
+    check("C20 a repeat ACK and a non-ACK line are refused; an over-range ACK means all of it",
+          allk == 0
+          and any("reason=not-newer" in l for l in acks)
+          and any("reason=not-ack" in l for l in acks),
+          f"backlog {allk} at the end, {len(acks)} ack lines")
 
     # --- the 35.8 minute rollover regression ------------------------------------
     late = recs("late")

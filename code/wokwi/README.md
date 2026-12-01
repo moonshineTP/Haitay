@@ -19,7 +19,9 @@ Click the canvas once so it holds keyboard focus. Each key presses its button fo
 | BOTH PADS | 18 | `b` | Drives both pad bits at once, so one mouse runs a whole solve |
 | PENALTY | 15 | `1` | Cycles OK, +2 and DNF, and writes an edit record for the solve just stored |
 | SESSION | 16 | `2` | Starts a new session |
-| SYNC | 17 | `3` | Resends every unsynced record as `REC` lines |
+| SYNC | 17 | `3` | Resends every unsynced record as `REC` lines, and frees nothing by itself |
+
+After a sync, type `ACK <seq>` into the serial monitor's input box, for example `ACK 2`. That is the only line the board reads, and only it lets the ring reuse a slot, because the device may drop a record just once the PC has committed it. Here you are the PC: Wokwi gives the board no link to one. Press SYNC without acknowledging and the ring keeps every record, which is the behaviour the hard invariant in `code/AGENTS.md` asks for.
 
 BOTH PADS is the presenter button. A browser holds only one key at a time, which is why earlier runs scripted the pad trace with `#define AUTOPLAY`. Holding `b` now ORs both pad bits into the 1 kHz sampler, so the demo passes through the real debounce and back-dating path and the measured time stays honest. `AUTOPLAY` remains in `sketch.ino`, commented out, for a hands-free run.
 

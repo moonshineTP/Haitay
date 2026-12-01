@@ -129,12 +129,23 @@ Three further kinds cover the buttons an operator presses and the three ways the
 | Kind | Example | Meaning |
 |---|---|---|
 | `sync` | `# sync resend=6 from=1 to=6 ring=6/512` | A sync began, resending every record the PC has not acknowledged |
-| `sync` | `# sync done unsynced=0 head=6 sample_drops=0` | The resend finished, the ring is free to reuse, and the running count of 1 kHz samples ever dropped |
+| `sync` | `# sync done unsynced=6 head=6 sample_drops=0` | The resend finished. `unsynced` is what the PC has still not acknowledged, so after a dump it is unchanged, and the running count of 1 kHz samples ever dropped |
+| `ack` | `# ack seq=6 unsynced=0 ring=6/512` | The PC acknowledged every record up to `seq`, so those slots may now be reused |
 | `session` | `# session no=2 head=6` | A new session started; later records carry the new session byte |
 | `refused` | `# refused kind=solve reason=log-full ring=512/512 unsynced=512` | The ring holds 512 unsynced records, so the solve waits for a sync |
 | `refused` | `# refused kind=edit reason=log-full target=512` | The same limit blocked a penalty edit |
 | `refused` | `# refused kind=sync reason=solve-in-progress state=RUNNING` | Dumping the log blocks the sample drain, so a sync is allowed only in IDLE and STOPPED |
 | `refused` | `# refused kind=sample reason=queue-full drops=3` | The 1 kHz queue overflowed because the main loop stalled past 255 ms |
+
+## The one line the device reads
+
+Everything above is output. The port carries exactly one input line, and it exists because the device may free a stored record only once the PC has committed it, never merely because the record was printed.
+
+| Line | Meaning |
+|---|---|
+| `ACK <seq>` | Every record up to `seq` is committed on the PC, so the device may reuse those slots |
+
+A `seq` past the newest record means all of it. An `ACK` no newer than the last one is refused with `# refused kind=ack reason=not-newer`, and any other line with `# refused kind=input reason=not-ack`, so a mistyped line never moves the mark. In the simulation the operator types `ACK 2` into the serial monitor and stands in for the PC, which Wokwi gives the board no link to; on hardware the PC sends the same line over Bluetooth LE after its SQLite commit.
 
 ## Notes
 

@@ -367,11 +367,50 @@ void dumpUnsynced() {
                 (unsigned long)(head - lastAck), (unsigned long)(lastAck + 1),
                 (unsigned long)head, ringUsed(), SLOTS);
   for (uint32_t s = lastAck + 1; s <= head; s++) printRec(slotOf(s));
-  lastAck = head;
-  // The running total belongs here: a dump is the one place that can starve the drain, so a
+  // lastAck does not move here. Printing is sending, not acknowledging: the device may free a
+  // slot only after the PC says ACK, strictly after its own commit (code/AGENTS.md). So the
+  // backlog this line reports is still the backlog after the dump.
+  // The running total belongs here too: a dump is the one place that can starve the drain, so a
   // presenter reading the log sees whether this device has ever lost a 1 kHz sample.
-  Serial.printf("# sync done unsynced=0 head=%lu sample_drops=%lu\n",
-                (unsigned long)head, (unsigned long)queueDrops);
+  Serial.printf("# sync done unsynced=%lu head=%lu sample_drops=%lu\n",
+                (unsigned long)(head - lastAck), (unsigned long)head,
+                (unsigned long)queueDrops);
+  note("records stay until the PC sends ACK <seq>, so a dump alone frees no slot");
+}
+
+// The PC acknowledges on the serial input with one line, "ACK <seq>", meaning every record up
+// to seq is committed on its side. Only that moves lastAck, which is what ringFull() consults,
+// so an unacknowledged record is never overwritten. In the simulation the operator types the
+// line, standing in for the PC that Wokwi has no link to.
+void readAck() {
+  static char line[40];
+  static uint8_t n = 0;
+  while (Serial.available() > 0) {
+    int ch = Serial.read();
+    if (ch < 0) break;
+    if (ch != '\n' && ch != '\r') {
+      if (n < sizeof line - 1) line[n++] = (char)ch;
+      continue;
+    }
+    line[n] = 0;
+    uint8_t len = n;
+    n = 0;
+    if (len == 0) continue;
+    if (strncmp(line, "ACK ", 4) != 0) {
+      Serial.printf("# refused kind=input reason=not-ack text=%s\n", line);
+      continue;
+    }
+    uint32_t seq = strtoul(line + 4, nullptr, 10);
+    if (seq > head) seq = head;  // the PC may acknowledge past the end; it means "all of it"
+    if (seq <= lastAck) {
+      Serial.printf("# refused kind=ack reason=not-newer seq=%lu last_ack=%lu\n",
+                    (unsigned long)seq, (unsigned long)lastAck);
+      continue;
+    }
+    lastAck = seq;
+    Serial.printf("# ack seq=%lu unsynced=%lu ring=%u/%u\n", (unsigned long)seq,
+                  (unsigned long)(head - lastAck), ringUsed(), SLOTS);
+  }
 }
 
 void runMachine(int64_t nowUs) {
@@ -698,6 +737,7 @@ void loop() {
     qTail = (qTail + 1) % QSIZE;
     processSample(s);
   }
+  readAck();  // one short line at most; the drain above has already emptied the queue
   if (pressed(bSelect)) onSelect();
   if (pressed(bSession)) onSession();
   if (pressed(bSync)) onSync();

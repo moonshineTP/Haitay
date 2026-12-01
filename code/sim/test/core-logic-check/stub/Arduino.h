@@ -29,6 +29,15 @@ inline void rgbLedWrite(uint8_t pin, uint8_t r, uint8_t g, uint8_t b) {
 }
 
 struct SerialStub {
+  // Bytes the PC has "sent". feed() is how the harness delivers an ACK line, since the host
+  // build has no real serial input.
+  char in[256] = {0};
+  int head = 0, tail = 0;
+  void feed(const char *s) {
+    for (; *s && head < (int)sizeof in - 1; ++s) in[head++] = *s;
+  }
+  int available() { return head - tail; }
+  int read() { return tail < head ? (unsigned char)in[tail++] : -1; }
   void begin(unsigned long) {}
   void println(const char *s) { std::printf("%s\n", s); }
   void printf(const char *f, ...) {
