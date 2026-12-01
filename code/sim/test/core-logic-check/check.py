@@ -95,7 +95,8 @@ def main():
           all(k in boot for k in ("# fw name=", "# pins padL=4", "both=18", "# ring slots=512",
                                   "# clock source=", "# build autoplay=off", "both_button=on",
                                   "# crc selftest=29b1", "result=OK",
-                                  "# display kind=ili9341 bus=spi cs=10 dc=13")))
+                                  "# display kind=ili9341 bus=spi cs=14 dc=12 rst=13 sck=10 mosi=11",
+                                  "sda=9 scl=8")))
     check("C3 every non-record line starts with '# '",
           all(l.startswith("# ") for l in lines if l and not l.startswith(("REC ", "@@@ "))))
 

@@ -44,11 +44,11 @@ One colour marks one kind of signal, so a reader can trace a function without ho
 |---|---|---|
 | Black | Ground | Every GND, including rail bridges |
 | Red | 3V3 | Power entry, rail bridges, module VCC, display backlight |
-| Blue | I2C SDA | GPIO 8 to `rtc1:SDA` |
-| Purple | I2C SCL | GPIO 9 to `rtc1:SCL` |
+| Blue | I2C SDA | GPIO 9 to `rtc1:SDA` |
+| Purple | I2C SCL | GPIO 8 to `rtc1:SCL` |
 | Green | Pad signal | GPIO 4 to PAD L, GPIO 5 to PAD R, GPIO 18 to BOTH, since BOTH drives the same pad bits |
 | Yellow | Function button | GPIO 15, 16, 17 |
-| Orange | SPI | GPIO 10 CS, 11 MOSI, 12 SCK, 13 D/C, 14 RST |
+| Orange | SPI | GPIO 10 SCK, 11 MOSI, 12 D/C, 13 RST, 14 CS |
 
 ## Keyboard map
 
@@ -67,14 +67,18 @@ Holding `b` for 1.5 s arms the timer, releasing it starts a solve, and pressing 
 
 ## Routing
 
-Every wire leaves J1 downward and runs in its own horizontal lane under the board, 8 px apart from y 218 to y 298. The lanes are ordered so that nested wires never cross: SPI on top, then I2C, BOTH, and the function staircase. PAD L leaves to the left, and PAD R takes the long cable around the bottom and up the right side, as a real pad cable would.
+Every wire leaves J1 downward and runs in its own horizontal lane under the board, 8 px apart from y 218 to y 298. Within a bundle the rightmost J1 pin takes the shallowest lane, so the wires nest like the arcs of a rainbow: SPI on top, then I2C, BOTH, and the function staircase. PAD L leaves to the left, and PAD R takes the long cable around the bottom and up the right side, as a real pad cable would.
 
-| Crossings | Where | Cause |
-|---|---|---|
-| 5 | Inside the orange SPI bundle, under the display | The ILI9341 header order CS, RST, D/C, MOSI, SCK is a permutation of the ESP order 10 to 14 |
-| 1 | Blue over purple, under the RTC | The RTC header puts SDA before SCL, while J1 puts GPIO 8 before GPIO 9 |
+Because a flat ribbon cannot flip over without a crossing, nested wires stay apart only when the pin order on J1 mirrors the module header. Hence the pin map of 01-12-2026 reorders each bus inside the GPIOs it already used, which took the drawing from 6 crossings to none.
 
-No other wire crosses another, and no wire passes over a part. GPIO 6 (column 14) stays free for the MPR121 IRQ, which has no Wokwi part; the MPR121 would join SDA and SCL beside the RTC.
+| Bus | Module header, left to right | J1, left to right | Before 01-12-2026 |
+|---|---|---|---|
+| SPI | CS, RST, D/C, MOSI, SCK | 10 SCK, 11 MOSI, 12 D/C, 13 RST, 14 CS | 10 CS, 11 MOSI, 12 SCK, 13 D/C, 14 RST, with 5 crossings |
+| I2C | SDA, SCL | 8 SCL, 9 SDA | 8 SDA, 9 SCL, with 1 crossing |
+
+The rejected alternative kept the Arduino defaults and their 6 crossings. The remap moves SCK from its direct IO MUX pin onto the GPIO matrix, whose delay mainly limits reads, and the panel never reads back since MISO stays off. The bus labels in `writing/chapters/chap5.tex`, SPI2 on GPIO 10 to 14 and I2C0 on GPIO 8 and 9, hold unchanged.
+
+No wire crosses another, and no wire passes over a part. GPIO 6 (column 14) stays free for the MPR121 IRQ, which has no Wokwi part; the MPR121 would join SDA and SCL beside the RTC.
 
 ## Geometry basis
 
@@ -91,16 +95,18 @@ Every signal wire starts at an ESP pin, not at a breadboard hole, so the circuit
 
 ## Checks run
 
-These checks ran on the written file on 30-11-2026.
+`scripts/wokwi_layout.py` holds the geometry above, reads the pin map from the `PIN_*` constants of `sketch.ino`, and rebuilds `diagram.json` from both, so the drawing cannot drift from the firmware. Run `python -I scripts/wokwi_layout.py --write` from `Haitay/` after any move or pin change. Without `--write` it only checks, and it exits 1 on a problem or when the file on disk differs from what it would write.
 
-| Check | Result |
+| Check | Result on 01-12-2026 |
 |---|---|
 | `json.load` | Loads: 10 parts, 78 connections |
 | Every endpoint names an existing part and a valid pin or hole | Pass |
-| Each GPIO carries one wire | Pass: 4, 5, 8 to 18 once each |
+| Each GPIO carries one wire, and every `PIN_*` of the sketch is wired | Pass: 4, 5, 8 to 18 once each |
 | Bounding boxes, labels included | No overlap |
+| Wire crossings | None |
 | Wires over a foreign part | None |
 | Labels | ASCII English, keys `a`, `l`, `1`, `2`, `3`, `b` |
+| Host harness `code/sim/test/core-logic-check/check.py` | 18 of 18 pass, both display branches |
 
 ## Confirmed on the site
 
@@ -111,3 +117,5 @@ Runs 2 and 3 on wokwi.com settled the three details that only the browser could 
 | ESP pins in holes | Run 2, 30-11-2026 at about 16:12 +07: `diagram.json` loaded as written, and every net carried its signal through a full solve. Frame `media/f03.png` shows the header seated on rows `b` and `i` | Shift `esp` top or left by a few px; the wires start at ESP pins, so they follow |
 | Rail bridges at holes 25 and 26 | Run 2: the display and the clock drew power from the top rails, a path that runs through the bottom bridges and the right-end feed | Keep all four bridges; the top pair also carries the ground of PAD L |
 | 6 mm labels | Run 3 frames `media/f03.png` and `media/f06.png`: PENALTY, SESSION and SYNC read cleanly beside the red BOTH PADS | The 90 px spacing already fits the longest label |
+
+The pin map of 01-12-2026 moves only wire ends and two lines of `sketch.ino`, so the three rows above still hold. Run 4 confirms the new buses once its boot banner reads `cs=14 dc=12 rst=13 sck=10 mosi=11` and `sda=9 scl=8`, with the panel drawing as before.

@@ -24,12 +24,12 @@ Once the board powers up it declares what it is, what it is wired to, and what i
 | Kind | Example | Carries |
 |---|---|---|
 | `fw` | `# fw name=haitay-wokwi version=0.2.0 recfmt=1 device=HT-WOKWI` | Firmware name and version, record format version, device id |
-| `pins` | `# pins padL=4 padR=5 both=18 select=15 session=16 sync=17 sda=8 scl=9` | The complete GPIO map |
+| `pins` | `# pins padL=4 padR=5 both=18 select=15 session=16 sync=17 sda=9 scl=8` | The complete GPIO map |
 | `ring` | `# ring slots=512 bytes=8192 rec_bytes=16 head=0 unsynced=0` | Log capacity in slots and bytes, plus occupancy at boot |
 | `clock` | `# clock source=DS1307 set=yes unix=1794557628` | Clock source and whether it holds a real date (`set=no unix=0` otherwise) |
 | `build` | `# build autoplay=off both_button=on debounce=3 arm_ms=1500 sample_hz=1000 queue=256 clock_bits=64` | Compile-time flags and the timing constants they fix |
 | `crc` | `# crc selftest=29b1 expect=29b1 result=OK` | CRC-16/CCITT-FALSE check value over `123456789` |
-| `display` | `# display kind=ili9341 bus=spi cs=10 dc=13 rst=14 sck=12 mosi=11 w=240 h=240 state=started` | The panel that was compiled in, its bus and pins, and the drawing area |
+| `display` | `# display kind=ili9341 bus=spi cs=14 dc=12 rst=13 sck=10 mosi=11 w=240 h=240 state=started` | The panel that was compiled in, its bus and pins, and the drawing area |
 
 The firmware builds for either panel, and the `display` line always names the one that was compiled in. Building with `-DDISPLAY_SSD1306` returns to the monochrome screen of 13-11-2026 and the line reads `# display kind=ssd1306 bus=i2c addr=0x3c w=128 h=64 state=ok`. The colour panel reports `state=started` rather than `state=ok`, because its driver returns nothing from `begin()` and so cannot confirm that a panel answered.
 

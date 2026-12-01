@@ -40,12 +40,13 @@ const uint8_t REC_FORMAT = 1;
 const uint8_t PIN_PAD_L = 4, PIN_PAD_R = 5;
 const uint8_t PIN_SELECT = 15, PIN_SESSION = 16, PIN_SYNC = 17;
 const uint8_t PIN_BOTH = 18;  // presenter button: one hand stands in for both pads
-const uint8_t PIN_SDA = 8, PIN_SCL = 9;
+const uint8_t PIN_SDA = 9, PIN_SCL = 8;  // mirrors the RTC header, so the drawn I2C pair never crosses
 #ifdef DISPLAY_ILI9341
-// The ESP32-S3 Arduino variant maps MISO to GPIO 13, which is the panel's D/C line, so
+// GPIO 10 to 14 mirror the panel header (CS, RST, D/C, MOSI, SCK), so the drawn SPI wires
+// never cross. The Arduino variant's own SCK 12 and MISO 13 would land on D/C and RST, so
 // setup() claims the bus with SPI.begin(SCK, -1, MOSI, CS) before the panel starts.
-const uint8_t PIN_TFT_SCK = 12, PIN_TFT_MOSI = 11, PIN_TFT_CS = 10;
-const uint8_t PIN_TFT_DC = 13, PIN_TFT_RST = 14;
+const uint8_t PIN_TFT_SCK = 10, PIN_TFT_MOSI = 11, PIN_TFT_CS = 14;
+const uint8_t PIN_TFT_DC = 12, PIN_TFT_RST = 13;
 const int16_t TFT_W = 240, TFT_H = 240;  // the panel is 240x320; an ST7789 swap keeps 240x240
 #endif
 
@@ -631,7 +632,7 @@ void setup() {
   Wire.setClock(400000);
 #ifdef DISPLAY_ILI9341
   // Claim the bus with MISO disabled first, or a bare SPI.begin() inside the panel driver
-  // would attach MISO to GPIO 13 and fight the D/C line.
+  // would put SCK on GPIO 12 and MISO on GPIO 13, the D/C and RST lines.
   SPI.begin(PIN_TFT_SCK, -1, PIN_TFT_MOSI, PIN_TFT_CS);
   tft.begin();
   tft.setRotation(0);
