@@ -18,7 +18,7 @@ Run every command from `Haitay/`.
 
 ## The host firmware check
 
-Because `sketch.ino` normally needs an ESP32 toolchain, `core-logic-check/` carries small stub headers that stand in for Arduino, Wire, SPI, the two display drivers and the clock library. The sketch then compiles with ordinary `g++`, and the harness drives it through the same sampler, queue and state machine the firmware uses. That turns a line-by-line review into a measurement: eighteen checks compare measured solve times, record bytes and on-device averages against `haitay.device` and `haitay.stats`, and both display branches are built.
+Because `sketch.ino` normally needs an ESP32 toolchain, `core-logic-check/` carries small stub headers that stand in for Arduino, Wire, SPI, the two display drivers and the clock library. The sketch then compiles with ordinary `g++`, and the harness drives it through the same sampler, queue and state machine the firmware uses. That turns a line-by-line review into a measurement: twenty checks compare measured solve times, record bytes and on-device averages against `haitay.device` and `haitay.stats`, and both display branches are built. Three of them cover the store-and-forward rule: a sync dump must free nothing, one `ACK` must free exactly the records it names, and a repeat or mistyped line must be refused.
 
 The build needs `g++` on the path, from MSYS2 or any mingw install. Compiled binaries and generated traces stay out of the repository.
 
