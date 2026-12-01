@@ -67,7 +67,7 @@ PACKAGES = "M1,M2,M3,M4,Phát sinh"
 # One source for the BOM lines, read by BOM_Ke_Hoach and Nguon_Cung.
 # (code, name, spec, packages, ceiling qty, estimated unit price, note)
 BOM_ROWS = [
-    ("BOM-01", "Bo phát triển ESP32-S3", "Bluetooth 5 LE, 14 kênh chạm, USB-C", "M1 -> M2", 3, 295000, "Đề xuất bản N16 (265k, chịu 85°C) thay N16R8 (295k, 65°C)"),
+    ("BOM-01", "Bo phát triển ESP32-S3", "Bluetooth 5 LE, 14 kênh chạm, USB-C", "M1 -> M2", 3, 295000, "Chốt bản N16 ngày 02-12 (265k, chịu 85°C); giá trần giữ N16R8 (295k, 65°C)"),
     ("BOM-02", "Màn hình TFT IPS 1,54 inch ST7789", "240x240, SPI", "M1 -> M4", 2, 85000, "Giá Hshop 29-11 là 105k; đọc rõ hơn OLED, không chiếm I2C"),
     ("BOM-03", "Phân vùng flash 12 KB trong module", "768 ô, xóa theo sector 4 KB", "Có sẵn", 3, 0, "Có sẵn trong mỗi bo ESP32-S3 (không dùng FRAM)"),
     ("BOM-04", "Module DS3231 kèm pin CR2032", "±2 ppm, I2C", "M1 -> M4", 2, 44000, "Giữ giờ thực khi rút cáp USB-C"),
@@ -170,10 +170,10 @@ def build_tong_quan(wb: Workbook) -> None:
     style_header_row(ws, 15, ["Gói mua", "Nội dung chính", "Dự toán (đ)", "Thực chi (đ)", "Chênh lệch (đ)", "Mốc / Cổng"])
 
     packages = [
-        ("M1", "1 ESP32-S3 (295k) + 1 TFT (85k) + 1 DS3231 (44k) + 1 bộ pad (130k) + 1 vỏ in (96k) + 2 nút bệt BN16HF (60k)", 710000, "W48, trước 30-11 (SG2)"),
-        ("M2", "2 ESP32-S3 cho máy QA và máy dự phòng (530k nếu chốt bản N16)", 590000, "W49"),
+        ("M1", "1 ESP32-S3 N16 (265k) + 1 TFT (105k) + 1 DS3231 (44k) + 1 bộ pad (130k) + 1 vỏ in (96k) + 2 nút bệt BN16HF (60k)", 700000, "W48, trước 30-11 (SG2)"),
+        ("M2", "2 ESP32-S3 N16 cho máy QA và máy dự phòng", 530000, "W49"),
         ("M3", "2 bộ pad (260k) + 4 nút bệt BN16HF (120k)", 380000, "W49"),
-        ("M4", "TFT + DS3231 + vỏ in bản thứ hai (225k) + 2 MPR121 (50k, chỉ mua khi SG3 cần bậc cứu)", 275000, "W50 (SG3 ngày 06-12)"),
+        ("M4", "TFT + DS3231 + vỏ in bản thứ hai (245k) + 2 MPR121 (50k, chỉ mua khi SG3 cần bậc cứu)", 295000, "W50 (SG3 ngày 06-12)"),
         ("Phát sinh", "Phí vận chuyển / vật tư tiêu hao ngoài bảng (nếu có)", 0, "Theo thực tế"),
     ]
     r_first = 16
@@ -345,7 +345,7 @@ QUOTES_1 = {
         "hshop.vn",
         "https://hshop.vn/mach-phat-trien-mke-k01-esp32-s3-dev-kit",
         295000,
-        "MKE-K01 (SKU HS2247V). Giá 1 là bản N16R8. Bản N16 giá 265.000 đ; nhóm chưa chốt bản, nếu chọn N16 thì gói M2 còn 530.000 đ.",
+        "MKE-K01 (SKU HS2247V). Giá 1 là bản N16R8, giữ làm giá trần. Nhóm chốt bản N16 giá 265.000 đ ngày 02-12-2026; bốn gói mua tính theo giá này.",
     ),
     "BOM-02": (
         "hshop.vn",

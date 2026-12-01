@@ -315,9 +315,9 @@ Chín việc còn mở đều có chủ, và chúng nằm ngoài 14 tiêu chí c
 | Slide trang 9 ghi Stackmat G5 giá 0.9 đến 1.0 triệu; report ghi 900,000 đến 950,000 đ | Hưng | Trước Checkpoint 2 |
 | Slide trang 18 ghi Bảo làm logic hiển thị; report ghi logic đồng bộ | Hưng, Bảo | Trước Checkpoint 2 |
 | Slide trang 10 ghi STM32WB55 dự phòng; report ghi ứng viên xếp thứ hai | Hưng | Trước Checkpoint 2 |
-| Loại bo ESP32-S3: N16 (265,000 đ, chịu 85 °C) hay N16R8 (295,000 đ, chịu 65 °C) | Hưng, Minh | 30-11, cổng SG2 |
-| Nguồn dụng cụ đo: máy phân tích logic, rơ-le cắt nguồn, ampe kế | Minh | Trước W50 |
-| Ngưỡng đạt của bậc lá đồng trong thang pad (dòng TODO trong `chap3/preop.tex`) | Hưng | 06-12, cổng SG3 |
+| Loại bo ESP32-S3: chốt bản N16 (265,000 đ, chịu 85 °C) thay N16R8 (295,000 đ, chịu 65 °C); dự kiến mua 1,905,000 đ | Hưng, Minh | Đã chốt 02-12 |
+| Nguồn dụng cụ đo: máy phân tích logic, rơ-le cắt nguồn, ampe kế; dời sang Checkpoint 2, số đo vào phụ lục | Minh | Đã chốt 02-12 |
+| Ngưỡng đạt của bậc lá đồng: tối đa 2 kích hoạt sai và 2 bỏ sót trên 100 lần chạm; trễ vào phụ lục Checkpoint 2 | Hưng | Đã chốt 02-12 |
 | Ngày và yêu cầu của Checkpoint 2 | Hưng | Khi thầy báo |
 | Báo cáo prior-art còn ghi nhóm hai người | Hưng | Khi rảnh |
 

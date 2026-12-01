@@ -9,16 +9,17 @@ Thư mục này dành cho **Dương Thanh Minh (`M`)** quản lý toàn bộ lin
 - **Trần tiền toàn dự án:** `2.000.000 đ`
 - **Dự toán BOM (đã +1 dự phòng mỗi loại):** `1.775.000 đ`
 - **Nút bấm bệt BN16HF (6 nút cho 3 máy, pad thay thế):** `180.000 đ`
-- **Tổng dự toán:** `1.955.000 đ` (còn dư `45.000 đ` dưới trần)
+- **Tổng dự toán theo giá trần:** `1.955.000 đ` (còn dư `45.000 đ` dưới trần)
+- **Dự kiến mua theo giá kiểm 29-11, bo bản N16 (chốt 02-12-2026):** `1.905.000 đ` (còn dư `95.000 đ`)
 
 Trưởng nhóm chốt kế hoạch bốn gói ngày 30-11-2026. Mỗi gói vừa 90 phút làm việc của người phụ trách và gồm ba việc: căn giá ở ít nhất hai shop, đặt hàng, rồi lưu chứng từ. Kiểm thiết bị không thuộc M1 - M4.
 
 | Gói | Nội dung mua | Dự toán (đ) | Cộng dồn (đ) | Tuần / cổng |
 |---|---|---:|---:|---|
-| M1 | Bộ chạy được đầu tiên: 1 bo ESP32-S3 (`295.000`), 1 màn TFT (`85.000`), 1 DS3231 (`44.000`), 1 bộ pad (`130.000`), 1 vỏ in 3D (`96.000`), cộng 2 nút bấm bệt BN16HF (`60.000`) | 710.000 | 710.000 | W48, trước `30-11`, cổng SG2 |
-| M2 | 2 bo ESP32-S3 cho máy QA và máy dự phòng | 590.000 (530.000 nếu chốt bản N16) | 1.300.000 | W49 |
-| M3 | 2 bộ pad (`260.000`) + 4 nút bấm bệt BN16HF (`120.000`) | 380.000 | 1.680.000 | W49 |
-| M4 | Màn TFT, DS3231, vỏ in bản thứ hai (`225.000`); 2 MPR121 (`50.000`) chỉ mua khi cổng SG3 ngày `06-12` cần bậc cứu | 275.000 | 1.955.000 | W50 |
+| M1 | Bộ chạy được đầu tiên: 1 bo ESP32-S3 N16 (`265.000`), 1 màn TFT (`105.000`), 1 DS3231 (`44.000`), 1 bộ pad (`130.000`), 1 vỏ in 3D (`96.000`), cộng 2 nút bấm bệt BN16HF (`60.000`) | 700.000 | 700.000 | W48, trước `30-11`, cổng SG2 |
+| M2 | 2 bo ESP32-S3 N16 cho máy QA và máy dự phòng | 530.000 | 1.230.000 | W49 |
+| M3 | 2 bộ pad (`260.000`) + 4 nút bấm bệt BN16HF (`120.000`) | 380.000 | 1.610.000 | W49 |
+| M4 | Màn TFT, DS3231, vỏ in bản thứ hai (`245.000`); 2 MPR121 (`50.000`) chỉ mua khi cổng SG3 ngày `06-12` cần bậc cứu | 295.000 | 1.905.000 | W50 |
 
 Các gói sau không phải gói mua. Bộ 1 của M1 đi thẳng tới Giang kèm một dòng biên nhận ở sheet `Ban_Giao_Thiet_Bi`, và Giang bật nguồn nó ở gói G1. M6 kiểm nhận hàng của M2 - M4 rồi điền cột `Tình trạng`.
 
@@ -29,7 +30,7 @@ Các gói sau không phải gói mua. Bộ 1 của M1 đi thẳng tới Giang k�
 | M7 | Nghiệm thu N1 đến N8 trên bench | W51 |
 | M8 | Biên bản QA và gate tiền bàn giao | W51 |
 
-*(Ghi chú giá cập nhật 29-11: nếu chốt mua bản ESP32-S3 N16 giá 265.000 đ thay cho N16R8 giá 295.000 đ, tổng thực tế giảm còn 1.905.000 đ dù màn TFT tăng lên 105.000 đ.)*
+*(Bảng gói tính theo giá kiểm 29-11: bo bản N16 giá 265.000 đ, chốt 02-12-2026, thay cho N16R8 giá 295.000 đ của bảng trần; màn TFT 105.000 đ.)*
 
 ## 2. Cấu trúc thư mục
 

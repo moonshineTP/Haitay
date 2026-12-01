@@ -49,7 +49,7 @@ Minh mua theo bốn gói M1 đến M4, và cộng dồn của từng gói đều
     \centering
     \small
     \renewcommand{\arraystretch}{1.35}
-    \caption{Bốn gói mua trong trần 2.000.000 đồng, tính theo giá của Bảng~\ref{tab:bom}}
+    \caption{Bốn gói mua trong trần 2.000.000 đồng, theo giá kiểm ngày 29-11 với bo bản N16}
     \label{tab:buyorder}
     \begin{tabular}{>{\centering\arraybackslash}m{0.9cm} >{\raggedright\arraybackslash}m{6.2cm} >{\raggedleft\arraybackslash}m{1.9cm} >{\raggedleft\arraybackslash}m{2.1cm} >{\raggedright\arraybackslash}m{2.6cm}}
         \toprule
@@ -57,13 +57,13 @@ Minh mua theo bốn gói M1 đến M4, và cộng dồn của từng gói đều
         \textcolor{white}{Gói} & \textcolor{white}{Mua gì (đồng)} & \textcolor{white}{Tiền (đ)} & \textcolor{white}{Cộng dồn (đ)} & \textcolor{white}{Mốc} \\
         \midrule
         \rowcolor{haitayblue!8}
-        M1 & Một bộ chạy được (650.000) và 2 nút bấm bệt (60.000) & 710.000 & 710.000 & 30-11-2026, cổng SG2 \\
-        M2 & 2 bo ESP32-S3 (590.000) & 590.000 & 1.300.000 & Tuần W49 \\
+        M1 & Một bộ chạy được (640.000) và 2 nút bấm bệt (60.000) & 700.000 & 700.000 & 30-11-2026, cổng SG2 \\
+        M2 & 2 bo ESP32-S3 bản N16 (530.000) & 530.000 & 1.230.000 & Tuần W49 \\
         \rowcolor{haitayblue!8}
-        M3 & 2 bộ pad (260.000), 4 nút bấm bệt (120.000) & 380.000 & 1.680.000 & Tuần W49 \\
-        M4 & Màn TFT (85.000), DS3231 (44.000), vỏ in (96.000), 2 MPR121 khi cần (50.000) & 275.000 & 1.955.000 & Tuần W50, sau SG3 \\
+        M3 & 2 bộ pad (260.000), 4 nút bấm bệt (120.000) & 380.000 & 1.610.000 & Tuần W49 \\
+        M4 & Màn TFT (105.000), DS3231 (44.000), vỏ in (96.000), 2 MPR121 khi cần (50.000) & 295.000 & 1.905.000 & Tuần W50, sau SG3 \\
         \midrule
-        \multicolumn{3}{l}{\textbf{Tổng, dưới trần 2.000.000}} & \textbf{1.955.000} & Dư 45.000 \\
+        \multicolumn{3}{l}{\textbf{Tổng, dưới trần 2.000.000}} & \textbf{1.905.000} & Dư 95.000 \\
         \bottomrule
     \end{tabular}
 \end{table}
@@ -73,9 +73,9 @@ Nút bấm bệt là phương án thay thế của pad (mục~\ref{sec:slots}), 
 
 Giá kiểm lại ngày 29-11-2026 lệch khỏi bảng ở hai dòng. Màn TFT nay là 105.000 đồng \cite{hshop:st7789}, cao hơn bảng 20.000 đồng một màn. Bo phát triển trên hshop có ba bản: N4 giá 235.000 đồng, N16 giá 265.000 đồng và N16R8 giá 295.000 đồng \cite{hshop:mkek01}.
 
-Bảng đang lấy giá bản N16R8, là bản có PSRAM Octal và chỉ chịu tới 65~$^{\circ}$C. Bản N16 không có PSRAM và chịu 85~$^{\circ}$C như bản N8 của thiết kế \cite{espressif:s3wroom1:ds}. Vì vậy nhóm đề xuất mua bản N16 và ghi việc này vào Bảng~\ref{tab:consensus}.
+Bảng đang lấy giá bản N16R8, là bản có PSRAM Octal và chỉ chịu tới 65~$^{\circ}$C. Bản N16 không có PSRAM và chịu 85~$^{\circ}$C như bản N8 của thiết kế \cite{espressif:s3wroom1:ds}. Vì vậy ngày 02-12-2026 nhóm chốt mua bản N16, như Bảng~\ref{tab:consensus} ghi.
 
-Nếu nhóm duyệt bản N16, ba bo bớt 90.000 đồng và hai màn thêm 40.000 đồng. Khi đó tổng gồm cả nút bấm bệt là 1.905.000 đồng và dư 95.000 đồng. Nếu nhóm giữ bản N16R8, tổng là 1.995.000 đồng và dư 5.000 đồng. Bảng~\ref{tab:bom} giữ giá trần 295.000 đồng cho mỗi bo trong cả hai trường hợp, nên tổng 1.775.000 đồng của bảng đứng yên.
+Với bản N16, ba bo bớt 90.000 đồng và hai màn thêm 40.000 đồng, nên tổng dự kiến gồm cả nút bấm bệt là 1.905.000 đồng và dư 95.000 đồng. Bảng~\ref{tab:buyorder} chia đúng tổng ấy theo bốn gói mua. Bảng~\ref{tab:bom} vẫn giữ giá trần 295.000 đồng cho mỗi bo, nên tổng 1.775.000 đồng của bảng đứng yên và còn chỗ nếu giá bo tăng.
 
 \paragraph{Ngân sách điện.}
 Buổi tập dài 210 phút, nên sạc dự phòng phải cấp đủ điện từ đầu đến cuối. Nhóm tính cận trên của dòng điện từ datasheet ESP32-S3 \cite{espressif:s3:ds}, theo các bảng đo ở 3,3~V. Nhóm lấy dòng 5~V bằng dòng 3,3~V, tức coi bo dùng bộ ổn áp tuyến tính, là trường hợp xấu nhất. Cận trên cộng cả hai giá trị xấu nhất, gồm CPU chạy hết công suất và Bluetooth LE phát liên tục, nên số thật thường thấp hơn. Bảng~\ref{tab:power} liệt kê bốn khối.
@@ -123,9 +123,9 @@ Pad là một trong hai khe rủi ro cao nhất của kiến trúc. Nhóm xếp 
         \midrule
         \rowcolor{haitayblue!8}
         An toàn: nút bấm bệt & Hai nút BN16HF nối GPIO, chạy máy trạng thái UC1 có chống nảy & 12 lượt solve liên tiếp đúng sơ đồ; 20 lần chạm dưới 1,5~s không làm máy sẵn sàng; 20 lần đặt tay giữ 1,5~s đều sẵn sàng & Giang, G2, tuần W49 & Nếu khoảng dư còn đủ, đổi sang nút nắp lớn hơn và chạy lại G2 trước SG3 \\
-        Đích: lá đồng trên kênh chạm & Hai tấm lá đồng nối hai trong 14 kênh chạm của ESP32-S3 \cite{espressif:s3:ds}; 100 lần chạm, nửa tay khô, nửa tay ẩm; đo trễ bằng máy phân tích logic & Tối đa 2 lần kích hoạt sai và 2 lần bỏ sót trên 100 lần chạm; trễ tối đa 10~ms & Minh, M5, tuần W49; đo trễ cũng ở M5 & Chuyển sang bậc cứu \\
+        Đích: lá đồng trên kênh chạm & Hai tấm lá đồng nối hai trong 14 kênh chạm của ESP32-S3 \cite{espressif:s3:ds}; 100 lần chạm, nửa tay khô, nửa tay ẩm & Tối đa 2 lần kích hoạt sai và 2 lần bỏ sót trên 100 lần chạm. Trễ tối đa 10~ms được đo khi có máy phân tích logic, ghi ở phụ lục Checkpoint 2 & Minh, M5, tuần W49 & Chuyển sang bậc cứu \\
         \rowcolor{haitayblue!8}
-        Cứu: MPR121 trong nhánh lá đồng & Cùng hai tấm lá, đọc qua MPR121 trên I2C, chu kỳ lấy mẫu 1~ms và 4 mẫu lọc nên trạng thái cập nhật mỗi 4~ms \cite{nxp:mpr121:ds}. Lặp 100 lần chạm & Như bậc đích; trễ gồm cả 4~ms cập nhật và vẫn tối đa 10~ms & Minh, M5, tuần W49 & Lá đồng rời prototype; nút bấm bệt giữ vai pad tại SG3 \\
+        Cứu: MPR121 trong nhánh lá đồng & Cùng hai tấm lá, đọc qua MPR121 trên I2C, chu kỳ lấy mẫu 1~ms và 4 mẫu lọc nên trạng thái cập nhật mỗi 4~ms \cite{nxp:mpr121:ds}. Lặp 100 lần chạm & Như bậc đích; trễ, gồm cả 4~ms cập nhật, vẫn tối đa 10~ms và cũng vào phụ lục Checkpoint 2 & Minh, M5, tuần W49 & Lá đồng rời prototype; nút bấm bệt giữ vai pad tại SG3 \\
         \bottomrule
     \end{tabular}
 \end{table}
