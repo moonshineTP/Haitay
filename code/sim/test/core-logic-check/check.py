@@ -182,17 +182,32 @@ def main():
           lp is not None and lp["time_ms"] == 5000,
           f"measured {lp['time_ms'] if lp else None} ms at 3600 s uptime")
 
+    # --- a sync pressed mid-solve is refused --------------------------------------
+    guard = phases.get("syncguard", [])
+    refused = [l for l in guard if l.startswith("# refused kind=sync")]
+    check("C13 a sync in READY or RUNNING is refused, naming the state",
+          any("state=READY" in l for l in refused) and any("state=RUNNING" in l for l in refused)
+          and len(refused) == 2, f"{len(refused)} refusals: "
+          + ", ".join(l.split("state=")[-1] for l in refused))
+    dumped = [l for l in guard if l.startswith("# sync done")]
+    check("C14 the same press is allowed once the solve has stopped, and reports the drop count",
+          len(dumped) == 1 and "sample_drops=0" in dumped[0],
+          dumped[0][2:] if dumped else "no dump after the stop")
+    check("C15 no 1 kHz sample was dropped across the whole run",
+          any(l.startswith("@@@ done") and "drops=0" in l for l in lines),
+          next((l[4:] for l in lines if l.startswith("@@@ done")), "no done line"))
+
     # --- the display branch must not perturb the timing core ----------------------
-    oled_exe = build("DISPLAY_SSD1306", "harness_oled.exe", "C13")
+    oled_exe = build("DISPLAY_SSD1306", "harness_oled.exe", "C16")
     if oled_exe:
         alt = subprocess.run([oled_exe, "traces.txt"], capture_output=True, text=True,
                              cwd=HERE).stdout
         mine = [l for l in lines if l.startswith("REC ")]
         theirs = [l for l in alt.splitlines() if l.startswith("REC ")]
-        check("C14 both display branches emit byte-identical records",
+        check("C17 both display branches emit byte-identical records",
               mine == theirs and len(mine) > 40,
               f"{len(mine)} records on ILI9341, {len(theirs)} on SSD1306")
-        check("C15 the SSD1306 branch still names itself in the banner",
+        check("C18 the SSD1306 branch still names itself in the banner",
               "# display kind=ssd1306 bus=i2c addr=0x3c" in alt)
 
     print()

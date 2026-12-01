@@ -129,10 +129,11 @@ Three further kinds cover the buttons an operator presses and the three ways the
 | Kind | Example | Meaning |
 |---|---|---|
 | `sync` | `# sync resend=6 from=1 to=6 ring=6/512` | A sync began, resending every record the PC has not acknowledged |
-| `sync` | `# sync done unsynced=0 head=6` | The resend finished and the ring is free to reuse those slots |
+| `sync` | `# sync done unsynced=0 head=6 sample_drops=0` | The resend finished, the ring is free to reuse, and the running count of 1 kHz samples ever dropped |
 | `session` | `# session no=2 head=6` | A new session started; later records carry the new session byte |
 | `refused` | `# refused kind=solve reason=log-full ring=512/512 unsynced=512` | The ring holds 512 unsynced records, so the solve waits for a sync |
 | `refused` | `# refused kind=edit reason=log-full target=512` | The same limit blocked a penalty edit |
+| `refused` | `# refused kind=sync reason=solve-in-progress state=RUNNING` | Dumping the log blocks the sample drain, so a sync is allowed only in IDLE and STOPPED |
 | `refused` | `# refused kind=sample reason=queue-full drops=3` | The 1 kHz queue overflowed because the main loop stalled past 255 ms |
 
 ## Notes

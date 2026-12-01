@@ -94,7 +94,19 @@ int main(int argc, char **argv) {
   for (int i = 0; i < 1700; i++) step(3, L + 10 + i);     // both pads: arm, then READY
   for (int i = 0; i < 5000; i++) step(1, L + 1710 + i);   // right pad lifts: the solve runs
   for (int i = 0; i < 300; i++) step(3, L + 6710 + i);    // right pad lands: the solve stops
-  std::printf("@@@ done head=%lu unsynced=%lu\n", (unsigned long)head,
-              (unsigned long)(head - lastAck));
+  // A sync pressed mid-solve must be refused, or printing the log starves the 1 kHz drain and
+  // the 255 ms queue overflows. Allowed only in IDLE and STOPPED.
+  std::printf("@@@ phase syncguard\n");
+  const int64_t S = L + 8000;
+  for (int i = 0; i < 400; i++) step(0, S + i);           // hands off, back to a quiet board
+  for (int i = 0; i < 1700; i++) step(3, S + 400 + i);    // both pads: arm, then READY
+  onSync();                                              // refused in READY
+  for (int i = 0; i < 500; i++) step(1, S + 2100 + i);    // one pad lifts: RUNNING
+  onSync();                                              // refused in RUNNING
+  for (int i = 0; i < 300; i++) step(3, S + 2600 + i);    // both pads land: STOPPED, commit
+  onSync();                                              // allowed in STOPPED
+
+  std::printf("@@@ done head=%lu unsynced=%lu drops=%lu\n", (unsigned long)head,
+              (unsigned long)(head - lastAck), (unsigned long)queueDrops);
   return 0;
 }

@@ -350,7 +350,10 @@ void dumpUnsynced() {
                 (unsigned long)head, ringUsed(), SLOTS);
   for (uint32_t s = lastAck + 1; s <= head; s++) printRec(slotOf(s));
   lastAck = head;
-  Serial.printf("# sync done unsynced=0 head=%lu\n", (unsigned long)head);
+  // The running total belongs here: a dump is the one place that can starve the drain, so a
+  // presenter reading the log sees whether this device has ever lost a 1 kHz sample.
+  Serial.printf("# sync done unsynced=0 head=%lu sample_drops=%lu\n",
+                (unsigned long)head, (unsigned long)queueDrops);
 }
 
 void runMachine(int64_t nowUs) {
@@ -472,8 +475,9 @@ void onSession() {
 }
 
 void onSync() {
-  if (state == ARMING || state == READY || state == RUNNING) {
-    note("sync waits for the solve to end, so the 1 kHz queue never overflows mid-solve");
+  if (state != IDLE && state != STOPPED) {  // a dump stalls the drain; the queue holds 255 ms
+    Serial.printf("# refused kind=sync reason=solve-in-progress state=%s\n", STATE_NAME[state]);
+    note("printing the log blocks the sample drain, so the dump waits for the solve to end");
     return;
   }
   dumpUnsynced();
