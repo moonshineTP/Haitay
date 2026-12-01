@@ -24,7 +24,7 @@ Once the board powers up it declares what it is, what it is wired to, and what i
 | Kind | Example | Carries |
 |---|---|---|
 | `fw` | `# fw name=haitay-wokwi version=0.2.0 recfmt=1 device=HT-WOKWI` | Firmware name and version, record format version, device id |
-| `pins` | `# pins padL=4 padR=5 both=18 select=15 session=16 sync=17 sda=9 scl=8` | The complete GPIO map |
+| `pins` | `# pins padL=4 padR=5 both=18 select=15 session=16 sync=17 sda=9 scl=8` | The complete GPIO map; `select` is the button labelled PENALTY in `diagram.json`, named after the control that cycles OK, +2 and DNF |
 | `ring` | `# ring slots=512 bytes=8192 rec_bytes=16 head=0 unsynced=0` | Log capacity in slots and bytes, plus occupancy at boot |
 | `clock` | `# clock source=DS1307 set=yes unix=1794557628` | Clock source and whether it holds a real date (`set=no unix=0` otherwise) |
 | `build` | `# build autoplay=off both_button=on debounce=3 arm_ms=1500 sample_hz=1000 queue=256 clock_bits=64` | Compile-time flags and the timing constants they fix |

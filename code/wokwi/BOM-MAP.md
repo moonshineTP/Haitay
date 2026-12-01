@@ -1,48 +1,50 @@
 # BOM to Wokwi map
 
-Because the simulation should show what the team will buy, this file maps every row of Table `tab:bom` in `writing/chapters/chap3/preop.tex`, plus the BN16HF flat buttons, to a Wokwi part. Each row names the real part, the closest stand-in, or the reason nothing fits. Sessions that place parts, write firmware or caption slides read their facts here. Every part string was checked on docs.wokwi.com or in the wokwi-boards repository on 30-11-2026.
+Because the simulation should show what the team will buy, this file maps every row of Table `tab:bom` in `writing/chapters/chap3/preop.tex`, plus the BN16HF flat buttons, to a Wokwi part. Each row names the real part, the closest stand-in, or the reason nothing fits. Sessions that place parts, write firmware or caption slides read their facts here. Every part string was checked on docs.wokwi.com or in the wokwi-boards repository on 30-11-2026 and 01-12-2026.
 
 ## Mapping table
 
-Since docs.wokwi.com documents no ST7789, DS3231 or MPR121 part, three rows use stand-ins, and the MPR121 and the printed case have no part at all. An exact ST7789 board does live in the wokwi-boards repository [S13], and the rows under the display record it beside the OLED fallback. The pin column follows the orchestrator's fixed map, and every pin in it exists on the ESP32-S3-DevKitC-1 board definition [S4].
+Since docs.wokwi.com documents no ST7789, DS3231 or MPR121 part, three rows use stand-ins, and the MPR121 and the printed case have no part at all. An exact ST7789 board does live in the wokwi-boards repository [S13], and the rows under the display record it beside the OLED fallback. The pin column follows `sketch.ino` and `diagram.json` as reordered in commit `e0a196d`, while chap5's pin table still shows the earlier map, and every pin in it exists on the ESP32-S3-DevKitC-1 board definition [S4].
 
 | BOM item (preop.tex) | Qty in `tab:bom` | Wokwi part type | Attrs that matter | Pins (ESP32-S3) | What the stand-in changes |
 |---|---|---|---|---|---|
 | Bo phát triển ESP32-S3 | 3 | `board-esp32-s3-devkitc-1` | none; `flashSize` accepts "2" to "32", default "4" [S3] | all below; rails `3V3.1`, `GND.1` | Same chip family. Wokwi's S3 peripheral table marks Bluetooth as unsupported and lists no touch sensor [S3]. |
-| Màn hình TFT IPS 1,54 inch ST7789, 240x240, SPI | 2 | `wokwi-ili9341` (stand-in, placed) | none; `flipHorizontal`, `flipVertical`, `swapXY` default "" [S1] | SCK 10, MOSI 11, D/C 12, RST 13, CS 14, VCC and LED to 3V3.1, GND, MISO open | Another controller at 240x320 and 2.8 inch [S1], so the sketch draws inside a 240x240 window. Each text line redraws only its own rectangle, which keeps the timing path off the display (`code/AGENTS.md`). RST and LED are cosmetic in simulation [S1]. |
+| Màn hình TFT IPS 1,54 inch ST7789, 240x240, SPI | 2 | `wokwi-ili9341` (stand-in, placed) | none; `flipHorizontal`, `flipVertical`, `swapXY` default "" [S1] | SCK 10, MOSI 11, D/C 12, RST 13, CS 14, VCC and LED to rail `tp`, GND to rail `tn`, MISO open | Another controller at 240x320 and 2.8 inch [S1], so the sketch draws inside a 240x240 window. Each text line redraws only its own rectangle, which keeps the timing path off the display (`code/AGENTS.md`). RST and LED are cosmetic in simulation [S1]. |
 | Same TFT, fallback build | 2 | `board-ssd1306` | `i2cAddress` "0x3c", the default [S15] | SDA 9, SCL 8, VCC 3V3.1, GND | Monochrome 128x64 on I2C [S15], kept behind the `-DDISPLAY_SSD1306` build flag in `sketch.ino`. Placing it also brings `Adafruit SSD1306` back into `libraries.txt`. |
 | Same TFT, exact-match option | 2 | `board-st7789` [S13] | none in the board file | SCL 10, SDA (MOSI) 11, DC 12, RST 13, CS 14, VCC and BL to 3V3.1, GND | The real 240x240 1.54-inch panel, driven by `Adafruit_ST7789` in simulation and hardware alike. It runs a one-author community chip with 0 stars, where DISPON, INVON and COLMOD are no-ops and BL is unimplemented [S14]. Native `wokwi-ili9341` stays placed as the safer SPI part. |
-| Phân vùng flash 12 KB trong module | 3 | none (lives inside the board) | `flashSize` on the board part [S3] | none | The sketch keeps the 16-byte records in a RAM ring with the real layout, so the 4 KB sector erase path runs only on hardware. |
-| Module DS3231 kèm pin CR2032 | 2 | `wokwi-ds1307` (stand-in) | `initTime`: "now" (default), "0" or an ISO 8601 string [S2] | SDA 9, SCL 8, 5V pin to 3V3.1, GND; SQW open | Same I2C address 0x68 [S2]. The ±2 ppm accuracy and the coin cell stay off-screen, while `initTime: "0"` starts at 2000-01-01 and exercises the clock-unset flag. |
+| Phân vùng flash 12 KB trong module | 3 | none (lives inside the board) | `flashSize` on the board part [S3] | none | The sketch keeps the same 16-byte record and `(seq - 1) mod N` slot rule in a RAM ring of 512 slots, the unsynced capacity of N4, where the real ring has 768. The 4 KB sector erase path therefore runs only on hardware. |
+| Module DS3231 kèm pin CR2032 | 2 | `wokwi-ds1307` (stand-in) | `initTime`: "now" (default), "0" or an ISO 8601 string [S2] | SDA 9, SCL 8, 5V pin to rail `tp`, GND to rail `tn`; SQW open | Same I2C address 0x68 [S2]. The ±2 ppm accuracy and the coin cell stay off-screen, while `initTime: "0"` starts at 2000-01-01 and exercises the clock-unset flag. |
 | Module MPR121 | 2 | none | n/a | would use SDA 9, SCL 8, IRQ 6 | Docs search finds no MPR121 part [S5]. A custom chip through the Chips API I2C interface could emulate it [S6], so the pushbutton pads carry the pad branch for now. |
 | Lá đồng (two pads per set) | 3 sets (shared row) | `wokwi-pushbutton` x2 (stand-in) | `key` "a" and "l", `label`, `color`; `bounce` left on [S7] | PAD_L 4, PAD_R 5, other contact to GND, `INPUT_PULLUP` | Pressed means touched. Wokwi bounces each press 10 to 100 times over about 1 ms [S7], so the debounce path still runs. |
-| Dây | 3 sets (shared row) | `connections` entries | n/a | n/a | Wires exist only as diagram connections. |
-| Ba nút nhấn, nút lõm 6 mm | 3 sets (shared row) | `wokwi-pushbutton-6mm` x3 | `label` and `color` are properties of the element [S16]; `key` and `bounce` hold because the docs give the 6 mm part the same function and pinout as `wokwi-pushbutton` [S8] | PENALTY 15, SESSION 16, SYNC 17, other contact to GND | A faithful match: a 6 mm tactile switch with the same pinout [S8]. |
+| Dây | 3 sets (shared row) | `connections` entries | n/a | n/a | Wires exist only as diagram connections, and most of them land on breadboard rails. |
+| Ba nút nhấn, nút lõm 6 mm | 3 sets (shared row) | `wokwi-pushbutton-6mm` x3 | `label` and `color` are properties of the element [S16]; `key` and `bounce` hold because the docs give the 6 mm part the same function and pinout as `wokwi-pushbutton` [S8] | PENALTY 15 (`PIN_SELECT` in `sketch.ino`, `select=15` in the serial log), SESSION 16, SYNC 17, other contact to GND | A faithful match: a 6 mm tactile switch with the same pinout [S8]. |
 | Vỏ in 3D | 2 | none | n/a | n/a | A physical print with no Wokwi counterpart. |
 | Nút bấm bệt BN16HF (paragraph after `tab:buyorder`) | 6, outside `tab:bom` | `wokwi-pushbutton` x2, the same two pad parts | as for the pads | PAD_L 4, PAD_R 5 | A faithful model of the safety tier, since both are momentary switches to a pulled-up GPIO. The 16 mm metal flat head and its press force sit outside the model. |
 | BOTH (simulation aid) | no BOM row | `wokwi-pushbutton` | `key` "b", `label` "BOTH PADS" | BOTH 18, other contact to GND | Presenter button: holding it drives both pads, so one hand runs the demo (`PIN_BOTH` in `sketch.ino`). It exists only in the simulation. |
+| Breadboard | no row in `tab:bom`, though chap5 builds the prototype on one ("bo mạch cắm", line 9) | `wokwi-breadboard` | none | the board sits in its holes; `3V3.1` feeds rail `bp` and `GND.1` rail `bn`, and jumpers carry both to the top rails `tp` and `tn` (`diagram.json`) | Wokwi lists the breadboard in standard, half and mini sizes [S9]. Every module draws power from a rail, so the drawing follows the breadboard build of chap5. |
 
 ## Parts block
 
-Since `wokwi-layout` owns placement, every `top` and `left` below is `0`. The ids keep the current `diagram.json` names where a part survives, so the existing connections still resolve. The array drops `oled1` and adds `lcd1`, the ILI9341 that the sketch drives, plus `btn6`. Labels follow the orchestrator's rule of ASCII English text.
+Since `wokwi-layout` owns placement, every `top` and `left` below is `0`. Apart from `top`, `left` and `rotate`, the array matches the placed `diagram.json` part for part, ids and colours included. Labels follow the orchestrator's rule of ASCII English text.
 
 ```json
 {
   "parts": [
+    { "type": "wokwi-breadboard", "id": "bb1", "top": 0, "left": 0, "attrs": {} },
     { "type": "board-esp32-s3-devkitc-1", "id": "esp", "top": 0, "left": 0, "attrs": {} },
     { "type": "wokwi-ili9341", "id": "lcd1", "top": 0, "left": 0, "attrs": {} },
     { "type": "wokwi-ds1307", "id": "rtc1", "top": 0, "left": 0, "attrs": { "initTime": "now" } },
     { "type": "wokwi-pushbutton", "id": "btn1", "top": 0, "left": 0, "attrs": { "color": "green", "label": "PAD L", "key": "a" } },
     { "type": "wokwi-pushbutton", "id": "btn2", "top": 0, "left": 0, "attrs": { "color": "green", "label": "PAD R", "key": "l" } },
-    { "type": "wokwi-pushbutton-6mm", "id": "btn3", "top": 0, "left": 0, "attrs": { "color": "blue", "label": "PENALTY", "key": "1" } },
-    { "type": "wokwi-pushbutton-6mm", "id": "btn4", "top": 0, "left": 0, "attrs": { "color": "yellow", "label": "SESSION", "key": "2" } },
-    { "type": "wokwi-pushbutton-6mm", "id": "btn5", "top": 0, "left": 0, "attrs": { "color": "red", "label": "SYNC", "key": "3" } },
-    { "type": "wokwi-pushbutton", "id": "btn6", "top": 0, "left": 0, "attrs": { "color": "white", "label": "BOTH PADS", "key": "b" } }
+    { "type": "wokwi-pushbutton-6mm", "id": "btn3", "top": 0, "left": 0, "attrs": { "color": "yellow", "label": "PENALTY", "key": "1" } },
+    { "type": "wokwi-pushbutton-6mm", "id": "btn4", "top": 0, "left": 0, "attrs": { "color": "blue", "label": "SESSION", "key": "2" } },
+    { "type": "wokwi-pushbutton-6mm", "id": "btn5", "top": 0, "left": 0, "attrs": { "color": "white", "label": "SYNC", "key": "3" } },
+    { "type": "wokwi-pushbutton", "id": "btn6", "top": 0, "left": 0, "attrs": { "color": "red", "label": "BOTH PADS", "key": "b" } }
   ]
 }
 ```
 
-The display wiring for the `connections` array uses the pin names from [S1], with `D/C` spelled as the docs spell it:
+The display wiring for the `connections` array uses the pin names from [S1], with `D/C` spelled as the docs spell it. Power comes from the top rails, which `diagram.json` ties back to `3V3.1` and `GND.1` through the bottom rails:
 
 ```json
 [ "lcd1:SCK", "esp:10", "", [] ],
@@ -50,9 +52,9 @@ The display wiring for the `connections` array uses the pin names from [S1], wit
 [ "lcd1:CS", "esp:14", "", [] ],
 [ "lcd1:D/C", "esp:12", "", [] ],
 [ "lcd1:RST", "esp:13", "", [] ],
-[ "lcd1:VCC", "esp:3V3.1", "", [] ],
-[ "lcd1:LED", "esp:3V3.1", "", [] ],
-[ "lcd1:GND", "esp:GND.1", "", [] ]
+[ "lcd1:VCC", "bb1:tp.26", "", [] ],
+[ "lcd1:LED", "bb1:tp.32", "", [] ],
+[ "lcd1:GND", "bb1:tn.27", "", [] ]
 ```
 
 ## Outside the simulation
@@ -98,7 +100,7 @@ One line in `setup()` of `sketch.ino` guards GPIO 12 and 13, on hardware and in 
 | S6 | docs.wokwi.com/chips-api/i2c |
 | S7 | docs.wokwi.com/parts/wokwi-pushbutton |
 | S8 | docs.wokwi.com/parts/wokwi-pushbutton-6mm |
-| S9 | docs.wokwi.com/getting-started/supported-hardware and the /parts/ index (69 entries) |
+| S9 | docs.wokwi.com/getting-started/supported-hardware and the /parts/ index (69 entries); its "Other parts" table lists "Breadboard: Standard, half and mini sizes available" (read 01-12-2026) |
 | S10 | `library.properties` of adafruit/Adafruit_ILI9341, Adafruit-ST7735-Library, Adafruit_MPR121; `Adafruit_MPR121.h` |
 | S11 | espressif/arduino-esp32, `variants/esp32s3/pins_arduino.h` |
 | S12 | espressif/arduino-esp32, `libraries/SPI/src/SPI.cpp`, `SPIClass::begin` |
