@@ -6,7 +6,7 @@
 \usepackage{lmodern}
 \usepackage{booktabs, array, colortbl}
 \usepackage{tikz}
-\usepackage{animate}
+\usepackage{hyperref}
 \usetikzlibrary{arrows.meta,positioning,fit,backgrounds,shapes.geometric}
 \graphicspath{{figures/}}
 
@@ -22,6 +22,26 @@
 \newcommand{\hrow}{\rowcolor{haitayblue}}
 \newcommand{\srow}{\rowcolor{haitayblue!8}}
 \newcommand{\hc}[1]{\textcolor{white}{\textbf{#1}}}
+% Mini Stackmat. #1, #2: left and right pad (1 touched, 0 free);
+% #3: lamps (0 none, 1 red, 2 green, 3 both yellow); #4: display digits; #5: digit colour.
+\tikzset{
+  pics/stackmat/.style n args={5}{code={
+    \fill[haitayblue!70!black, rounded corners=3pt] (-1.15,-0.42) rectangle (1.15,0.42);
+    \foreach \sx/\on in {-1/#1, 1/#2} {
+      \ifnum\on=1
+        \fill[haitayorange, rounded corners=2pt] (\sx*0.44,-0.33) rectangle (\sx*1.06,0.33);
+        \fill[white] (\sx*0.75,0) circle (0.10);
+      \else
+        \fill[black!8, rounded corners=2pt] (\sx*0.44,-0.33) rectangle (\sx*1.06,0.33);
+      \fi
+    }
+    \fill[black!5, rounded corners=1pt] (-0.36,-0.29) rectangle (0.36,0.07);
+    \node[font=\tiny\ttfamily\bfseries, text=#5, inner sep=0pt] at (0,-0.11) {#4};
+    \ifnum#3=1 \fill[red] (-0.14,0.25) circle (0.06); \else \fill[black!65] (-0.14,0.25) circle (0.06); \fi
+    \ifnum#3=2 \fill[green!80!black] (0.14,0.25) circle (0.06); \else \fill[black!65] (0.14,0.25) circle (0.06); \fi
+    \ifnum#3=3 \fill[yellow!90!orange] (-0.14,0.25) circle (0.06); \fill[yellow!90!orange] (0.14,0.25) circle (0.06); \fi
+  }},
+}
 % Metropolis sizes the title minipage to \paperheight, which overflows the
 % plain frame by about 16pt; the same template one line shorter fits.
 \makeatletter
@@ -43,21 +63,39 @@
 \newcommand{\cbs}[1]{\textcolor{red!75!black}{\textbf{[#1]}}}
 
 \title{Haitay}
-\subtitle{Thiết bị bấm giờ speedcubing, Project Checkpoint 1}
+\subtitle{Hệ thống đồng hành bộ môn speedcubing, Project Checkpoint 1}
 \author{Nhóm Hai Người}
-\institute{IT4735 IoT và Ứng dụn}
+\institute{IT4735 IoT và Ứng dụng}
 \date{13/11/2026}
+
+
+
+
 
 \begin{document}
 \maketitle
 
+
+
+
 % ================================================================ 1
 \begin{frame}{1. Giới thiệu dự án}
-\begin{columns}[T]
-\column{0.54\textwidth}
-\textbf{Haitay}: bộ bấm giờ hai pad kiểu Stackmat. Thiết bị tự lưu mọi lượt solve, tính Ao5, Ao12, Ao100, rồi đồng bộ qua Bluetooth LE sang máy tính.
 
-{Ao5: trung bình 5 lượt gần nhất, {\scriptsize \emph{bỏ lượt nhanh nhất và chậm nhất.} +2: phạt 2~s. DNF: không hoàn thành.}}
+
+
+\begin{columns}[T]
+\column{0.50\textwidth}
+
+\small 
+
+\textbf{Haitay}: bộ bấm giờ và phân tích đồng hành, cải tiến từ Stackmat.
+
+\smallskip
+Thiết bị hỗ trợ lưu trữ trung hạn, tính toán các thông số, kết nối và quản lý hồ sơ, rồi đồng bộ và phân tích hiển thị trên máy tính.
+
+\medskip
+{\footnotesize Ao5: trung bình 5 lượt gần nhất, {\scriptsize \emph{bỏ lượt nhanh nhất và chậm nhất.} +2: phạt 2~s. DNF: không hoàn thành.}}
+
 
 \medskip
 \small
@@ -71,43 +109,62 @@
 Nguyễn Anh Bảo & 20220014 \\
 \bottomrule
 \end{tabular}
-\column{0.43\textwidth}
+
+
+\column{0.46\textwidth}
 \centering
 \includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]{stackmat.jpg}\\
 {\tiny Stackmat, ảnh Protocoldoug}
 
+
 \medskip
-\alert{\textbf{Đo từng giây, thấy từng tiến bộ.}}
+\alert{\textbf{Đồng hành từng giây, từng tiến bộ.}}
 \end{columns}
 \end{frame}
+
+
+
 
 % ================================================================ 2
 \begin{frame}{2. Vấn đề và người dùng mục tiêu}
 \begin{columns}[T]
-\column{0.5\textwidth}
+
+
+\column{0.52\textwidth}
 \textbf{Vấn đề}
 \begin{itemize}\small
 \item Stackmat G5 không tự lưu lịch sử.
-\item Nối Stackmat với csTimer bằng dây cáp hay gặp trục trặc.
-\item Muốn thấy tiến bộ, người chơi phải tự nhập và tự tính Ao5, Ao12, Ao100.
+\item Nối Stackmat với csTimer bằng dây cáp hay gặp trục trặc về phần mềm
+\item Muốn thấy tiến bộ, người chơi phải tự nhập (và có thể phải tự tính) Ao5, Ao12, Ao100.
 \end{itemize}
-\textbf{Haitay}: mỗi lượt solve tự đi tới biểu đồ, không cần nhập tay.
-\column{0.47\textwidth}
-\small
+
+\medskip
+\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{
+   \textbf{Haitay}: mỗi lượt solve tự đi tới biểu đồ, không cần nhập tay.
+}}
+
+
+\column{0.45\textwidth}
+\footnotesize
 \begin{tabular}{L{2.5cm} L{3.0cm}}
 \toprule
 \hrow \hc{Người dùng} & \hc{Cần gì} \\
 \midrule
 \srow Người chơi tự luyện tại bàn & Ghi mọi lượt, thấy xu hướng qua nhiều tuần \\
-Nhiều người dùng chung thiết bị & Chuyển user, dữ liệu tách riêng \\
-\srow Nhiều người chung máy tính & PIN tùy chọn trên máy tính \\
+Nhiều người dùng chung thiết bị & Chuyển user, tách khối dữ liệu \\
+\srow Nhiều người chung ứng dụng & Hồ sơ tùy chọn trên máy tính \\
 \bottomrule
 \end{tabular}
 
-\smallskip
-{\footnotesize Haitay là \emph{timer luyện tập, cá nhân hóa}, bổ trợ cho timer thi đấu.}
+\medskip
+{\footnotesize \textbf{Haitay} là \emph{timer luyện tập}, đặt ưu tiên cho cá nhân hóa và tối thiểu ma sát.}
 \end{columns}
+
+\smallskip
+{\scriptsize \textbf{Hướng mở rộng:} kiểm định kết quả giải câu lạc bộ 10 đến 200 người, thu dữ liệu độ trễ thấp qua broker sau mỗi lượt giải.}
 \end{frame}
+
+
 
 % ================================================================ 3
 \begin{frame}{3. Yêu cầu chức năng: 4 use case}
@@ -121,22 +178,22 @@ Nhiều người dùng chung thiết bị & Chuyển user, dữ liệu tách ri�
     inc/.style={-{Stealth[length=1.6mm]}, dashed, black!60},
     actor/.pic={\draw[thick] (0,0.62) circle (0.14); \draw[thick] (0,0.48)--(0,0.12) (-0.22,0.36)--(0.22,0.36) (0,0.12)--(-0.17,-0.16) (0,0.12)--(0.17,-0.16);}
 ]
-    \draw[sys] (1.5,1.0) rectangle (12.6,-6.65);
-    \node[font=\footnotesize\bfseries, text=haitayblue, anchor=north west] at (1.6,0.95) {Hệ thống Haitay};
-    \node[uc] (u1) at (6.8,-0.7)  {\textbf{UC1 Bấm giờ lượt giải}\\{\scriptsize đo thời gian, thống kê nhanh, quản lý lượt, lưu cục bộ}};
-    \node[uc] (u2) at (6.8,-2.3) {\textbf{UC2 Theo dõi tiến bộ}\\{\scriptsize dashboard tương tác, quản lý theo người dùng}};
-    \node[uc] (u3) at (6.8,-4.0)  {\textbf{UC3 Sao lưu lịch sử luyện tập}\\{\scriptsize kết nối máy tính, đồng bộ, sao lưu dài hạn}};
-    \node[uc] (u4) at (6.8,-5.7) {\textbf{UC4 Chuyển thiết bị cho người khác}\\{\scriptsize chuyển user, chỉ xóa sau khi đã sao lưu}};
-    \pic at (0.2,-3.0) {actor}; \node[align=center] at (0.2,-3.55) {Người chơi};
-    \pic at (13.9,-5.4) {actor}; \node[align=center] at (13.9,-5.95) {Người chơi\\kế tiếp};
-    \foreach \i in {1,...,4} { \draw[lnk] (0.45,-2.65) -- (u\i.west); }
-    \draw[lnk] (13.65,-5.1) -- (u4.east);
+    \draw[sys] (0.5,1.0) rectangle (13.1,-6.65);
+    \node[font=\footnotesize\bfseries, text=haitayblue, anchor=north west] at (0.6,0.95) {Hệ thống Haitay};
+    \node[uc] (u1) at (6.8,-0.7)  {\textbf{UC1 Bấm giờ lượt giải}\\{\scriptsize F1 đo thời gian, F2 lưu cục bộ, F3 thống kê nhanh, F4 quản lý lượt}};
+    \node[uc] (u2) at (6.8,-2.3) {\textbf{UC2 Theo dõi tiến bộ}\\{\scriptsize F8 dashboard tương tác}};
+    \node[uc] (u3) at (6.8,-4.0)  {\textbf{UC3 Sao lưu lịch sử luyện tập}\\{\scriptsize F6 đồng bộ thiết bị và máy tính, F7 lưu dài hạn theo người dùng}};
+    \node[uc] (u4) at (6.8,-5.7) {\textbf{UC4 Chuyển thiết bị cho người khác}\\{\scriptsize F5 chuyển user, chỉ xóa sau khi đã sao lưu}};
+    \pic at (-0.7,-3.0) {actor}; \node[align=center] at (-0.7,-3.55) {Người chơi};
+    \pic at (14.4,-5.4) {actor}; \node[align=center] at (14.4,-5.95) {Người chơi\\kế tiếp};
+    \foreach \i in {1,...,4} { \draw[lnk] (-0.45,-2.65) -- (u\i.west); }
+    \draw[lnk] (14.15,-5.1) -- (u4.east);
     \draw[inc] (u4.north east) to[bend right=45] (u3.south east);
-    \node[font=\scriptsize, black!60, anchor=west] at (10.9,-4.85) {«include»};
+    \node[font=\scriptsize, black!60, anchor=west] at (10.95,-4.95) {«include»};
 \end{tikzpicture}
-
-\footnotesize Dòng nhỏ: 10 chức năng của Chương 1. Smart Cube: tùy chọn, ngoài phạm vi.
 \end{frame}
+
+
 
 % ================================================================ 3a
 \begin{frame}{3. Core logic: máy trạng thái bấm giờ}
@@ -152,61 +209,87 @@ Nhiều người dùng chung thiết bị & Chuyển user, dữ liệu tách ri�
     \node[st] (hold) at (3.6,0) {Đang giữ};
     \node[st] (ready) at (7.2,0) {Sẵn sàng};
     \node[st, fill=haitayorange!15, draw=haitayorange] (run) at (10.8,0) {Chạy};
-    \node[st] (stop) at (10.8,-2.8) {Dừng};
-    \draw[tr] (idle) -- node[lb, above=4pt]{hai pad\\cùng chạm} (hold);
+    \node[st] (stop) at (10.8,-1.9) {Dừng};
+    \draw[tr] (idle) -- node[lb, above=4pt]{hai pad cùng\\chạm: $t_{\mathrm{reg}}$} (hold);
     \draw[tr] (hold) -- node[lb, above=4pt]{giữ đủ\\1,5~s} (ready);
     \draw[tr] (hold) to[bend left=35] (idle);
     \node[lb] at (1.8,-1.25) {nhả trước 1,5~s};
     \draw[tr] (ready) -- node[lb, above=4pt]{nhả ít nhất\\một pad: $t_0$} (run);
     \draw[tr] (run) -- node[lb, right=6pt]{hai pad cùng\\chạm lại: $t_1$} (stop);
     \draw[tr] (stop) -| (idle);
-    \node[lb] at (5.4,-3.15) {chọn OK, +2 hoặc DNF; ghi flash; cập nhật Ao5, Ao12, Ao100};
+    \node[lb] at (5.4,-2.25) {chọn OK, +2 hoặc DNF; ghi flash; cập nhật Ao5, Ao12, Ao100};
 \end{tikzpicture}
 
-\bigskip
+\medskip
+\begin{tikzpicture}[font=\scriptsize, nm/.style={font=\scriptsize\bfseries, text=haitayblue}]
+\pic at (0,0)    {stackmat={0}{0}{0}{0.00}{black!45}};
+\pic at (2.8,0)  {stackmat={1}{1}{1}{0.00}{black!85}};
+\pic at (5.6,0)  {stackmat={1}{1}{2}{0.00}{black!85}};
+\pic at (8.4,0)  {stackmat={0}{1}{3}{3.27}{haitayorange}};
+\pic at (11.2,0) {stackmat={1}{1}{0}{8.41}{haitayblue}};
+\foreach \x in {1.4,4.2,7.0,9.8} { \draw[-{Stealth[length=1.6mm]}, thick, haitayblue] (\x-0.17,0) -- (\x+0.17,0); }
+\draw[haitayblue, densely dashed, {Stealth[length=1.3mm]}-{Stealth[length=1.3mm]}] (1.4,0.57) -- node[above, inner sep=1.5pt, text=haitayblue] {giữ đủ 1,5~s} (4.2,0.57);
+\draw[haitayorange, thick, {Stealth[length=1.4mm]}-{Stealth[length=1.4mm]}] (7.0,0.57) -- node[above, inner sep=1.5pt, text=haitayorange] {\textbf{thời gian solve}} (9.8,0.57);
+\foreach \x/\tm/\cl in {1.4/t_{\mathrm{reg}}/haitayblue, 7.0/t_0/haitayorange, 9.8/t_1/haitayorange} {
+  \draw[\cl, thick] (\x,0.44) -- (\x,0.72);
+  \node[text=\cl, anchor=south, inner sep=1pt] at (\x,0.72) {$\tm$};
+}
+\node[nm] at (0,-0.66) {Chờ};
+\node[nm] at (2.8,-0.66) {Đang giữ};
+\node[nm] at (5.6,-0.66) {Sẵn sàng};
+\node[nm, text=haitayorange] at (8.4,-0.66) {Chạy};
+\node[nm] at (11.2,-0.66) {Dừng};
+\node[anchor=north] at (5.6,-0.86) {Pad trắng: chưa chạm; cam: đang chạm. Đèn đỏ: đang giữ; xanh: đủ 1,5~s; vàng: đang tính giờ.};
+\end{tikzpicture}
+
 \raggedright\small
 Thời gian solve $= t_1 - t_0$. Cạnh chạm chỉ được công nhận sau ba mẫu ổn định, nhưng mốc giờ lùi về mẫu đầu tiên, nên chống nảy không cộng thêm độ trễ.
 \end{frame}
+
 
 % ================================================================ 3b
 \begin{frame}{3. Yêu cầu phi chức năng đo được}
 \footnotesize
 \begin{columns}[T]
-\column{0.49\textwidth}
-\begin{tabular}{L{0.75cm} L{4.95cm}}
+\column{0.54\textwidth}
+\begin{tabular}{L{0.6cm} L{5.4cm}}
 \toprule
 \hrow \hc{Mã} & \hc{Chỉ tiêu} \\
 \midrule
-\srow N1 & Mốc giờ có độ phân giải dưới 1~ms \\
-N2 & Trễ phát hiện chạm 2 đến 10~ms; sai lệch $\pm 10$~ms \\
-\srow N3 & Chạm hai tay dưới 1,5~s không làm đồng hồ sẵn sàng \\
-N4 & 0 bản ghi đã chốt bị mất qua 100 lần cắt điện \\
-\srow N5 & 0 mất, 0 trùng khi rơi kết nối Bluetooth \\
-N6 & Trên 100 lượt, thiết kế 512 lượt chưa đồng bộ \\
+\srow N1 & Độ phân giải mốc giờ dưới 1~ms; trễ chạm 2 đến 10~ms, sai lệch $\pm 10$~ms \\
+N2 & Chạm dưới 1,5~s không sẵn sàng; màn hình 10 lần mỗi giây, đọc ở 60~cm \\
+\srow N3 & 0 bản ghi đã chốt mất qua 100 lần cắt điện; 0 mất, 0 trùng khi rơi kết nối \\
+N4 & Bộ nhớ chịu 5 buổi chưa đồng bộ: dự báo 315 lượt, thiết kế 512 lượt; đồng bộ 512 bản ghi dưới 10~s \\
 \bottomrule
 \end{tabular}
-\column{0.49\textwidth}
-\begin{tabular}{L{0.75cm} L{4.95cm}}
+
+\column{0.46\textwidth}
+\begin{tabular}{L{0.6cm} L{4.8cm}}
 \toprule
 \hrow \hc{Mã} & \hc{Chỉ tiêu} \\
 \midrule
-\srow N7 & Đồng bộ 512 bản ghi dưới 10~s \\
-N8 & Màn hình 10 lần mỗi giây, đọc được ở 60~cm \\
-\srow N9 & Chạy liên tục 24 giờ không khởi động lại \\
-N10 & Nguồn USB-C 5~V; pin CR2032 chỉ nuôi đồng hồ thực \\
-\srow N11 & Thân một thanh; pad còn nhạy sau 10.000 lần chạm \\
-N12 & Module firmware kiểm thử riêng được \\
+\srow N5 & Một lượt giải dài tới 60 phút không tràn bộ đếm, hiển thị đúng \\
+N6 & Chạy trọn buổi 210 phút bằng sạc dự phòng qua USB-C 5~V; thử bền 24 giờ \\
+\srow N7 & Thân một thanh; pad còn nhạy sau 10.000 lần chạm \\
+N8 & Module firmware kiểm thử riêng được \\
 \bottomrule
 \end{tabular}
 \end{columns}
 
-Kiểm chứng: máy phân tích logic, relay cắt nguồn, ngắt Bluetooth 20 đến 50 lần.
+\smallskip
+{\footnotesize
+Kiểm chứng bên-thứ-ba có thể gồm: máy đo thời gian riêng, test suites, các kịch bản nguồn điện và Bluetooth (ví dụ: ngắt/mở Bluetooth 5 đến 10 lần).
+}
 \end{frame}
+
+
 
 % ================================================================ 4
 \begin{frame}{4. Kiến trúc bốn lớp và giao thức từng chặng}
 \centering
-\resizebox{\linewidth}{!}{%
+
+\vspace{0.25cm}
+\resizebox{0.95\linewidth}{!}{%
 \begin{tikzpicture}[
     font=\footnotesize,
     own/.style={draw=haitayblue, fill=haitayblue!22, rounded corners=3pt, minimum height=0.85cm, text width=3.3cm, align=center},
@@ -236,9 +319,12 @@ Kiểm chứng: máy phân tích logic, relay cắt nguồn, ngắt Bluetooth 20
     \end{scope}
 \end{tikzpicture}}
 
-\smallskip
-{\footnotesize Nền xanh: nhóm tự xây dựng. Nền xám: dùng lại của bên thứ ba.}
+
+\medskip
+{\tiny Nền xanh: nhóm tự xây dựng. Nền xám: dùng lại của bên thứ ba.}
 \end{frame}
+
+
 
 % ================================================================ 4b
 \begin{frame}{4. Luồng đồng bộ: không mất, không trùng}
@@ -261,9 +347,11 @@ Kiểm chứng: máy phân tích logic, relay cắt nguồn, ngắt Bluetooth 20
     \draw[bck] ([yshift=-4pt]b.west) -- node[below, m]{\texttt{ACK(seq)}\\sau COMMIT} ([yshift=-4pt]d.east);
 \end{tikzpicture}
 
+
 \bigskip
+\centering
 \raggedright\small
-\begin{tabular}{L{4.3cm} L{7.0cm}}
+\begin{tabular}{L{4.8cm} L{6.4cm}}
 \toprule
 \hrow \hc{Bất biến} & \hc{Cơ chế duy nhất bảo đảm} \\
 \midrule
@@ -274,52 +362,64 @@ Chỉ ACK phần đã nằm trên đĩa & \texttt{ACK} gửi sau khi giao dịch
 \end{tabular}
 \end{frame}
 
+
+
+
 % ================================================================ 5
 \begin{frame}{5. Thiết bị, chi phí và lợi ích}
 \begin{columns}[T]
-\column{0.66\textwidth}
-\scriptsize
-\begin{tabular}{L{3.6cm} C{0.3cm} R{1.1cm} R{1.2cm}}
+\column{0.54\textwidth}
+\footnotesize
+\begin{tabular}{L{4.2cm} C{0.4cm} R{1.8cm}}
 \toprule
-\hrow \hc{Linh kiện} & \hc{SL} & \hc{Đơn giá} & \hc{Cộng} \\
+\hrow \hc{Linh kiện} & \hc{SL} & \hc{Đơn giá (đ)} \\
 \midrule
-\srow Bo ESP32-S3$^\dagger$ & 3 & 295.000 & 885.000 \\
-TFT 1,54 inch ST7789 & 2 & 85.000 & 170.000 \\
-\srow Flash 12~KB trong module & 3 & 0 & 0 \\
-DS3231 kèm pin CR2032 & 2 & 44.000 & 88.000 \\
-\srow MPR121 (dự phòng) & 2 & 25.000 & 50.000 \\
-Lá đồng, dây, ba nút$^\dagger$ & 3 & 130.000* & 390.000 \\
-\srow Vỏ in 3D & 2 & 96.000 & 192.000 \\
+\srow Bo ESP32-S3$^\dagger$ & 3 & 295.000 \\
+TFT 1,54 inch ST7789, SPI & 2 & 85.000 \\
+\srow Flash 12~KB trong module & 3 & 0 \\
+DS3231 kèm pin CR2032 & 2 & 44.000 \\
+\srow MPR121 (cứu nhánh lá đồng) & 2 & 25.000 \\
+Lá đồng, dây, ba nút nhấn$^\dagger$ & 3 & 130.000* \\
+\srow Vỏ in 3D, hai lần in & 2 & 96.000 \\
 \midrule
-\textbf{Tổng (đồng)} & & & \textbf{1.775.000} \\
+\textbf{Tổng trần (đã gồm số lượng)} & & \textbf{1.775.000} \\
+\midrule
+Nút bấm bệt (pad thay thế) & 6 & 30.000 \\
+\srow \textbf{Dự kiến mua, giá 29-11} & & \textbf{1.905.000} \\
 \bottomrule
 \end{tabular}
 
-{\tiny Mọi linh kiện ít nhất 2 bản; $^\dagger$ tối quan trọng, 3 bản. Giá tháng 10/2026, chưa gồm vận chuyển; * là ước lượng.}
-\column{0.31\textwidth}
+
+\column{0.42\textwidth}
 \textbf{Lợi ích dự kiến}
-\begin{itemize}\footnotesize
-\item Một bộ hoàn chỉnh khoảng 650.000 đồng; Stackmat G5 giá 0,9 đến 1,0 triệu (\emph{chưa tính sản xuất hàng loạt.})
-\item Không nhập tay từ lượt solve tới biểu đồ.
+\begin{itemize}\scriptsize
+\item Một bộ hoàn chỉnh khoảng 650.000 đồng; Stackmat G5 giá 900.000 đến 950.000 đồng (\emph{chưa tính sản xuất hàng loạt.})
+\item Không nhập tay kết quả, thông số solve tới thẳng biểu đồ.
 \item Dữ liệu ở lại máy người chơi, không phí dịch vụ.
 \item Mã nguồn mở, kết nối cộng đồng.
 \end{itemize}
+
+
+\smallskip
+{\tiny Bảng là trần mua theo giá tháng 10/2026 (đã cộng một mỗi loại; $^\dagger$ tối quan trọng, 3 bản); trần tiền 2.000.000 đồng. Giá kiểm 29-11: TFT 105.000, bo bản N16 265.000. Chưa gồm vận chuyển; * là ước lượng.\par}
 \end{columns}
 \end{frame}
+
+
 
 % ================================================================ 6
 \begin{frame}{6. Lựa chọn công nghệ và lý do}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
 \renewcommand{\arraystretch}{0.9}
-\begin{tabular}{L{2.1cm} L{2.2cm} L{2.2cm} L{5.8cm}}
+\begin{tabular}{L{2.3cm} L{2.2cm} L{2.5cm} L{5.8cm}}
 \toprule
 \hrow \hc{Hạng mục} & \hc{Chọn} & \hc{Không chọn} & \hc{Lý do} \\
 \midrule
-\srow Truyền thông & Bluetooth LE & Wi-Fi, Zigbee & Vài mét, vài KB mỗi buổi; USB-C dự phòng \\
-Vi điều khiển & ESP32-S3 N8 & Pico 2 W; STM32WB55 dự phòng & Chạm và BLE có sẵn; hệ sinh thái trưởng thành \\
+\srow Truyền thông & Bluetooth LE; thay thế: Wi-Fi & Zigbee & Vài mét, vài KB mỗi buổi; Wi-Fi dùng chung khung và ACK \\
+Vi điều khiển & ESP32-S3 N8 & Pico 2 W; STM32WB55 \newline dự phòng & Chạm và BLE có sẵn; hệ sinh thái trưởng thành \\
 \srow Lưu trên thiết bị & Flash trong chip & Chip nhớ ngoài & 0 đồng; ghi thêm và CRC chịu rút cáp \\
-Gateway tới server & HTTP/REST & MQTT & Trả seq đã lưu sau COMMIT; MQTT cần thêm broker \\
+Gateway tới server & HTTP/REST & MQTT & Trả seq đã lưu sau COMMIT \\
 \srow Cơ sở dữ liệu & SQLite & InfluxDB & Vài MB, cần quan hệ và khóa chống trùng \\
 Backend & Python: bleak, FastAPI & Web Bluetooth & Chạy nền, tự nối lại; Web Bluetooth phải bấm mỗi lần \\
 \srow Web & Trang tĩnh Chart.js, SSE & Grafana, WebSocket & Không thêm dịch vụ; chỉ cần đẩy một chiều \\
@@ -327,145 +427,209 @@ Backend & Python: bleak, FastAPI & Web Bluetooth & Chạy nền, tự nối lạ
 \end{tabular}
 \end{frame}
 
+
+
 % ================================================================ 7
-\begin{frame}{7. Tiến độ: luồng dữ liệu đầu cuối}
-\small
-Linh kiện chưa về đủ, nên nhóm chạy cả luồng bằng \textbf{mô phỏng Python}. Logic bản ghi, CRC, đồng bộ và lược đồ là mã thật.
+\begin{frame}{7. Tiến độ và nguồn lực hiện thời}
+\footnotesize
+
+
+Nhóm đã hoàn thành phần đặc tả bài toán (ba chương, tham khảo \href{{https://github.com/moonshineTP/Haitay}}{github}). 
+
+\smallskip
+Dưới mô hình bốn cột mốc, nhóm giải trình những nguồn lực hiện tại và chỉ điểm các triển khai tương lai gần.
 
 \medskip
 \centering
 \begin{tikzpicture}[
     font=\scriptsize,
-    done/.style={draw=haitaygreen, fill=haitaygreen!10, rounded corners=3pt, text width=2.65cm, minimum height=1.5cm, align=center},
-    todo/.style={draw=black!40, fill=black!5, rounded corners=3pt, text width=2.65cm, minimum height=0.9cm, align=center},
+    done/.style={draw=haitaygreen, fill=haitaygreen!10, rounded corners=3pt, text width=2.65cm, minimum height=1.6cm, align=center},
+    todo/.style={draw=black!40, fill=black!5, rounded corners=3pt, text width=2.65cm, minimum height=1.25cm, align=center, anchor=north},
     hd/.style={font=\footnotesize\bfseries, text=haitayblue},
     arr/.style={-{Stealth[length=2mm]}, thick, haitayblue}
 ]
-    \foreach \px/\nm/\hdr/\txt in {0/s/Cảm biến/{Tín hiệu hai pad 1~kHz, trễ 2 đến 10~ms; máy trạng thái, bộ nhớ ảo},
-                             3.4/p/Giao thức/{Khung LOG 11 bản ghi, \texttt{ACK}, \texttt{SET\_TIME} qua BLE ảo},
-                             6.8/d/Cơ sở dữ liệu/{SQLite, khóa \texttt{(device\_id, seq)}, ACK sau COMMIT},
-                             10.2/u/Giao diện/{Truy vấn Ao5, Ao12, Ao100; biểu đồ xuất tệp tĩnh}} {
-        \node[hd] at (\px,1.15) {\hdr};
-        \node[done] (\nm) at (\px,0) {\txt};
+    \foreach \px/\nm/\hdr/\txt in {
+        0/s/Thiết bị/{Tín hiệu hai pad 1~kHz, trễ 2 đến 10~ms; máy trạng thái, bộ nhớ ảo},
+        3.4/p/Giao thức/{Khung LOG 11 bản ghi, \texttt{ACK}, \texttt{SET\_TIME} qua BLE ảo},
+        6.8/d/Cơ sở dữ liệu/{SQLite, khóa \texttt{(device\_id, seq)}, ACK sau COMMIT},
+        10.2/u/Giao diện/{Truy vấn Ao5, Ao12, Ao100; biểu đồ xuất tệp tĩnh}
+    } {
+        \node[hd] at (\px, 1.15) {\hdr};
+        \node[done] (\nm) at (\px, 0) {\txt};
     }
+
     \foreach \a/\b in {s/p, p/d, d/u} { \draw[arr] (\a) -- (\b); }
-    \foreach \px/\txt in {0/{Chưa có: ESP32-S3 và pad thật}, 3.4/{Chưa có: thực hành GATT NimBLE, bleak}, 6.8/{Chưa có: nghiên cứu FastAPI}, 10.2/{Chưa có: hiểu sơ lược Chart.js và SSE}} {
-        \node[todo] at (\px,-1.45) {\txt};
+
+    \foreach \nm/\txt in {
+        s/{Chưa có: ESP32-S3 và pad thật. $\rightarrow$ Mô phỏng Wokwi},
+        p/{Chưa có: thực hành GATT NimBLE, bleak. $\rightarrow$ Học giao thức qua prototype},
+        d/{Chưa có: nghiên cứu FastAPI. $\rightarrow$ Nghiên cứu docs},
+        u/{Chưa có: hiểu sơ lược Chart.js và SSE. $\rightarrow$ Xây dựng wireframe trên stub}
+    } {
+        \node[todo] at ([yshift=-0.2cm]\nm.south) {\txt};
     }
 \end{tikzpicture}
 
+
 \medskip
 \raggedright
-Khung xanh: đã chạy trong mô phỏng. Khung xám: việc chuyển sang phần cứng và web.
+{\footnotesize Khung xanh: đã chạy trong mô phỏng. Khung xám: rủi ro và giải pháp bước-một.}
 \end{frame}
 
+
+
 \section{Mô phỏng (WIP)}
+
+
+
+
 
 % ================================================================ 7b
 \begin{frame}{7. Kết quả mô phỏng: các phép kiểm tra}
 \footnotesize
-\begin{tabular}{L{0.7cm} L{4.8cm} L{7.0cm}}
+
+Để nghiên cứu tiền khả thi và phát hiện rủi ro, ta xây dựng prototype tối thiểu trên wokwi và xử lý Core logic ở chương trên.
+
+
+\begin{tabular}{L{5.0cm} L{7.0cm}}
 \toprule
-\hrow \hc{Mã} & \hc{Kịch bản bất lợi} & \hc{Kết quả trong mô phỏng} \\
+\rowcolor{blue!50!black} % Thay bằng tên màu nền bạn dùng cho header
+\hc{Kịch bản bất lợi} & \hc{Kết quả trong mô phỏng} \\
 \midrule
-\srow T1 & 400 lượt, trễ cảm biến giả định 2 đến 10~ms & Sai lệch TB $-0{,}01$~ms, SD 3,26~ms, trong $[-7, 7]$~ms \\
-S2 & Rơi BLE sau khung 7, mất một ACK & 3 lần kết nối, 11 bản ghi gửi lại bị loại trùng \\
-\srow S3 & 100 lần cắt điện giữa lúc ghi & 0 bản ghi đã chốt bị mất \\
-S4 & Một khung bị lật một byte & Bị từ chối, lần kết nối sau gửi lại đủ \\
-\srow S5 & 512 lượt chưa đồng bộ & Lượt 513 bị từ chối tới khi đồng bộ \\
-S7 & Chuyển người dùng A sang B & WIPE bị từ chối khi chưa ACK; A 30 lượt, B 12 lượt \\
+\srow 400 lượt, trễ cảm biến giả định 2 đến 10~ms & Sai lệch TB $-0{,}01$~ms, SD $3{,}26$~ms, trong $[-7, 7]$~ms \\
+Rơi BLE sau khung 7, mất một ACK & 3 lần kết nối, 11 bản ghi gửi lại bị loại trùng \\
+\srow 100 lần cắt điện giữa lúc ghi & 0 bản ghi đã chốt bị mất \\
+Một khung bị lật một byte & Bị từ chối, lần kết nối sau gửi lại đủ \\
+\srow 512 lượt chưa đồng bộ & Lượt 513 bị từ chối tới khi đồng bộ \\
+Chuyển người dùng A sang B & WIPE bị từ chối khi chưa ACK; A 30 lượt, B 12 lượt \\
 \bottomrule
 \end{tabular}
 
+
 \medskip
-\small Mã chạy theo Repo: \texttt{python -I code/sim/run\_scenarios.py}\\
-\footnotesize S3, S5 dùng mô hình ghi từng byte; xóa sector flash chưa được mô phỏng.
+\small Mã chạy: \texttt{python -I code/sim/test/run\_scenarios.py} (xem Github)
+
+\smallskip
+\scriptsize \emph{Lưu dữ liệu phía ESP32 dùng mô hình ghi từng byte; logic xử lý sector flash hướng dữ liệu chưa được mô phỏng.}
 \end{frame}
 
+
+
+
 % ================================================================ 7c
-\begin{frame}{7. Kết quả mô phỏng: đo giờ và dữ liệu mẫu}
-\begin{columns}[T]
-\column{0.5\textwidth}
+\begin{frame}{7. Kết quả mô phỏng: tín hiệu, đo giờ và buổi tập}
 \centering
-\includegraphics[width=\linewidth,height=0.62\textheight,keepaspectratio]{sim_timing.png}\\
-\footnotesize Logic đo giờ không cộng sai số ngoài độ trễ giả định; chưa đo trên pad thật
-\column{0.5\textwidth}
-\centering
-\includegraphics[width=\linewidth,height=0.62\textheight,keepaspectratio]{sim_rolling.png}\\
-\footnotesize Dữ liệu sinh 90 ngày, 3.443 lượt, qua khung giao thức thật trên BLE ảo, truy vấn từ SQLite
-\end{columns}
+\begin{minipage}[t]{0.49\textwidth}\centering
+\includegraphics[width=\linewidth,height=0.275\textheight,keepaspectratio]{sim_pad_signal.png}\\[-1pt]
+\scriptsize\textbf{Một lần giải Rubik:} tín hiệu hai pad cảm ứng.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}\centering
+\includegraphics[width=\linewidth,height=0.275\textheight,keepaspectratio]{sim_timing_chain.png}\\[-1pt]
+\scriptsize\textbf{400 lần giải giả lập:} lệch giờ thật tối đa 7~ms.
+\end{minipage}
+
+\vspace{4pt}
+\begin{minipage}[t]{0.49\textwidth}\centering
+\includegraphics[width=\linewidth,height=0.275\textheight,keepaspectratio]{sim_solve_events.png}\\[-1pt]
+\scriptsize\textbf{Một buổi tập 210 phút:} ghi, gửi và xoá dữ liệu.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}\centering
+\includegraphics[width=\linewidth,height=0.275\textheight,keepaspectratio]{sim_longrun.png}\\[-1pt]
+\scriptsize\textbf{Cùng buổi tập:} dòng điện và pin sạc dự phòng.
+\end{minipage}
+
+\bigskip
+{\scriptsize Dữ liệu Stub mô phỏng mẫu 90 ngày, 3.443 lượt giải, một Profile.
+\newline $\rightarrow$ đảm bảo trải nghiệm hai Use case đầu tiên\par}
 \end{frame}
+
+
+
 
 % ================================================================ 7d
 \begin{frame}{7. Mô phỏng: Wokwi trên ESP32-S3}
 \begin{columns}[T]
-\column{0.57\textwidth}
+
+
+\column{0.50\textwidth}
 \centering
-\includegraphics[width=\linewidth]{wokwi_circuit_full.png}\\
-{\scriptsize Mạch: ESP32-S3, hai nút chạm, ba nút chức năng}
+\includegraphics[width=\linewidth]{wokwi_circuit_v2.png}\\
+{\scriptsize Mạch trên breadboard: ESP32-S3, TFT màu, DS1307, hai pad và bốn nút\par}
+
 
 \smallskip
-{\scriptsize \url{https://wokwi.com/projects/480535692769291265}}
-\column{0.41\textwidth}
+{\tiny\url{https://wokwi.com/projects/482105817749335041}}
+\column{0.45\textwidth}
 \centering
-\includegraphics[width=0.72\linewidth]{wokwi_serial_crop.png}\\
-{\scriptsize Cổng nối tiếp lúc đồng bộ}
+\includegraphics[width=0.45\linewidth]{wokwi_display_v2.png} \\
+{\scriptsize Màn hình lúc dừng, lần chạy 2: 5,36~s kèm phạt +2, hiệu dụng 7,36~s\par}
 
-\raggedright\scriptsize
+
+\medskip
 \begin{itemize}
-\item 6 lượt, 12 dòng \texttt{REC}, 0 lỗi CRC, 6 hàng SQLite.
-\item Ao5 3,30~s trên thiết bị và máy tính.
-\item Pad lập trình sẵn (AUTOPLAY) vì Wokwi không giữ hai phím; nút +2 và Đồng bộ bấm thật.
+\scriptsize
+\item Lần chạy 2: 1 lượt giải thật, 4 dòng \texttt{REC}, 0 lỗi CRC, 1 hàng SQLite.
+\item Đo 5,366~s; phạt +2 sau khi chốt thành bản ghi sửa.
+\item Một nút nâng cả hai pad, nên một bàn tay chạy trọn lượt giải.
 \end{itemize}
+
+
 \end{columns}
 \end{frame}
 
-% ================================================================ 7e
-\begin{frame}{7. Mô phỏng: Wokwi, một lượt giải (UC1)}
-\centering
-\animategraphics[height=0.55\textheight,controls,loop,autoplay]{1}{figures/wokwi/f}{01}{11}
-
-\smallskip
-\small Giữ tay, GO!, chạy, dừng 2,42~s, chọn +2, đồng bộ 6 dòng \texttt{REC} (Ao5 3,30~s). Pad lập trình sẵn (AUTOPLAY).\\
-\footnotesize \href{https://wokwi.com/projects/480535692769291265}{Mở mô phỏng trên Wokwi}; hình động chạy trong Adobe Reader, Okular.
-\end{frame}
 
 
 \section{Phân công và dự tính}
 
+
+
+
 % ================================================================ 8
 \begin{frame}{8. Phân công, kho mã và khó khăn}
+\small
 \begin{columns}[T]
 \column{0.55\textwidth}
 \footnotesize
 \begin{tabular}{L{2.6cm} L{4.0cm}}
 \toprule
-\hrow \hc{Thành viên} & \hc{Phụ trách} \\
+\hrow \hc{Thành viên} & \hc{Phụ trách (số gói việc)} \\
 \midrule
-\srow Phạm Gia Hưng & Trưởng nhóm; đặc tả, thiết kế, mô phỏng; frontend dashboard, định nghĩa dữ liệu \\
-Đỗ Trường Giang & Backend phần cứng: mạch, firmware, triển khai logic thiết bị \\
-\srow Nguyễn Anh Bảo & Backend phần mềm: bridge BLE, API, SQLite, triển khai logic hiển thị \\
-Dương Thanh Minh & Mua thiết bị; kiểm thử và QA phần cứng \\
+\srow Phạm Gia Hưng & Trưởng nhóm; đặc tả, thiết kế, mô phỏng; dashboard, định nghĩa dữ liệu (10) \\
+Đỗ Trường Giang & Backend phần cứng: mạch, đo giờ, vòng flash, GATT, Wi-Fi (9) \\
+\srow Nguyễn Anh Bảo & Backend phần mềm: bridge BLE, ingest, API, SQLite, đồng bộ; tối ưu bench (9) \\
+Dương Thanh Minh & Mua sắm, căn giá; kiểm thiết bị, thử pad, đo trễ chạm; nghiệm thu N1 đến N8, gate bàn giao (8) \\
 \bottomrule
 \end{tabular}
 
-\smallskip
-Kho mã: \url{https://github.com/moonshineTP/Haitay}
+
+
+
+
 \column{0.42\textwidth}
 \textbf{Khó khăn và rủi ro lớn nhất}
-\begin{itemize}\footnotesize
-\item Xóa sector flash treo task 45 đến 400~ms, nên chỉ xóa lúc Chờ.
-\item Bluetooth LE dễ trễ tiến độ; giao thức đã chốt và kiểm thử trước.
+
+
+\begin{itemize}
+\scriptsize
+\item Xử lý sector flash treo task điển hình 70~ms, tối đa 500~ms. Có thể cần memory ngoài.
+\item Bluetooth LE dễ trễ tiến độ; kết nối 4 tầng cần sự phân công hỗ trợ tốt.
 \item Đo độ trễ tuyệt đối cần thiết bị tham chiếu.
-\item Cảm biến chạm có thể kích hoạt sai khi tay ẩm hoặc gần bộ sạc.
+\item Cảm biến lá đồng dễ hỏng, có thể kích hoạt sai khi tay ẩm hoặc gần bộ sạc.
 \end{itemize}
+
+
+\smallskip
+\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\scriptsize Kho mã: \newline \url{https://github.com/moonshineTP/Haitay}}}
 \end{columns}
 \end{frame}
 
 
+
 \begin{frame}[standout]
 Cảm ơn thầy và các bạn\\[0.4em]
-\normalsize Đo từng giây, thấy từng tiến bộ.
+\normalsize Đồng hành từng giây, từng tiến bộ.
 \end{frame}
+
+
 
 \end{document}

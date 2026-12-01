@@ -1,0 +1,23 @@
+$ python -I code/sim/test/run_core_demo.py --list   (export of pin b11ac6b)
+Haitay core demo cases, replayed from code/sim/haitay without any hardware.
+
+  path    case          description
+  ------- ------------- --------------------------------------------------------
+  happy   happy         One nominal solve from arming through commit to sync
+  alt     short-touch   A two-hand touch released before 1.5 s, so nothing arms
+  alt     plus2         A +2 decided after the solve was already stored
+  alt     dnf           A DNF decided after the solve was already stored
+  alt     log-full      Solve 513 refused while 512 records wait for the PC
+  alt     power-cut     Supply cut in the middle of a write, then a reboot
+  alt     ble-drop      The link drops mid sync, with no loss and no duplicate
+
+  python -I code/sim/test/run_core_demo.py --path happy
+  python -I code/sim/test/run_core_demo.py --path alt --case short-touch
+  python -I code/sim/test/run_core_demo.py --path all
+
+  --with-display  list every panel redraw instead of one summary line; the table
+                  hides them by default because at 4 Hz they bury the solve
+
+  traces land in tmp\sim\core_demo/<case>.json, schema haitay.core_demo.v1
+  the JSON always holds every redraw, whatever the table shows
+exit=0

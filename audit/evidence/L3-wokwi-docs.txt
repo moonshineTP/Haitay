@@ -1,0 +1,38 @@
+$ grep -n "waiting for a turn\|^## Run\|^# \|five rows\|56 lines" code/wokwi/RESULTS.md   (pin b11ac6b)
+1:# Wokwi run 1 results
+78:The milestone of 30-11-2026 rebuilt the circuit and closed the blocker with the three firmware majors. Every number above still belongs to run 1, because run 2 is waiting for a turn on the site.
+100:## Run 2 results, 30-11-2026
+119:## Run 4 results, 01-12-2026
+121:Run 4 exists because the circuit changed after run 3. The drawing carried six wire crossings, five inside the orange SPI bundle and one where blue passed over purple, all caused by the module head
+135:One consequence of run 4 is still open, and it is the reason the reorder cannot be called finished. `writing/chapters/chap5.tex` carries the hardware pin table, and its rows give CS on GPIO 10, MO
+147:- `Haitay/code/wokwi/serial_run4.txt`: the whole serial log of run 4, 56 lines, the first on the pin map of 01-12-2026
+$ wc -l code/wokwi/serial_run4.txt ; last byte
+55 code/wokwi/serial_run4.txt
+0000000  \n
+$ ls code/hardware ; grep -n pinmap code/hardware/README.md
+README.md
+5:- `pinmap.md`: chân ESP32-S3 cho hai pad, màn hình, DS3231 và nguồn USB-C (`G1`).
+$ grep -nE "IRQ" writing/chapters/chap5.tex code/wokwi/BOM-MAP.md code/wokwi/LAYOUT.md
+code/wokwi/BOM-MAP.md:17:MPR121 | 2 | none | n/a | would use SDA 9, SCL 8, IRQ 6 | Docs search finds no MPR121 part [S5]. A custom chip th
+code/wokwi/LAYOUT.md:81:art. GPIO 6 (column 14) stays free for the MPR121 IRQ, which has no Wokwi part; the MPR121 would join SDA and SCL
+$ sed -n 122p code/wokwi/LAYOUT.md ; sed -n 44,49p code/wokwi/sketch.ino
+The pin map of 01-12-2026 moves only wire ends and two lines of `sketch.ino`, so the three earlier rows still hold, and run 4 confirms the new buses end to end. Because the panel now shares no pin with the Arduino variant's own SCK and MISO, `setup()` still claims the bus with `SPI.begin(SCK, -1, MOSI, CS)`; the call is what keeps MISO off GPIO 13, so it stays whatever the map becomes.
+#ifdef DISPLAY_ILI9341
+// GPIO 10 to 14 mirror the panel header (CS, RST, D/C, MOSI, SCK), so the drawn SPI wires
+// never cross. The Arduino variant's own SCK 12 and MISO 13 would land on D/C and RST, so
+// setup() claims the bus with SPI.begin(SCK, -1, MOSI, CS) before the panel starts.
+const uint8_t PIN_TFT_SCK = 10, PIN_TFT_MOSI = 11, PIN_TFT_CS = 14;
+const uint8_t PIN_TFT_DC = 12, PIN_TFT_RST = 13;
+
+$ closing head 206a405: the same greps on code/wokwi/RESULTS.md and LAYOUT.md
+1:# Wokwi run 1 results
+78:The milestone of 30-11-2026 rebuilt the circuit and closed the blocker with the three firmware majors. Every number above still belongs to run 1, because run 2 is wait
+100:## Run 2 results, 30-11-2026
+119:## Run 4 results, 01-12-2026
+121:Run 4 exists because the circuit changed after run 3. The drawing carried six wire crossings, five inside the orange SPI bundle and one where blue passed over purple,
+135:One consequence of run 4 stayed open until 02-12-2026. `writing/chapters/chap5.tex` carries the hardware pin table, and its rows give CS on GPIO 10, MOSI on 11, SCLK 
+141:## Run 5 results, 02-12-2026
+154:## Run 6 results, 02-12-2026
+123:to end. Because the panel now shares no pin with the Arduino variant's own SCK and MISO, `setup()` stil
+$ deck debt lines at 206a405 are those of the pin (deck unchanged): git diff --stat b11ac6b 206a405 -- presentation/checkpoint1.tex
+(empty diff)

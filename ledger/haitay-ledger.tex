@@ -17,17 +17,17 @@
 \setlength{\parindent}{0pt}
 
 \begin{document}
-{\color{hb}\LARGE\bfseries Haitay, sổ tra cứu Checkpoint 1}\hfill {\small 13/11/2026, cập nhật 08:35 +07}\par
+{\color{hb}\LARGE\bfseries Haitay, sổ tra cứu Checkpoint 1}\hfill {\small 13/11/2026, cập nhật 29-11-2026 12:02 +07}\par
 \small Nhóm Hai Người, IT4735. Trình bày 10 đến 15 phút. Mọi đường dẫn tính từ thư mục \texttt{Haitay/}.
 
 \blk{Đường dẫn chính}
 \begin{tabular}{L{3.2cm} L{14.2cm}}
 \toprule
 Kho mã & \url{https://github.com/moonshineTP/Haitay}\\
-Wokwi công khai & \url{https://wokwi.com/projects/480535692769291265}\\
+Wokwi công khai & \url{https://wokwi.com/projects/482105817749335041}\\
 Slide & \texttt{presentation/checkpoint1.pdf}, lời nói: \texttt{presentation/checkpoint1-script.md}\\
-Báo cáo đặc tả & \texttt{writing/main.pdf} (chương 3 thiết kế, 4 mô phỏng, 5 kế hoạch)\\
-Sổ chất lượng & \texttt{.jidoka/} (gate G1 đến G4, rủi ro \texttt{risks-ranked.txt})\\
+Báo cáo đặc tả & \texttt{writing/main.pdf} (chương 3 đặc tả, 4 thiết kế và tiền triển khai, 5 tài liệu kỹ thuật)\\
+Sổ chất lượng & \texttt{.jidoka/} (gate G1 đến G6, rủi ro \texttt{risks-ranked.txt})\\
 \bottomrule
 \end{tabular}
 
@@ -37,13 +37,13 @@ Sổ chất lượng & \texttt{.jidoka/} (gate G1 đến G4, rủi ro \texttt{ri
 \hrow \hc{\#} & \hc{Mục} & \hc{Slide / báo cáo (trang in)} & \hc{Ý chính để nói}\\
 \midrule
 1 & Giới thiệu, thành viên & S2 / bìa, 1.1 & Timer hai pad kiểu Stackmat, tự lưu và tính Ao5, Ao12, Ao100\\
-2 & Vấn đề, người dùng & S3 / 2.1, 3.1.1 (tr.~21) & Bỏ nhập tay và cáp csTimer; người tự luyện, CLB, phụ huynh\\
-3 & Yêu cầu chức năng, phi chức năng & S4 đến S6 / 1.2, 1.3, 3.1.4 (tr.~23) & 4 use case theo nhu cầu; N1 đến N12 có chỉ tiêu và cách đo\\
-4 & Kiến trúc bốn lớp & S7, S8 / 3.3 (tr.~28) & BLE GATT, HTTP/REST 127.0.0.1, SQL, REST và SSE\\
-5 & Thiết bị, chi phí, lợi ích & S9 / 3.4.1 (tr.~30) & 1.775.000 đ (mọi linh kiện 2 bản, ESP32-S3 và pad 3 bản); một bộ 650.000 đ; G5 0,9 đến 1,0 triệu\\
-6 & Lựa chọn công nghệ & S10 / 2.4, 3.6 (tr.~17, 39) & Ứng viên, ngân sách, độ đơn giản, ablation, stack ở điểm gãy\\
-7 & Tiến độ, luồng dữ liệu & S11 đến S14 / 4.4 đến 4.7 (tr.~47) & Mô phỏng 17/17, ablation A1 đến A6, Wokwi tới SQLite\\
-8 & Phân công, repo, khó khăn & S15 / 5.1 đến 5.3 (tr.~54) & Chia theo lớp; xóa flash chỉ lúc Chờ; BLE dễ trễ\\
+2 & Vấn đề, người dùng & S3 / 2.1, 3.1.1 (tr.~14, 28); mở rộng 3.2.3 (tr.~36) & Bỏ nhập tay và cáp csTimer; người tự luyện, CLB, phụ huynh; giải CLB 10 đến 200 người chỉ là hướng mở rộng\\
+3 & Yêu cầu chức năng, phi chức năng & S4 đến S6 / 1.2, 1.3, 3.1.6 (tr.~5, 8, 33) & 8 chức năng thuộc 4 use case; N1 đến N8 có chỉ tiêu và cách đo\\
+4 & Kiến trúc bốn lớp & S7, S8 / 3.3 (tr.~37) & BLE GATT, HTTP/REST 127.0.0.1, SQL, REST và SSE\\
+5 & Thiết bị, chi phí, lợi ích & S9 / 3.5.8 (tr.~50) & Trần số lượng 1.775.000 đ (mọi linh kiện tối đa 2 bản, ESP32-S3 và pad tối đa 3 bản) dưới trần tiền 2.000.000 đ; dự kiến mua 1.905.000 đ theo giá 29-11; một bộ 650.000 đ; G5 900.000 đến 950.000 đ\\
+6 & Lựa chọn công nghệ & S10 / 2.4, 3.3.2, 4.3 (tr.~24, 39, 63) & Ứng viên, ngân sách, độ đơn giản, ablation, stack ở điểm gãy; Wi-Fi là phương án thay thế của BLE\\
+7 & Tiến độ, luồng dữ liệu & S11 đến S15 / 4.4 (tr.~67 đến 77) & Mô phỏng 17/17, ablation A1 đến A6, Wokwi tới SQLite\\
+8 & Phân công, repo, khó khăn & S17 / 3.5.4, 3.5.5, 5.3 (tr.~47, 48, 81) & Chia theo lớp, 36 gói việc (10, 9, 9, 8), mỗi gói 90 phút; xóa flash chỉ lúc Chờ; BLE dễ trễ\\
 \bottomrule
 \end{tabular}
 
@@ -58,7 +58,7 @@ Sai số đo giờ (400 lượt) & TB $-0{,}01$~ms, SD 3,26~ms, $\pm 7$~ms\\
 Cắt điện khi ghi & 100 lần, 0 bản ghi đã chốt mất\\
 Rơi BLE và mất ACK & 0 mất, 11 bản gửi lại bị loại trùng\\
 Dữ liệu mẫu & 90 ngày, 3.443 lượt\\
-Wokwi & 12 REC, 0 lỗi CRC, 6 hàng, Ao5 3,30~s\\
+Wokwi & Lần chạy 2: 1 lượt thật 5,366~s, phạt +2; 4 REC, 0 lỗi CRC, 1 hàng\\
 \bottomrule
 \end{tabular}
 
@@ -81,7 +81,7 @@ A6 bỏ DS3231 & 20/20 mốc giờ phải đoán\\
 \footnotesize
 \begin{tabular}{L{2.9cm} L{5.4cm}}
 \toprule
-\texttt{writing/chapters/} & \texttt{chap1} đến \texttt{chap5}; \texttt{chap2/} tách theo mục\\
+\texttt{writing/chapters/} & \texttt{chap1} đến \texttt{chap5}; \texttt{chap2/}, \texttt{chap3/} tách theo mục\\
 \texttt{writing/figures/} & \texttt{sim\_*.png}, \texttt{wokwi\_*.png}\\
 \texttt{code/sim/} & \texttt{run\_scenarios.py}, \texttt{run\_ablations.py}, \texttt{wokwi\_ingest.py}\\
 \texttt{code/sim/haitay/} & \texttt{proto}, \texttt{stats}, \texttt{device}, \texttt{pc}, \texttt{schema.sql}\\
@@ -103,28 +103,28 @@ A6 bỏ DS3231 & 20/20 mốc giờ phải đoán\\
 \blk{Lệnh demo (chạy từ \texttt{Haitay/})}
 \begin{tabular}{L{6.4cm} L{11.0cm}}
 \toprule
-\texttt{python -I code/sim/run\_scenarios.py} & 17 phép kiểm tra, khoảng 1 phút, vẽ lại hai hình\\
-\texttt{python -I code/sim/run\_ablations.py} & sáu ablation, khoảng 2 phút\\
-Mở link Wokwi, bấm nút xanh & firmware tự chơi sáu lượt (AUTOPLAY), xem OLED và cổng nối tiếp\\
+\texttt{python -I code/sim/test/run\_scenarios.py} & 17 phép kiểm tra, khoảng 1 phút, vẽ lại hai hình\\
+\texttt{python -I code/sim/test/run\_ablations.py} & sáu ablation, khoảng 2 phút\\
+Mở link Wokwi, bấm nút xanh & giữ nút BOTH PADS 1,5~s, nhả để chạy, bấm lại để dừng; xem TFT và cổng nối tiếp\\
 \bottomrule
 \end{tabular}
 
 \blk{Câu hỏi khó, trả lời ở đâu}
 \begin{tabular}{L{5.0cm} L{12.4cm}}
 \toprule
-Sao không dùng MQTT? & PUBACK chỉ báo broker nhận, chưa báo CSDL đã lưu; ACK cần COMMIT (3.6, ablation A2)\\
-Đây đâu phải dữ liệu thật? & Wokwi chạy firmware thật; chỉ tín hiệu pad là kịch bản; phần cứng là mốc M2 (4.7, 5.4)\\
-Độ trễ thật bao nhiêu? & 2 đến 10~ms mỗi cạnh là ước lượng; mô phỏng chỉ chứng minh firmware không cộng thêm sai số (4.4)\\
+Sao không dùng MQTT? & PUBACK chỉ báo broker nhận, chưa báo CSDL đã lưu; ACK cần COMMIT (4.3.4, ablation A2 ở 4.4.5)\\
+Đây đâu phải dữ liệu thật? & Wokwi chạy firmware thật; chỉ tín hiệu pad là kịch bản; phần cứng là Mốc 2 (4.4.7, 3.5.6)\\
+Độ trễ thật bao nhiêu? & 2 đến 10~ms mỗi cạnh là ước lượng; mô phỏng chỉ chứng minh firmware không cộng thêm sai số (4.4.4)\\
 Có dùng thi đấu được không? & Không, là timer luyện tập, ngoài danh sách WCA chấp thuận\\
-Sao bỏ FRAM? & Không bán sẵn trong nước; flash trong chip đủ nhờ ghi thêm và CRC (3.4.4, 3.6)\\
+Sao bỏ FRAM? & Không bán sẵn trong nước; flash trong chip đủ nhờ ghi thêm và CRC (2.3.6, 4.3.1)\\
 Pin? & Không có pin nuôi; USB-C 5~V; CR2032 chỉ giữ đồng hồ thực\\
 \bottomrule
 \end{tabular}
 
 \blk{Còn mở}
 \begin{itemize}
-\item Phân công: Hưng trưởng nhóm, đặc tả, thiết kế, mô phỏng, frontend dashboard, định nghĩa dữ liệu hiển thị; Giang backend phần cứng và triển khai logic thiết bị; Bảo backend phần mềm và triển khai logic; Minh kiểm thử và QA phần cứng.
-\item Chương 3, năm điểm chờ nhóm quyết: mặc định OK khi dừng, bảng màn hình thiết bị, bản ghi flash hỏng khi nằm yên, lý do loại ESP32 cổ điển, kiểm thử UC12 sao lưu.
+\item Phân công: Hưng trưởng nhóm, đặc tả, mô phỏng, dashboard (10 gói); Giang firmware: mạch, đo giờ, vòng flash, GATT, Wi-Fi (9 gói); Bảo máy tính: bridge BLE, ingest, API, SQLite, đồng bộ, tối ưu bench (9 gói); Minh mua sắm và căn giá (M1 đến M4), kiểm thiết bị, thử pad, đo trễ chạm (M5, M6), nghiệm thu N1 đến N8 và gate bàn giao (M7, M8), tổng 8 gói.
+\item Quyết định chờ, gói việc từng người và lịch: xem \texttt{ledger/milestone-W48.md}.
 \item Wokwi sketch, một blocker: \texttt{later()} so sánh có dấu 32 bit, nên sau 36 phút nhàn rỗi lượt đầu có thể sai; demo dưới 1 phút không bị ảnh hưởng. Bốn lỗi major xem \texttt{code/wokwi/RESULTS.md}.
 \item Slide: chưa so với timer Bluetooth giá rẻ (QiYi, GAN); chữ trong hình use case và biểu đồ hơi nhỏ trên máy chiếu.
 \end{itemize}

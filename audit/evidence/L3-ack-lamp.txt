@@ -1,0 +1,48 @@
+$ sed -n 105,108p ; 348,354p code/wokwi/sketch.ino   (pin)
+uint8_t ring[SLOTS][16];
+uint32_t head = 0;     // last committed seq
+uint32_t lastAck = 0;  // highest seq already dumped on a sync (stands in for the PC ACK)
+uint8_t session = 1;
+void dumpUnsynced() {
+  Serial.printf("# sync resend=%lu from=%lu to=%lu ring=%u/%u\n",
+                (unsigned long)(head - lastAck), (unsigned long)(lastAck + 1),
+                (unsigned long)head, ringUsed(), SLOTS);
+  for (uint32_t s = lastAck + 1; s <= head; s++) printRec(slotOf(s));
+  lastAck = head;
+  // The running total belongs here: a dump is the one place that can starve the drain, so a
+$ grep -n "free to reuse\|stands in" code/wokwi/SERIAL-FORMAT.md code/wokwi/README.md code/wokwi/RESULTS.md
+code/wokwi/SERIAL-FORMAT.md:132:| `sync` | `# sync done unsynced=0 head=6 sample_drops=0` | The resend finished, the ring is free to reuse, and the running count of 1 kHz samples ever dropped |
+$ what chapter 4 claims the Wokwi prototype shows about sync (lines 655-725, grep đồng bộ|ACK|Sync)
+3:        Dòng \texttt{REC} trong log & 12, gồm 6 lúc chốt và 6 gửi lại khi đồng bộ \\
+6:        Đồng bộ qua \texttt{PcService.sync} & 6 bản ghi mới, 0 khung hỏng, ACK tới seq 6 \\
+14:Sáu dòng gửi lại giống hệt sáu dòng lúc chốt, nên script nạp gộp chúng theo seq trước khi đồng bộ; khả năng chống trùng của máy tính được kiểm ở S2 và A5 chứ không ở lần chạy này. Giá trị Ao5 khớp nhau ở hai đầu cho th
+26:    \caption{Cổng nối tiếp Wokwi: phạt +2, Ao5 trên thiết bị và sáu dòng \texttt{REC} gửi lại khi đồng bộ}
+58:        Đồng bộ & Không mất, không trùng qua rơi kết nối, khung hỏng, mất ACK & Đo thông lượng và tỉ lệ rơi kết nối với bleak trên máy tính trình diễn \\
+$ sed -n 242p presentation/checkpoint1.tex (lamp caption)
+\node[anchor=north] at (5.6,-0.86) {Pad trắng: chưa chạm; cam: đang chạm. Đèn đỏ: đang giữ; xanh: đủ 1,5~s; vàng: đang tính giờ.};
+
+$ git show 206a405:code/wokwi/sketch.ino | grep -nE "LAMP|neopixel|rgbLed|lamp" | head -24   (closing head)
+43:// Status lamp: the on-board WS2812 of the ESP32-S3-DevKitC-1, whose DI is GPIO 38 in Wokwi's
+45:const uint8_t PIN_LAMP = 38;
+279:// The lamp shows the clock state only (presentation/AGENTS.md): red while the hands hold,
+282:const uint8_t LAMP_RGB[5][3] = {{0, 0, 0}, {255, 0, 0}, {0, 255, 0}, {255, 160, 0}, {0, 0, 0}};
+286:  rgbLedWrite(PIN_LAMP, LAMP_RGB[s][0], LAMP_RGB[s][1], LAMP_RGB[s][2]);
+288:  neopixelWrite(PIN_LAMP, LAMP_RGB[s][0], LAMP_RGB[s][1], LAMP_RGB[s][2]);
+620:                "lamp=%u\n", PIN_PAD_L, PIN_PAD_R, PIN_BOTH, PIN_SELECT, PIN_SESSION, PIN_SYNC,
+621:                PIN_SDA, PIN_SCL, PIN_LAMP);
+$ git show 206a405:code/wokwi/RESULTS.md | grep -n "lamp\|Run 5\|run 5" | head
+89:| Minor, the deck's state lamp has no hardware behind it | Open, and narrowed on 02-12-2026. The core-logic frame draws Haitay's five states with the `stackmat` TikZ pic, whose third argument is the lamp, and `checkpoint1.tex:2
+117:One rendering detail is worth recording, and run 3 settled it. During run 2 a screenshot of the Wokwi canvas showed the ILI9341 bezel black, while the part's own framebuffer held the drawn text, read back pixel by pixel from i
+137:Run 3's frames and video, which lived in `media/` until 02-12-2026, showed the wiring of run 3, so they pictured the crossed layout rather than the current one, and no recapture was owed for that. The lead settled the criterio
+141:## Run 5 results, 02-12-2026
+143:Run 5 exists to see the status lamp light, after the lead asked for the deck's lamp to be real rather than symbolic. It ran between 00:54 and 01:00 +07 in the public project, after loading commit `8d10f78` and before `bc46492`
+147:| Banner | `# pins ... sda=9 scl=8 lamp=38`, so the line is a complete GPIO map again |
+152:Two notes on what this run does and does not record. Its evidence is the rendered LED read off the canvas, not a log line, because the board part is drawn as SVG rather than as a custom element, so nothing in the page reports 
+154:## Run 6 results, 02-12-2026
+156:Run 6 exists because the lamp of run 5 and the pin decision of 02-12 left the backup clip and the reference log describing circuits that no longer exist. It ran from 01:24 to 01:35 +07 in the public project, whose editor model
+160:| Banner | `sda=9 scl=8 lamp=38`, `cs=14 dc=12 rst=13 sck=10 mosi=11`, CRC self-test `29b1` as expected |
+$ git ls-tree --name-only 206a405 code/wokwi/ | tr "\n" " "
+code/wokwi/BOM-MAP.md code/wokwi/LAYOUT.md code/wokwi/README.md code/wokwi/RESULTS.md code/wokwi/SERIAL-FORMAT.md code/wokwi/diagram.json code/wokwi/libraries.txt code/wokwi/runs code/wokwi/sample_serial.txt code/wokwi/sketch.ino code/wokwi/test 
+$ MPR121 IRQ at the closing head
+50:hêm vào bus I2C0 ở địa chỉ 0x5A cùng chân ngắt IRQ nối vào GPIO 7.
+17: | none | n/a | would use SDA 9, SCL 8, IRQ 6 | Docs search finds no MPR1

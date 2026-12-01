@@ -1,0 +1,249 @@
+% Mục 3.5 Quản lý và tiền vận hành. Quy trình, bảng cổng, thẻ gói việc, sổ gói việc và lịch viết mới
+% theo ledger/milestone-W48.md (bất biến I10, I11). Bốn tiểu mục sau dời nguyên văn từ chap5.tex cũ
+% (nhánh master), dòng 5-29, 59-84, 86-110, 112-141, hạ từ \section xuống \subsection.
+\section{Quản lý và tiền vận hành}
+\label{sec:mgmt}
+Bốn người, bốn tuần và một trần ngân sách là khung của mọi kế hoạch trong mục này. Quy trình Agile-Stage-Gate chia khung ấy thành năm cổng nghiệm thu và các sprint một tuần, và mỗi gói việc có một chủ.
+
+\subsection{Quy trình Agile-Stage-Gate}
+Nhóm làm theo quy trình lai Agile-Stage-Gate, ghép khung cổng của Stage-Gate với nhịp sprint của Agile \cite{cooper:asg}. Ở tầng trên, dự án đi qua năm cổng SG1 đến SG5, mỗi cổng là một lần quyết định đi tiếp hay dừng lại để sửa. Ở tầng dưới, quãng giữa hai cổng chia thành các sprint dài một tuần, ngắn hơn giới hạn một tháng của Scrum. Mỗi sprint cho ra bản tăng trưởng dùng được, đã qua kiểm tra \cite{scrum:guide}. Nhóm chốt độ dài sprint này ngày 28-11-2026, vì một tuần vừa khớp nhịp họp nhóm vừa đủ ngắn để sửa hướng trước cổng kế tiếp.
+
+Nhóm đặt cổng trùng mốc của môn học, nên mỗi lần qua cổng cũng là một lần nộp bài hoặc trình bày. Quy trình mười bước của môn học gắn mỗi bước với một sản phẩm đầu ra và một tiêu chí nghiệm thu \cite[tr.~7]{hust:it4735:ch5}. Nhóm lấy thẳng các tiêu chí đó làm điều kiện qua cổng, như Bảng~\ref{tab:gates} cho thấy. Cột cuối ghi mốc tương ứng ở Bảng~\ref{tab:milestones}.
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.35}
+    \caption{Năm cổng của dự án năm 2026 và tiêu chí qua cổng}
+    \label{tab:gates}
+    \begin{tabular}{>{\bfseries\raggedright\arraybackslash}m{2.2cm} >{\centering\arraybackslash}m{1.2cm} >{\centering\arraybackslash}m{1.5cm} >{\raggedright\arraybackslash}m{7.2cm} >{\centering\arraybackslash}m{1.2cm}}
+        \toprule
+        \rowcolor{haitayblue}
+        \textcolor{white}{Cổng} & \textcolor{white}{Ngày} & \textcolor{white}{Bước môn học} & \textcolor{white}{Tiêu chí qua cổng} & \textcolor{white}{Mốc} \\
+        \midrule
+        \rowcolor{haitayblue!8}
+        SG1 Đặc tả & 29-11 & 1 đến 4 & Chương 1 đến 3 hoàn chỉnh; F1 đến F8 và N1 đến N8 đã khóa; báo cáo dựng sạch & Không có \\
+        SG2 Mua đủ & 30-11 & 2 & Một bộ chạy được, khoảng 650.000 đồng, đã đặt mua trong trần 2.000.000 đồng & Mốc 1 \\
+        \rowcolor{haitayblue!8}
+        SG3 Prototype & 06-12 & 5 đến 7 & UC1 chạy trên nút bấm bệt; loại pad đã chốt; Wi-Fi của bộ mô phỏng chạy qua adapter \texttt{link} chung; dự kiến trùng Checkpoint 2 & Mốc 2 \\
+        SG4 Tích hợp & 13-12 & 5 đến 8 & Luồng thật từ pad tới SQLite và dashboard qua SSE; kịch bản S2 ở Bảng~\ref{tab:sim-results} chạy lại trên thiết bị thật & Mốc 3, 4 \\
+        \rowcolor{haitayblue!8}
+        SG5 Nghiệm thu & 20-12 & 8 đến 10 & Biên bản kiểm thử N1 đến N8; hệ thống chạy bằng một lệnh; chương 5, slide cuối và video dự phòng & Mốc 5 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Thẻ gói việc}
+PMI định nghĩa gói việc là mức thấp nhất của cấu trúc phân rã công việc. Đó là một khối việc có mã riêng và một đầu mối chịu trách nhiệm, đủ nhỏ để ước lượng, quản lý và đo \cite{pmi:wbs}. Nhóm viết mỗi gói thành một thẻ tám trường, với đúng một chủ và một sản phẩm có đường dẫn. Thẻ vì vậy cũng là hợp đồng bàn giao: người soát biết mình nhận gì, ở đâu và theo tiêu chí nào. Bảng~\ref{tab:wpcard} ghi quy tắc của từng trường, kèm gói G2 làm ví dụ.
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.35}
+    \caption{Tám trường của thẻ gói việc, ví dụ gói G2}
+    \label{tab:wpcard}
+    \begin{tabular}{>{\bfseries\raggedright\arraybackslash}m{2.4cm} >{\raggedright\arraybackslash}m{5.8cm} >{\raggedright\arraybackslash}m{6.0cm}}
+        \toprule
+        \rowcolor{haitayblue}
+        \textcolor{white}{Trường} & \textcolor{white}{Quy tắc} & \textcolor{white}{Ví dụ G2} \\
+        \midrule
+        \rowcolor{haitayblue!8}
+        Mã và tên & Chữ cái đầu tên chủ cộng số; tên là động từ cộng tân ngữ, tối đa 50 ký tự & G2 Chạy lõi UC1 của sketch trên bo thật \\
+        Chủ, người soát & Đúng một chủ; người soát là người dùng sản phẩm & Giang; Bảo soát vì bench B9 nạp chính bản dựng này \\
+        \rowcolor{haitayblue!8}
+        Cổng và tuần & Thuộc một cổng, làm trong một tuần & SG3, tuần W49 \\
+        Đầu vào & Mã gói việc hoặc quyết định đã khóa & G1; quyết định dựng UC1 trên nút bấm bệt trước \\
+        \rowcolor{haitayblue!8}
+        Sản phẩm & Đường dẫn tệp sản phẩm & Mã nguồn trong \texttt{code/firmware/}, bản dựng \texttt{fw01} trong \texttt{code/src/build/} \\
+        Nghiệm thu & Tối đa ba phép kiểm đo được & 12 lượt solve đi đúng sơ đồ ở Hình~\ref{fig:fsm}. 20 lần chạm dưới 1,5~s không làm máy sẵn sàng. 20 lần giữ 1,5~s đều làm máy sẵn sàng \\
+        \rowcolor{haitayblue!8}
+        Cỡ & Làm xong trong 90 phút công sức của chủ gói, với agent và công cụ lập trình; lớn hơn thì tách. Thời gian máy tự chạy ghi riêng & 90 phút \\
+        Độ đảo ngược & Khó đảo hoặc dễ đảo; kèm phương án lùi & Dễ đảo; lùi về sketch Wokwi nạp lên bo thật \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Sổ gói việc và lịch}
+Sổ gói việc gồm 36 gói cho bốn thành viên, ghi ở Bảng~\ref{tab:wpreg}. Chữ cái đầu mã là tên chủ gói: H là Hưng, G là Giang, B là Bảo, M là Minh. Theo thời gian, Bảng~\ref{tab:gantt} xếp gói việc theo từng thành viên và từng tuần, mỗi ô tối đa bốn gói. Theo không gian, mỗi người sở hữu một thư mục, nên hai người luôn ghi vào hai nơi khác nhau.
+
+\begin{table}[H]
+    \centering
+    \small
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.25}
+    \caption{Sổ gói việc của bốn thành viên}
+    \label{tab:wpreg}
+    \begin{tabular}{>{\bfseries\raggedright\arraybackslash}m{0.8cm} >{\raggedright\arraybackslash}m{5.0cm} >{\centering\arraybackslash}m{0.9cm} @{\hspace{14pt}} >{\bfseries\raggedright\arraybackslash}m{0.8cm} >{\raggedright\arraybackslash}m{5.0cm} >{\centering\arraybackslash}m{0.9cm}}
+        \toprule
+        \rowcolor{haitayblue}
+        \textcolor{white}{Mã} & \textcolor{white}{Gói việc} & \textcolor{white}{Tuần} & \textcolor{white}{Mã} & \textcolor{white}{Gói việc} & \textcolor{white}{Tuần} \\
+        \midrule
+        \rowcolor{haitayblue!8}
+        H1 & Chốt trần mua và thang khả thi của pad & W48 & G1 & Lắp mạch theo bảng chân, ghi pinmap & W49 \\
+        H2 & Định vị IoT và khóa yêu cầu 8+8 & W48 & G2 & Chạy lõi UC1 của sketch trên bo thật & W49 \\
+        \rowcolor{haitayblue!8}
+        H3 & Dựng chương 3, sắp lại chương 4 và 5 & W48 & G3 & Dựng lớp pad hai driver chung một hợp đồng & W49 \\
+        H4 & Thêm trích dẫn, xử lý phản hồi của giảng viên & W48 & G4 & Ghi vòng flash có CRC, khôi phục sau cắt điện & W50 \\
+        \rowcolor{haitayblue!8}
+        H5 & Đóng băng hợp đồng v1 và adapter \texttt{link} chung & W49 & G5 & Dựng GATT: SYNC, ACK, SET\_TIME & W50 \\
+        H6 & Sửa bộ mô phỏng: vòng flash, Wi-Fi, thiết bị ảo & W49 & G6 & Đo thời gian xóa sector trên bo thật & W50 \\
+        \rowcolor{haitayblue!8}
+        H7 & Dựng dashboard UC2 trên dữ liệu mẫu & W49 & G7 & Chuyển user, WIPE sau ACK, giao bản RC & W50 \\
+        H8 & Nối dashboard vào API thật và SSE & W50 & G8 & Sửa lỗi QA, đóng băng firmware & W51 \\
+        \rowcolor{haitayblue!8}
+        H9 & Hoàn thiện chương 4 bằng số đo thật & W50 & G9 & Gắn Wi-Fi vào adapter \texttt{link} chung & W51 \\
+        H10 & Viết chương 5, slide cuối, video dự phòng & W51 & M1 & Mua bộ chạy được đầu tiên và 2 nút bấm bệt & W48 \\
+        \rowcolor{haitayblue!8}
+        B1 & Thử FastAPI: ingest, SQLite, ACK sau COMMIT & W49 & M2 & Mua 2 bo ESP32-S3 cho máy QA và máy dự phòng & W49 \\
+        B2 & Thử bleak: đọc GATT từ thiết bị mẫu & W49 & M3 & Mua 2 bộ pad và 4 nút bấm bệt & W49 \\
+        \rowcolor{haitayblue!8}
+        B3 & Viết API đọc cho dashboard & W49 & M4 & Mua màn, DS3231, vỏ in bản hai; MPR121 khi cần & W50 \\
+        B4 & Nối bridge BLE với thiết bị thật & W50 & M5 & Thử pad lá đồng, đo trễ chạm trên bo 2 & W49 \\
+        \rowcolor{haitayblue!8}
+        B5 & Gắn session với người dùng, PIN tùy chọn & W50 & M6 & Kiểm nhận bộ 2 và 3, gắn mã thiết bị, bàn giao & W50 \\
+        B6 & Đẩy cập nhật bằng SSE & W50 & M7 & Chạy nghiệm thu N1 đến N8 trên bench & W51 \\
+        \rowcolor{haitayblue!8}
+        B7 & Đóng gói chạy một lệnh, sao lưu và khôi phục & W51 & M8 & Lập biên bản QA, gate tiền bàn giao & W51 \\
+        B8 & Sửa lỗi QA phía máy tính & W51 & B9 & Tối ưu bench tích hợp phần mềm lên phần cứng & W50 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.35}
+    \caption{Lịch gói việc theo người và tuần, năm 2026}
+    \label{tab:gantt}
+    \begin{tabular}{>{\bfseries\raggedright\arraybackslash}m{3.4cm} >{\raggedright\arraybackslash}m{2.3cm} >{\raggedright\arraybackslash}m{2.1cm} >{\raggedright\arraybackslash}m{2.1cm} >{\raggedright\arraybackslash}m{2.1cm} >{\centering\arraybackslash}m{0.9cm}}
+        \toprule
+        \rowcolor{haitayblue}
+        \textcolor{white}{Người (thư mục)} & \textcolor{white}{W48, 28-11 đến 30-11} & \textcolor{white}{W49, 01-12 đến 06-12} & \textcolor{white}{W50, 07-12 đến 13-12} & \textcolor{white}{W51, 14-12 đến 20-12} & \textcolor{white}{Tổng} \\
+        \midrule
+        \rowcolor{haitayblue!8}
+        Hưng (\texttt{writing}, \texttt{presentation}, \texttt{code/sim}, \texttt{code/web}) & H1 H2 H3 H4 & H5 H6 H7 & H8 H9 & H10 & 10 \\
+        Giang (\texttt{code/firmware}, \texttt{code/hardware}) & & G1 G2 G3 & G4 G5 G6 G7 & G8 G9 & 9 \\
+        \rowcolor{haitayblue!8}
+        Bảo (\texttt{code/pc}, \texttt{code/api}, \texttt{code/bench}) & & B1 B2 B3 & B4 B5 B6 B9 & B7 B8 & 9 \\
+        Minh (\texttt{code/tests}, \texttt{code/qa}, \texttt{code/procurement}) & M1 & M2 M3 M5 & M4 M6 & M7 M8 & 8 \\
+        \midrule
+        Cổng & SG1 Đặc tả 29-11; SG2 Mua đủ 30-11 & SG3 Prototype 06-12 & SG4 Tích hợp 13-12 & SG5 Nghiệm thu 20-12 & \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Sổ gói việc này đạt cả hai giới hạn mà nhóm tự đặt ra. Hưng giữ nhiều gói nhất với 10 gói, đúng mức trần cả dự án, và có 4 gói ở tuần W48, đúng mức trần mỗi tuần. Giang và Bảo giữ 9 gói, Minh giữ 8 gói, và tuần nặng nhất của họ là W50, khi Giang và Bảo cùng có 4 gói, vừa đúng mức trần. Việc của Hưng dồn vào tuần đầu vì đặc tả phải xong trước khi linh kiện về, rồi nhẹ dần khi firmware và phần mềm máy tính vào nhịp. Từ ngày 30-11, mỗi gói làm xong trong 90 phút công sức, vì nhóm làm cùng agent và công cụ lập trình.
+
+Phần của Giang đi theo một chuỗi thẳng. Lõi đo giờ đã chạy trong sketch Wokwi, nên G2 chuyển nó lên bo thật, rồi mỗi gói sau trả lời một câu hỏi mà chỉ phần cứng trả lời được: vòng flash thật ở G4, Bluetooth LE ở G5 và thời gian xóa sector ở G6. Phần của Minh đi theo nhịp mua trước, kiểm sau: bốn gói M1 đến M4 chỉ căn giá, đặt hàng và lưu chứng từ, M5 thử lá đồng trên bo thứ hai, M6 kiểm nhận bộ 2 và 3, còn M7, M8 chạy nghiệm thu và gate trước khi bàn giao. Bộ đầu đi thẳng tới Giang kèm biên nhận của M1, nên hai luồng không phải chờ nhau.
+
+\subsection{Phân công theo lớp kiến trúc}
+Nhóm chia việc theo bốn lớp của Hình~\ref{fig:arch}, để mỗi người sở hữu một ranh giới giao tiếp rõ ràng. Cột cuối ghi sản phẩm mà mỗi vai trò chịu trách nhiệm nộp.
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.4}
+    \caption{Phân công công việc}
+    \label{tab:roles}
+    \begin{tabular}{>{\bfseries\raggedright\arraybackslash}m{3.0cm} >{\raggedright\arraybackslash}m{3.0cm} >{\raggedright\arraybackslash}m{4.0cm} >{\raggedright\arraybackslash}m{4.0cm}}
+        \toprule
+        \rowcolor{haitayblue}
+        \textcolor{white}{Thành viên} & \textcolor{white}{Vai trò} & \textcolor{white}{Phạm vi} & \textcolor{white}{Sản phẩm chịu trách nhiệm} \\
+        \midrule
+        \rowcolor{haitayblue!8}
+        Phạm Gia Hưng & Trưởng nhóm, frontend & Đặc tả, thiết kế, mô phỏng, dashboard web, định nghĩa dữ liệu để luồng thông suốt và dashboard dễ đọc & Báo cáo, bộ mô phỏng, dashboard, đặc tả dữ liệu hiển thị \\
+        Đỗ Trường Giang & Backend phần cứng & Lắp mạch, firmware ESP-IDF, triển khai logic đo giờ, lưu trữ và Bluetooth LE & Bảng chân kết nối, mã firmware \\
+        \rowcolor{haitayblue!8}
+        Nguyễn Anh Bảo & Backend phần mềm & Bridge BLE, dịch vụ ingest, API REST, SQLite, triển khai logic đồng bộ, tối ưu bench tích hợp & Danh sách API, bridge, lược đồ CSDL, bench \\
+        Dương Thanh Minh & Mua sắm, kiểm thử và QA & Căn giá và mua linh kiện, kiểm nhận thiết bị; đo độ trễ, cắt điện, rơi kết nối, chạy thử 24 giờ & Chứng từ mua, biên bản kiểm thử, nhật ký đo \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Ranh giới giữa các vai trò chính là các hợp đồng dữ liệu đã chốt ở Chương~4 và Chương~5. Thiết bị và backend gặp nhau ở bố cục bản ghi và dịch vụ GATT, còn backend và giao diện gặp nhau ở danh sách điểm cuối API. Mã mô phỏng giữ vai trò bản tham chiếu chung, nên mỗi người có thể kiểm tra phần mình mà không cần chờ người khác.
+
+\subsection{Rủi ro và khó khăn}
+Rủi ro lớn nhất của Haitay nằm ở phần cứng và Bluetooth, vì mô phỏng chưa chạm tới hai phần này. Bảng~\ref{tab:risks} xếp rủi ro theo mức ảnh hưởng, mỗi dòng kèm biện pháp đã chọn.
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.35}
+    \caption{Sổ rủi ro hiện tại}
+    \label{tab:risks}
+    \begin{tabular}{>{\bfseries\raggedright\arraybackslash}m{0.8cm} >{\raggedright\arraybackslash}m{5.0cm} >{\centering\arraybackslash}m{1.2cm} >{\raggedright\arraybackslash}m{7.0cm}}
+        \toprule
+        \rowcolor{haitayblue}
+        \textcolor{white}{Mã} & \textcolor{white}{Rủi ro} & \textcolor{white}{Mức} & \textcolor{white}{Biện pháp} \\
+        \midrule
+        \rowcolor{haitayblue!8}
+        R1 & Lệnh xóa sector flash làm treo task điển hình 70~ms, tối đa 500~ms \cite{espressif:s3wroom1:ds} & Trung bình & Chỉ xóa sector đã ACK lúc thiết bị Chờ; ngắt chạm và GPTimer đặt trong IRAM. Vì lệnh xóa dài nhất 500~ms còn nhịp giữ hai pad để vào Sẵn sàng dài 1.500~ms, một lệnh xóa bắt đầu từ trạng thái Chờ luôn xong trước lúc nhấc tay bấm giờ ít nhất 1.000~ms \\
+        R2 & Bluetooth LE mất nhiều thời gian hơn dự kiến & Cao & Giao thức đã chốt và kiểm thử bằng mô phỏng; dựng GATT tối thiểu trong tuần đầu; Wi-Fi gửi thẳng tới ingest là phương án thay thế; hai đường cùng cài adapter \texttt{link} chung của gói H5, Wi-Fi ở gói G9 \\
+        \rowcolor{haitayblue!8}
+        R3 & Cảm biến chạm kích hoạt sai khi tay ẩm hoặc gần bộ sạc & Trung bình & Hiệu chuẩn ngưỡng khi khởi động, hysteresis, chống nảy; MPR121 là linh kiện cứu trong nhánh lá đồng, còn nút bấm bệt là phương án thay thế \\
+        R4 & Đo độ trễ tuyệt đối cần thiết bị tham chiếu & Trung bình & Dùng máy phân tích logic giá rẻ và camera 240 hình mỗi giây \\
+        \rowcolor{haitayblue!8}
+        R5 & Wokwi chưa cài đặt Bluetooth, và tài liệu của nó không nêu cảm ứng điện dung \cite{wokwi:esp32} & Thấp & Dùng nút nhấn thay pad, xuất bản ghi qua cổng nối tiếp rồi nạp vào mô phỏng Python \\
+        R6 & Trễ tiến độ do dồn tích hợp về cuối & Trung bình & Tích hợp hai tuần một lần trên bộ mô phỏng chung \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Mốc tiếp theo}
+Các mốc dưới đây nối tiếp kết quả mô phỏng và hướng tới buổi báo cáo tiến độ tiếp theo, nơi nhóm cần trình diễn luồng dữ liệu với thiết bị thật.
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.35}
+    \caption{Mốc công việc sau checkpoint 1}
+    \label{tab:milestones}
+    \begin{tabular}{>{\bfseries\raggedright\arraybackslash}m{1.4cm} >{\raggedright\arraybackslash}m{6.4cm} >{\raggedright\arraybackslash}m{6.2cm}}
+        \toprule
+        \rowcolor{haitayblue}
+        \textcolor{white}{Mốc} & \textcolor{white}{Nội dung} & \textcolor{white}{Bằng chứng hoàn thành} \\
+        \midrule
+        \rowcolor{haitayblue!8}
+        Mốc 1 & Đặt linh kiện; chạy sketch trên Wokwi & Hóa đơn đặt hàng; ảnh Wokwi và tệp log nạp được vào SQLite \\
+        Mốc 2 & Firmware đo giờ trên bo thật, màn hình hiện Ao5 và Ao12 & Video 12 lượt solve; số liệu T1 đo thật \\
+        \rowcolor{haitayblue!8}
+        Mốc 3 & Dịch vụ GATT và bridge bleak; ingest qua REST & Luồng thật từ pad tới SQLite; S2 chạy lại với thiết bị thật \\
+        Mốc 4 & Dashboard Chart.js với SSE trên bộ dữ liệu mẫu 90 ngày & Ảnh chụp màn hình; kịch bản demo \\
+        \rowcolor{haitayblue!8}
+        Mốc 5 & Kiểm thử cắt điện, rơi kết nối, chạy 24 giờ & Biên bản kiểm thử với các chỉ tiêu N1 đến N8 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Các điểm cần đồng thuận}
+Báo cáo này đóng vai trò bản đặc tả chung của nhóm. Những điểm dưới đây đã có đề xuất nhưng chưa được cả nhóm xác nhận, nên cần chốt trong buổi họp tới để mọi người cùng làm trên một nền.
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.35}
+    \caption{Quyết định chờ nhóm xác nhận}
+    \label{tab:consensus}
+    \begin{tabular}{>{\bfseries\raggedright\arraybackslash}m{3.2cm} >{\raggedright\arraybackslash}m{6.6cm} >{\raggedright\arraybackslash}m{4.2cm}}
+        \toprule
+        \rowcolor{haitayblue}
+        \textcolor{white}{Điểm} & \textcolor{white}{Đề xuất} & \textcolor{white}{Ảnh hưởng tới} \\
+        \midrule
+        \rowcolor{haitayblue!8}
+        Sketch Wokwi & Sửa phép so sánh mốc giờ có dấu 32 bit trước khi chạy dài & Mô phỏng Wokwi \\
+        Màn hình & TFT 1,54 inch trên SPI thay OLED 0,96 inch trên I2C & Danh mục vật tư, bảng chân \\
+        \rowcolor{haitayblue!8}
+        Bố cục bản ghi & 16 byte, nhật ký chỉ ghi thêm, bản ghi sửa trỏ tới seq & Firmware, backend \\
+        Chặng gateway tới server & HTTP/REST thay MQTT & Backend, bài lab của môn \\
+        \rowcolor{haitayblue!8}
+        Kho mã & Một kho chung, nhánh riêng, xem chéo trước khi hợp nhất & Quy trình làm việc \\
+        Dụng cụ đo & Chốt ngày 02-12-2026: máy phân tích logic, rơ-le cắt nguồn và ampe kế nằm ngoài bảng vật tư và dời sang Checkpoint 2, nên phần đo trễ của gói M5 cùng các số đo của G6 và M7 được báo cáo trong một phụ lục của Checkpoint 2 thay vì ở mốc này & Kiểm thử, ngân sách \\
+        \rowcolor{haitayblue!8}
+        Bản bo ESP32-S3 & Chốt ngày 02-12-2026: mua bản N16, giá 265.000 đồng, không có PSRAM và chịu 85~$^{\circ}$C, thay cho bản N16R8 mà Bảng~\ref{tab:bom} đang lấy giá. Bản R8 chỉ hơn ở PSRAM Octal mà firmware không dùng tới, lại hạ dải nhiệt xuống 65~$^{\circ}$C, nên bản bền hơn cũng là bản rẻ hơn & Danh mục vật tư, tổng tiền \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Khi các điểm này được chốt, bản đặc tả trở thành căn cứ chung cho cả bốn vai trò. Bài trình bày checkpoint cũng được rút trực tiếp từ đây, nên mỗi slide đều có chỗ dựa trong báo cáo.
+
+\input{chapters/chap3/preop}

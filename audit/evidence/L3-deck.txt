@@ -1,0 +1,25 @@
+$ grep -n "45 đến 400" presentation/checkpoint1.tex ; report side   (pin b11ac6b)
+614:\item Xử lý sector flash treo task 45 đến 400~ms. Có thể cần memory ngoài.
+writing/chapters/chap2/device.tex:139:,8~ms, tối đa 5~ms; xóa sector 4~KB điển hình 70~ms, tối đa 500~ms~\cite{espressif:s3wroom1:ds}, chỉ thự
+writing/chapters/chap4.tex:161:��. Lệnh xóa một sector 4~KB mất điển hình 70~ms và tối đa 500~ms \cite{espressif:s3wroom1:ds}, đồng 
+180: sector flash làm treo task điển hình 70~ms, tối đa 500~ms \cite{espressif:s3wroom1:ds} & Trung b�
+180: và GPTimer đặt trong IRAM. Vì lệnh xóa dài nhất 500~ms còn nhịp giữ hai pad để vào S�
+180:��n sàng dài 1.500~ms, một lệnh xóa bắt đầu từ tr
+$ grep -n "buổi tập 60" presentation/checkpoint1-script.md ; grep -n "210 phút" presentation/checkpoint1.tex ; grep -n SESSION_MIN scripts/slide_figs.py
+110:- Dưới phải: trong buổi tập 60 phút, vòng ghi lên đỉnh 13 trên 512 khe rồi xả k
+272:N6 & Chạy trọn buổi 210 phút bằng sạc dự phòng qua USB-C 5~V;
+534:\scriptsize\textbf{Một buổi tập 210 phút:} ghi, gửi và xoá dữ liệu.
+246:SESSION_MIN = 210
+$ grep -n "sim/run_\|sim/test/run_" presentation/checkpoint1.tex ledger/haitay-ledger.tex ; ls
+presentation/checkpoint1-script.md:141:   python -I code/sim/test/run_scenarios.py
+ls: cannot access 'code/sim/run_scenarios.py': No such file or directory
+code/sim/test/run_scenarios.py
+$ grep -n "từng giây" deck, script, chap1
+presentation/checkpoint1.tex:121:\alert{\textbf{Đồng hành từng giây, từng tiến bộ.}}
+presentation/checkpoint1.tex:630:\normalsize Đồng hành từng giây, từng tiến bộ.
+presentation/checkpoint1-script.md:36:ảng; khẩu hiệu là "Đo từng giây, thấy từng tiến bộ".
+writing/chapters/chap1.tex:181:itshape\color{haitayblue} Đo từng giây, thấy từng tiến bộ.}
+$ grep -n "sim/run" presentation/checkpoint1.tex ledger/haitay-ledger.tex
+presentation/checkpoint1.tex:510:hạy: \texttt{python -I code/sim/run\_scenarios.py} (xem Github)
+ledger/haitay-ledger.tex:106:\texttt{python -I code/sim/run\_scenarios.py} & 17 phép ki�
+ledger/haitay-ledger.tex:107:\texttt{python -I code/sim/run\_ablations.py} & sáu ablatio

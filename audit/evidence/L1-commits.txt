@@ -1,0 +1,77 @@
+a84de04 | 29-11-2026 09:45 | arsenaltop1 | Add the W48 milestone packet and a markdown-to-PDF builder
+6cd4564 | 29-11-2026 09:45 | arsenaltop1 | Lock gate G6 for the W48 specification milestone
+60ecf40 | 29-11-2026 09:45 | arsenaltop1 | Record the decisions of 29-11-2026 in AGENTS.md
+0dd6564 | 29-11-2026 09:45 | arsenaltop1 | Add natbib with BibTeX, working under a non-ASCII path
+d6b3f64 | 29-11-2026 09:46 | arsenaltop1 | Add the \unverified tag for claims without a checked source
+a940554 | 29-11-2026 10:11 | arsenaltop1 | Chapters 1 and 2: IoT positioning, F1-F8 and N1-N8, flash ring, living alternatives
+d923842 | 29-11-2026 10:24 | arsenaltop1 | Chapters 3 to 5: specification chapter, re-homed design and documentation
+9d6ab6b | 29-11-2026 10:24 | arsenaltop1 | Add 30 verified sources to refs/standards.bib
+0b48440 | 29-11-2026 10:24 | arsenaltop1 | Drop the scaffold nocite and rebuild main.pdf
+6e478ca | 29-11-2026 10:42 | arsenaltop1 | Chapters 1 and 3: sourced claims, one term per thing, lecturer feedback table
+adf018e | 29-11-2026 10:48 | arsenaltop1 | Section 3.5: purchase ceiling, power budget, pad ladder and learning plan
+2494bfa | 29-11-2026 11:01 | arsenaltop1 | Chapter 2: datasheet citations, corrected values, hardware.bib with 26 sources
+efc4593 | 29-11-2026 11:01 | arsenaltop1 | Align flash erase time and Bluetooth wording with the module datasheet
+4a5d245 | 29-11-2026 11:21 | arsenaltop1 | Deck, script and ledger: six agreed changes and the new chapter numbering
+f6d68f9 | 29-11-2026 11:21 | arsenaltop1 | writing: describe the current layout; give the Bai 6 build a bibliography
+5860d84 | 29-11-2026 14:19 | arsenaltop1 | Report: apply the findings of the three review lenses
+0e0e460 | 29-11-2026 14:19 | arsenaltop1 | Script and ledger: real deck page numbers, sourced G5 price, renamed packages
+74a5fd8 | 29-11-2026 14:19 | arsenaltop1 | Rebuild main.pdf after the review fixes (88 pages)
+a347e4b | 29-11-2026 14:29 | arsenaltop1 | Close the round-two review findings
+861a8d3 | 29-11-2026 14:47 | arsenaltop1 | Language pass over today's prose (viet-ai-humanizer, criterion C9)
+6d7913a | 29-11-2026 14:49 | arsenaltop1 | Close gate G6: 14 of 14 criteria pass with fresh evidence
+e331428 | 30-11-2026 13:50 | arsenaltop1 | Deck: F codes in use cases, planned purchase, even role split
+2dce125 | 30-11-2026 14:08 | arsenaltop1 | Deck: widen use-case boundary around the F-coded ellipses
+569650f | 30-11-2026 14:16 | arsenaltop1 | Deck: Stackmat strip under the state machine
+68feb46 | 30-11-2026 14:28 | arsenaltop1 | Deck: adopt the Overleaf text as the single lineage
+071828b | 30-11-2026 14:43 | arsenaltop1 | Report follows the deck: broker for the extension, 5 to 10 drops
+2214aad | 30-11-2026 14:51 | arsenaltop1 | Deck: time marks t_reg, t0, t1 on the Stackmat strip
+758c656 | 30-11-2026 14:51 | arsenaltop1 | presentation/AGENTS.md: point to import commits for deck hashes
+3cbb33e | 30-11-2026 15:00 | arsenaltop1 | Record the side chat's deck work: lessons and colour channels
+adcdf31 | 30-11-2026 15:15 | arsenaltop1 | Report layout: coloured links, no margin overruns, no orphan pages
+261b622 | 30-11-2026 15:32 | arsenaltop1 | Report: partial Overleaf builds through an optional qa.tex
+c7ac498 | 30-11-2026 15:44 | arsenaltop1 | Wokwi: rebuild the circuit on a breadboard with the purchase table parts
+b47a9cd | 30-11-2026 15:44 | arsenaltop1 | Firmware: commit at the stop, 64-bit stamps and an English log
+21d67d1 | 30-11-2026 15:44 | arsenaltop1 | Sim: a headless core demo for the happy path and six alternatives
+66ff8a3 | 30-11-2026 15:44 | arsenaltop1 | Deck: four simulation figures for page 12
+7625a67 | 30-11-2026 15:46 | arsenaltop1 | Wokwi docs: the README follows the new circuit, RESULTS says what closed
+49b0a09 | 30-11-2026 15:50 | arsenaltop1 | Deck: four simulation figures on page 14, Overleaf import
+98468b2 | 30-11-2026 15:53 | arsenaltop1 | Figures: the drop-in block follows the Overleaf fit changes
+6d87237 | 30-11-2026 16:16 | arsenaltop1 | Repo: code/ follows the lead's member map of 30-11
+ba3a006 | 30-11-2026 16:21 | arsenaltop1 | Wokwi run 2: the circuit runs with nothing scripted
+6a0cc23 | 30-11-2026 16:28 | arsenaltop1 | Sim: the runners follow the move into code/sim/test
+a998fba | 30-11-2026 16:28 | arsenaltop1 | Wokwi: the public link points at the circuit of this milestone
+0cef970 | 30-11-2026 16:48 | arsenaltop1 | Wokwi run 3: serial log of use case 1, both paths
+3718b9b | 30-11-2026 16:48 | arsenaltop1 | Wokwi run 3: native clip of use case 1, both paths
+1929a14 | 30-11-2026 16:51 | arsenaltop1 | Plan: Minh buys first in four packages, every package fits 90 minutes
+385d295 | 30-11-2026 16:56 | arsenaltop1 | Sim: a host harness that checks the sketch against the Python core
+10cde76 | 30-11-2026 17:00 | arsenaltop1 | Deck and report: Wokwi run 2, with the lead's page 14 note
+f6b6b33 | 30-11-2026 17:01 | arsenaltop1 | Script: the run 3 clip is the backup for the Wokwi page
+bedd70c | 30-11-2026 17:02 | arsenaltop1 | Script: how the Wokwi panel answers each press on page 15
+45a3ff1 | 30-11-2026 17:12 | arsenaltop1 | Report PDF: rebuilt with the eight-package plan and Wokwi run 2
+2b44ec5 | 30-11-2026 17:12 | arsenaltop1 | Sim: record today's re-runs of the scenario and ablation suites
+be48a6e | 30-11-2026 17:14 | arsenaltop1 | Repo: LF line endings for every text file
+23a6658 | 01-12-2026 19:38 | arsenaltop1 | Wokwi: run 3 settles the black panel note from run 2
+f01df0c | 01-12-2026 19:42 | arsenaltop1 | Deck: frame 7d names run 2
+073a701 | 01-12-2026 19:46 | arsenaltop1 | Sim: the ingest keeps every boot in a multi-run log
+68e9c82 | 01-12-2026 19:47 | arsenaltop1 | Wokwi: RESULTS closes the two ingest findings
+88a9109 | 01-12-2026 19:52 | arsenaltop1 | Firmware: a refused sync says which state blocked it
+ecb8a16 | 01-12-2026 19:52 | arsenaltop1 | Wokwi: RESULTS closes the sync queue finding
+bf0cbc2 | 01-12-2026 19:56 | arsenaltop1 | Wokwi: LAYOUT records what the runs confirmed
+e0a196d | 01-12-2026 21:06 | arsenaltop1 | Wokwi: BOM-MAP names its source and the hardware checks
+10b2765 | 01-12-2026 21:12 | arsenaltop1 | Report: risk R1 shows why an erase cannot touch a timed edge
+f1cb832 | 01-12-2026 21:22 | arsenaltop1 | Wokwi: run 4 verifies the new pin map on the site
+56388b8 | 01-12-2026 21:24 | arsenaltop1 | Wokwi: run 4 records what the panel actually drew
+144aad5 | 01-12-2026 21:26 | arsenaltop1 | Wokwi: the serial notes and the check count match the code
+080092b | 01-12-2026 21:26 | arsenaltop1 | Wokwi: BOM-MAP's display wiring follows the new pin map
+5cfac7f | 01-12-2026 21:27 | arsenaltop1 | Sim: record the scenario gate run of 01-12-2026
+68a74a8 | 01-12-2026 21:31 | arsenaltop1 | Wokwi: the reorder leaves chap5's pin table disagreeing
+7bb0ceb | 01-12-2026 21:34 | arsenaltop1 | Wokwi: BOM-MAP matches the placed diagram part for part
+a9b439e | 01-12-2026 21:35 | arsenaltop1 | Report: the run 2 circuit uses the BOM's modules, not a BOM breadboard
+c0d9033 | 01-12-2026 21:36 | arsenaltop1 | Figures: page 12 back to the 30-11 rework, images at 0.275
+3236874 | 02-12-2026 00:25 | arsenaltop1 | Wokwi: the queue-ordering row says what was measured
+0ca3be5 | 02-12-2026 00:30 | arsenaltop1 | Wokwi: the deck promises a status light the device lacks
+7f5604b | 02-12-2026 00:36 | arsenaltop1 | Wokwi: narrow the lamp row, which overstated the conflict
+2531a95 | 02-12-2026 00:37 | arsenaltop1 | Figures: the page-12 block says it is not in the deck yet
+6b90f46 | 02-12-2026 00:43 | arsenaltop1 | Plan: Giang's linear flow and Minh's audit, still 36 packages
+f60c8ed | 02-12-2026 00:43 | arsenaltop1 | Report PDF: rebuilt with the 02-12 plan, R1 clause and breadboard fix
+b11ac6b | 02-12-2026 00:47 | arsenaltop1 | Deck: frame 7c takes the restored 30-11 block, Overleaf 636 lines b85b42106b33

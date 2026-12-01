@@ -1,35 +1,150 @@
-\chapter{Kế hoạch và đồng thuận}
+\chapter{Tài liệu kỹ thuật}
+% Dời nhà ở mốc W48. Nguồn: chap3.tex cũ (nhánh master) dòng 495 và 716 (lời dẫn hai mục), 530-595,
+% 831-893; chap5.tex cũ dòng 31-57. Lời dẫn chương và mục Nhật ký lỗi viết mới.
 
-Một bản thiết kế chỉ thành sản phẩm khi mỗi phần có người nhận và mỗi điểm còn mở có người chốt. Chương này trình bày cách chia việc, liệt kê rủi ro đang thấy, và gom các quyết định cần cả nhóm đồng thuận trước khi bước vào giai đoạn xây dựng.
+Chương này là hồ sơ để người ngoài nhóm lắp lại thiết bị, gọi đúng API và lần theo lịch sử lỗi của dự án. Nội dung bám tám thành phần hồ sơ kỹ thuật mà môn học yêu cầu \cite[tr.~22]{hust:it4735:ch5}. Bảng chân kết nối là phần hay bị bỏ sót nhất, còn nhật ký lỗi là phần bị coi nhẹ nhất \cite[tr.~22]{hust:it4735:ch5}. Nhóm cập nhật chương này theo bản đã lắp thật sau mỗi vòng prototype.
 
-\section{Phân công theo lớp kiến trúc}
-Nhóm chia việc theo bốn lớp của Hình~\ref{fig:arch}, để mỗi người sở hữu một ranh giới giao tiếp rõ ràng. Cột cuối ghi sản phẩm mà mỗi vai trò chịu trách nhiệm nộp.
+\section{Phần cứng thiết bị}
+\label{sec:dev-design}
+Thiết bị được lắp từ các module bán sẵn trên bo mạch cắm, vì nhóm cần một nguyên mẫu chạy được trước khi nghĩ tới mạch in riêng. Các thông số dưới đây là thiết kế dự kiến và sẽ được cập nhật theo thực tế lắp ráp.
+
+\subsection{Bảng chân kết nối}
+Nhóm chia ngoại vi thành hai bus để màn hình không chiếm bus của đồng hồ thực. Với phương án OLED 128$\times$64 dùng chung bus, một khung hình đầy đủ trên I2C 400~kHz mất khoảng 15 đến 23~ms. Vì vậy màn hình đi trên SPI, còn bus I2C chỉ dành cho DS3231. Nhật ký solve nằm trong flash của module, nên không chiếm chân nào.
 
 \begin{table}[H]
     \centering
     \small
-    \renewcommand{\arraystretch}{1.4}
-    \caption{Phân công công việc}
-    \label{tab:roles}
-    \begin{tabular}{>{\bfseries\raggedright\arraybackslash}m{3.0cm} >{\raggedright\arraybackslash}m{3.0cm} >{\raggedright\arraybackslash}m{4.0cm} >{\raggedright\arraybackslash}m{4.0cm}}
+    \renewcommand{\arraystretch}{1.3}
+    \caption{Bảng chân kết nối của ESP32-S3 (thiết kế dự kiến)}
+    \label{tab:pins}
+    \begin{tabular}{>{\ttfamily\raggedright\arraybackslash}m{1.6cm} >{\raggedright\arraybackslash}m{2.6cm} >{\raggedright\arraybackslash}m{3.4cm} >{\raggedright\arraybackslash}m{6.2cm}}
         \toprule
         \rowcolor{haitayblue}
-        \textcolor{white}{Thành viên} & \textcolor{white}{Vai trò} & \textcolor{white}{Phạm vi} & \textcolor{white}{Sản phẩm chịu trách nhiệm} \\
+        \textcolor{white}{GPIO} & \textcolor{white}{Chức năng} & \textcolor{white}{Nối tới} & \textcolor{white}{Ghi chú} \\
         \midrule
         \rowcolor{haitayblue!8}
-        Phạm Gia Hưng & Trưởng nhóm, frontend & Đặc tả, thiết kế, mô phỏng, dashboard web, định nghĩa dữ liệu để luồng thông suốt và dashboard dễ đọc & Báo cáo, bộ mô phỏng, dashboard, đặc tả dữ liệu hiển thị \\
-        Đỗ Trường Giang & Backend phần cứng & Lắp mạch, firmware ESP-IDF, triển khai logic đo giờ, lưu trữ và Bluetooth LE & Bảng chân kết nối, mã firmware \\
+        4 & TOUCH4 & Pad trái & Dây ngắn, đi xa đường SPI \\
+        5 & TOUCH5 & Pad phải & Như trên \\
         \rowcolor{haitayblue!8}
-        Nguyễn Anh Bảo & Backend phần mềm & Bridge BLE, dịch vụ ingest, API REST, SQLite, triển khai logic đồng bộ & Danh sách API, bridge, lược đồ CSDL \\
-        Dương Thanh Minh & Kiểm thử và QA phần cứng & Đo độ trễ, cắt điện, rơi kết nối, chạy thử 24 giờ trên thiết bị & Biên bản kiểm thử, nhật ký đo \\
+        8 & I2C0 SCL & DS3231 & 400~kHz; DS3231 địa chỉ 0x68 \\
+        9 & I2C0 SDA & DS3231 & Điện trở kéo lên 4,7~k$\Omega$ lên 3,3~V \\
+        \rowcolor{haitayblue!8}
+        10 & SPI2 SCLK & TFT SCL & \\
+        11 & SPI2 MOSI & TFT SDA & 40~MHz \\
+        \rowcolor{haitayblue!8}
+        12 & GPIO ra & TFT DC & Chọn lệnh hoặc dữ liệu \\
+        13 & GPIO ra & TFT RST & \\
+        \rowcolor{haitayblue!8}
+        14 & SPI2 CS & TFT CS & \\
+        21 & GPIO ra & TFT BLK & Đèn nền, có thể điều chế độ rộng xung \\
+        \rowcolor{haitayblue!8}
+        15 & GPIO vào & Nút Chọn & Kéo lên trong, mức thấp khi nhấn; OK, +2, DNF \\
+        16 & GPIO vào & Nút Session & Kéo lên trong; mở session mới, xem lịch sử \\
+        \rowcolor{haitayblue!8}
+        17 & GPIO vào & Nút Đồng bộ & Kéo lên trong; nhấn ngắn: yêu cầu đồng bộ; nhấn giữ 2~s: xóa lượt cuối, có xác nhận \\
+        19, 20 & USB D$-$, D$+$ & Cổng USB-C & Cấp nguồn 5~V, nạp firmware và ghi log \\
         \bottomrule
     \end{tabular}
 \end{table}
 
-Ranh giới giữa các vai trò chính là các hợp đồng dữ liệu đã chốt ở Chương~3. Thiết bị và backend gặp nhau ở bố cục bản ghi và dịch vụ GATT, còn backend và giao diện gặp nhau ở danh sách điểm cuối API. Mã mô phỏng giữ vai trò bản tham chiếu chung, nên mỗi người có thể kiểm tra phần mình mà không cần chờ người khác.
+Một số chân được cố ý tránh. GPIO 0, 3, 45 và 46 là chân strapping, quyết định chế độ khởi động. GPIO 26 đến 32 nối với flash bên trong module, còn GPIO 43 và 44 giữ cổng UART để ghi log khi phát triển. Nếu phải chuyển sang MPR121, module này gắn thêm vào bus I2C0 ở địa chỉ 0x5A cùng chân ngắt IRQ nối vào GPIO 7.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        font=\scriptsize,
+        mod/.style={draw=haitayblue, fill=haitayblue!8, rounded corners=2pt, minimum height=1.0cm, text width=2.6cm, align=center},
+        bus/.style={thick, haitayblue},
+        pwr/.style={thick, red!60!black}
+    ]
+        \node[mod, minimum height=5.2cm, text width=2.8cm] (mcu) at (0,0) {\textbf{ESP32-S3}\\WROOM-1 N8};
+        \node[mod] (pl) at (-5,1.6) {Pad trái\\lá đồng};
+        \node[mod] (pr) at (-5,-0.2) {Pad phải\\lá đồng};
+        \node[mod] (btn) at (-5,-2.0) {Ba nút nhấn\\Chọn, Session, Đồng bộ};
+        \node[mod] (rtc) at (6.2,0.6) {DS3231 và CR2032\\0x68};
+        \node[mod] (tft) at (6.2,-0.9) {TFT ST7789\\240$\times$240};
+        \node[mod] (usb) at (6.2,-2.3) {Cổng USB-C\\5~V};
+        \draw[bus] (pl) -- node[above]{GPIO4} (mcu.west |- pl);
+        \draw[bus] (pr) -- node[above]{GPIO5} (mcu.west |- pr);
+        \draw[bus] (btn) -- node[above]{GPIO15, 16, 17} (mcu.west |- btn);
+        \draw[bus] (mcu.east |- rtc) -- node[above, font=\tiny]{I2C0: GPIO8, 9} (rtc);
+        \draw[bus] (mcu.east |- tft) -- node[above, font=\tiny]{SPI2: GPIO10 đến 14, 21} (tft);
+        \draw[pwr] (usb) -- node[above, font=\tiny]{5~V, GPIO19, 20} (mcu.east |- usb);
+    \end{tikzpicture}
+    \caption{Sơ đồ đấu nối mức khối. Mọi module dùng chung đất và nguồn 3,3~V từ bộ ổn áp trên bo ESP32-S3; bus I2C0 có điện trở kéo lên 4,7~k$\Omega$.}
+    \label{fig:wiring}
+\end{figure}
+
+\section{Phần mềm máy tính}
+\label{sec:pc}
+Phần mềm trên máy tính gồm bridge, dịch vụ ingest và dashboard, chạy bằng một lệnh. Dữ liệu nằm trong một tệp SQLite duy nhất, nên sao lưu chỉ là chép một tệp.
+
+\subsection{Danh sách điểm cuối API}
+Mọi điểm cuối có tiền tố \texttt{/api/v1}, nhận và trả JSON. Truy vấn danh sách luôn có giới hạn khoảng thời gian và phân trang bằng con trỏ.
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.35}
+    \caption{Điểm cuối API của dịch vụ trên máy tính}
+    \label{tab:api}
+    \begin{tabular}{>{\ttfamily\raggedright\arraybackslash}m{1.2cm} >{\ttfamily\raggedright\arraybackslash}m{3.6cm} >{\raggedright\arraybackslash}m{5.6cm} >{\raggedright\arraybackslash}m{3.4cm}}
+        \toprule
+        \rowcolor{haitayblue}
+        \textcolor{white}{Lệnh} & \textcolor{white}{Đường dẫn} & \textcolor{white}{Tham số và kết quả} & \textcolor{white}{Mã trạng thái} \\
+        \midrule
+        \rowcolor{haitayblue!8}
+        POST & /ingest & \texttt{device\_id}, State, mảng bản ghi; trả \texttt{last\_seq} đã COMMIT & 200; 400 sai định dạng; 409 seq không liên tục \\
+        GET & /users & Danh sách người dùng & 200 \\
+        \rowcolor{haitayblue!8}
+        POST & /users & \texttt{name}, PIN tùy chọn & 201; 409 trùng tên \\
+        GET & /sessions & \texttt{user\_id}, \texttt{from}, \texttt{to}, \texttt{cursor}, \texttt{limit} $\le 500$ & 200; 400 \\
+        \rowcolor{haitayblue!8}
+        PATCH & /sessions/\{id\} & \texttt{user\_id}: gắn session cho người khác (UC4) & 200; 404 \\
+        GET & /solves & \texttt{user\_id}, \texttt{from}, \texttt{to}, \texttt{cursor}, \texttt{limit} $\le 1000$ & 200; 400 \\
+        \rowcolor{haitayblue!8}
+        GET & /stats/rolling & \texttt{user\_id}, \texttt{n} thuộc \{5, 12, 100\}, \texttt{from}, \texttt{to}; chuỗi AoN theo thời gian & 200; 400 \\
+        GET & /devices/\{id\} & Phiên bản firmware, \texttt{last\_ack}, lần đồng bộ cuối & 200; 404 \\
+        \rowcolor{haitayblue!8}
+        GET & /events & Luồng Server-Sent Events báo có dữ liệu mới & 200 \\
+        POST & /auth/login & \texttt{user\_id}, PIN; trả token phiên trong cookie HttpOnly (UC2) & 200; 401 \\
+        \rowcolor{haitayblue!8}
+        PATCH, DELETE & /users/\{id\} & Đổi tên, đặt lại PIN; xóa người dùng chưa có session (UC4) & 200; 404; 409 \\
+        POST & /backup & Chép \texttt{haitay.db} bằng SQLite backup API (UC3) & 201 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Thiết kế giao diện}
+Dashboard là một trang duy nhất, xếp thông tin theo thứ tự người chơi cần: chỉ số hiện tại, xu hướng, rồi chi tiết. Hình~\ref{fig:wireframe} là khung bố cục dự kiến.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        font=\scriptsize,
+        box/.style={draw=haitayblue, fill=haitayblue!8, rounded corners=2pt, align=center},
+        tile/.style={draw=haitayblue, fill=white, rounded corners=2pt, minimum width=2.3cm, minimum height=1.0cm, align=center}
+    ]
+        \draw[black!50, rounded corners=4pt] (0,0) rectangle (14,-8.2);
+        \node[box, minimum width=13.6cm, minimum height=0.7cm, anchor=north west] at (0.2,-0.2) {Thanh lọc: người dùng \quad|\quad session \quad|\quad khoảng ngày \quad|\quad trạng thái thiết bị và lần đồng bộ cuối};
+        \foreach \i/\t in {0/Best, 1/Ao5, 2/Ao12, 3/Ao100, 4/Số lượt} {
+            \node[tile, anchor=north west] at (0.2+2.75*\i,-1.1) {\textbf{\t}\\giá trị hiện tại};
+        }
+        \node[box, minimum width=13.6cm, minimum height=3.2cm, anchor=north west] at (0.2,-2.3) {Biểu đồ time-series: Ao5, Ao12, Ao100 trên cùng trục thời gian\\đánh dấu các mốc kỷ lục cá nhân};
+        \node[box, minimum width=8.6cm, minimum height=2.3cm, anchor=north west] at (0.2,-5.7) {Bảng session: ngày, số lượt, mean, Ao5 tốt nhất,\\người dùng sở hữu (sửa được, UC4)};
+        \node[box, minimum width=4.8cm, minimum height=2.3cm, anchor=north west] at (9.0,-5.7) {Danh sách lượt solve\\của session đang chọn};
+    \end{tikzpicture}
+    \caption{Khung bố cục dashboard}
+    \label{fig:wireframe}
+\end{figure}
+
+Biểu đồ giới hạn tối đa 5.000 điểm, gộp điểm khi khoảng thời gian dài hơn, để trang không chậm dần khi lịch sử lớn lên. Khi bridge đẩy xong một lô, máy chủ phát một sự kiện SSE và dashboard tải lại đúng khoảng đang xem.
+
+\subsection{An toàn thông tin}
+Phạm vi của Haitay là một thiết bị và một máy tính, nên bề mặt tấn công khá hẹp. Dịch vụ chỉ nghe trên 127.0.0.1, vì vậy máy khác trong mạng không gọi được API. Thiết bị ghép đôi bằng LE Secure Connections với mã số so khớp hiện trên màn hình TFT, chỉ mở ghép đôi khi người chơi nhấn giữ nút Đồng bộ, và đặc tính Control chỉ nhận lệnh qua liên kết đã mã hóa. Kho mã không chứa khóa hay mật khẩu nào. Khi nhiều người dùng chung một máy tính, mỗi người có thể đặt PIN; máy chủ lưu PIN bằng scrypt với muối riêng, và khi PIN bật thì mọi lệnh ghi lên dữ liệu của người đó đòi token đăng nhập.
 
 \section{Kho mã nguồn}
-Kho mã chung được tổ chức theo lớp, khớp với cách chia việc ở trên. Mỗi thay đổi đi qua nhánh riêng và được một thành viên khác xem trước khi hợp nhất.
+Kho mã chung được tổ chức theo lớp, khớp với cách chia việc ở Mục~\ref{sec:mgmt}. Mỗi thay đổi đi qua nhánh riêng và được một thành viên khác xem trước khi hợp nhất.
 
 \begin{table}[H]
     \centering
@@ -56,86 +171,29 @@ Kho mã chung được tổ chức theo lớp, khớp với cách chia việc �
 
 Đường dẫn kho mã công khai: \url{https://github.com/moonshineTP/Haitay}.
 
-\section{Rủi ro và khó khăn}
-Rủi ro lớn nhất của Haitay nằm ở phần cứng và Bluetooth, vì mô phỏng chưa chạm tới hai phần này. Bảng~\ref{tab:risks} xếp rủi ro theo mức ảnh hưởng, mỗi dòng kèm biện pháp đã chọn.
+\section{Nhật ký lỗi}
+\label{sec:errlog}
+Môn học xếp nhật ký lỗi và bài học vào tám thành phần bắt buộc của hồ sơ kỹ thuật, vì nó cho người chấm thấy nhóm tự làm \cite[tr.~22]{hust:it4735:ch5}. Khuôn nhật ký có ngay từ bây giờ, nên nhóm ghi mỗi lỗi lúc gặp thay vì nhớ lại vào cuối kỳ.
+
+Mỗi dòng nhật ký ghi một lỗi theo bảy trường ở Bảng~\ref{tab:errlog}. Người phát hiện ghi dòng mới trong ngày, còn chủ gói việc liên quan điền nguyên nhân và cách khắc phục. Cuối mỗi sprint, nhóm rà nhật ký trong buổi họp tuần và chuyển bài học đáng giữ sang sổ rủi ro ở Bảng~\ref{tab:risks}. Hai dòng đầu là lỗi đã biết từ đợt soát sketch Wokwi ngày 13-11-2026, ghi trong \texttt{code/wokwi/RESULTS.md}.
 
 \begin{table}[H]
     \centering
     \small
-    \renewcommand{\arraystretch}{1.35}
-    \caption{Sổ rủi ro hiện tại}
-    \label{tab:risks}
-    \begin{tabular}{>{\bfseries\raggedright\arraybackslash}m{0.8cm} >{\raggedright\arraybackslash}m{5.0cm} >{\centering\arraybackslash}m{1.2cm} >{\raggedright\arraybackslash}m{7.0cm}}
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.3}
+    \caption{Nhật ký lỗi và bài học, năm 2026}
+    \label{tab:errlog}
+    \begin{tabular}{>{\bfseries\raggedright\arraybackslash}m{0.7cm} >{\raggedright\arraybackslash}m{1.1cm} >{\raggedright\arraybackslash}m{3.3cm} >{\raggedright\arraybackslash}m{3.4cm} >{\raggedright\arraybackslash}m{2.9cm} >{\centering\arraybackslash}m{0.8cm} >{\centering\arraybackslash}m{1.2cm}}
         \toprule
         \rowcolor{haitayblue}
-        \textcolor{white}{Mã} & \textcolor{white}{Rủi ro} & \textcolor{white}{Mức} & \textcolor{white}{Biện pháp} \\
+        \textcolor{white}{Mã} & \textcolor{white}{Ngày} & \textcolor{white}{Triệu chứng} & \textcolor{white}{Nguyên nhân} & \textcolor{white}{Khắc phục} & \textcolor{white}{Gói} & \textcolor{white}{Trạng thái} \\
         \midrule
         \rowcolor{haitayblue!8}
-        R1 & Lệnh xóa sector flash làm treo task 45 đến 400~ms & Trung bình & Chỉ xóa sector đã ACK lúc thiết bị Chờ; ngắt chạm và GPTimer đặt trong IRAM \\
-        R2 & Bluetooth LE mất nhiều thời gian hơn dự kiến & Cao & Giao thức đã chốt và kiểm thử bằng mô phỏng; dựng GATT tối thiểu trong tuần đầu; cáp USB-C là đường dự phòng \\
-        \rowcolor{haitayblue!8}
-        R3 & Cảm biến chạm kích hoạt sai khi tay ẩm hoặc gần bộ sạc & Trung bình & Hiệu chuẩn ngưỡng khi khởi động, hysteresis, chống nảy; MPR121 dự phòng \\
-        R4 & Đo độ trễ tuyệt đối cần thiết bị tham chiếu & Trung bình & Dùng máy phân tích logic giá rẻ và camera 240 hình mỗi giây \\
-        \rowcolor{haitayblue!8}
-        R5 & Wokwi không mô phỏng cảm ứng điện dung và Bluetooth & Thấp & Dùng nút nhấn thay pad, xuất bản ghi qua cổng nối tiếp rồi nạp vào mô phỏng Python \\
-        R6 & Trễ tiến độ do dồn tích hợp về cuối & Trung bình & Tích hợp hai tuần một lần trên bộ mô phỏng chung \\
+        L1 & 13-11 & Lượt đầu sau một lúc nghỉ dài đo ra khoảng 40 phút, hoặc máy bỏ qua bước giữ 1,5~s & Hàm \texttt{later()} so sánh mốc micro giây 32 bit có dấu, nên mốc pad cũ từ 35,8 đến 71,6 phút bị coi là mới hơn & Lấy mốc từ cạnh đã xác nhận ở mẫu hiện tại; firmware dùng mốc 64 bit & G2 & Mở \\
+        L2 & 13-11 & Rút cáp ngay sau khi dừng đồng hồ làm mất lượt cuối & Lượt cuối nằm trong RAM tới lần giữ tay kế tiếp mới được ghi & Ghi bản ghi ngay lúc dừng, áp phạt sau bằng bản ghi sửa & G4 & Mở \\
         \bottomrule
     \end{tabular}
 \end{table}
 
-\section{Mốc tiếp theo}
-Các mốc dưới đây nối tiếp kết quả mô phỏng và hướng tới buổi báo cáo tiến độ tiếp theo, nơi nhóm cần trình diễn luồng dữ liệu với thiết bị thật.
-
-\begin{table}[H]
-    \centering
-    \small
-    \renewcommand{\arraystretch}{1.35}
-    \caption{Mốc công việc sau checkpoint 1}
-    \label{tab:milestones}
-    \begin{tabular}{>{\bfseries\raggedright\arraybackslash}m{1.4cm} >{\raggedright\arraybackslash}m{6.4cm} >{\raggedright\arraybackslash}m{6.2cm}}
-        \toprule
-        \rowcolor{haitayblue}
-        \textcolor{white}{Mốc} & \textcolor{white}{Nội dung} & \textcolor{white}{Bằng chứng hoàn thành} \\
-        \midrule
-        \rowcolor{haitayblue!8}
-        M1 & Đặt linh kiện; chạy sketch trên Wokwi & Hóa đơn đặt hàng; ảnh Wokwi và tệp log nạp được vào SQLite \\
-        M2 & Firmware đo giờ trên bo thật, màn hình hiện Ao5 và Ao12 & Video 12 lượt solve; số liệu T1 đo thật \\
-        \rowcolor{haitayblue!8}
-        M3 & Dịch vụ GATT và bridge bleak; ingest qua REST & Luồng thật từ pad tới SQLite; S2 chạy lại với thiết bị thật \\
-        M4 & Dashboard Chart.js với SSE trên bộ dữ liệu mẫu 90 ngày & Ảnh chụp màn hình; kịch bản demo \\
-        \rowcolor{haitayblue!8}
-        M5 & Kiểm thử cắt điện, rơi kết nối, chạy 24 giờ & Biên bản kiểm thử với các chỉ tiêu N1 đến N10 \\
-        \bottomrule
-    \end{tabular}
-\end{table}
-
-\section{Các điểm cần đồng thuận}
-Báo cáo này đóng vai trò bản đặc tả chung của nhóm. Những điểm dưới đây đã có đề xuất nhưng chưa được cả nhóm xác nhận, nên cần chốt trong buổi họp tới để mọi người cùng làm trên một nền.
-
-\begin{table}[H]
-    \centering
-    \small
-    \renewcommand{\arraystretch}{1.35}
-    \caption{Quyết định chờ nhóm xác nhận}
-    \label{tab:consensus}
-    \begin{tabular}{>{\bfseries\raggedright\arraybackslash}m{3.2cm} >{\raggedright\arraybackslash}m{6.6cm} >{\raggedright\arraybackslash}m{4.2cm}}
-        \toprule
-        \rowcolor{haitayblue}
-        \textcolor{white}{Điểm} & \textcolor{white}{Đề xuất} & \textcolor{white}{Ảnh hưởng tới} \\
-        \midrule
-        \rowcolor{haitayblue!8}
-        Sketch Wokwi & Sửa phép so sánh mốc giờ có dấu 32 bit trước khi chạy dài & Mô phỏng Wokwi \\
-        Màn hình & TFT 1,54 inch trên SPI thay OLED 0,96 inch trên I2C & Danh mục vật tư, bảng chân \\
-        \rowcolor{haitayblue!8}
-        Bố cục bản ghi & 16 byte, nhật ký chỉ ghi thêm, bản ghi sửa trỏ tới seq & Firmware, backend \\
-        Chặng gateway tới server & HTTP/REST thay MQTT & Backend, bài lab của môn \\
-        \rowcolor{haitayblue!8}
-        Chỉ tiêu N7, N8 & Đồng bộ 512 bản ghi dưới 10~s; đọc được ở 60~cm & Kiểm thử \\
-        Đặt hàng & Mua theo Bảng~\ref{tab:bom}: mọi linh kiện hai bản, bo ESP32-S3 và bộ pad ba bản & Ngân sách khoảng 1,8 triệu đồng \\
-        \rowcolor{haitayblue!8}
-        Kho mã & Một kho chung, nhánh riêng, xem chéo trước khi hợp nhất & Quy trình làm việc \\
-        \bottomrule
-    \end{tabular}
-\end{table}
-
-Khi các điểm này được chốt, bản đặc tả trở thành căn cứ chung cho cả bốn vai trò. Bài trình bày checkpoint cũng được rút trực tiếp từ đây, nên mỗi slide đều có chỗ dựa trong báo cáo.
+Nhật ký sẽ đầy dần sau vòng prototype ở mục~\ref{sec:proto}, khi lỗi của phần cứng thật bắt đầu lộ ra. Mỗi dòng chỉ đóng lại khi có một phép kiểm chạy lại được, nhờ đó lỗi đã sửa khó quay lại ở buổi bảo vệ.

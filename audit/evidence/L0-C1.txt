@@ -1,0 +1,16 @@
+$ cd writing && bash scripts/compile.sh   (export of pin b11ac6b)
+
+Reverting Windows console CPs to (in,out) = (437,437)
+Hoàn tất: /c/Users/admin/Desktop/slide kỳ 7/iot/Haitay/tmp/audit/b11ac6b/writing/main.pdf
+exit=0
+$ grep counts on writing/build/main.log
+lines starting with !: 0
+Reference ... undefined: 0
+Citation ... undefined: 0
+Overfull hbox lines: 3
+1701:LaTeX Warning: Label `LastPage' multiply defined.
+Output written on build/main.pdf (87 pages, 1595845 bytes).
+$ grep -n Overfull writing/build/main.log
+2324:Overfull \hbox (1.67856pt too wide) in paragraph at lines 34--34
+2329:Overfull \hbox (0.86804pt too wide) in paragraph at lines 17--37
+2514:Overfull \hbox (0.64185pt too wide) in paragraph at lines 609--609

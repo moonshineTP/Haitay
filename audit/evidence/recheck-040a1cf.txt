@@ -1,0 +1,102 @@
+Re-check of six rows at 040a1cf, run by the auditor on 02-12-2026 from 03:22 +07. Every line is read with git show, so the working tree plays no part.
+
+### L3-11  $ git show 040a1cf:presentation/checkpoint1.tex | grep -n "45 đến 400\|70~ms\|500~ms"
+614:\item Xử lý sector flash treo task điển hình 70~ms, tối đa 500~ms. Có thể cần memory ngoài.
+hits of the old figure: 0
+
+### L3-13  $ grep sim/run in the deck and the lookup sheet; the files exist at the ref
+510:: \texttt{python -I code/sim/test/run\_scenarios.py} (xem Git
+106:\texttt{python -I code/sim/test/run\_scenarios.py} & 17 ph�
+107:\texttt{python -I code/sim/test/run\_ablations.py} & sáu a
+code/sim/test/run_ablations.py code/sim/test/run_core_demo.py code/sim/test/run_scenarios.py 
+
+### L3-15  $ grep "Dựng GATT" in the packet and chapter 3; the contract
+142:hung | G5 | Dựng GATT: SYNC, ACK, SET_TIME |
+88: W49 & G5 & Dựng GATT: SYNC, ACK, SET\_TIME & W50 \\
+151:ipt đọc một đặc tính GATT từ thiết bị mẫu và in giá trị ra màn
+153:        NimBLE GATT \cite{nimble:docs} & G5, Giang, tuần W50 & Brid
+GATT `SYNC`/`ACK`/`SET_TIME`/`WIPE`
+131:G5 G6 G7 | G8 G9 
+144:��u | G7 | Chuyển user, WIPE sau ACK, giao bản RC 
+
+### L3-23  $ grep "Wokwi không có\|board-st7789\|ST7789" writing/chapters/chap4.tex
+355:        Màn hình & TFT ST7789, SPI & OLED 0,96 inch, I2C & $-20.000$ & Như nhau & Chiếm bus I2C 15 đến 23~ms mỗi khung; chữ nhỏ, rủi ro N2 \\
+393:n (thiết bị) & ESP32-S3-WROOM-1 N8, chạm điện dung có sẵn, nhật ký trên flash trong module, DS3231, TFT ST7789 trên SPI, USB-C 5~V \\
+641:ng C++ cho Arduino, rồi chạy trên trình mô phỏng Wokwi với bo ESP32-S3 (Hình~\ref{fig:wokwi-circuit}). Màn ST7789 240$\times$240 của thiết kế chỉ có trên Wokwi dưới dạng một linh kiện cộng đồng do một tác giả viết, nên sketch dùng TFT ILI9341 240$\times$320 có sẵn của Wokwi. DS1307, cùng đị
+673:    \caption{Mạch Haitay trên Wokwi ở lần chạy 2: breadboard, ESP32-S3, TFT ILI9341 đứng thay ST7789, hai pad ở hai đầu và nút gộp hai pad ở góc phải}
+$ learning-plan row of preop.tex that names the GATT work (line 153)
+        NimBLE GATT \cite{nimble:docs} & G5, Giang, tuần W50 & Bridge nhận khung LOG, trả ACK và gửi SET\_TIME cho bo thật \\
+LOG, ACK in the packet, management.tex, preop.tex at 040a1cf: 0
+$ git show 040a1cf:code/wokwi/BOM-MAP.md | grep -n board-st7789 | cut
+14:| Same TFT, exact-match option | 2 | `board-st7789` [S13] | none in the board file | SCL 10, SDA (MOSI) 11, DC
+88:y` and `RTClib`. Should the team adopt `board-st7789`, the hardware swap column becomes the simulation line too,
+
+### L3-12  $ page-14 bullets of the talk script, and the figure constants
+107:- Trên trái: trên 0,60 tính là chạm, dưới 0,40 tính là nhả, ở giữa thì giữ trạng thái trước. Giữ hai tay 1,5 giây thì sẵn sàng, nhấc tay thì bắt đầu tính, đặt hai tay lại thì dừng; lượt này giải 4,353 giây. Nếu chỉ có một ngưỡng, lượt này không bắt đ
+108:- Trên phải: một cạnh chạm cần ba mẫu 1 ms ổn định mới được xác nhận, rồi mốc giờ ghi lùi về mẫu đầu; qua 400 lần giải giả lập, lệch giờ thật tối đa 7 ms, độ lệch chuẩn 3,26 ms.
+109:- Dưới trái: hai người chơi giải 63 lượt trong 210 phút, đúng dự báo 63 lượt mỗi buổi. Thiết bị đồng bộ ba lần, xóa một sector lúc rảnh, và xóa phần của người đầu khi đổi người sau ACK. Lần rút cáp giữa lúc ghi chỉ mất lượt đang ghi dở; mọi bản
+110:- Dưới phải: theo mô hình dòng của từng trạng thái, buổi 210 phút tốn khoảng 607 mAh và sạc dự phòng còn 79% dung lượng dùng được. Ngay cả ở cận trên 365 mA, buổi tập tốn khoảng 1.280 mAh và sạc còn 56%. Dưới 90 mA, sạc có thể tự ngắt.
+12:Inputs: the reference simulator in code/sim, run with fixed seeds. The sector layout of the
+14:ring. Scratch device state goes to tmp/slide_figs/<run>/. Each PNG records run time, seed
+40:SEED = 20261130
+41:T1_SEED = 20261113  # run_scenarios.main seeds this rng, and t1_timing draws from it first
+72:        "Description": f"{note}; run {RUN}; seed {SEED}; firmware 0.1.0-sim (reference simulator)"})
+240:    save(fig, "sim_timing_chain.png", "model of one edge; T1 timing error of 400 seeded runs")
+4:criptsize\textbf{400 lần giải giả lập:} lệch giờ thật tối đa 7~ms.
+10:criptsize\textbf{Một buổi tập 210 phút:} ghi, gửi và xoá dữ liệu.
+14:criptsize\textbf{Cùng buổi tập:} dòng điện và pin sạc dự phòng.
+
+### L0-C8  $ cd tmp/audit/040a1cf/presentation && latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build checkpoint1.tex
+exit=0
+lines starting with !: 0
+Output written on build/checkpoint1.pdf (18 pages, 1041208 bytes).
+$ grep -n Overfull build/checkpoint1.log
+1583:Overfull \vbox (2.3491pt too high) detected at line 123
+1610:Overfull \hbox (1.239pt too wide) in paragraph at lines 165--165
+1634:Overfull \vbox (3.03549pt too high) detected at line 247
+1648:Overfull \hbox (2.99728pt too wide) in paragraph at lines 406--406
+1657:Overfull \vbox (4.0284pt too high) detected at line 477
+1665:Overfull \vbox (4.78592pt too high) detected at line 514
+1711:Overfull \vbox (0.62067pt too high) detected at line 624
+$ pdfinfo of the committed PDF at the ref
+Pages:           18
+$ page count that the deck folder documents
+10:f that text for the repository, so both homes show the same 18 pages.
+3cbb33e 30-11-2026
+
+### L3-23  $ git show 8de3968 -- writing/chapters/chap4.tex | grep "^[-+]" | cut
+-Mô phỏng Python kiểm chứng giao thức, nhưng chưa chạy mã trên vi điều khiển. Để lấp khoảng trống ấy trước khi có phần cứng, nhóm chuyển máy trạng thái, bộ chống nảy, bản ghi CRC và phép tính Ao sang C++ cho Arduino, rồi chạy trên trình mô phỏng Wokwi với bo ESP32-S3 (Hình~\ref{fig:wokwi-circuit}). Wokwi không có TFT ST7789 và DS3231 như thiết
++Mô phỏng Python kiểm chứng giao thức, nhưng chưa chạy mã trên vi điều khiển. Để lấp khoảng trống ấy trước khi có phần cứng, nhóm chuyển máy trạng thái, bộ chống nảy, bản ghi CRC và phép tính Ao sang C++ cho Arduino, rồi chạy trên trình mô phỏng Wokwi với bo ESP32-S3 (Hình~\ref{fig:wokwi-circuit}). Màn ST7789 240$\times$240 của thiết kế chỉ
+$ git show 040a1cf:writing/chapters/chap4.tex | sed -n 641p | grep -o "Màn ST7789.*" | cut -c1-520
+Màn ST7789 240$\times$240 của thiết kế chỉ có trên Wokwi dưới dạng một linh kiện cộng đồng do một tác giả viết, nên sketch dùng TFT ILI9341 240$\times$320 có sẵn của Wokwi. DS1307, cùng địa chỉ I2C 0x68, đứng thay DS3231. Sketch này là bản chuyển ngữ của mô phỏng Python, còn firmware ESP-IDF cho thiết bị thật là Mốc 2 ở Bảng~\ref{tab:milestones}.
+hits of the old sentence: 0
+$ the committed report PDF at the ref carries the new sentence
+old sentence in the PDF text: 0; pages: Pages: 88
+0
+$ Overleaf claim of the lead (not re-read in the browser in this re-check): repo hash
+2856df8588a80af8
+$ grep -c in the PDF text of the committed report at 040a1cf
+Dựng GATT lines: 0; with SYNC, ACK: 2; with LOG, ACK: 1; community-part sentence: 0
+$ grep -n "LOG, ACK\|SYNC, ACK" and the ILI9341 sentence in the PDF text
+1858:M�y t�nh  Khung LOG, ACK(seq) sau
+1934:gateway (bridge  dch v GATT ri�ng            l�; lnh SYNC, ACK,     bleak [40] ca b�n
+2313:H5   �ng bng hp ng v1 v�          W49      G5  Dng GATT: SYNC, ACK,         W50
+3713-vi bo ESP32-S3 (H�nh 4.8). M�n ST7789 240�240 ca thit k ch c� tr�n Wokwi di
+3714:dng mt linh kin cng ng do mt t�c gi vit, n�n sketch d�ng TFT ILI9341 240�320
+3715-c� sn ca Wokwi. DS1307, c�ng a ch I2C 0x68, ng thay DS3231. Sketch n�y l� bn
+3716-chuyn ng ca m� phng Python, c�n firmware ESP-IDF cho thit b tht l� Mc 2 
+
+### L6-1 again  Overleaf project IoT-Haitay-Presentation, checkpoint1.tex, read in the editor on 02-12-2026 at 03:25 +07 (own tab, read-only)
+636 editor lines, 26774 bytes, SHA-256 prefix 2856df8588a80af8; contains "điển hình 70~ms, tối đa 500~ms" and "code/sim/test/run\_scenarios.py"; "45 đến 400" absent
+$ git show 040a1cf:presentation/checkpoint1.tex | sha256sum
+2856df8588a80af8e68950a290ca83ded24a179d3bf7e841edc435c2196ead32 *-
+
+### L3-5, L3-4 at af5e280 (run at 02:57 +07)
+123:d 13, which are exactly the Arduino variant's own SCK and MISO, so `setup()` still claims the bus with
+1:# Wokwi run results
+100:## Run 2 results, 30-11-2026
+119:## Run 4 results, 01-12-2026
+121:Run 4 exists because the circuit changed after run 3. The drawing carried six wire crossings, five inside 
+135:One consequence of run 4 stayed open until 02-12-2026. `writing/chapters/chap5.tex` carries the hardware p
+141:## Run 5 results, 02-12-2026
+154:## Run 6 results, 02-12-2026

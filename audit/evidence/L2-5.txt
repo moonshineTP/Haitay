@@ -1,0 +1,16 @@
+$ python -I code/sim/test/ingest_multi_boot.py   (export of pin b11ac6b)
+[PASS] I1.1 serial_run1.txt parses as exactly one boot 1 boot(s), 12 records, 0 CRC failures
+[PASS] I1.2 serial_run2.txt parses as exactly one boot 1 boot(s), 4 records, 0 CRC failures
+[PASS] I1.3 serial_run3.txt parses as exactly one boot 1 boot(s), 4 records, 0 CRC failures
+[PASS] I2 run 2 followed by run 3 parses as two boots 2 boots from 8 records
+[PASS] I3 both boots reach SQLite instead of one overwriting the other boots 2, rows 2
+[PASS] I4 the two boots are ingested under distinct device ids 
+[PASS] I5 the two boots together hold what the two runs hold apart 2 rows merged against 2 apart
+[PASS] I6 a banner-less dump still splits when a seq repeats with different bytes 2 boots from 4 records
+[PASS] I7 a sync resend repeats a seq with identical bytes and stays one boot 1 boot(s), 2 unique records of 4
+[PASS] I8 newest_run keeps the run ending at max(seq) kept [5, 6, 7] of [1, 2, 5, 6, 7]
+[PASS] I9 the gap warning names the kept run and the dropped count gap before seq 5, 2 earlier record(s) skipped
+[PASS] I10 the three newest solves reach SQLite, not the two oldest rows 3
+
+12/12 ingest checks pass
+exit=0

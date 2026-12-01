@@ -1,0 +1,3 @@
+$ python -I scripts/build_md_pdf.py ledger/milestone-W48.md   (export of pin b11ac6b)
+milestone-W48.pdf 626896 via msedge.exe
+exit=0

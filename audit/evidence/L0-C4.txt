@@ -1,0 +1,13 @@
+$ grep -rnE "UC5|F9|cloud|đám mây|hợp lệ|WCA chấp thuận" writing/chapters presentation/checkpoint1.tex   (pin b11ac6b)
+writing/chapters/chap3/scope.tex:22:        Máy tính & Một máy Windows 11 hoặc Linux chạy bridge, dịch vụ ingest và dashboard; bleak hỗ trợ hai nền tảng này ở hạng một \cite{bleak:docs} & Máy chủ đ
+writing/chapters/chap4.tex:161:Nhật ký nằm trong một phân vùng flash 12~KB của module, gồm 3 sector 4~KB và 768 ô 16 byte, và bản ghi seq $n$ nằm ở ô $(n-1) \bmod 768$. Flash phải xóa cả sector trước
+writing/chapters/chap4.tex:571:        S3 & 100 lần cắt điện giữa lúc ghi, vòng đệm đã quay vòng & 92 lần ghi dở; 0 bản ghi đã chốt bị mất; 0 bản ghi dở được coi là hợp lệ & Đạt \\
+writing/chapters/chap4.tex:616:        A4 & CRC16 trong bản ghi & 184 lần ghi dở đều bị chặn & 184 bản ghi rác được nhận là hợp lệ & N3 \\
+hits: 4
+--- context of the four hits
+tảng này ở hạng một \cite{bleak:docs} & Máy chủ đám mây, chia sẻ dữ liệu qua mạng, ứng dụng điện tho
+ mỗi lần khởi động firmware quét 768 ô, coi seq lớn nhất có CRC hợp lệ là đầu vòng đệm. Đầu vòng �
+        \textcolor{white}{Hạng mục} & \textcolor{white}{Trong phạm vi} & \textcolor{white}{Ngoài phạm vi} \\
+        \midrule
+        \rowcolor{haitayblue!8}
+        Thiết bị & Một timer ESP32-S3 với hai pad, màn hình TFT và ba nút; chạy bằng USB-C 5~V & Nhiều trạm chạy cùng lúc; pin nuôi thiết bị \\

@@ -2,9 +2,12 @@
   "version": 1,
   "state": "running",
   "open_incident": null,
-  "last_green": null,
+  "last_green": {
+    "ref": "861a8d3",
+    "t": "2026-11-29T07:49:04Z"
+  },
   "debt": {
-    "value": 2,
+    "value": 1,
     "warn": 3,
     "stop": 5,
     "entries": [
@@ -17,6 +20,16 @@
         "t": "2026-11-13T02:10:03Z",
         "delta": 1,
         "why": "G5 locked after FRAM edits began"
+      },
+      {
+        "t": "2026-11-29T07:48:08Z",
+        "delta": 1,
+        "why": "Four deck lines outside the six approved slide changes disagree with the report: p18 flash erase 45-400 ms (report 70 ms typical, 500 ms max), p9 Stackmat G5 price, p18 Bao's role, p10 STM32WB55 'du phong'. Owner: group lead, before Checkpoint 2"
+      },
+      {
+        "t": "2026-11-29T07:48:35Z",
+        "delta": -2,
+        "why": "29-11-2026 14:48 +07. (1) Debt of 13-11 'G1 authored after ch3-5 drafts': chapters 3 to 5 were re-audited today under gate G6, locked at 09:45 +07 (6cd4564) before the first chapter commit at 10:11 +07 (a940554), by three independent Opus critics plus a round-two critic; G6 C1, C2 and C5 pass with fresh output. (2) Debt of 13-11 'G5 locked after FRAM edits began': pdftotext of the deck shows 0 hits for FRAM or FM24; the report names FRAM only as a rejected option (chap2/device.tex:152, chap3/scope.tex:61); the BOM prices were re-fetched today (hshop:mkek01, hshop:st7789, dientutuyetnga:mpr121 in refs/hardware.bib) and the totals agree in report, deck and ledger (G6 C5)."
       }
     ]
   },
@@ -312,7 +325,186 @@
         }
       ],
       "waived_edge": null
+    },
+    "G6-spec-ch123": {
+      "spec": ".jidoka\\gates\\G6-spec-ch123.md",
+      "sha256": "910c98a85e285a8f7ab6dbbeac9095f6c5c6dbffb976359e7f1afee1db65963d",
+      "criteria": {
+        "C1": {
+          "edge": false,
+          "text": "`main.tex` compiles with 0 errors, 0 undefined references, 0 undefined citations, no overfull hbox above 10 pt | `bash scripts/compile.sh` in writing/, grep the log | compile log lines"
+        },
+        "C2": {
+          "edge": false,
+          "text": "Chapter 3 has exactly five sections in the order core business, scope, overall architecture, contribution, management; every `\\label` of the old chap3, chap4, chap5 exists exactly once in the new tree except the duplicate `tab:ablation` | grep `\\section` in the chap3 files; label inventory before and after | section list and inventory diff"
+        },
+        "C3": {
+          "edge": false,
+          "text": "Exactly F1 to F8 and N1 to N8 appear, with the same targets, in chap1, the chapter 3 traceability table and the deck | count the IDs in the three places | three counts and a side-by-side of N1 to N8"
+        },
+        "C4": {
+          "edge": false,
+          "text": "Scope holds: one device, one PC, local, four use cases; the tournament for 10 to 200 people appears only as an extension direction (batch results after each solve, audit of results, no live timer stream); no WCA-legality claim | grep UC5, F9, cloud, \u0111\u00e1m m\u00e2y, h\u1ee3p l\u1ec7, WCA ch\u1ea5p thu\u1eadn in report and deck | grep output with zero offending hits"
+        },
+        "C5": {
+          "edge": false,
+          "text": "The BOM total 1.775.000 and the money ceiling 2.000.000 agree in the report, the deck and the lookup ledger, and the quantities are named a purchase ceiling | grep the three files, re-add the lines | grep output and the sum"
+        },
+        "C6": {
+          "edge": false,
+          "text": "Every bibliography entry was fetched in this session and carries an access date in `note` and a `verified` field; every claim left without a source carries a visible unverified tag and is listed | count entries lacking `verified`; grep the tag | counts and the list"
+        },
+        "C7": {
+          "edge": false,
+          "text": "The three lecturer points are answered: glossary terms carry sources, N1 to N8 each state a number, a unit and a verification method, and the pad ladder has a safe flat-button rung, measurable thresholds and the SG3 deadline | inspect the chap1 tables and chap3/preop.tex | table rows quoted"
+        },
+        "C8": {
+          "edge": false,
+          "text": "The deck changes only on the six listed PDF pages (1, 3, 4, 6, 9, 10), still has 19 pages and compiles with overfull under 5 pt | `git diff --stat` and a hunk review of checkpoint1.tex, `pdfinfo`, log grep | diff stat, page count, log line"
+        },
+        "C9": {
+          "edge": false,
+          "text": "New prose has no em dash and none of the banned words, and went through viet-ai-humanizer | grep U+2014 and the banned list over changed files | grep output with zero hits"
+        },
+        "C10": {
+          "edge": true,
+          "text": "[edge] The capacity forecast is shown as arithmetic from the lead's inputs: 12.600 s per session over 200 s per solve gives 63 solves, 315 over five sessions, against a design capacity of 512; it is called a forecast, the longest solve of 3.600 s is stated, and one WCA source is cited for comparison | read N4, N5 and the paragraph that derives them; redo the division | quoted lines and the recomputed numbers"
+        },
+        "C11": {
+          "edge": false,
+          "text": "No member holds more than 10 work packages in total or more than 4 in one week, and each package has exactly one owner | count the register in ledger/milestone-W48.md and in chapter 3 | per-member and per-week counts"
+        },
+        "C12": {
+          "edge": false,
+          "text": "`bai6.tex` still compiles and the submitted PDFs `assignment5_HaiNguoi.pdf` and `assignment6_HaiNguoi.pdf` are byte-identical to master | `bash scripts/compile.sh bai6.tex`; `git diff --stat master -- writing/assignment5_HaiNguoi.pdf writing/assignment6_HaiNguoi.pdf` | compile result and empty diff"
+        },
+        "C13": {
+          "edge": false,
+          "text": "The milestone PDF builds from markdown | `python -I scripts/build_md_pdf.py ledger/milestone-W48.md` | printed name, size and browser"
+        },
+        "C14": {
+          "edge": false,
+          "text": "For the pad slot and the transport slot the report states the happy path, the single living alternative, their shared contract, the swap point and the work package that carries the adapter; no text still calls the USB cable or MPR121 the fallback of a slot | inspect chap2 and chap3; grep \"d\u1ef1 ph\u00f2ng\" near USB and MPR121 | quoted rows and grep output"
+        }
+      },
+      "records": [
+        {
+          "t": "2026-11-29T02:38:19Z",
+          "criterion": "C13",
+          "result": "pass",
+          "evidence": "09:40 +07 29-11: python -I scripts/build_md_pdf.py ledger/milestone-W48.md printed 'milestone-W48.pdf 566519 via msedge.exe'; pdfinfo 9 pages A4; pages 1, 2, 6 rendered and read"
+        },
+        {
+          "t": "2026-11-29T07:48:06Z",
+          "criterion": "C1",
+          "result": "pass",
+          "evidence": "14:46 +07 29-11: bash scripts/compile.sh exit 0 at commit 861a8d3; main.pdf 88 pages; build/main.log 0 undefined references, 0 undefined citations, 0 errors; largest overfull hbox 9.78 pt"
+        },
+        {
+          "t": "2026-11-29T07:48:06Z",
+          "criterion": "C2",
+          "result": "pass",
+          "evidence": "14:46 +07: tmp/g6_check.py: chapter 3 sections in main.toc order 3.1 Nghiep vu cot loi, 3.2 Pham vi, 3.3 Kien truc tong the, 3.4 Dong gop, 3.5 Quan ly va tien van hanh; 55 old labels, only tab:ablation missing, no duplicate"
+        },
+        {
+          "t": "2026-11-29T07:48:06Z",
+          "criterion": "C3",
+          "result": "pass",
+          "evidence": "14:46 +07: chap1 has one row each for F1-F8 and N1-N8; tab:trace has 8 F and 8 N rows; tmp/mg-check-n.py prints ALL EQUAL for the deck N1-N8 against chap1; deck says '8 chuc nang'; round-two critic confirmed the F-to-UC mapping matches"
+        },
+        {
+          "t": "2026-11-29T07:48:06Z",
+          "criterion": "C4",
+          "result": "pass",
+          "evidence": "14:46 +07: g6_check finds no UC5, F9 or stray code; scope.tex:64 now reads 'giai noi bo la huong mo rong'; round-two critic: no scope overstep, extension only, no WCA-legality claim"
+        },
+        {
+          "t": "2026-11-29T07:48:06Z",
+          "criterion": "C5",
+          "result": "pass",
+          "evidence": "14:19 +07: 1.775.000 and 2.000.000 present in chap3/preop.tex, scope.tex, the deck and the lookup ledger; BOM lines re-added 885+170+0+88+50+390+192 = 1775 (correctness critic); quantities named a purchase ceiling"
+        },
+        {
+          "t": "2026-11-29T07:48:07Z",
+          "criterion": "C6",
+          "result": "pass",
+          "evidence": "14:46 +07: 60 bib entries (34 standards, 26 hardware), 0 lacking verified, 0 lacking access date, 0 undefined keys among 57 cited; 3 visible unverified tags listed: chap1 'Firmware thoi gian thuc' and 'USB Type-C', chap2/comm 'most PCs have no RFID/NFC reader'"
+        },
+        {
+          "t": "2026-11-29T07:48:07Z",
+          "criterion": "C7",
+          "result": "pass",
+          "evidence": "14:46 +07: glossary domain terms cite wca:regs, ssw:*, wssa:rules, itu:y4000, course slides, and general software terms are labelled working definitions (chap1:220); N1-N8 each carry number, unit and a verification cell; tab:ladder has the flat-button rung, numeric thresholds and gate SG3 06-12-2026; tab:feedback answers the three lecturer points"
+        },
+        {
+          "t": "2026-11-29T07:48:07Z",
+          "criterion": "C8",
+          "result": "pass",
+          "evidence": "14:19 +07: git diff master -- presentation/checkpoint1.tex: 23 insertions, 25 deletions, 14 hunks, all inside the frames of PDF pages 1, 3, 4, 6, 9, 10 (regression critic used a pdftotext page map); pdfinfo 19 pages; largest overfull 2.93 pt; pages 4, 6, 9 rendered and read"
+        },
+        {
+          "t": "2026-11-29T07:48:07Z",
+          "criterion": "C9",
+          "result": "pass",
+          "evidence": "14:46 +07: 0 U+2014 and 0 banned words over chapters, deck, script, ledger (g6_check and language critic); dedicated viet-ai-humanizer pass at commit 861a8d3 with before/after counts: sentences of 30+ words 39 -> 0, paragraphs over six sentences 0, paragraphs ending on a limitation word 23 -> 14 (survivors listed as false positives or benefit claims); numbers, cites, refs, labels unchanged per file"
+        },
+        {
+          "t": "2026-11-29T07:48:07Z",
+          "criterion": "C10",
+          "result": "pass",
+          "evidence": "14:19 +07: chap1 paragraph after tab:nfr: 12.600 / 200 = 63, 5 x 63 = 315, design 512 (about 1,6 times), called 'du bao', cap 3.600 s; cites wca:regs A1a1, 9f2 and Multi-Blind H1b, all in the verified field; correctness critic PASS, round two unchanged"
+        },
+        {
+          "t": "2026-11-29T07:48:07Z",
+          "criterion": "C11",
+          "result": "pass",
+          "evidence": "14:19 +07: register in chap3/management.tex: Hung 10 (4,3,2,1), Giang 9 (0,3,3,3), Bao 8 (0,3,3,2), Minh 9 (1,2,3,3); 36 distinct codes, one owner each; titles equal to ledger/milestone-W48.md after the H1, H3, H4, H6, M2 renames"
+        },
+        {
+          "t": "2026-11-29T07:48:07Z",
+          "criterion": "C12",
+          "result": "pass",
+          "evidence": "14:20 +07: bash scripts/compile.sh bai6.tex exit 0, 7 pages, 0 errors, 0 undefined citations or references; git diff --stat master on assignment5_HaiNguoi.pdf and assignment6_HaiNguoi.pdf is empty"
+        },
+        {
+          "t": "2026-11-29T07:48:07Z",
+          "criterion": "C13",
+          "result": "pass",
+          "evidence": "14:47 +07: python -I scripts/build_md_pdf.py ledger/milestone-W48.md printed 'milestone-W48.pdf 609228 via msedge.exe'; pdfinfo 10 pages"
+        },
+        {
+          "t": "2026-11-29T07:48:08Z",
+          "criterion": "C14",
+          "result": "pass",
+          "evidence": "14:46 +07: tab:slots states happy path, the single alternative, shared contract, swap point and adapter packages for the pad and transport slots; chap2/comm.tex and device.tex agree; deck says 'MPR121 (cuu nhanh la dong)' and 'thay the: Wi-Fi'; g6_check finds no line calling the USB cable or MPR121 a fallback of a slot"
+        }
+      ],
+      "status": "closed",
+      "history": [],
+      "waived_edge": null
+    },
+    "A30-11-audit": {
+      "spec": "audit/audit-30-11.md",
+      "sha256": "0726cbaf190f7b8a31b16edcb476b19f9caf5c99f3f279834155b86a4e9dc3a5",
+      "criteria": {},
+      "records": [],
+      "status": "closed",
+      "history": [
+        {
+          "t": "2026-12-01T20:30:00Z",
+          "override": "User approved 03:30 +07 on 02-12-2026 in the QA session ('\u00e0 ko mi\u1ec5n b\u1eb1ng v\u0103n b\u1ea3n th\u00f4i l\u00e0m g\u00ec ph\u1ee9c t\u1ea1p'), confirmed in the lead session: L3-7 blocker lifted for PR #3; the Wokwi sketch keeps lastAck = head (code/wokwi/sketch.ino:370) for a prototype with no PC. The row stays REFUTED, and the hard invariant of code/AGENTS.md:28 binds the real firmware, so the stand-in stays out of the port to the real board. Record: audit/recheck-30-11.md, section Waiver (1ea29c3)",
+          "problems": [
+            "L3-7: refuted, blocker B2"
+          ]
+        },
+        {
+          "t": "2026-12-01T20:37:00Z",
+          "resolved": "Superseded by a fix before the merge: d903909 moves lastAck only on an 'ACK <seq>' serial line, and run 7 (311442a) shows the ring holding an unacknowledged record until the typed ACK. The waiver above no longer covers any behaviour; L3-7 now waits only on the auditor's re-check.",
+          "problems": []
+        }
+      ],
+      "waived_edge": null
     }
   },
-  "clean_streak": 0
+  "clean_streak": 1
 }

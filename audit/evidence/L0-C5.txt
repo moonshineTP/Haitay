@@ -1,0 +1,40 @@
+$ grep -rnoE "1[.,]775[.,]000|2[.,]000[.,]000|1[.,]905[.,]000" writing/chapters presentation/checkpoint1.tex ledger/*.md   (pin b11ac6b)
+writing/chapters/chap3/management.tex:26:2.000.000
+writing/chapters/chap3/preop.tex:9:1.775.000
+writing/chapters/chap3/preop.tex:9:2.000.000
+writing/chapters/chap3/preop.tex:34:1.775.000
+writing/chapters/chap3/preop.tex:52:2.000.000
+writing/chapters/chap3/preop.tex:66:2.000.000
+writing/chapters/chap3/preop.tex:72:1.775.000
+writing/chapters/chap3/preop.tex:72:2.000.000
+writing/chapters/chap3/preop.tex:78:1.905.000
+writing/chapters/chap3/preop.tex:78:1.775.000
+writing/chapters/chap3/scope.tex:58:2.000.000
+writing/chapters/chap3/scope.tex:58:1.775.000
+writing/chapters/chap4.tex:421:1.775.000
+presentation/checkpoint1.tex:385:1.775.000
+presentation/checkpoint1.tex:388:1.905.000
+presentation/checkpoint1.tex:404:2.000.000
+ledger/milestone-W48.md:13:1,775,000
+ledger/milestone-W48.md:13:2,000,000
+ledger/milestone-W48.md:36:1,775,000
+ledger/milestone-W48.md:36:2,000,000
+ledger/milestone-W48.md:104:2,000,000
+ledger/milestone-W48.md:202:2,000,000
+ledger/milestone-W48.md:248:2,000,000
+ledger/milestone-W48.md:270:1,775,000
+ledger/milestone-W48.md:270:2,000,000
+ledger/milestone-W48.md:299:1,775,000
+ledger/milestone-W48.md:299:2,000,000
+--- purchase-ceiling wording
+writing/chapters/chap3/preop.tex:1: vận hành của mục 3.5: trần mua (bất biến I7), ngân sác
+ledger/milestone-W48.md:104:�ch ghi rõ số lượng là trần mua đã +1 mỗi loại, trần 
+ledger/milestone-W48.md:202:�c tiền vận hành: bảng trần mua, thứ tự mua trong 2,000,0
+--- lookup ledger (ledger/haitay-ledger.tex)
+43:1.775.000
+43:2.000.000
+43:1.905.000
+--- re-added: 885000+170000+0+88000+50000+390000+192000 =
+1775000
+--- planned buy: 3*265000+2*105000+88000+50000+390000+192000+6*30000 =
+1905000

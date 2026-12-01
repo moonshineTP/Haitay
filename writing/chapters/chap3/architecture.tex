@@ -1,0 +1,143 @@
+% Mục 3.3 Kiến trúc tổng thể. Phần đầu dời từ chap3.tex cũ (nhánh master), dòng 387-490. Đã đổi tên mục,
+% thêm trích dẫn, sửa câu thay bridge (cáp USB thành Wi-Fi), ghi Windows 11 ở Hình triển khai và tách câu về SQLite.
+% Tiểu mục Đường chính và phương án thay thế viết mới ở mốc W48 theo bất biến I14, I15.
+\section{Kiến trúc tổng thể}
+\label{sec:arch}
+Haitay đi qua đủ bốn lớp của kiến trúc IoT phân tầng \cite[tr.~20--22]{hust:it4735:ch1}, dù toàn bộ hệ thống chỉ nằm trên một chiếc bàn. Thiết bị là lớp cảm nhận, còn ba lớp còn lại cùng chạy trên máy tính của người chơi dưới dạng các tiến trình tách biệt.
+
+Môn học gọi bốn lớp này theo hai cách. Chương~1 của bài giảng dùng tên cảm nhận, mạng, trung gian và ứng dụng \cite[tr.~22]{hust:it4735:ch1}, còn Chương~5 dùng tên thiết bị, gateway, máy chủ (server) và ứng dụng \cite[tr.~10]{hust:it4735:ch5}. Hình~\ref{fig:arch} ghi cả hai tên cho từng lớp, và Bảng~\ref{tab:hops} gọi các chặng theo cách thứ hai.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        font=\footnotesize,
+        own/.style={draw=haitayblue, fill=haitayblue!8, rounded corners=3pt, minimum height=1.25cm, text width=3.4cm, align=center},
+        ext/.style={draw=black!45, fill=black!5, rounded corners=3pt, minimum height=1.25cm, text width=3.0cm, align=center},
+        lay/.style={font=\footnotesize\bfseries, text=haitayblue, anchor=west, text width=2.4cm, align=left},
+        arr/.style={-{Stealth[length=2.2mm]}, thick, haitayblue},
+        lbl/.style={font=\scriptsize, fill=white, inner sep=1.5pt, align=center}
+    ]
+        \node[lay] at (-0.3,0.5) {Lớp cảm nhận\\\scriptsize\mdseries (thiết bị)};
+        \node[ext, text width=2.3cm] (pad) at (3.7,0.5) {\textbf{Hai pad lá đồng}\\cảm biến chạm điện dung};
+        \node[own] (mcu) at (9.0,0.5) {\textbf{Firmware ESP32-S3}\\đo giờ, flash, DS3231, màn hình TFT};
+        \node[lay] at (-0.3,-2.3) {Lớp mạng\\\scriptsize\mdseries (gateway)};
+        \node[own] (br) at (9.0,-2.3) {\textbf{Bridge BLE}\\Python, thư viện bleak};
+        \node[lay] at (-0.3,-4.6) {Lớp trung gian\\\scriptsize\mdseries (server)};
+        \node[own] (api) at (9.0,-4.6) {\textbf{Dịch vụ ingest và API}\\Python, FastAPI};
+        \node[ext] (db) at (13.4,-4.6) {\textbf{SQLite}\\tệp cơ sở dữ liệu cục bộ};
+        \node[lay] at (-0.3,-6.9) {Lớp ứng dụng\\\scriptsize\mdseries (dashboard)};
+        \node[own] (ui) at (9.0,-6.9) {\textbf{Dashboard web}\\trình duyệt, Chart.js};
+        \draw[arr] (pad) -- node[lbl, above=2pt]{điện dung\\TOUCH4, TOUCH5} (mcu);
+        \draw[arr, <->] (mcu) -- node[lbl, right=3pt]{Bluetooth LE, GATT: notify bản ghi, write lệnh} (br);
+        \draw[arr, <->] (br) -- node[lbl, right=3pt]{HTTP/REST, JSON, 127.0.0.1} (api);
+        \draw[arr, <->] (api) -- node[lbl, above=2pt]{SQL} (db);
+        \draw[arr, <->] (api) -- node[lbl, right=3pt]{HTTP/REST và SSE} (ui);
+        \begin{scope}[on background layer]
+            \node[draw=haitayblue, dashed, rounded corners=6pt, fit=(br)(api)(db)(ui), inner sep=10pt,
+                  label={[font=\scriptsize\itshape, text=haitayblue, anchor=north east]south east:Máy tính của người chơi}] {};
+        \end{scope}
+    \end{tikzpicture}
+    \caption{Kiến trúc bốn lớp của Haitay. Khối nền xanh do nhóm xây dựng, khối nền xám dùng lại của bên thứ ba.}
+    \label{fig:arch}
+\end{figure}
+
+Bảng~\ref{tab:hops} ghi rõ công nghệ ở từng chặng. Kiến trúc này là kiến trúc lai: Bluetooth LE chỉ phủ chặng đầu, còn các chặng sau dùng HTTP trên giao diện mạng nội bộ của máy tính.
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.4}
+    \caption{Công nghệ và người xây dựng ở từng chặng dữ liệu}
+    \label{tab:hops}
+    \begin{tabular}{>{\bfseries\raggedright\arraybackslash}m{3.1cm} >{\raggedright\arraybackslash}m{4.4cm} >{\raggedright\arraybackslash}m{3.6cm} >{\raggedright\arraybackslash}m{3.0cm}}
+        \toprule
+        \rowcolor{haitayblue}
+        \textcolor{white}{Chặng} & \textcolor{white}{Công nghệ} & \textcolor{white}{Dữ liệu} & \textcolor{white}{Người xây dựng} \\
+        \midrule
+        \rowcolor{haitayblue!8}
+        Pad tới vi điều khiển, trong lớp thiết bị & Cảm biến chạm có sẵn trong ESP32-S3 \cite{espressif:s3:ds}, ngắt khi chạm và khi nhả & Trạng thái chạm của hai pad & Nhóm viết firmware \\
+        Thiết bị tới gateway (bridge BLE) & Bluetooth LE \cite{bt:core}, một dịch vụ GATT riêng & Bản ghi 16 byte theo lô; lệnh \texttt{SYNC}, \texttt{ACK}, \texttt{SET\_TIME}, \texttt{WIPE} & Nhóm; ngăn xếp NimBLE \cite{nimble:docs} và bleak \cite{bleak:docs} của bên thứ ba \\
+        \rowcolor{haitayblue!8}
+        Gateway tới server (dịch vụ ingest) & HTTP/REST \cite{rfc:9110}, JSON, chỉ nghe trên 127.0.0.1 & Lô bản ghi; phản hồi seq đã lưu & Nhóm; FastAPI \cite{fastapi:docs} của bên thứ ba \\
+        Server tới cơ sở dữ liệu & SQL trên SQLite & Bảng người dùng, session, solve & SQLite \cite{sqlite:docs} của bên thứ ba \\
+        \rowcolor{haitayblue!8}
+        Server tới ứng dụng (dashboard) & HTTP/REST để truy vấn, Server-Sent Events \cite{whatwg:sse} để báo dữ liệu mới & Chuỗi Ao5, Ao12, Ao100 & Nhóm; Chart.js \cite{chartjs:docs} của bên thứ ba \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Bridge được tách khỏi máy chủ vì hai việc này có nhịp sống khác nhau. Bridge giữ kết nối Bluetooth và có thể rơi bất cứ lúc nào, trong khi máy chủ phải luôn sẵn sàng phục vụ dashboard. Nhờ ranh giới REST, nhóm có thể thay bridge bằng đường Wi-Fi gửi thẳng tới ingest mà không chạm vào máy chủ.
+
+\subsection{Biểu đồ triển khai}
+Kiến trúc bốn lớp cho biết khối nào nói chuyện với khối nào. Hình~\ref{fig:deploy} trả lời câu hỏi còn lại: mỗi khối là tệp hay tiến trình gì, và chạy trên nút phần cứng nào.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        font=\scriptsize,
+        nd/.style={draw=haitayblue, thick, fill=white, minimum width=#1, align=center},
+        art/.style={draw=haitayblue, fill=haitayblue!8, rounded corners=2pt, text width=3.2cm, minimum height=0.85cm, align=center},
+        cn/.style={{Stealth[length=1.8mm]}-{Stealth[length=1.8mm]}, thick, haitayblue},
+        lb/.style={font=\tiny, fill=white, inner sep=1pt, align=center}
+    ]
+        % device node
+        \draw[haitayblue, thick, fill=haitayblue!3] (0,0) rectangle (4.0,-4.6);
+        \draw[haitayblue, thick] (0,0) -- (0.25,0.25) -- (4.25,0.25) -- (4.0,0) (4.25,0.25) -- (4.25,-4.35) -- (4.0,-4.6);
+        \node[font=\footnotesize\bfseries, text=haitayblue, align=center] at (2.0,-0.45) {«thiết bị»\\ESP32-S3};
+        \node[art] (fw) at (2.0,-1.6) {firmware \texttt{haitay.bin}\\ESP-IDF, NimBLE};
+        \node[art] (fr) at (2.0,-2.7) {Flash: vòng đệm 12~KB\\NVS: \texttt{last\_ack}, \texttt{boot\_id}};
+        \node[art] (rt) at (2.0,-3.8) {DS3231 và CR2032};
+        % pc node
+        \draw[haitayblue, thick, fill=haitayblue!3] (6.0,0) rectangle (15.6,-4.6);
+        \draw[haitayblue, thick] (6.0,0) -- (6.25,0.25) -- (15.85,0.25) -- (15.6,0) (15.85,0.25) -- (15.85,-4.35) -- (15.6,-4.6);
+        \node[font=\footnotesize\bfseries, text=haitayblue, align=center] at (10.8,-0.45) {«máy tính cá nhân»\\Windows 11 hoặc Linux, Python 3};
+        \node[art] (br) at (8.2,-1.6) {Tiến trình \texttt{bridge}\\Python, bleak};
+        \node[art] (api) at (13.4,-1.6) {Tiến trình \texttt{server}\\FastAPI trên Uvicorn};
+        \node[art] (db) at (13.4,-3.65) {Tệp \texttt{haitay.db}\\SQLite};
+        \node[art] (ui) at (8.2,-3.65) {Trình duyệt\\trang dashboard, Chart.js};
+        \draw[cn] (fw.east) -- node[lb, above]{Bluetooth LE\\GATT} (br.west);
+        \draw[cn] (br) -- node[lb, above]{HTTP/REST,\\127.0.0.1} (api);
+        \draw[cn] (api) -- node[lb, left]{SQL, cùng\\tiến trình} (db);
+        \draw[cn] (api.south west) -- node[lb]{HTTP/REST, SSE} (ui.north east);
+    \end{tikzpicture}
+    \caption{Biểu đồ triển khai. Hai nút phần cứng, ba tiến trình trên máy tính và một tệp dữ liệu.}
+    \label{fig:deploy}
+\end{figure}
+
+Thư viện SQLite chạy ngay trong tiến trình gọi nó và đọc ghi thẳng vào tệp cơ sở dữ liệu \cite{sqlite:serverless}. Vì tiến trình server giữ thư viện đó, chỉ một tiến trình ghi vào tệp \texttt{haitay.db}. Bridge không mở cơ sở dữ liệu mà luôn đi qua API, nhờ vậy mọi lần ghi đều qua cùng một chỗ kiểm tra CRC và tính liên tục của seq.
+
+\subsection{Đường chính và phương án thay thế}
+\label{sec:slots}
+Hai khe của kiến trúc mang rủi ro cao nhất: khe pad ở lớp cảm nhận và khe truyền thông giữa thiết bị và máy tính. Ở mỗi khe, nhóm giữ một đường chính (happy path), tức hướng dự kiến chạy được, cùng đúng một phương án thay thế (alternative) sống song song. Nhờ vậy, khi một đường gãy, nhóm vẫn còn một hệ thống chạy được cho buổi trình diễn.
+
+Nhóm chỉ nhận một phương án thay thế khi nó thay vào đúng vị trí của đường chính và dùng chung hợp đồng giao tiếp với đường chính. Khi đổi sang nó, phần còn lại của hệ thống giữ nguyên. Lúc Checkpoint 2 yêu cầu, nó phải có sẵn ít nhất một adapter. Bảng~\ref{tab:slots} ghi hợp đồng chung, điểm thay thế và gói việc mang adapter của từng khe.
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.35}
+    \caption{Đường chính và phương án thay thế của hai khe rủi ro}
+    \label{tab:slots}
+    \begin{tabular}{>{\bfseries\raggedright\arraybackslash}m{2.6cm} >{\raggedright\arraybackslash}m{5.7cm} >{\raggedright\arraybackslash}m{5.9cm}}
+        \toprule
+        \rowcolor{haitayblue}
+        \textcolor{white}{Thuộc tính} & \textcolor{white}{Khe pad} & \textcolor{white}{Khe truyền thông} \\
+        \midrule
+        \rowcolor{haitayblue!8}
+        Đường chính & Lá đồng trên kênh chạm của ESP32-S3; MPR121 là linh kiện cứu trong cùng nhánh & Bluetooth LE qua bridge dùng bleak \\
+        Phương án thay thế & Nút bấm bệt & Wi-Fi gửi thẳng tới dịch vụ ingest \\
+        \rowcolor{haitayblue!8}
+        Hợp đồng chung & Cạnh chạm và nhả đã chống nảy, kèm mốc giờ, đi vào cùng máy trạng thái ở Hình~\ref{fig:fsm} & Cùng khung LOG, cùng \texttt{ACK(seq)} sau COMMIT, cùng khóa \texttt{(device\_id, seq)} \\
+        Điểm thay thế & Lớp \texttt{pad}, mở rộng module \texttt{touch} ở Bảng~\ref{tab:tasks} & Lớp \texttt{link}, mở rộng module \texttt{ble}; điểm cuối \texttt{/ingest} trên máy tính \\
+        \rowcolor{haitayblue!8}
+        Adapter và gói việc & Lớp \texttt{pad} ở gói G3, gồm driver GPIO và driver cảm ứng; số đo lá đồng ở gói M5 & Adapter \texttt{link} chung ở gói H5; BLE ở gói G5; Wi-Fi trong firmware ở gói G9 và trong bộ mô phỏng ở gói H6 \\
+        Hướng đã bỏ & TTP223 & Zigbee, LTE-M, NB-IoT, LoRaWAN, RFID, NFC; cáp USB (chỉ cấp nguồn và nạp firmware) \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Ở khe pad, nút bấm bệt đi trước vì nó cho tín hiệu rõ ràng. Nhóm thử lá đồng song song theo thang khả thi của pad ở Bảng~\ref{tab:ladder}. Hai driver cùng nằm sau lớp \texttt{pad}, nên module \texttt{timing} nhận một dòng sự kiện duy nhất, và nhóm chốt loại pad tại cổng SG3 ngày 06-12-2026.
+
+Ở khe truyền thông, Wi-Fi bỏ qua bridge và gửi lô bản ghi thẳng tới điểm cuối \texttt{/ingest}, còn cáp USB chỉ cấp nguồn và nạp firmware. Ranh giới REST trong Bảng~\ref{tab:hops} vì thế là điểm thay thế phía máy tính, còn lớp \texttt{link} là điểm thay thế phía thiết bị. Lớp ấy là một giao diện kèm vài tiện ích dùng chung: đóng khung LOG, tính CRC, giữ sổ seq và ACK. Mỗi đường truyền vì vậy chỉ cài phần gửi và nhận của nó. Dịch vụ ingest kiểm CRC, tính liên tục của seq và khóa chống trùng như nhau cho cả hai đường. Vì vậy ba bất biến ở Bảng~\ref{tab:invariants} vẫn đứng vững.
+
+Đường Wi-Fi buộc dịch vụ nghe trên mạng nội bộ thay cho 127.0.0.1, nên nó cần xác thực thiết bị trước khi mở cổng. Gói G9 mang việc xác thực ấy khi gắn Wi-Fi vào adapter \texttt{link} chung.

@@ -1,0 +1,252 @@
+% Mục 3.1 Nghiệp vụ cốt lõi.
+% Lời dẫn và đoạn về buổi luyện tập viết mới ở mốc W48. Phần còn lại dời nguyên văn từ chap3.tex cũ
+% (nhánh master), dòng 34-52, 54-83, 85-148, 255-303, 228-253, 188-221; mã yêu cầu đổi theo bộ 8+8.
+\section{Nghiệp vụ cốt lõi}
+\label{sec:req}
+Nghiệp vụ của Haitay là buổi luyện tập speedcubing hằng ngày của một người chơi. Thiết bị đứng trên bàn tập để đo và ghi từng lượt, còn máy tính giữ lịch sử và vẽ xu hướng nhiều tuần.
+
+Theo dự báo của nhóm, một buổi tập dài 210 phút và gồm khoảng 63 lượt giải, mỗi lượt trung bình 200~s. Ở mỗi lượt, người chơi xáo khối theo chuỗi nước xáo ngẫu nhiên, đặt hai tay lên pad, giải xong thì đặt tay lại để dừng đồng hồ. Kết quả có thể kèm phạt +2 hoặc DNF \cite[quy định A4d1, A4d2]{wca:regs}. Sau vài lượt, người chơi nhìn Ao5 và Ao12 để biết phong độ trong buổi.
+
+Theo báo cáo nghiên cứu nền, Stackmat G5 chỉ lưu các thời gian tốt nhất và không có kết nối không dây hay ứng dụng \cite{haitay:priorart}. Người chơi có thể nối Stackmat với csTimer để tự ghi lượt giải \cite{cstimer}, nhưng khi đó phải chạy csTimer trên một thiết bị riêng đặt cạnh bàn tập. Haitay đứng đúng chỗ của Stackmat trên bàn tập và tự ghi, tự tính ngay trên thiết bị. Máy tính mới vào cuộc khi người chơi muốn xem xu hướng nhiều tuần hoặc trao thiết bị cho người khác.
+
+\subsection{Tác nhân}
+Haitay phục vụ người chơi, và chỉ có thêm một tác nhân khi thiết bị đổi chủ. Phần mềm trên máy tính, bridge Bluetooth và đồng hồ thực đều nằm trong ranh giới hệ thống, nên chúng không phải tác nhân.
+
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.4}
+    \caption{Tác nhân của Haitay}
+    \label{tab:actors}
+    \begin{tabular}{>{\bfseries\raggedright\arraybackslash}m{3.4cm} >{\raggedright\arraybackslash}m{2.4cm} >{\raggedright\arraybackslash}m{8.4cm}}
+        \toprule
+        \rowcolor{haitayblue}
+        \textcolor{white}{Tác nhân} & \textcolor{white}{Loại} & \textcolor{white}{Vai trò} \\
+        \midrule
+        \rowcolor{haitayblue!8}
+        Người chơi & Con người, chính & Luyện giải trên thiết bị, xem tiến bộ trên máy tính, sao lưu dữ liệu của mình \\
+        Người chơi kế tiếp & Con người, phụ & Nhận thiết bị từ người chơi trước, chọn hoặc tạo hồ sơ của mình trên máy tính \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Biểu đồ use case}
+Mỗi use case gói một nhu cầu của người dùng và được đặt tên theo dạng động từ cộng tân ngữ. Các việc phục vụ cùng một nhu cầu, như giữ tay chờ sẵn sàng, chọn phạt, xem Ao hay sửa một lượt, trở thành bước hoặc luồng thay thế trong cùng use case. Nhờ vậy, Haitay chỉ có bốn use case, như Hình~\ref{fig:usecase} cho thấy.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        font=\scriptsize,
+        uc/.style={draw=haitayblue, fill=haitayblue!8, ellipse, minimum width=5.0cm, minimum height=0.95cm, inner sep=1pt, align=center},
+        sys/.style={draw=haitayblue, thick, rounded corners=4pt},
+        lnk/.style={black!55},
+        inc/.style={-{Stealth[length=1.6mm]}, dashed, black!60},
+        actor/.pic={\draw[thick] (0,0.62) circle (0.14); \draw[thick] (0,0.48)--(0,0.12) (-0.22,0.36)--(0.22,0.36) (0,0.12)--(-0.17,-0.16) (0,0.12)--(0.17,-0.16);}
+    ]
+        \draw[sys] (2.4,0.6) rectangle (10.6,-5.0);
+        \node[font=\footnotesize\bfseries, text=haitayblue] at (6.5,0.3) {Hệ thống Haitay};
+        \node[uc] (u1) at (6.5,-0.55) {\textbf{UC1 Bấm giờ lượt giải}\\{\tiny thực hiện trên thiết bị}};
+        \node[uc] (u2) at (6.5,-1.8) {\textbf{UC2 Theo dõi tiến bộ}\\{\tiny dashboard trên máy tính, lịch sử trên thiết bị}};
+        \node[uc] (u3) at (6.5,-3.05) {\textbf{UC3 Sao lưu lịch sử luyện tập}\\{\tiny thiết bị, bridge và máy chủ}};
+        \node[uc] (u4) at (6.5,-4.3) {\textbf{UC4 Chuyển thiết bị cho người khác}\\{\tiny thiết bị và máy tính}};
+        \pic at (0.6,-2.2) {actor}; \node[align=center] at (0.6,-2.7) {Người\\chơi};
+        \pic at (12.4,-4.0) {actor}; \node[align=center] at (12.4,-4.5) {Người chơi\\kế tiếp};
+        \foreach \i in {1,...,4} { \draw[lnk] (0.85,-1.85) -- (u\i.west); }
+        \draw[lnk] (12.15,-3.75) -- (u4.east);
+        \draw[inc] (u4.north east) to[bend right=50] node[right, font=\tiny]{«include»} (u3.south east);
+    \end{tikzpicture}
+    \caption{Biểu đồ use case của Haitay. Dòng chữ nhỏ ghi phần hệ thống hiện thực use case.}
+    \label{fig:usecase}
+\end{figure}
+
+UC4 gọi lại UC3 vì thiết bị chỉ được xóa sau khi máy tính đã lưu đủ dữ liệu. UC2 chỉ thấy những lượt đã đi qua UC3, nên hai use case này nối với nhau qua dữ liệu chứ không qua quan hệ «include».
+
+\subsection{Đặc tả use case}
+Bốn use case đều được đặc tả theo cùng một khuôn. Dòng đầu nêu nhu cầu của người dùng, và các dòng sau mô tả cách hệ thống đáp ứng nhu cầu đó.
+
+\newcommand{\ucspec}[8]{%
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.3}
+    \caption{Đặc tả #1}
+    \begin{tabular}{>{\bfseries\raggedright\arraybackslash}m{2.8cm} >{\raggedright\arraybackslash}m{11.4cm}}
+        \toprule
+        \rowcolor{haitayblue}
+        \multicolumn{2}{l}{\textcolor{white}{\textbf{#1}}} \\
+        \midrule
+        \rowcolor{haitayblue!8}
+        Nhu cầu & #2 \\
+        Tác nhân & #3 \\
+        \rowcolor{haitayblue!8}
+        Tiền điều kiện & #4 \\
+        Luồng chính & #5 \\
+        \rowcolor{haitayblue!8}
+        Luồng thay thế & #6 \\
+        Hậu điều kiện & #7 \\
+        \rowcolor{haitayblue!8}
+        Yêu cầu liên quan & #8 \\
+        \bottomrule
+    \end{tabular}
+\end{table}}
+
+\ucspec{UC1 Bấm giờ lượt giải}
+{Đo một lượt giải theo trình tự tay của Stackmat \cite{wssa:rules} và biết ngay kết quả cùng phong độ hiện tại; ngưỡng giữ 1,5 giây là thiết kế riêng của Haitay}
+{Người chơi}
+{Thiết bị đang ở trạng thái Chờ; vòng đệm còn ô trống hoặc ô đã được máy tính xác nhận}
+{1. Người chơi đặt hai tay lên hai pad và giữ 1,5 giây; thiết bị báo Sẵn sàng. 2. Người chơi nhấc ít nhất một tay; thiết bị ghi mốc $t_0$ và chạy đồng hồ. 3. Giải xong, người chơi đặt lại hai tay; thiết bị ghi mốc $t_1$ và hiện $t_1 - t_0$. 4. Người chơi chọn OK, +2 hoặc DNF bằng nút Chọn. 5. Thiết bị ghi bản ghi vào flash, cập nhật best, mean, Ao5, Ao12, Ao100 rồi quay về Chờ.}
+{1a. Vòng đệm đã đầy 512 bản ghi chưa xác nhận: thiết bị không cho giữ tay, báo cần sao lưu (UC3). 1b. Người chơi nhấc tay trước 1,5 giây: thiết bị quay về Chờ, không ghi gì. 5a. Người chơi muốn sửa một lượt cũ: mở lịch sử bằng nút Session, đổi kết quả hoặc xóa; thiết bị ghi một bản ghi sửa. 5b. Người chơi bắt đầu buổi tập mới: nhấn nút Session, thiết bị tăng số session.}
+{Một bản ghi 16 byte đã chốt trong flash; thống kê trên màn hình đã cập nhật}
+{F1 đo thời gian, F2 lưu trữ cục bộ, F3 thống kê nhanh, F4 quản lý lượt solve; N1, N2, N3, N5}
+
+\ucspec{UC2 Theo dõi tiến bộ}
+{Thấy xu hướng Ao5, Ao12, Ao100 qua nhiều tuần, lọc theo session và khoảng thời gian}
+{Người chơi}
+{Dữ liệu đã được sao lưu lên máy tính (UC3); nếu hồ sơ có PIN thì người chơi đã đăng nhập}
+{1. Người chơi mở dashboard trong trình duyệt. 2. Người chơi chọn hồ sơ, khoảng ngày và session. 3. Dashboard gọi \texttt{/stats/rolling}, vẽ chuỗi AoN và bảng session. 4. Khi có lô dữ liệu mới, máy chủ phát sự kiện SSE \cite{whatwg:sse} và dashboard vẽ lại.}
+{1a. Không có máy tính bên cạnh: người chơi xem lịch sử và các chỉ số Ao trên màn hình thiết bị. 2a. Hồ sơ có PIN: dashboard yêu cầu đăng nhập trước. 3a. Chưa đủ $n$ lượt: AoN hiện là chưa xác định.}
+{Dữ liệu không đổi; dashboard hiện đúng khoảng đã chọn}
+{F8 dashboard tương tác, F7 lưu dài hạn theo người dùng, F3 thống kê nhanh; N2}
+
+\ucspec{UC3 Sao lưu lịch sử luyện tập}
+{Giữ mọi lượt giải lâu dài trên máy tính, không mất khi rút cáp hay rớt kết nối}
+{Người chơi (bấm nút Đồng bộ, hoặc chỉ cần để máy tính trong tầm Bluetooth)}
+{Thiết bị và máy tính đã ghép đôi Bluetooth; dịch vụ Haitay trên máy tính đang chạy}
+{1. Bridge kết nối, đọc Info và State. 2. Bridge gửi \texttt{SET\_TIME}. 3. Bridge gửi \texttt{SYNC}. 4. Thiết bị gửi các khung LOG từ \texttt{last\_ack}$\,+\,1$. 5. Với mỗi khung, dịch vụ kiểm tra CRC và tính liên tục của seq, lưu trong một giao dịch, rồi gửi \texttt{ACK}. 6. Thiết bị gửi khung END; dashboard nhận sự kiện có dữ liệu mới.}
+{4a. Kết nối rơi: bridge kết nối lại và quay về bước 1; thiết bị gửi tiếp từ \texttt{last\_ack}$\,+\,1$. 5a. Khung chứa bản ghi sai CRC hoặc lệch seq: dịch vụ ngừng ACK và quay về bước 3. 5b. Bản ghi đã có trong CSDL: bỏ qua theo khóa \texttt{(device\_id, seq)}. 6a. Người chơi muốn có bản sao ngoài: dịch vụ chép tệp \texttt{haitay.db} bằng SQLite backup API \cite{sqlite:backup}.}
+{Mọi bản ghi tới seq cuối nằm trong SQLite; \texttt{last\_ack} của thiết bị bằng seq cuối}
+{F6 đồng bộ thiết bị và máy tính, kèm mốc giờ thực; F7 lưu dài hạn theo người dùng; N3, N4}
+
+\ucspec{UC4 Chuyển thiết bị cho người khác}
+{Nhiều người dùng chung một timer mà dữ liệu của mỗi người không lẫn vào nhau}
+{Người chơi (người giao), Người chơi kế tiếp}
+{Người chơi kế tiếp đã có hồ sơ trên máy tính, hoặc tạo hồ sơ ở bước 1}
+{1. Người chơi kế tiếp chọn hoặc tạo hồ sơ của mình trên dashboard. 2. Người giao chọn chuyển người dùng trên thiết bị. 3. Hệ thống thực hiện UC3 cho phần dữ liệu còn lại. 4. Dịch vụ gửi \texttt{WIPE}. 5. Thiết bị xóa vòng đệm và mở session mới. 6. Ở lần sao lưu sau, session mới được gắn với hồ sơ người chơi kế tiếp.}
+{4a. Còn bản ghi chưa xác nhận: thiết bị từ chối, giữ nguyên dữ liệu và yêu cầu sao lưu lại. 6a. Session bị gắn nhầm người: người chơi đổi chủ session trên dashboard.}
+{Bộ nhớ thiết bị trống, seq tiếp tục tăng; dữ liệu cũ thuộc hồ sơ người giao}
+{F5 chuyển user, chỉ xóa sau khi máy tính xác nhận; F7 lưu dài hạn theo người dùng; N3}
+
+\subsection{Biểu đồ hoạt động của UC1}
+Hình~\ref{fig:activity} chia luồng UC1 thành hai làn: việc người chơi làm và việc thiết bị làm. Cách vẽ này cho thấy hai điểm rẽ nhánh của đặc tả, là vòng đệm đầy và nhả tay sớm, cùng mỗi lần quyền điều khiển đổi bên.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        font=\scriptsize,
+        act/.style={draw=haitayblue, fill=haitayblue!8, rounded corners=6pt, text width=3.1cm, minimum height=0.6cm, align=center},
+        dec/.style={draw=haitayblue, fill=white, diamond, aspect=2.6, inner sep=1pt, align=center},
+        fl/.style={-{Stealth[length=1.6mm]}, thick, haitayblue},
+        yn/.style={font=\tiny, fill=white, inner sep=1pt}
+    ]
+        \draw[black!35] (0,0.3) rectangle (4.8,-9.5) (4.8,0.3) rectangle (13.4,-9.5);
+        \node[font=\footnotesize\bfseries, text=haitayblue] at (2.4,0) {Người chơi};
+        \node[font=\footnotesize\bfseries, text=haitayblue] at (9.1,0) {Thiết bị};
+        \fill[haitayblue] (2.4,-0.75) circle (0.12);
+        \node[act] (p1) at (2.4,-1.6) {Đặt hai tay lên hai pad};
+        \node[dec] (d1) at (8.0,-1.6) {Vòng đệm\\còn ô?};
+        \node[act, text width=2.2cm] (full) at (11.9,-1.6) {Báo cần sao lưu (UC3)};
+        \node[act] (a2) at (8.0,-2.9) {Đếm thời gian giữ hai pad};
+        \node[dec] (d2) at (8.0,-4.05) {Giữ đủ\\1,5~s?};
+        \node[act] (a3) at (8.0,-5.2) {Báo Sẵn sàng};
+        \node[act] (p2) at (2.4,-6.1) {Nhấc ít nhất một tay, bắt đầu giải};
+        \node[act] (a4) at (8.0,-6.1) {Ghi mốc $t_0$, chạy đồng hồ};
+        \node[act] (p3) at (2.4,-7.2) {Giải xong, đặt lại hai tay};
+        \node[act] (a5) at (8.0,-7.2) {Ghi mốc $t_1$, hiện $t_1 - t_0$};
+        \node[act] (p4) at (2.4,-8.3) {Chọn OK, +2 hoặc DNF};
+        \node[act] (a6) at (8.0,-8.3) {Ghi 16 byte vào flash, cập nhật Ao5, Ao12, Ao100};
+        \draw[fl] (2.4,-0.87) -- (p1);
+        \draw[fl] (p1) -- (d1);
+        \draw[fl] (d1) -- node[yn, above]{không} (full);
+        \draw[fl] (d1) -- node[yn, right]{có} (a2);
+        \draw[fl] (a2) -- (d2);
+        \draw[fl] (d2.west) -| node[yn, pos=0.25, above]{không: nhả sớm, về Chờ} (p1.south);
+        \draw[fl] (d2) -- node[yn, right]{có} (a3);
+        \draw[fl] (a3.south) -- ++(0,-0.2) -| (p2.north);
+        \draw[fl] (p2) -- (a4);
+        \draw[fl] (a4.south) -- ++(0,-0.22) -| (p3.north);
+        \draw[fl] (p3) -- (a5);
+        \draw[fl] (a5.south) -- ++(0,-0.22) -| (p4.north);
+        \draw[fl] (p4) -- (a6);
+        \draw[fl] (a6.east) -- (11.4,-8.3);
+        \draw[thick, haitayblue] (11.55,-8.3) circle (0.15); \fill[haitayblue] (11.55,-8.3) circle (0.09);
+        \draw[fl] (full) -- (11.9,-2.45);
+        \draw[thick, haitayblue] (11.9,-2.6) circle (0.15); \fill[haitayblue] (11.9,-2.6) circle (0.09);
+    \end{tikzpicture}
+    \caption{Biểu đồ hoạt động của UC1 Bấm giờ lượt giải, chia làn theo tác nhân}
+    \label{fig:activity}
+\end{figure}
+
+\subsection{Mô hình miền}
+Hình~\ref{fig:domain} cho thấy sáu khái niệm và quan hệ giữa chúng. Điểm đáng chú ý là Người dùng chỉ nối với Session, và mối nối này được tạo trên máy tính, nên thiết bị không bao giờ giữ thông tin người dùng.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        font=\scriptsize,
+        cls/.style={draw=haitayblue, fill=haitayblue!8, rounded corners=2pt, inner sep=2pt, align=left},
+        rel/.style={thick, haitayblue},
+        m/.style={font=\tiny, inner sep=1pt}
+    ]
+        \node[cls] (dev) at (0,0) {\begin{tabular}{l}\textbf{Thiết bị}\\\hline device\_id\\phiên bản firmware\\last\_ack\end{tabular}};
+        \node[cls] (ses) at (5,0) {\begin{tabular}{l}\textbf{Session}\\\hline số session\\seq đầu\\thời điểm bắt đầu\end{tabular}};
+        \node[cls] (sol) at (10,0) {\begin{tabular}{l}\textbf{Lượt solve}\\\hline seq\\thời gian (ms)\\OK, +2 hoặc DNF\\mốc giờ, đã xóa\end{tabular}};
+        \node[cls] (usr) at (5,-3.1) {\begin{tabular}{l}\textbf{Người dùng}\\\hline tên\\PIN (tùy chọn)\end{tabular}};
+        \node[cls] (edt) at (10,-3.1) {\begin{tabular}{l}\textbf{Bản ghi sửa}\\\hline seq\\seq đích\\kết quả mới, cờ xóa\end{tabular}};
+        \node[cls] (syn) at (0,-3.1) {\begin{tabular}{l}\textbf{Lần đồng bộ}\\\hline thời điểm\\số khung đúng, sai\\last\_ack sau đồng bộ\end{tabular}};
+        \draw[rel] (dev) -- node[m, above, pos=0.15]{1} node[m, above, pos=0.85]{0..*} node[m, below]{tạo} (ses);
+        \draw[rel] (ses) -- node[m, above, pos=0.15]{1} node[m, above, pos=0.85]{1..*} node[m, below]{gồm} (sol);
+        \draw[rel] (sol) -- node[m, right, pos=0.15]{1} node[m, right, pos=0.85]{0..*} node[m, left]{được sửa bởi} (edt);
+        \draw[rel] (usr) -- node[m, right, pos=0.15]{0..1} node[m, right, pos=0.85]{0..*} node[m, left]{sở hữu} (ses);
+        \draw[rel] (dev) -- node[m, right, pos=0.15]{1} node[m, right, pos=0.85]{0..*} node[m, left]{trải qua} (syn);
+    \end{tikzpicture}
+    \caption{Mô hình miền của Haitay. Quan hệ Người dùng sở hữu Session chỉ tồn tại trên máy tính.}
+    \label{fig:domain}
+\end{figure}
+
+\subsection{Truy vết yêu cầu}
+Bảng~\ref{tab:trace} nối từng yêu cầu ở Chương~1 với use case và cơ chế thiết kế đáp ứng nó. Cột cuối chỉ tới phép kiểm tra ở Chương~4 khi phép kiểm tra đã chạy, và chỉ tới gói việc ở Mục~\ref{sec:mgmt} khi phép kiểm tra chưa có. Hai dòng F7 và N8 ghi rõ phần nào chưa có phép kiểm tra.
+
+{\small\renewcommand{\arraystretch}{1.3}%
+\begin{longtable}{>{\bfseries\raggedright\arraybackslash}m{3.0cm} >{\raggedright\arraybackslash}m{1.4cm} >{\raggedright\arraybackslash}m{5.8cm} >{\raggedright\arraybackslash}m{4.0cm}}
+        \caption{Truy vết từ yêu cầu tới thiết kế và kiểm thử}\label{tab:trace}\\
+        \toprule
+        \rowcolor{haitayblue}
+        \textcolor{white}{Yêu cầu} & \textcolor{white}{Use case} & \textcolor{white}{Cơ chế thiết kế} & \textcolor{white}{Kiểm tra} \\
+        \midrule
+        \endfirsthead
+        \toprule
+        \rowcolor{haitayblue}
+        \textcolor{white}{Yêu cầu} & \textcolor{white}{Use case} & \textcolor{white}{Cơ chế thiết kế} & \textcolor{white}{Kiểm tra} \\
+        \midrule
+        \endhead
+        \midrule
+        \multicolumn{4}{r}{\itshape\small Tiếp theo trang sau} \\
+        \endfoot
+        \bottomrule
+        \endlastfoot
+        \rowcolor{haitayblue!8}
+        F1 Đo thời gian & UC1 & GPTimer 1~MHz, ngắt chạm và nhả, chống nảy có lùi mốc (mục~\ref{sec:fw}) & T1, T2 \\
+        F2 Lưu trữ cục bộ & UC1 & Vòng đệm flash, 512 bản ghi chưa đồng bộ, ghi thêm có CRC (mục~\ref{sec:record}) & S3, S5 \\
+        \rowcolor{haitayblue!8}
+        F3 Thống kê nhanh & UC1 & Ao theo cách trung bình cộng đồng \cite{ssw:average} dùng chung cho thiết bị và máy tính & U1 đến U4 \\
+        F4 Quản lý lượt solve & UC1 & Bản ghi sửa trỏ tới seq đích & S8 \\
+        \rowcolor{haitayblue!8}
+        F5 Chuyển user & UC4 & \texttt{WIPE} chỉ khi \texttt{last\_ack} bằng seq đầu vòng đệm & S7 \\
+        F6 Đồng bộ thiết bị và máy tính & UC3 & ACK sau COMMIT, khóa \texttt{(device\_id, seq)} (mục~\ref{sec:flow}); mốc giờ thực nhờ DS3231, \texttt{SET\_TIME}, quy đổi theo \texttt{boot\_id} & S1, S2, S4, S6 \\
+        \rowcolor{haitayblue!8}
+        F7 Lưu dài hạn theo người dùng & UC3 & Người dùng chỉ ở máy tính, gắn qua session; toàn bộ dữ liệu trong một tệp SQLite, sao lưu là chép tệp & S7 kiểm phần tách theo người dùng; nửa lưu dài hạn và khôi phục chưa có phép kiểm, gói B7 dựng phần này \\
+        F8 Dashboard tương tác & UC2 & API \texttt{/stats/rolling}, SSE & D1 \\
+        \midrule
+        \rowcolor{haitayblue!8}
+        N1 Độ phân giải, độ trễ & UC1 & Mốc GPTimer đọc trong hàm ngắt, lùi về cạnh đầu của chuỗi ổn định (mục~\ref{sec:fw}) & T1, A1 \\
+        N2 Chống kích hoạt nhầm, giao diện & UC1, UC2 & Trạng thái Đang giữ 1,5~s (Hình~\ref{fig:fsm}); tác vụ \texttt{ui} vẽ 10 lần mỗi giây & T2, A1 \\
+        \rowcolor{haitayblue!8}
+        N3 Toàn vẹn dữ liệu & UC1, UC3 & Ghi thêm có CRC; ba bất biến của luồng đồng bộ (Bảng~\ref{tab:invariants}) & S2 đến S4, A2 đến A5 \\
+        N4 Sức chứa, thời gian đồng bộ & UC1, UC3 & Vòng flash 12~KB giữ 512 bản ghi chưa đồng bộ; 11 bản ghi mỗi khung, 47 khung cho bộ nhớ đầy & S5 \\
+        \rowcolor{haitayblue!8}
+        N5 Lượt giải 60 phút & UC1 & Mốc giờ 64 bit; trường \texttt{time\_ms} 32 bit dư chỗ cho 3.600.000~ms & Chờ gói G2, M7 \\
+        N6 Nguồn, độ ổn định & UC1 đến UC4 & USB-C 5~V từ sạc dự phòng; pin CR2032 chỉ nuôi DS3231 & Chờ gói M7 \\
+        \rowcolor{haitayblue!8}
+        N7 Phần cứng gọn, bền & UC1 & Thân một thanh; pad nằm sau lớp \texttt{pad}, đổi được giữa lá đồng và nút bấm bệt & Chờ gói M5 \\
+        N8 Tách module firmware & UC1, UC3 & Bảy module ở Bảng~\ref{tab:tasks}; đường đo giờ không gọi \texttt{ui}, \texttt{store}, \texttt{ble} & U1 đến U6 mới kiểm thống kê, CRC bản ghi và khung LOG; các gói firmware G2, G3, G4, G5 thêm kiểm thử trên máy tính cho từng module, trong đó G5 kiểm cả \texttt{rtc} qua lệnh \texttt{SET\_TIME} \\
+\end{longtable}
+}

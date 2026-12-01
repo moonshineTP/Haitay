@@ -1,24 +1,34 @@
 \input{preamble}
 
+% Gói Overleaf miễn phí chỉ cho khoảng 10 giây mỗi lần dựng, không đủ cho cả báo cáo.
+% Tệp qa.tex chỉ đặt trên Overleaf và chứa \includeonly{...} để dựng vài chương khi soát.
+% Trên máy không có qa.tex, nên báo cáo luôn dựng đủ năm chương.
+\InputIfFileExists{qa}{}{}
+
 \begin{document}
 \begingroup
     \pagestyle{empty}
-    % Nếu chưa có file titlepage.tex, bạn hãy comment dòng bên dưới lại
-    \include{titlepage} 
+    \include{titlepage}
 \endgroup
 
 \begingroup
+    \hypersetup{linkcolor=black}
     \tableofcontents
     \thispagestyle{empty}
 \endgroup
 
 \pagestyle{fancy}
-\include{chapters/chap1} % Đã include file Giới thiệu đề tài vào đây
-\include{chapters/chap2} % Mở comment khi bạn có các file này
+\include{chapters/chap1}
+\include{chapters/chap2}
 \include{chapters/chap3}
 \include{chapters/chap4}
 \include{chapters/chap5}
-% \include{chapters/references}
 
-\label{LastPage}
+% Tài liệu tham khảo: natbib với BibTeX, nguồn ở refs/.
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{chapter}{\bibname}
+\bibliographystyle{unsrtnat}
+% Giữ tiền tố ./ : BibTeX chạy trong build/ và mở bản sao build/refs/ do compile.sh chép sang.
+\bibliography{./refs/standards,./refs/hardware}
 \end{document}

@@ -1,0 +1,24 @@
+$ python -I code/sim/test/run_scenarios.py   (export of pin b11ac6b)
+[PASS] U1 Ao5 with one DNF = 9.83 s {"got": 9830}
+[PASS] U2 Ao5 with two DNF = DNF {}
+[PASS] U3 Ao5 with 4 solves undefined {}
+[PASS] U4 Ao100 trims 5 per side {}
+[PASS] U5 CRC-16/CCITT-FALSE check value {}
+[PASS] U6 records per BLE notify at MTU 185 {"per_frame": 11}
+[PASS] T1 timing error within +-10 ms, no missed solve {"n": 400, "missed": 0, "mean_ms": -0.01, "sd_ms": 3.26, "min_ms": -7, "max_ms": 7, "p95_abs_ms": 6}
+[PASS] T2 touch shorter than 1.5 s does not arm {}
+[PASS] S1 normal sync of 120 solves {"frames": 11, "acked": 120}
+[PASS] S2 BLE drop and lost ACK: no loss, no duplicate {"attempts": 3, "drops": 2, "resent_dup": 11, "rows": 200}
+[PASS] S3 power cut during write: committed records intact, torn record never valid {"trials": 100, "partial_writes": 92, "committed_lost": 0, "torn_accepted_as_valid": 0}
+[PASS] S4 corrupted frame rejected, then resent {"frames_bad": 1, "attempts": 2}
+[PASS] S5 full log refuses solve 513 until sync {}
+[PASS] S6 RTC unset: same-boot records converted exactly, older boot flagged {"same_boot_exact": true, "older_boot_estimated": 3}
+[PASS] S7 user switch: wipe only after ACK, seq continues, data split per user {"per_user": {"A": 30, "B": 12}, "next_seq": 43}
+[PASS] S8 edits after sync (+2, delete) replay idempotently; device and PC agree {"device_ao12": 21990}
+[PASS] D1 seeded 90-day dataset synced daily {"solves": 3443}
+17/17 passed, run 20261202-020407
+exit=0
+
+$ python -I audit/checks/json_leaf_diff.py b11ac6b code/sim/out/results.json <re-run>
+code/sim/out/results.json: 1 differing leaves between b11ac6b and the re-run
+  /run: pin=20261201-212636 | rerun=20261202-020407

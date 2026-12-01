@@ -1,0 +1,51 @@
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3808,len:0x370
+load:0x403c9700,len:0x900
+load:0x403cc700,len:0x2364
+entry 0x403c98ac
+# fw name=haitay-wokwi version=0.2.0 recfmt=1 device=HT-WOKWI
+# pins padL=4 padR=5 both=18 select=15 session=16 sync=17 sda=9 scl=8 lamp=38
+# ring slots=512 bytes=8192 rec_bytes=16 head=0 unsynced=0
+# build autoplay=off both_button=on debounce=3 arm_ms=1500 sample_hz=1000 queue=256 clock_bits=64
+# crc selftest=29b1 expect=29b1 result=OK
+# display kind=ili9341 bus=spi cs=14 dc=12 rst=13 sck=10 mosi=11 w=240 h=240 state=started
+# note the panel redraws one changed line at a time, so a colour frame never delays the pads
+# clock source=DS1307 set=yes unix=1796174862
+# note hold GPIO18 to drive both pads at once, so one hand can run the whole demo
+# note a solve commits at the stop, so unplugging the board never loses it
+# edge pad=L dir=on t=17185 raw=17187 back=2
+# edge pad=R dir=on t=17185 raw=17187 back=2
+# state IDLE->ARMING t=17188 at=17185 why=both-pads-on
+# state ARMING->READY t=18685 at=18685 why=held-1500ms
+# edge pad=L dir=off t=19118 raw=19120 back=2
+# edge pad=R dir=off t=19118 raw=19120 back=2
+# state READY->RUNNING t=19121 at=19118 why=first-pad-off
+# edge pad=L dir=on t=29153 raw=29155 back=2
+# edge pad=R dir=on t=29153 raw=29155 back=2
+# state RUNNING->STOPPED t=29156 at=29153 why=both-pads-on
+# solve ms=10035 text=10.03 start=19118 stop=29153
+REC 0100000033270000d2740f6b010039ef
+# commit seq=1 kind=solve target=0 crc=ef39 ts=1796175058 flags=0x00 ring=1/512 unsynced=1
+# ao n5=- n12=- n100=-
+# edge pad=L dir=off t=29585 raw=29587 back=2
+# edge pad=R dir=off t=29585 raw=29587 back=2
+# penalty seq=1 value=+2 via=edit
+REC 0200000001000000ee740f6b0111a321
+# commit seq=2 kind=edit target=1 crc=21a3 ts=1796175086 flags=0x11 ring=2/512 unsynced=2
+# ao n5=- n12=- n100=-
+# sync resend=2 from=1 to=2 ring=2/512
+REC 0100000033270000d2740f6b010039ef
+REC 0200000001000000ee740f6b0111a321
+# sync done unsynced=0 head=2 sample_drops=0
+# state STOPPED->IDLE t=31918 at=31918 why=session-button
+# session no=2 head=2
+# edge pad=L dir=on t=32852 raw=32854 back=2
+# edge pad=R dir=on t=32852 raw=32854 back=2
+# state IDLE->ARMING t=32855 at=32852 why=both-pads-on
+# edge pad=L dir=off t=33252 raw=33254 back=2
+# edge pad=R dir=off t=33252 raw=33254 back=2
+# state ARMING->IDLE t=33255 at=33252 why=released-before-1500ms

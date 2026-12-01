@@ -1,0 +1,98 @@
+Rows first raised by the two scouts, re-run by the auditor on the export of pin b11ac6b.
+
+### L0-C7  $ sed -n 149,159p writing/chapters/chap1.tex | cut -c1-190
+        N1 & Độ phân giải mốc giờ dưới 1~ms; trễ chạm 2 đến 10~ms, sai lệch $\pm 10$~ms & Máy phân tích logic bắt xung tham chiếu kích hoạt pad và cạnh m�
+        N2 & Chạm dưới 1,5~s không sẵn sàng; màn hình 10 lần mỗi giây, đọc ở 60~cm & Chạm hai pad ngắn hơn 1,5~s rồi nhả, lặp 20 lần: 0 lần vào trạng t
+        N3 & 0 bản ghi đã chốt mất qua 100 lần cắt điện; 0 mất, 0 trùng khi rơi kết nối & Rơ-le cắt nguồn USB-C ở thời điểm ngẫu nhiên, 100 lần, gồm
+        N4 & Bộ nhớ chịu 5 buổi chưa đồng bộ: dự báo 315 lượt, thiết kế 512 lượt; đồng bộ 512 bản ghi dưới 10~s & Nạp 315 lượt giả lập, rồi 51
+        N5 & Một lượt giải dài tới 60 phút không tràn bộ đếm, hiển thị đúng & Chạy một lượt 3.600~s trên thiết bị thật; máy phân tích logic đo độ
+        N6 & Chạy trọn buổi 210 phút bằng sạc dự phòng qua USB-C 5~V; thử bền 24 giờ & Cấp nguồn từ một sạc dự phòng qua USB-C 5~V và chạy kịch bản gi
+        N7 & Thân một thanh; pad còn nhạy sau 10.000 lần chạm & Quan sát và đo bằng thước: thân là một thanh, hai pad ở hai đầu, màn hình ở giữa. Firmware đ
+        N8 & Module firmware kiểm thử riêng được & Bảy module firmware (Bảng~\ref{tab:tasks}) biên dịch và chạy bộ kiểm thử trên máy tính, không cần bo mạch:
+glossary rows 208-243 with a cite: 16
+$ sed -n 125,129p writing/chapters/chap3/preop.tex | cut -c1-200
+        An toàn: nút bấm bệt & Hai nút BN16HF nối GPIO, chạy máy trạng thái UC1 có chống nảy & 12 lượt solve liên tiếp đúng sơ đồ; 20 lần chạm dưới 1,5~s không 
+% TODO(human): trưởng nhóm chốt ngưỡng đạt của bậc lá đồng (số lần kích hoạt sai và bỏ sót trên 100 lần chạm, trễ tối đa).
+        Đích: lá đồng trên kênh chạm & Hai tấm lá đồng nối hai trong 14 kênh chạm của ESP32-S3 \cite{espressif:s3:ds}; 100 lần chạm, nửa tay khô, nửa tay ẩm; đo tr�
+        \rowcolor{haitayblue!8}
+        Cứu: MPR121 trong nhánh lá đồng & Cùng hai tấm lá, đọc qua MPR121 trên I2C, chu kỳ lấy mẫu 1~ms và 4 mẫu lọc nên trạng thái cập nhật mỗi 4~ms \cite{nxp:mpr1
+
+### L0-C11  $ sed -n 128,133p ledger/milestone-W48.md
+| Người (thư mục) | W48 28-30/11 | W49 01-06/12 | W50 07-13/12 | W51 14-20/12 | Tổng |
+|---|---|---|---|---|---|
+| Hưng (`writing`, `presentation`, `code/sim`, `code/web`) | H1 H2 H3 H4 | H5 H6 H7 | H8 H9 | H10 | 10 |
+| Giang (`code/firmware`, `code/hardware`) | | G1 G2 G3 | G4 G5 G6 G7 | G8 G9 | 9 |
+| Bảo (`code/pc`, `code/api`, `code/bench`) | | B1 B2 B3 | B4 B5 B6 B9 | B7 B8 | 9 |
+| Minh (`code/tests`, `code/qa`, `code/procurement`) | M1 | M2 M3 M5 | M4 M6 | M7 M8 | 8 |
+
+### L0-C14  $ grep -n "dự phòng" writing/chapters/chap2/*.tex writing/chapters/chap3/*.tex presentation/checkpoint1.tex
+writing/chapters/chap2/comm.tex:21:ó nguồn USB-C 5~V từ bộ sạc hoặc sạc dự phòng, không có pin nuôi thiết bị & Đ
+writing/chapters/chap2/comm.tex:21:iện năng không quyết định, nhưng sạc dự phòng vẫn đáng được tiết kiệm \\
+writing/chapters/chap2/comm.tex:74:tập, và mức điện năng thấp giúp sạc dự phòng dùng được lâu hơn. Kết nối c
+writing/chapters/chap2/device.tex:7:qua cổng USB-C 5~V từ bộ sạc hoặc sạc dự phòng và không có pin nuôi thiết bị, 
+writing/chapters/chap2/device.tex:111:        Pin dự phòng cho đồng hồ thực & Không có ch
+writing/chapters/chap2/device.tex:169: pin cúc áo CR2032 (chọn) & Có, qua ngõ pin dự phòng & Sai số $\pm 2$~ppm ở 0 đến 40~
+writing/chapters/chap2/device.tex:173:g; STM32WB55: có & ESP32-S3 không có chân pin dự phòng~\cite{espressif:s3:ds}, còn STM32WB55 
+writing/chapters/chap3/business.tex:247:n định & UC1 đến UC4 & USB-C 5~V từ sạc dự phòng; pin CR2032 chỉ nuôi DS3231 & Chờ 
+writing/chapters/chap3/management.tex:31: một lệnh; chương 5, slide cuối và video dự phòng & Mốc 5 \\
+writing/chapters/chap3/management.tex:95:     H10 & Viết chương 5, slide cuối, video dự phòng & W51 & M1 & Mua bộ chạy được �
+writing/chapters/chap3/management.tex:97:W49 & M2 & Mua 2 bo ESP32-S3 cho máy QA và máy dự phòng & W49 \\
+writing/chapters/chap3/preop.tex:81:Buổi tập dài 210 phút, nên sạc dự phòng phải cấp đủ điện từ đầu 
+writing/chapters/chap3/preop.tex:106: 1.280~mAh ở 5~V. Dung lượng ghi trên sạc dự phòng tính theo cell 3,6~V. Anker nêu mức
+writing/chapters/chap3/preop.tex:106:g 0,58~mAh ở 5~V, nên buổi tập cần sạc dự phòng ghi từ khoảng 2.200~mAh. Loại 5.0
+writing/chapters/chap3/preop.tex:108:Sạc dự phòng có thể tự tắt cổng ra khi tả
+writing/chapters/chap3/preop.tex:108:ói M7 chạy trọn buổi 210 phút trên sạc dự phòng thật và đo dòng bằng ampe kế.
+writing/chapters/chap3/scope.tex:54:        Nguồn & Sạc dự phòng 5~V nuôi trọn buổi 210 phút & Ki�
+presentation/checkpoint1.tex:272:N6 & Chạy trọn buổi 210 phút bằng sạc dự phòng qua USB-C 5~V; thử bền 24 giờ \\
+presentation/checkpoint1.tex:420:ển & ESP32-S3 N8 & Pico 2 W; STM32WB55 \newline dự phòng & Chạm và BLE có sẵn; hệ sinh t
+presentation/checkpoint1.tex:538:{Cùng buổi tập:} dòng điện và pin sạc dự phòng.
+
+### L3-21  N rows: chap1 | deck | packet (first 70 characters of each target)
+N1 chap1: Độ phân giải mốc giờ dưới 1~ms; trễ chạm 2 đến 10~m
+   deck : Độ phân giải mốc giờ dưới 1~ms; trễ chạm 2 đến 10~m
+   pack : Độ phân giải mốc giờ dưới 1 ms; trễ chạm 2 đến 10 m
+N2 chap1: Chạm dưới 1,5~s không sẵn sàng; màn hình 10 lần mỗi giâ
+   deck : Chạm dưới 1,5~s không sẵn sàng; màn hình 10 lần mỗi giâ
+   pack : Chạm dưới 1.5 s không sẵn sàng; màn hình 10 lần mỗi giâ
+N3 chap1: 0 bản ghi đã chốt mất qua 100 lần cắt điện; 0 mất, 0 t
+   deck : 0 bản ghi đã chốt mất qua 100 lần cắt điện; 0 mất, 0 t
+   pack : 0 bản ghi đã chốt mất qua 100 lần cắt điện; 0 mất, 0 t
+N4 chap1: Bộ nhớ chịu 5 buổi chưa đồng bộ: dự báo 315 lượt, t
+   deck : Bộ nhớ chịu 5 buổi chưa đồng bộ: dự báo 315 lượt, t
+   pack : Bộ nhớ chịu 5 buổi chưa đồng bộ: dự báo 315 lượt, t
+N5 chap1: Một lượt giải dài tới 60 phút không tràn bộ đếm, hi�
+   deck : Một lượt giải dài tới 60 phút không tràn bộ đếm, hi�
+   pack : Một lượt giải dài tới 60 phút không tràn bộ đếm, hi�
+N6 chap1: Chạy trọn buổi 210 phút bằng sạc dự phòng qua USB-C 5~V; 
+   deck : Chạy trọn buổi 210 phút bằng sạc dự phòng qua USB-C 5~V; 
+   pack : Chạy trọn buổi 210 phút bằng sạc dự phòng qua USB-C 5 V; 
+N7 chap1: Thân một thanh; pad còn nhạy sau 10.000 lần chạm 
+   deck : Thân một thanh; pad còn nhạy sau 10.000 lần chạm \\
+   pack : Thân một thanh; pad còn nhạy sau 10,000 lần chạm 
+N8 chap1: Module firmware kiểm thử riêng được 
+   deck : Module firmware kiểm thử riêng được \\
+   pack : Module firmware kiểm thử riêng được 
+
+### L3-19  $ grep -n -i append README.md AGENTS.md ; feed lines
+README.md:61:ật tiến độ:** Đăng bài ngắn append-only ở cuối Google Docs Team Feed t
+AGENTS.md:20:Feed (a Google Doc where each update is appended at the end, `poster: H|G|B|M`). Keep 
+AGENTS.md:55:e log in an internal-flash ring (12 KB, append-only, CRC, erase only fully acknowledge
+13:wp_limits: tối đa 4 WP/mốc, 10 WP/dự án (t�
+26:g: mỗi người tối đa **4 gói/mốc** và **10 gói c�
+
+### L3-10  $ grep -rniE "ssid|passw(or)?d|token|api[_-]?key|secret" . (text files) | wc -l ; file names of the hits
+      1 ./.gitignore
+      2 ./AGENTS.md
+      1 ./code/firmware/README.md
+      1 ./code/sim/test/run_core_demo.py
+      1 ./code/wokwi/SERIAL-FORMAT.md
+      1 ./writing/AGENTS.md
+      2 ./writing/chapters/chap5.tex
+
+### L4-3 and L4-4  $ git show --stat --format="%h %s" <sha> | tail -1
+b47a9cd  Firmware: commit at the stop, 64-bit stamps and an English log  :: 3 files changed, 493 insertions(+), 100 deletions(-)
+88a9109  Firmware: a refused sync says which state blocked it  :: 5 files changed, 42 insertions(+), 10 deletions(-)
+ba3a006  Wokwi run 2: the circuit runs with nothing scripted  :: 7 files changed, 55 insertions(+)
+1929a14  Plan: Minh buys first in four packages, every package fits 90 minutes  :: 24 files changed, 360 insertions(+), 187 deletions(-)
+6b90f46  Plan: Giang's linear flow and Minh's audit, still 36 packages  :: 16 files changed, 81 insertions(+), 67 deletions(-)
+6d87237  Repo: code/ follows the lead's member map of 30-11  :: 33 files changed, 804 insertions(+), 9 deletions(-)
