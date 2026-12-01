@@ -3,8 +3,8 @@
   "state": "running",
   "open_incident": null,
   "last_green": {
-    "ref": "861a8d3",
-    "t": "2026-11-29T07:49:04Z"
+    "ref": "2fdca77",
+    "t": "2026-12-01T20:41:32Z"
   },
   "debt": {
     "value": 1,
@@ -501,8 +501,67 @@
           "t": "2026-12-01T20:37:00Z",
           "resolved": "Superseded by a fix before the merge: d903909 moves lastAck only on an 'ACK <seq>' serial line, and run 7 (311442a) shows the ring holding an unacknowledged record until the typed ACK. The waiver above no longer covers any behaviour; L3-7 now waits only on the auditor's re-check.",
           "problems": []
+        },
+        {
+          "t": "2026-12-01T20:42:00Z",
+          "resolved": "The audit seat closed L3-7 in f8790b5 after re-running the fix at 311442a from an archive: lastAck is set only by the 'ACK <seq>' reader; 20/20 host checks, 17/17 scenarios, 12/12 ingest. f8790b5 and f3ff493 are milestone 30-11 work that landed after the 30-11 merge (2fdca77), so they reach main inside the 10-12 pull request; date the close of the 30-11 audit by these commits, not by the branch that carries them.",
+          "problems": []
         }
       ],
+      "waived_edge": null
+    },
+    "G7-milestone-10-12": {
+      "spec": ".jidoka\\gates\\G7-milestone-10-12.md",
+      "sha256": "71481262d84813619bb864ce305a94978b3b3432530a650ce80492881ec3eb10",
+      "criteria": {
+        "C1": {
+          "edge": false,
+          "text": "`main.tex` compiles with 0 errors, 0 undefined references, 0 undefined citations, no overfull hbox above 10 pt | `bash scripts/compile.sh` in writing/, grep the log | compile log lines"
+        },
+        "C2": {
+          "edge": false,
+          "text": "The deck has 18 pages, no overfull box of 5 pt or more, and the repo copy equals the live Overleaf text | two pdflatex passes in a copy, grep the log, `pdfinfo`; SHA-256 of the Overleaf editor text against the repo file | page count, largest box, two hashes"
+        },
+        "C3": {
+          "edge": false,
+          "text": "Every report file that Overleaf holds equals the repo at the gate commit, and Overleaf compiles qa.tex (chapters 1 to 3) with 0 errors | SHA-256 of each file in the Overleaf editor against `git show`; Overleaf log | per-file table and log status"
+        },
+        "C4": {
+          "edge": false,
+          "text": "The register holds 36 packages (H 10, G 9, B 9, M 8), at most 4 per member per week and one owner each, identically in ledger/milestone-W48.md and chap3/management.tex | count both registers and both Gantt rows | per-member and per-week counts from each file"
+        },
+        "C5": {
+          "edge": false,
+          "text": "Money agrees everywhere: ceiling 1.775.000 in tab:bom; expected spend 1.905.000 in tab:buyorder, the deck, the lookup ledger and code/procurement/README.md; both under the 2.000.000 ceiling, and the buy order's running totals re-add | grep the five files; re-add tab:buyorder | grep output and the sum"
+        },
+        "C6": {
+          "edge": false,
+          "text": "The SG3 exit of tab:proto-exit is evidenced on hardware: 12 UC1 solves on flat buttons with the real board (G2), 20 short touches that do not arm and 20 holds that do, and the copper-foil counts of M5 (false activations and misses per 100 touches) | evidence files under code/firmware/, code/qa/ and code/src/build/ with their numbers | file list with quoted numbers"
+        },
+        "C7": {
+          "edge": true,
+          "text": "[edge] Store-and-forward holds in every runnable artefact: no code path frees or overwrites an unacknowledged record before the PC's ACK, in the Wokwi sketch, the reference simulator and the first firmware build | grep every write to the acknowledged mark; run the Wokwi host harness and sim scenario S2 | grep output and both summaries, read by a party other than the author"
+        },
+        "C8": {
+          "edge": false,
+          "text": "Every GPIO that the sketch or the firmware drives appears exactly once in chap5 tab:pins with the same number, the status lamp and the MPR121 interrupt included | diff the pin constants against the table | side-by-side table"
+        },
+        "C9": {
+          "edge": false,
+          "text": "A figure the group has not yet measured is tagged or sits in the Checkpoint 2 appendix, and is never stated as measured | grep latency, erase-time and current figures in chapters 3 to 5 and the deck; trace each to a measurement or a tag | list with sources"
+        },
+        "C10": {
+          "edge": false,
+          "text": "New prose has no em dash and none of the banned words | grep U+2014 and the banned list over the changed files | grep output with zero hits"
+        },
+        "C11": {
+          "edge": false,
+          "text": "Every open row of audit/audit-30-11.md is closed, waived in .jidoka/ledger.json, or owned with a date | read the audit ledger and the jidoka ledger | row list with status"
+        }
+      },
+      "records": [],
+      "status": "open",
+      "history": [],
       "waived_edge": null
     }
   },

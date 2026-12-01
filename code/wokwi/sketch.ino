@@ -107,7 +107,7 @@ void packRecord(uint8_t out[16], uint32_t seq, uint32_t timeMs, uint32_t ts, uin
 // ---- RAM ring standing in for the internal-flash log ------------------------
 uint8_t ring[SLOTS][16];
 uint32_t head = 0;     // last committed seq
-uint32_t lastAck = 0;  // highest seq already dumped on a sync (stands in for the PC ACK)
+uint32_t lastAck = 0;  // highest seq the PC has acknowledged; only readAck() moves it
 uint8_t session = 1;
 
 uint8_t *slotOf(uint32_t seq) { return ring[(seq - 1) % SLOTS]; }

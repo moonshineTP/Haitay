@@ -1,0 +1,109 @@
+Re-check of L3-7 at 311442a, run by the auditor on 02-12-2026 from 03:38 +07.
+
+### L3-7  $ git show 311442a:code/wokwi/sketch.ino | grep -n "lastAck"
+110:uint32_t lastAck = 0;  // highest seq already dumped on a sync (stands in for the PC ACK)
+121:  return old != 0 && old > lastAck;
+323:                r[13], ringUsed(), SLOTS, (unsigned long)(head - lastAck));
+331:                  ringUsed(), SLOTS, (unsigned long)(head - lastAck));
+367:                (unsigned long)(head - lastAck), (unsigned long)(lastAck + 1),
+369:  for (uint32_t s = lastAck + 1; s <= head; s++) printRec(slotOf(s));
+370:  // lastAck does not move here. Printing is sending, not acknowledging: the device may free a
+376:                (unsigned long)(head - lastAck), (unsigned long)head,
+382:// to seq is committed on its side. Only that moves lastAck, which is what ringFull() consults,
+405:    if (seq <= lastAck) {
+407:                    (unsigned long)seq, (unsigned long)lastAck);
+410:    lastAck = seq;
+412:                  (unsigned long)(head - lastAck), ringUsed(), SLOTS);
+663:                (unsigned long)head, (unsigned long)(head - lastAck));
+$ the dump function
+void dumpUnsynced() {
+  Serial.printf("# sync resend=%lu from=%lu to=%lu ring=%u/%u\n",
+                (unsigned long)(head - lastAck), (unsigned long)(lastAck + 1),
+                (unsigned long)head, ringUsed(), SLOTS);
+  for (uint32_t s = lastAck + 1; s <= head; s++) printRec(slotOf(s));
+  // lastAck does not move here. Printing is sending, not acknowledging: the device may free a
+  // slot only after the PC says ACK, strictly after its own commit (code/AGENTS.md). So the
+  // backlog this line reports is still the backlog after the dump.
+  // The running total belongs here too: a dump is the one place that can starve the drain, so a
+  // presenter reading the log sees whether this device has ever lost a 1 kHz sample.
+  Serial.printf("# sync done unsynced=%lu head=%lu sample_drops=%lu\n",
+                (unsigned long)(head - lastAck), (unsigned long)head,
+                (unsigned long)queueDrops);
+  note("records stay until the PC sends ACK <seq>, so a dump alone frees no slot");
+}
+$ git show --stat d903909 311442a
+d903909 Firmware: only the PC's ACK frees a record, not printing it
+
+ code/sim/test/core-logic-check/check.py       | 32 ++++++++++++++----
+ code/sim/test/core-logic-check/harness.cpp    | 12 +++++++
+ code/sim/test/core-logic-check/stub/Arduino.h |  9 +++++
+ code/wokwi/README.md                          |  4 ++-
+ code/wokwi/SERIAL-FORMAT.md                   | 13 +++++++-
+ code/wokwi/sketch.ino                         | 48 ++++++++++++++++++++++++---
+ 6 files changed, 106 insertions(+), 12 deletions(-)
+311442a Wokwi: run 7 shows the ring holding an unacknowledged record
+
+ code/wokwi/RESULTS.md | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+### side effects  $ where the count of host checks is stated at 311442a (the harness now has 20)
+311442a:code/sim/out/ablations.json:31:   "ablated": "20/20 mốc giờ phải ước lượng",
+311442a:code/sim/test/README.md:21:Because `sketch.ino` normally needs an ESP32 toolchain, `core-logic-check/` carries small stub headers that stand in for Arduino, Wire, SPI, the two display drivers and the cl
+311442a:ledger/haitay-ledger.tex:74:A6 bỏ DS3231 & 20/20 mốc giờ phải đoán\\
+311442a:writing/chapters/chap4.tex:619:        A6 & DS3231, chỉ đặt giờ bằng \texttt{SET\_TIME} & Mốc giờ được giữ khi rút cáp & 20/20 mốc giờ phải ước lượng khi rút cáp trư�
+$ the same in Vietnamese on the graded surfaces: 18 phép, 18 kiểm, 20 phép
+$ what the deck, the talk script and chapter 4 say the Sync press does on the prototype
+$ git show 311442a:code/sim/test/README.md | sed -n 21p | grep -o "[a-z]* checks compare"
+ uses. That turns a line-by-line review into a measurement: eighteen checks compare measured solve times, record by
+$ talk script: lines that speak of the sync button or of sending records (grep -n -i "sync\|đồng bộ\|gửi lại\|REC")
+14:| 8 | 4. Luồng đồng bộ | 0:50 | |
+35:- Thiết bị tự lưu mọi lượt solve, tính Ao5, Ao12, Ao100, rồi đồng bộ qua Bluetooth LE sang máy tính.
+48:- UC2 Theo dõi tiến bộ là dashboard tương tác trên máy tính; UC3 Sao lưu lịch sử luyện tập đồng bộ thiết bị và máy tính, rồi lưu dài hạn theo người dùng.
+65:- Ba chỉ tiêu sử dụng N4, N5, N6 theo dự báo tải của trưởng nhóm: bộ nhớ chịu 5 buổi chưa đồng bộ, dự báo 315 lượt, thiết kế 512 lượt (N4); một lượt giải dài tới 60 phút không tràn bộ đếm (N5); 
+73:**Trang 8. Luồng đồng bộ (0:50)**
+76:- Gửi lại không tạo bản sao nhờ khóa chính (device_id, seq).
+109:- Dưới trái: hai người chơi giải 63 lượt trong 210 phút, đúng dự báo 63 lượt mỗi buổi. Thiết bị đồng bộ ba lần, xóa một sector lúc rảnh, và xóa phần của người đầu khi đổi người sau ACK. Lần rú
+128:- Bảo làm phía máy tính: bridge BLE, ingest, API, SQLite, đồng bộ, và tối ưu bench tích hợp (9 gói). Minh mua trước, kiểm sau: bốn gói đầu chỉ căn giá, đặt hàng và lưu chứng từ, rồi kiểm thiết bị, thử p
+$ chapter 4, prototype section: lines on sync at run 1 and run 2
+3:Trang tài liệu của Wokwi ghi Bluetooth chưa được cài đặt và không nhắc tới cảm biến điện dung \cite{wokwi:esp32}. Vì vậy hai pad được thay bằng nút nhấn, còn mỗi bản ghi 16 byte có CRC được in ra cổng nối 
+11:    \begin{tabular}{>{\bfseries\raggedright\arraybackslash}m{6.0cm} >{\raggedright\arraybackslash}m{8.0cm}}
+17:        Dòng \texttt{REC} trong log & 12, gồm 6 lúc chốt và 6 gửi lại khi đồng bộ \\
+20:        Đồng bộ qua \texttt{PcService.sync} & 6 bản ghi mới, 0 khung hỏng, ACK tới seq 6 \\
+28:Sáu dòng gửi lại giống hệt sáu dòng lúc chốt, nên script nạp gộp chúng theo seq trước khi đồng bộ; khả năng chống trùng của máy tính được kiểm ở S2 và A5 chứ không ở lần chạy này. Giá trị Ao5 kh�
+40:    \caption{Cổng nối tiếp Wokwi: phạt +2, Ao5 trên thiết bị và sáu dòng \texttt{REC} gửi lại khi đồng bộ}
+$ deck frame 7 Wokwi: lines 550-587 on sync
+22:\item Lần chạy 2: 1 lượt giải thật, 4 dòng \texttt{REC}, 0 lỗi CRC, 1 hàng SQLite.
+
+### checks in the export of 311442a (git archive 311442a code scripts)
+$ python -I code/sim/test/core-logic-check/check.py
+[PASS] C11 sync resends every unsynced record and frees nothing by itself 42 resent, backlog still 42 after the dump
+[PASS] C19 one ACK frees exactly the records it names, and no more backlog 42 before, 41 after ACK 1
+[PASS] C20 a repeat ACK and a non-ACK line are refused; an over-range ACK means all of it backlog 0 at the end, 3 ack lines
+20/20 host checks pass
+exit=0
+$ python -I code/sim/test/run_scenarios.py
+17/17 passed, run 20261202-033826
+exit=0
+$ python -I code/sim/test/run_ablations.py ; json_leaf_diff against 311442a
+exit=0
+code/sim/out/results.json: 1 differing leaves (/run); code/sim/out/ablations.json: 1 differing leaves (/run)
+$ python -I code/sim/test/ingest_multi_boot.py
+12/12 ingest checks pass
+exit=0
+$ python -I scripts/wokwi_layout.py
+code/wokwi/diagram.json matches the generator: yes
+exit=0
+$ python -I code/sim/test/run_core_demo.py --list
+cases listed: 7
+exit=0
+
+### public Wokwi project 482105817749335041, read in the editor on 02-12-2026 at 03:40 +07 (own tab, read-only)
+sketch.ino 30578 bytes, SHA-256 prefix 76e7bdbf144a55d8; contains "lastAck = seq"; the dump no longer sets lastAck; Save is disabled, so the page holds no unsaved edit
+d903909  sketch 76e7bdbf144a55d8 (30578 bytes)
+311442a  sketch 76e7bdbf144a55d8 (30578 bytes)
+
+### leftovers of the fix
+$ git show 311442a:code/sim/test/README.md | sed -n 21p | grep -o "[a-z]* checks"
+eighteen checks
+$ git show 311442a:code/wokwi/sketch.ino | sed -n 110p
+uint32_t lastAck = 0;  // highest seq already dumped on a sync (stands in for the PC ACK)
