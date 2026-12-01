@@ -482,6 +482,23 @@
       "status": "closed",
       "history": [],
       "waived_edge": null
+    },
+    "A30-11-audit": {
+      "spec": "audit/audit-30-11.md",
+      "sha256": "0726cbaf190f7b8a31b16edcb476b19f9caf5c99f3f279834155b86a4e9dc3a5",
+      "criteria": {},
+      "records": [],
+      "status": "closed",
+      "history": [
+        {
+          "t": "2026-12-01T20:30:00Z",
+          "override": "User approved 03:30 +07 on 02-12-2026 in the QA session ('\u00e0 ko mi\u1ec5n b\u1eb1ng v\u0103n b\u1ea3n th\u00f4i l\u00e0m g\u00ec ph\u1ee9c t\u1ea1p'), confirmed in the lead session: L3-7 blocker lifted for PR #3; the Wokwi sketch keeps lastAck = head (code/wokwi/sketch.ino:370) for a prototype with no PC. The row stays REFUTED, and the hard invariant of code/AGENTS.md:28 binds the real firmware, so the stand-in stays out of the port to the real board. Record: audit/recheck-30-11.md, section Waiver (1ea29c3)",
+          "problems": [
+            "L3-7: refuted, blocker B2"
+          ]
+        }
+      ],
+      "waived_edge": null
     }
   },
   "clean_streak": 1
