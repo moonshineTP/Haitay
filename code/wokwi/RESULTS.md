@@ -114,12 +114,30 @@ That settles the three open details. The build works against the real libraries,
 
 One rendering detail is worth recording, and run 3 settled it. During run 2 a screenshot of the Wokwi canvas showed the ILI9341 bezel black, while the part's own framebuffer held the drawn text, read back pixel by pixel from its canvas. Reloading the project cleared that: every frame of run 3 shows the panel drawing on the canvas itself, `READY S1 #0` with `GO!` in `media/f03.png` and `STOPPED S1 #1` with `10.03` in `media/f06.png`. The black bezel was therefore a stale render inside one browser session, not a limit of the part. `presentation/figures/wokwi_display_v2.png` stays as the framebuffer at twice size, which remains the sharpest view of the panel.
 
+## Run 4 results, 01-12-2026
+
+Run 4 exists because the circuit changed after run 3. The drawing carried six wire crossings, five inside the orange SPI bundle and one where blue passed over purple, all caused by the module headers ordering their pins differently from J1. Reordering each bus inside the GPIOs it already used removes every crossing, so the display now reads `cs=14 dc=12 rst=13 sck=10 mosi=11` and the clock `sda=9 scl=8`. Since a changed circuit makes the earlier runs evidence for a circuit that no longer exists, the new one needed a run of its own. It took place at 21:19 +07 in the same public project **Haitay-IT4735**, loaded from commit `e0a196d`, and `serial_run4.txt` holds all 56 lines. Verdict: **pass**.
+
+| What | Result |
+|---|---|
+| Upload matched the repo | Both editor models hashed against the pushed files and survived a reload: `sketch.ino` 27,778 chars `9ad0c458bbe9`, `diagram.json` 5,087 chars `9134fb120fb4` |
+| Banner | `cs=14 dc=12 rst=13 sck=10 mosi=11`, `sda=9 scl=8`, panel `state=started`, CRC self-test `29b1` as expected |
+| Arming | Two holds released at 1,067 ms and 467 ms, each refused with `why=released-before-1500ms`, before a third held to `ARMING->READY t=45935 why=held-1500ms` |
+| Timing | Solve 6,598 ms, both edges back-dated 2 ms, `start=51802 stop=58400` |
+| Commit at the stop | `seq 1` with CRC `bdbe`, ring 1 of 512 |
+| Penalty after the commit | `+2` wrote `seq 2` as an edit record targeting seq 1, flags `0x11`, CRC `5ff2` |
+| Sync | Resent both records, ending `unsynced=0 head=2 sample_drops=0` |
+| Ingest on the PC | 4 records parsed, 0 CRC failures, 1 boot, 2 new and 2 acked, 1 row in SQLite holding 6,598 ms with penalty 1 and `edit_seq` 2 |
+
+Two details are worth keeping. First, the refused holds are evidence rather than noise: they show the 1,500 ms gate rejecting a short touch twice in the same session that later accepts a proper one, which is the arming requirement working in both directions. They happened because the simulation ran at about half real time, so a two-second press of the presenter button reaches the firmware as roughly one second. Second, `sample_drops=0` across the whole run says the renumbered SPI bus costs the 1 kHz sampler nothing, which was the one risk in moving the panel onto different pins.
+
 ## Files
 
 - `Haitay/code/wokwi/sketch.ino`, `diagram.json`, `README.md`: synced with the browser copy that ran
 - `Haitay/code/wokwi/serial_run1.txt`: full serial monitor text
 - `Haitay/code/wokwi/ingest_run1.txt`: `wokwi_ingest.py` output plus the SQLite rows
 - `Haitay/code/wokwi/serial_run2.txt`: the whole serial log of run 2, 34 lines
+- `Haitay/code/wokwi/serial_run4.txt`: the whole serial log of run 4, 56 lines, the first on the pin map of 01-12-2026
 - `Haitay/presentation/figures/wokwi_circuit_v2.png`, `wokwi_display_v2.png`: the circuit and the panel of run 2
 - `Haitay/writing/figures/wokwi_circuit.png`, `wokwi_serial.png`
 

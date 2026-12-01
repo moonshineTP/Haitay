@@ -1,0 +1,55 @@
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3808,len:0x370
+load:0x403c9700,len:0x900
+load:0x403cc700,len:0x2364
+entry 0x403c98ac
+# fw name=haitay-wokwi version=0.2.0 recfmt=1 device=HT-WOKWI
+# pins padL=4 padR=5 both=18 select=15 session=16 sync=17 sda=9 scl=8
+# ring slots=512 bytes=8192 rec_bytes=16 head=0 unsynced=0
+# build autoplay=off both_button=on debounce=3 arm_ms=1500 sample_hz=1000 queue=256 clock_bits=64
+# crc selftest=29b1 expect=29b1 result=OK
+# display kind=ili9341 bus=spi cs=14 dc=12 rst=13 sck=10 mosi=11 w=240 h=240 state=started
+# note the panel redraws one changed line at a time, so a colour frame never delays the pads
+# clock source=DS1307 set=yes unix=1796159776
+# note hold GPIO18 to drive both pads at once, so one hand can run the whole demo
+# note a solve commits at the stop, so unplugging the board never loses it
+# edge pad=L dir=on t=27885 raw=27887 back=2
+# edge pad=R dir=on t=27885 raw=27887 back=2
+# state IDLE->ARMING t=27888 at=27885 why=both-pads-on
+# edge pad=L dir=off t=28952 raw=28954 back=2
+# edge pad=R dir=off t=28952 raw=28954 back=2
+# state ARMING->IDLE t=28955 at=28952 why=released-before-1500ms
+# edge pad=L dir=on t=34768 raw=34770 back=2
+# edge pad=R dir=on t=34768 raw=34770 back=2
+# state IDLE->ARMING t=34771 at=34768 why=both-pads-on
+# edge pad=L dir=off t=35235 raw=35237 back=2
+# edge pad=R dir=off t=35235 raw=35237 back=2
+# state ARMING->IDLE t=35238 at=35235 why=released-before-1500ms
+# edge pad=L dir=on t=44435 raw=44437 back=2
+# edge pad=R dir=on t=44435 raw=44437 back=2
+# state IDLE->ARMING t=44438 at=44435 why=both-pads-on
+# state ARMING->READY t=45935 at=45935 why=held-1500ms
+# edge pad=L dir=off t=51802 raw=51804 back=2
+# edge pad=R dir=off t=51802 raw=51804 back=2
+# state READY->RUNNING t=51805 at=51802 why=first-pad-off
+# edge pad=L dir=on t=58400 raw=58402 back=2
+# edge pad=R dir=on t=58400 raw=58402 back=2
+# state RUNNING->STOPPED t=58403 at=58400 why=both-pads-on
+# solve ms=6598 text=6.59 start=51802 stop=58400
+REC 01000000c6190000c6390f6b0100bebd
+# commit seq=1 kind=solve target=0 crc=bdbe ts=1796159942 flags=0x00 ring=1/512 unsynced=1
+# ao n5=- n12=- n100=-
+# edge pad=L dir=off t=59101 raw=59103 back=2
+# edge pad=R dir=off t=59101 raw=59103 back=2
+# penalty seq=1 value=+2 via=edit
+REC 0200000001000000e3390f6b0111f25f
+# commit seq=2 kind=edit target=1 crc=5ff2 ts=1796159971 flags=0x11 ring=2/512 unsynced=2
+# ao n5=- n12=- n100=-
+# sync resend=2 from=1 to=2 ring=2/512
+REC 01000000c6190000c6390f6b0100bebd
+REC 0200000001000000e3390f6b0111f25f
+# sync done unsynced=0 head=2 sample_drops=0
