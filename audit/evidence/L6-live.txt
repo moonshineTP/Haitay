@@ -1,0 +1,12 @@
+Read in the browser on 02-12-2026 between 02:11 and 02:14 +07 (Claude in Chrome, read-only, own tab).
+
+Overleaf project IoT-Haitay-Presentation, file checkpoint1.tex: 636 editor lines, 26673 bytes, SHA-256 prefix b85b42106b33ebd6
+$ git show b11ac6b:presentation/checkpoint1.tex | sha256sum
+b85b42106b33ebd629207b231f4b6933aaa8a8cdd75c937a6fb47ee2ae0dc425 *-
+$ git show 206a405:presentation/checkpoint1.tex | sha256sum
+b85b42106b33ebd629207b231f4b6933aaa8a8cdd75c937a6fb47ee2ae0dc425 *-
+
+Wokwi project 482105817749335041 "Haitay-IT4735" (Monaco models): sketch.ino 28774 bytes dc9a510274f54d06 ; diagram.json 5087 bytes 9134fb120fb424cd ; libraries.txt 155 bytes c4d0f38b95189cb0 (Wokwi header plus the same three libraries in another order)
+b11ac6b  sketch 9ad0c458bbe9b875  diagram 9134fb120fb424cd  libraries d122a394f65c4379
+8d10f78  sketch dc9a510274f54d06  diagram 9134fb120fb424cd  libraries d122a394f65c4379
+206a405  sketch dc9a510274f54d06  diagram 9134fb120fb424cd  libraries d122a394f65c4379

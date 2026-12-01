@@ -1,0 +1,13 @@
+$ git rev-parse <ref>:writing/assignment{5,6}_HaiNguoi.pdf for origin/main and the pin
+origin/main  assignment5  8186b51910746bf3ccdbe164f8dec13654d0d4b9
+origin/main  assignment6  058065ae47df76992d9f22681431ef3f758fe28a
+b11ac6b      assignment5  8186b51910746bf3ccdbe164f8dec13654d0d4b9
+b11ac6b      assignment6  058065ae47df76992d9f22681431ef3f758fe28a
+  master
+$ cd writing && bash scripts/compile.sh bai6.tex   (export of pin b11ac6b)
+Hoàn tất: /c/Users/admin/Desktop/slide kỳ 7/iot/Haitay/tmp/audit/b11ac6b/writing/bai6.pdf
+exit=0
+lines starting with !: 0
+Output written on build/bai6.pdf (7 pages, 295416 bytes).
+master       assignment5  8186b51910746bf3ccdbe164f8dec13654d0d4b9
+master       assignment6  058065ae47df76992d9f22681431ef3f758fe28a

@@ -1,0 +1,15 @@
+$ debt entry of 29-11-2026 in .jidoka/ledger.json names four deck lines; grep each at the pin
+--- (1) flash erase time: deck against report
+writing/chapters/chap2/device.tex:139: & Ghi page điển hình 0,8~ms, tối đa 5~ms; xóa sector 4~KB điển hình 70~ms, tối đa 500~ms~\cite{espressif:s3wroom1:ds},
+writing/chapters/chap3/management.tex:180: chạm và GPTimer đặt trong IRAM. Vì lệnh xóa dài nhất 500~ms còn nhịp giữ hai pad đ�
+writing/chapters/chap4.tex:161: chỉ xóa lúc thiết bị đang Chờ. Lệnh xóa một sector 4~KB mất điển hình 70~ms và tối đa 500~ms \cite{espressif:s3wroom1:ds},
+--- (2) Stackmat G5 price in deck
+396:ột bộ hoàn chỉnh khoảng 650.000 đồng; Stackmat G5 giá 900.000 đến 950.000 đồng (\emph{chưa tính 
+--- (3) STM32WB55 and dự phòng in deck
+420:�iều khiển & ESP32-S3 N8 & Pico 2 W; STM32WB55 \newline dự phòng & Chạm và BLE có sẵn; hệ sinh thái trưởng thàn
+--- (4) Bảo role line in deck
+109:Nguyễn Anh Bảo & 20220014 \\
+599:\srow Nguyễn Anh Bảo & Backend phần mềm: bridge BLE, ingest, API, SQLite, đồng bộ; tối ưu bench (9) \\
+--- \unverified tags in the report
+writing/chapters/chap1.tex:236:i xứng dùng cho sạc và truyền dữ liệu\unverified, cấp nguồn 5~V cho thiết bị nh�
+writing/chapters/chap2/comm.tex:33:�ng không có đầu đọc cho hai chuẩn này\unverified. Bốn ứng viên còn lại đều d�

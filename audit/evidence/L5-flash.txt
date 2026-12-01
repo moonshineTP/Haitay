@@ -1,0 +1,5 @@
+$ where the deck and the report name the sector erase as a risk, and which package tests it on hardware   (pin b11ac6b)
+--- packages that name flash, erase or the ring in ledger/milestone-W48.md
+141:| H4 | Thêm trích dẫn, xử lý phản hồi của giảng viên | G4 | Ghi vòng flash có CRC, khôi phục sau cắt điện |
+143:| H6 | Sửa bộ mô phỏng: vòng flash, Wi-Fi, thiết bị ảo | G6 | Đo thời gian xóa sector trên bo thật |
+203:| H2 Thợ dựng yêu cầu | Sonnet | Viết lại mô tả chương 1 với lập luận IoT; lập bảng F1-F8, N1-N8; sửa thuật ngữ sai; đồng bộ chương 2 với vòng flash; đổi vị thế công tắc cơ 

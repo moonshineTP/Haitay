@@ -1,0 +1,26 @@
+$ python -I audit/checks/overleaf_compare.py audit/evidence/L6-overleaf-report.live.txt writing b11ac6b 206a405   (hashes read in the Overleaf editor at 02:14 +07, 02-12-2026)
+file                                overleaf      b11ac6b               206a405               
+chapters/chap2/comm.tex             03ac8c3d3965  equal 03ac8c3d3965    equal 03ac8c3d3965    
+chapters/chap2/context.tex          33a9c765ec7a  equal 33a9c765ec7a    equal 33a9c765ec7a    
+chapters/chap2/device.tex           cc477a0b9618  equal cc477a0b9618    equal cc477a0b9618    
+chapters/chap2/general.tex          d68f47acdb84  equal d68f47acdb84    equal d68f47acdb84    
+chapters/chap3/architecture.tex     2863267306a4  equal 2863267306a4    equal 2863267306a4    
+chapters/chap3/business.tex         7ca1cf6f1f89  equal 7ca1cf6f1f89    equal 7ca1cf6f1f89    
+chapters/chap3/contribution.tex     5563c37659d8  equal 5563c37659d8    equal 5563c37659d8    
+chapters/chap3/management.tex       3a792271cf92  DIFF  1b3e912d55fa    equal 3a792271cf92    
+chapters/chap3/preop.tex            6d0761b6ef9b  DIFF  9d689504fd2f    equal 6d0761b6ef9b    
+chapters/chap3/scope.tex            db653489c6f8  equal db653489c6f8    equal db653489c6f8    
+chapters/chap1.tex                  ff7e1cb2a9ee  equal ff7e1cb2a9ee    equal ff7e1cb2a9ee    
+chapters/chap2.tex                  04df7333946f  equal 04df7333946f    equal 04df7333946f    
+chapters/chap3.tex                  6a5340cdde90  equal 6a5340cdde90    equal 6a5340cdde90    
+chapters/chap4.tex                  bc54ec7aab32  DIFF  9dfafd1e6349    equal bc54ec7aab32    
+chapters/chap5.tex                  dc6191366468  DIFF  b467bb6e1ece    equal dc6191366468    
+chapters/references.tex             e3b0c44298fc  absent                absent                
+refs/hardware.bib                   405b847af062  equal 405b847af062    equal 405b847af062    
+refs/standards.bib                  f590a5c0856e  equal f590a5c0856e    equal f590a5c0856e    
+main.tex                            2a5262d7f96d  DIFF  773a9ae78fb8    equal 2a5262d7f96d    
+preamble.tex                        ab37d3e30370  equal ab37d3e30370    equal ab37d3e30370    
+overleaf/qa.tex                     36f7e75cfafc  DIFF  8e02179fe6e2    equal 36f7e75cfafc    
+titlepage.tex                       4bb3cfeb3915  equal 4bb3cfeb3915    equal 4bb3cfeb3915    
+b11ac6b: 15 of 22 files equal
+206a405: 21 of 22 files equal

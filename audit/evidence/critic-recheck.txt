@@ -1,0 +1,56 @@
+--- critic checks, re-run by the auditor (pin b11ac6b unless a ref is named)
+$ git show origin/main:writing/chapters/chap3.tex | grep -nE "^ *(8|9|10|11|12|13|14) & "
+548:        8 & I2C0 SDA & DS3231 & Điện trở kéo lên 4,7~k$\Ome
+549:        9 & I2C0 SCL & DS3231 & 400~kHz; DS3231 địa chỉ 0x68 
+551:        10 & SPI2 CS & TFT CS & \\
+552:        11 & SPI2 MOSI & TFT SDA & 40~MHz \\
+554:        12 & SPI2 SCLK & TFT SCL & \\
+555:        13 & GPIO ra & TFT DC & Chọn lệnh hoặc dữ liệu \
+557:        14 & GPIO ra & TFT RST & \\
+651:        12 & session & uint8 & Số session trên thiết bị, qu
+653:        13 & flags & uint8 & Bit 0--1: OK, +2, DNF; bit 2: giờ c
+$ sed -n 2p chap5.tex
+% Dời nhà ở mốc W48. Nguồn: chap3.tex cũ (nhánh master) dòng 495 và 716 (lời dẫn hai mục), 530-595,
+$ sed -n 724p chap4.tex (words around tab:pins)
+à không phải chờ kết quả thử lá đồng. Giang lắp mạch theo Bảng~\ref{tab:pins} ở gói G1, rồi chuyển lõi đo giờ của sketch Wokwi lên bo thật và chạy máy trạng thái ở Hình~\ref{fig:fsm} trên nút bấm ở gói G2. Tiếp 
+$ sed -n 115,119p;352,353p sketch.ino
+// Log is full when the next slot still holds a record that was never synced.
+bool ringFull() {
+  uint32_t old = get32(slotOf(head + 1));
+  return old != 0 && old > lastAck;
+}
+  for (uint32_t s = lastAck + 1; s <= head; s++) printRec(slotOf(s));
+  lastAck = head;
+$ git show 206a405:code/wokwi/sketch.ino | grep -n "lastAck = head\|old > lastAck"
+121:  return old != 0 && old > lastAck;
+370:  lastAck = head;
+$ grep -n "xTaskCreatePinnedToCore\|hw_timer\|timerAttachInterrupt\|sample_drops" sketch.ino | head -8
+356:  Serial.printf("# sync done unsynced=0 head=%lu sample_drops=%lu\n",
+$ unverified tags
+tmp/audit/b11ac6b/writing/chapters/chap1.tex:234:        Fir
+tmp/audit/b11ac6b/writing/chapters/chap1.tex:236:        USB
+tmp/audit/b11ac6b/writing/chapters/chap2/comm.tex:33:Câu tr
+tmp/audit/b11ac6b/writing/chapters/chap1.tex:234:��nh và dự đoán được\unverified
+tmp/audit/b11ac6b/writing/chapters/chap1.tex:236:ạc và truyền dữ liệu\unverified
+tmp/audit/b11ac6b/writing/chapters/chap2/comm.tex:33:u đọc cho hai chuẩn này\unverified
+$ sed -n 291p;314p ledger/milestone-W48.md
+Cổng G6 được chấm ngày 29-11-2026 sau hai vòng phản biện. Vòng một dùng ba lăng kính và tìm ra 11 lỗi chặn; vòng hai xác nhận 9 lỗi đã đóng, còn hai dòng trên slide chờ trưởng nhóm. Mọi tiêu chí dưới đây đ
+| Slide trang 18 còn ghi xóa sector flash 45 đến 400 ms; report ghi điển hình 70 ms, tối đa 500 ms | Hưng | Trước Checkpoint 2 |
+$ sed -n 641p;685p chap4.tex (pin), cut around the claims
+ng Wokwi với bo ESP32-S3 (Hình~\ref{fig:wokwi-circuit}). Wokwi không có TFT ST7789 và DS3231 như thiết kế, nên TFT ILI9341 240$\times$320 và DS1307 đứng thay tấm 240$\times$240 của thiết kế. S
+à đúng một hàng trong bảng solve, giữ 5.366~ms với phạt +2. Mạch của lần chạy 2 được công khai tại \url{https://wokwi.com/projects/482105817749335041}, cùng nội dung với kho mã.
+$ sed -n 7p;14p BOM-MAP.md (grep st7789)
+14:| Same TFT, exact-match option | 2 | `board-st7789` [S13] | none in the board file | SCL 10, SDA (MOSI) 11, DC 12, RST 13, CS 14, VCC and BL to 3V3.1, GND | The
+87:`libraries.txt` now holds `Adafruit ILI9341`, `Adafruit GFX Library` and `RTClib`. Should the team adopt `board-st7789`, the hardware swap column becomes the simulation line too, and the display needs no swap at all.
+$ sed -n 2p serial_run2.txt
+# pins padL=4 padR=5 both=18 select=15 session=16 sync=17 sda=8 scl=9
+$ the same two report lines at 206a405
+641:P32-S3 (Hình~\ref{fig:wokwi-circuit}). Wokwi không có TFT ST7789 và DS3231 như thiết kế, nên TFT ILI9341 240$\times$320 và DS1307 đứ
+685:366~ms với phạt +2. Mạch của lần chạy 2 được công khai tại \url{https://wokwi.com/projects/482105817749335041}, cùng nội dung với kho mã.
+$ sed -n 246,248p;483p scripts/slide_figs.py ; sed -n 109,110p script
+SESSION_MIN = 210
+PRIOR = 245  # synced records already on the device from earlier sessions
+SECTOR_SLOTS, N_SECTORS = 256, 3  # 12 KB flash ring: three 4 KB sectors of 16-byte records
+    save(fig, "sim_longrun.png", "same session: current per state from the chap3 preop table; "
+- Dưới trái: một lượt giải đi qua ARMING, READY, RUNNING, STOPPED, rồi ghi bản ghi 16 B có CRC, tính Ao5, Ao12, và chỉ nhận ACK sau khi máy tính COMMIT.
+- Dưới phải: trong buổi tập 60 phút, vòng ghi lên đỉnh 13 trên 512 khe rồi xả khi đồng bộ; với dòng tối đa 365 mA, buổi 210 phút tốn khoảng 1.280 mAh, 44% dung lượng dùng được của sạc dự phòng 5.000 mAh.

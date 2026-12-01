@@ -1,0 +1,10 @@
+$ grep -rnoE ".{70}(12\.600|3\.600|\b315\b|\b63 (lượt|solve)).{90}" writing/chapters/chap1.tex writing/chapters/chap3   (pin b11ac6b)
+writing/chapters/chap1.tex:153:        N4 & Bộ nhớ chịu 5 buổi chưa đồng bộ: dự báo 315 lượt, thiết kế 512 lượt; đồng bộ 512 bản ghi dưới 10~s & Nạp 315 l�
+writing/chapters/chap1.tex:155: không tràn bộ đếm, hiển thị đúng & Chạy một lượt 3.600~s trên thiết bị thật; máy phân tích logic đo độ rộng thật giữa hai c�
+writing/chapters/chap1.tex:163:��t ngày 29-11-2026. Một buổi luyện kéo dài 210 phút, tức 12.600~s. Với chu kỳ trung bình 200~s mỗi lượt trên phân phối lệch phải, một
+writing/chapters/chap1.tex:163: 200 = 63$ lượt. Năm buổi chưa đồng bộ cho $5 \times 63 = 315$ lượt, và vòng nhớ thiết kế cho 512 lượt, gấp khoảng 1,6 lần mức d�
+writing/chapters/chap3/business.tex:8:áo của nhóm, một buổi tập dài 210 phút và gồm khoảng 63 lượt giải, mỗi lượt trung bình 200~s. Ở mỗi lượt, người chơi xáo khối th
+$ recompute
+12600 / 200 = 63; 63 * 5 = 315; 315 <= 512: yes
+$ grep -c "dự báo" writing/chapters/chap1.tex
+3

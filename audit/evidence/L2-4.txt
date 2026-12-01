@@ -1,0 +1,22 @@
+$ python -I code/sim/test/core-logic-check/check.py   (export of pin b11ac6b)
+[PASS] C1 sketch.ino compiles on the host (default ILI9341 branch) 0 diagnostic lines
+[PASS] C2 boot banner carries every metadata line 
+[PASS] C3 every non-record line starts with '# ' 
+[PASS] C4 one record per solve, every CRC valid 40 records, 40 solves
+[PASS] C5 measured time equals TimingCore to the millisecond, all solves 40 solves, 0 mismatches
+[PASS] C6 record bytes equal proto.pack, seq and ts and flags included 40 records, 0 byte mismatches
+[PASS] C7 on-device Ao5, Ao12 and Ao100 equal haitay.stats at every commit 40 commits, 0 mismatches
+[PASS] C8 GPIO 18 alone arms, starts and stops a 3000 ms solve measured 3000 ms
+[PASS] C9 a later +2 appends an edit record and leaves the solve bytes alone edit seq 42 flags 0x11 target 41
+[PASS] C10 the edit moves the on-device average the way haitay.stats does device ('9.27', '8.69', '-'), python ('9.27', '8.69', '-')
+[PASS] C11 sync resends every unsynced record and clears the backlog 42 resent, sync done unsynced=0 head=42 sample_drops=0
+[PASS] C12 a solve at 60 min uptime still measures 5000 ms, not a stale-stamp 40 min measured 5000 ms at 3600 s uptime
+[PASS] C13 a sync in READY or RUNNING is refused, naming the state 2 refusals: READY, RUNNING
+[PASS] C14 the same press is allowed once the solve has stopped, and reports the drop count sync done unsynced=0 head=44 sample_drops=0
+[PASS] C15 no 1 kHz sample was dropped across the whole run done head=44 unsynced=0 drops=0
+[PASS] C16 sketch.ino compiles on the host (DISPLAY_SSD1306 branch) 0 diagnostic lines
+[PASS] C17 both display branches emit byte-identical records 88 records on ILI9341, 88 on SSD1306
+[PASS] C18 the SSD1306 branch still names itself in the banner 
+
+18/18 host checks pass
+exit=0

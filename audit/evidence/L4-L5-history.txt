@@ -1,0 +1,46 @@
+$ git show --stat=120 --format="%h %ad %s" --date=format:"%d-%m %H:%M" e0a196d
+e0a196d 01-12 21:06 Wokwi: BOM-MAP names its source and the hardware checks
+
+ code/sim/test/core-logic-check/check.py |   3 +-
+ code/wokwi/BOM-MAP.md                   |  21 ++--
+ code/wokwi/LAYOUT.md                    |  32 ++++---
+ code/wokwi/SERIAL-FORMAT.md             |   4 +-
+ code/wokwi/diagram.json                 |  12 +--
+ code/wokwi/sketch.ino                   |  11 ++-
+ scripts/AGENTS.md                       |   2 +-
+ scripts/wokwi_layout.py                 | 376 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 8 files changed, 424 insertions(+), 37 deletions(-)
+$ git show --no-patch --format=%B e0a196d | head -12
+Wokwi: BOM-MAP names its source and the hardware checks
+
+Three rows claimed more than had been read. The 6 mm button row gave
+`key` and `bounce` as documented attributes of `wokwi-pushbutton-6mm`,
+but the element source lists only color, pressed, label and xray. The
+row now separates what that source shows from what the docs carry over
+by equivalence of function and pinout, and cites the source as S16.
+
+The flash row said no package named the test. Two do. N3 and N4 run the
+ring on hardware, wear is settled by arithmetic in device.tex (a sector
+takes at least 100,000 erases and sees one per 768 records), and R1 in
+management.tex bounds the 70 to 500 ms stall to acknowledged sectors
+$ git log --format=%ad --date=format:%d-%m origin/main..b11ac6b | sort | uniq -c
+     18 01-12
+      7 02-12
+     21 29-11
+     31 30-11
+$ git rev-list --count 861a8d3..b11ac6b ; git log --oneline origin/main..b11ac6b -- .jidoka
+57
+3cbb33e Record the side chat's deck work: lessons and colour channels
+6d7913a Close gate G6: 14 of 14 criteria pass with fresh evidence
+6cd4564 Lock gate G6 for the W48 specification milestone
+$ git branch -a
+* 30-11
+  master
+  wokwi-demo-gif
+  wokwi-demo-v2
+  remotes/origin/30-11
+  remotes/origin/main
+  remotes/origin/spec/ch1-3
+  remotes/origin/wokwi-demo-gif
+$ git log --format="%h %ad" --date=format:"%d-%m %H:%M" -1 -- .jidoka/ledger.json
+6d7913a 29-11 14:49 Close gate G6: 14 of 14 criteria pass with fresh evidence

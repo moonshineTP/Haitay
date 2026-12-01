@@ -1,0 +1,34 @@
+$ cd presentation && latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build checkpoint1.tex   (export of pin b11ac6b)
+Reverting Windows console CPs to (in,out) = (437,437)
+exit=0
+lines starting with !: 0
+Output written on build/checkpoint1.pdf (18 pages, 1041181 bytes).
+Overfull box lines: 11
+$ pdfinfo presentation/checkpoint1.pdf | grep Pages   (the committed PDF)
+Pages:           18
+$ sha256sum presentation/checkpoint1.tex
+b85b42106b33ebd629207b231f4b6933aaa8a8cdd75c937a6fb47ee2ae0dc425 *checkpoint1.tex
+$ git diff --stat 861a8d3 b11ac6b -- presentation/checkpoint1.tex
+ presentation/checkpoint1.tex | 428 ++++++++++++++++++++++++++++++-------------
+ 1 file changed, 297 insertions(+), 131 deletions(-)
+commits touching the deck after G6: 10
+$ grep -n Overfull presentation/build/checkpoint1.log
+1583:Overfull \vbox (2.3491pt too high) detected at line 123
+1606:Overfull \hbox (6.79999pt too wide) in paragraph at lines 165--165
+1615:Overfull \hbox (1.239pt too wide) in paragraph at lines 165--165
+1639:Overfull \vbox (3.03549pt too high) detected at line 247
+1649:Overfull \vbox (14.33238pt too high) detected at line 325
+1657:Overfull \hbox (2.99728pt too wide) in paragraph at lines 406--406
+1664:Overfull \hbox (17.77357pt too wide) in paragraph at lines 428--428
+1671:Overfull \vbox (4.0284pt too high) detected at line 477
+1679:Overfull \vbox (4.78592pt too high) detected at line 514
+1725:Overfull \hbox (6.79999pt too wide) in paragraph at lines 624--624
+1730:Overfull \vbox (0.62067pt too high) detected at line 624
+$ frame that holds each offending source line (awk over checkpoint1.tex)
+line 165 sits in the frame opened at line : 
+line 325 sits in the frame opened at line : 
+line 428 sits in the frame opened at line : 
+line 624 sits in the frame opened at line : 
+frames (grep -n "begin{frame}" presentation/checkpoint1.tex): the box at line 428 closes the frame opened at 411 "6. Lựa chọn công nghệ và lý do" (hbox 17.77 pt); the box at line 325 closes the frame opened at 288 "4. Kiến trúc bốn lớp và giao thức từng chặng" (vbox 14.33 pt); line 165 closes frame 129 "2. Vấn đề và người dùng mục tiêu" (hbox 6.80 pt); line 624 closes frame 588 "8. Phân công, kho mã và khó khăn" (hbox 6.80 pt).
+$ git log --oneline b11ac6b..6385675 -- presentation/checkpoint1.tex | wc -l
+0

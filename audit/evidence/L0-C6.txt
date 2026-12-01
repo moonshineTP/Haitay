@@ -1,0 +1,7 @@
+$ per .bib file: entries, entries with verified=, entries with note=   (pin b11ac6b)
+hardware.bib           entries  26  verified  26  note  26
+standards.bib          entries  34  verified  34  note  34
+$ grep -rnE "UNVERIFIED|chưa kiểm chứng|chưa xác minh" writing/chapters | wc -l
+2
+writing/chapters/chap1.tex:188:��n cứng chưa tìm được nguồn mang nhãn chưa kiểm chứng. Thuật ngữ phần mềm t
+writing/chapters/chap3/contribution.tex:105:niệm phần cứng chưa có nguồn mang nhãn chưa kiểm chứng. Thuật ngữ phần mềm t

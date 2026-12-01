@@ -1,0 +1,13 @@
+$ python -I scripts/wokwi_layout.py   (export of pin b11ac6b)
+endpoints with unknown part id: none
+GPIOs wired: 4, 5, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18
+GPIO wired twice: none
+sketch pins left unwired: none
+part overlaps: none
+diagram extent x -110..800  y -311..390
+parts in the top-left 200x120 overlay corner: none
+wire crossings: none
+collinear overlaps between different nets: none
+wires over a foreign part: none
+code/wokwi/diagram.json matches the generator: yes
+exit=0

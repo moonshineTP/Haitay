@@ -1,0 +1,40 @@
+$ gate dates: grep -n "SG3\|SG4\|SG5" ledger/milestone-W48.md (line 134) ; feed mirror
+| Cổng | SG1 Đặc tả 29-11; SG2 Mua đủ 30-11 | SG3 Prototype 06-12 | SG4 Tích hợp 13-12 | SG5 Nghiệm thu 20-12 | |
+29:  - `10-12` (M2 - Thiết bị & Mô phỏng, cổng SG3): Dựng UC1 trên nút bấm bệt, thử lá đ
+30:  - `20-12` (M3 - Lập trình & Tích hợp dần, cổng SG4): Nối luồng thật pad -> BLE/Wi-Fi -> FastAP
+31:  - `30-12` (M4 - Tích hợp cuối & Nghiệm thu, cổng SG5): Nghiệm thu N1–N8 trên bench (cắt điện
+107: chắc, lá đồng thử song song và chốt cuối mốc `10-12` (SG3). (2) Wi-Fi là phương án thay thế cho Bluet
+$ G5 in the register and the contract
+131:2 G3 | G4 G5 G6 G7 | G8 G9 | 9 |
+134: 13-12 | SG5 Nghiệm thu 20-12 | |
+142:` chung | G5 | Dựng GATT: LOG, ACK, SET_TIME |
+88:dapter \texttt{link} chung & W49 & G5 & Dựng GATT: LOG, ACK, SET\_TIME & W50 \\
+8:GATT `SYNC`/`ACK`/`SET_TIME`/`WIPE`
+$ TODO(human) in the report source and in the built PDF text
+writing/chapters/chap3/preop.tex:126:% TODO(human): trưởng nhóm chốt ngưỡng đạt của bậc lá đồng (số lần k�
+TODO in the PDF text of the pin: 0
+$ display rate: deck N2 against the sketch
+260:�i 1,5~s không sẵn sàng; màn hình 10 lần mỗi giây, đọc ở 60~cm \\
+687:  if (millis() - lastDraw >= 250) {  // OLED redraw at most 4 Hz
+$ packet lines that state the deck and report page counts, and the C11 row
+24:`dabc7f9`; `main.pdf` 60 trang; `checkpoint1.pdf` 19 trang; TeX Live 2025 có `latexmk` và `bibte
+34:g trong bảng "Sửa slide tối thiểu"; vẫn 19 trang | `git diff --stat`, `pdfinfo` |
+231:script, ledger, `writing/AGENTS.md` | Exit: slide 19 trang, hai tổng BOM khớp, hai PDF dựng 
+273:ểu | Diff chỉ ở sáu trang đã liệt kê; 19 trang; overfull dưới 5 pt |
+295:| C1 | Đạt | `compile.sh` thoát 0; 88 trang; 0 tham chiếu và 0 trích dẫn chư
+302:vùng đổi nằm trong sáu khung đã duyệt; 19 trang; hộp tràn 2.93 pt |
+305:| C11 | Đạt | Hưng 10, Giang 9, Bảo 8, Minh 9; tuần nặng nhất 4 gói; 36 mã |
+
+$ the same facts at the closing head 206a405
+script, session length: 110:buổi tập 60 phút 
+report TODO(human): 0
+G5 in packet: G5 | Dựng GATT: LOG, ACK, SET_TIME 
+gates in packet: SG3 Prototype 06-12 | SG4 Tích hợp 13-12 | SG5 Nghiệm thu 20-12 
+runner path in lookup sheet: 2  (deck is unchanged)
+board variant words: AGENTS.md       1 WROOM-1 N8 
+  chap2/device.tex       1 bản N16       1 bản N8 
+  chap3/preop.tex       1 N16R8       4 bản N16       1 bản N16R8       1 bản N8 
+  chap4+chap5       2 WROOM-1 N8 
+  deck       1 ESP32-S3 N8       1 bản N16 
+  packet open row: | Loại bo ESP32-S3: chốt bản N16 (265,000 đ, chịu 85 °C) thay N16R8 (295,000 đ, chịu 65 °C); dự kiến mua 1,905,000 đ | H�
+commits after the pin up to 206a405: 21

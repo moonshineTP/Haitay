@@ -1,0 +1,36 @@
+$ grep -n "IRQ" writing/chapters/chap5.tex | cut   (pin)
+50:Một số chân được cố ý tránh. GPIO 0, 3, 45 v
+50: module này gắn thêm vào bus I2C0 ở địa chỉ 0x5A cùng chân ngắt IRQ nối vào GPIO 7.
+$ grep -nE "FM24CL64B|SIZE =|SLOTS|FRAM|flash" code/sim/haitay/device.py | head
+1:"""Virtual Haitay device: timing core, FRAM ring log, NVS, BLE peripheral logic.
+18:    """FM24CL64B model: 8 KB, bytes land as they arrive, no write delay."""
+20:    SIZE = 8192
+70:    SLOTS = Fram.SIZE // proto.REC_SIZE  # 512
+91:        for slot in range(self.SLOTS):
+104:        slot = (seq - 1) % self.SLOTS
+159:                "record_format": 1, "slots": self.SLOTS}
+177:            for slot in range(self.SLOTS):
+$ grep -n "768\|FRAM" code/src/contract/README.md
+10:1. **Bản ghi 16 byte:** Lưu trong vòng flash nội 12 KB (768 ô, xóa theo sector 4 KB khi đã ACK hết và đang rảnh), bảo vệ bằng CRC, không dùng FRAM.
+$ how chapter 4 describes what the simulator models (grep FRAM, 8 KB, 512, 768, sector, mô hình)
+350:        Lưu trữ & Flash trong chip, ghi thêm & FRAM FM24CL64B & $+153.000$ & Thêm một chip I2C, phải đặt ngoài & Không phủ thêm yêu cầu; N3 đã đạt nh�
+470:    \caption{Phần logic thật và phần được mô hình hóa trong mô phỏng}
+522:    if frame[0] == proto.FRAME_END:
+$ sed -n 462,490p writing/chapters/chap4.tex | grep "&"   (table tab: real logic against modelled parts)
+\section{Triển khai mô phỏng}
+Nhóm chia mã mô phỏng thành hai phần với vai trò khác nhau. Phần logic là mã thật, sau này được chuyển gần như nguyên vẹn sang firmware và máy chủ. Phần mô hình chỉ thay thế những thứ vật lý chưa có trong tay, như Bảng~\ref{tab:sim-scope} liệt kê.
+    \caption{Phần logic thật và phần được mô hình hóa trong mô phỏng}
+        \textcolor{white}{Thành phần} & \textcolor{white}{Logic thật, giữ lại khi triển khai} & \textcolor{white}{Mô hình thay cho phần cứng} \\
+        Đo giờ & Máy trạng thái năm trạng thái, chống nảy ba mẫu, mốc giờ lùi về đầu chuỗi ổn định & Tín hiệu hai pad lấy mẫu 1~kHz; mỗi cạnh trễ ngẫu nhiên 2 đến 10~ms, kèm một mẫu chập chờn \\
+        Lưu trữ & Bố cục bản ghi 16 byte, CRC16, vòng đệm (bộ mô phỏng 512 ô, thiết kế 768 ô), quét khi khởi động, bản ghi sửa ghi thêm & Bộ nhớ nhật ký là tệp ghi từng byte, có thể cắt ở byte bất kỳ; NVS là tệp JSON thay thế nguyên tử \\
+        Bluetooth LE & Khung LOG và END, bốn lệnh, 11 bản ghi mỗi khung ở MTU 185 & Kênh truyền trong bộ nhớ, có thể rơi kết nối, lật một byte hoặc làm mất một ACK \\
+        Máy tính & Lược đồ SQLite, ingest một giao dịch mỗi khung, ACK sau COMMIT, quy đổi giờ, gắn session với người dùng & Bridge và dịch vụ chạy chung một tiến trình, gọi hàm thay cho HTTP \\
+        Thống kê & Ao5, Ao12, Ao100 kiểu csTimer, dùng chung cho thiết bị và máy tính & Không cần mô hình \\
+Bộ mô phỏng vẫn mô hình kho ghi từng byte 512 ô, chưa có vòng flash 768 ô và phép xóa sector, nên gói H6 đưa nó về thiết kế.
+Mã mô phỏng nằm trong thư mục \texttt{code/sim} của kho mã, viết bằng Python 3.11 và chỉ dùng thư viện chuẩn cùng matplotlib để vẽ hình. Mỗi tệp ứng với đúng một module của chương này, nên người đọc có thể đối chiếu từng bảng thiết kế với từng dòng mã.
+$ grep -n "flash\|vòng nhớ\|vòng đệm" in the simulation section, lines 440-640
+12:        Con trỏ vòng đệm & Quét khi khởi động & Con trỏ lưu trong flash & Không có hai nơi phải cập nhật cùng lúc; quét 12~KB flash chỉ mất vài mili giây
+40:        Lưu trữ & Bố cục bản ghi 16 byte, CRC16, vòng đệm (bộ mô phỏng 512 ô, thiết kế 768 ô), quét khi khởi động, bản ghi sửa ghi thêm
+50:Bộ mô phỏng vẫn mô hình kho ghi từng byte 512 ô, chưa có vòng flash 768 ô và phép xóa sector, nên gói H6 đưa nó về thiết kế.
+99:heo từng byte, kiểu hỏng thường gặp khi một lần ghi bị cắt giữa chừng. Trên flash, một page ghi dở còn có thể để lại bit tùy ý, và CRC16 chỉ bỏ sót một trư�
+132:        S3 & 100 lần cắt điện giữa lúc ghi, vòng đệm đã quay vòng & 92 lần ghi dở; 0 bản ghi đã chốt bị mất; 0 bản ghi dở được 

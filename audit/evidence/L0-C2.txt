@@ -1,0 +1,9 @@
+$ grep -n "section{" writing/chapters/chap3/*.tex ; order from chap3.tex
+5:\input{chapters/chap3/business}
+6:\input{chapters/chap3/scope}
+7:\input{chapters/chap3/architecture}
+8:\input{chapters/chap3/contribution}
+9:\input{chapters/chap3/management}
+$ labels of origin/main chap3,4,5 (55) against labels of the pin (103): old labels whose count in the pin is not 1
+0  \label{tab:ablation}
+refs to it at the pin: 0

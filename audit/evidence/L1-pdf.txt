@@ -1,0 +1,5 @@
+$ git show b11ac6b:writing/main.pdf > tmp/audit/raw/pin-main.pdf ; pdftotext -layout both ; diff
+committed main.pdf: 87 pages (CreationDate 02-12-2026 00:40:54 +07); rebuilt from the pinned sources: 87 pages
+report text lines differing: 0
+committed checkpoint1.pdf: 18 pages, 1041181 bytes; rebuilt: 18 pages, 1041181 bytes
+deck text lines differing: 0
