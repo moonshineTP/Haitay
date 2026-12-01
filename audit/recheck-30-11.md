@@ -4,7 +4,7 @@ project: Haitay (HUST IT4735)
 ledger: audit-30-11.md, closed 02-12-2026 02:50 +07 on pin b11ac6b
 recheck_refs: [040a1cf, af5e280]
 run: 02-12-2026, 02:57 and 03:22 to 03:26 +07
-status: one blocker left on PR #3 (L3-7)
+status: no blocker of the ledger stands on PR #3; L3-7 waived by the lead on 02-12-2026 03:30 +07
 tags: [audit, qa, milestone-30-11, recheck]
 ---
 
@@ -14,7 +14,7 @@ The ledger stays as it closed, so this file records what later commits closed. E
 
 ## Result
 
-Two of the three blockers are closed at `040a1cf`, and PR #3 now waits on one: L3-7, the acknowledgement stand-in of the Wokwi sketch, whose two exits are with the lead.
+Two of the three blockers are closed at `040a1cf`, and the lead waived the third, L3-7, in writing (section "Waiver"). Hence no blocker of the ledger stands on PR #3, and the merge is the lead's to make.
 
 | Row | Was | Command at the later SHA | Output | Now |
 |---|---|---|---|---|
@@ -28,11 +28,21 @@ Two of the three blockers are closed at `040a1cf`, and PR #3 now waits on one: L
 | L3-4 | minor | `git show af5e280:code/wokwi/RESULTS.md \| grep -n '^# \|waiting for a turn\|six rows\|55 lines'` | title "Wokwi run results"; the waiting sentence is gone; "six rows" at line 135; "55 lines" at line 121 | CLOSED in four of five places; run 3 keeps no section by the owner's choice, since lines 117, 137 and 171 tell it |
 | L6-1 | confirmed | SHA-256 of the Overleaf editor text, read at 03:25 +07; `git show 040a1cf:presentation/checkpoint1.tex \| sha256sum` | 636 editor lines, 26,774 bytes, `2856df8588a80af8` on both sides | CONFIRMED again: the fixed deck is the one on Overleaf |
 
+## Waiver
+
+The ledger named two exits for L3-7, a serial acknowledgement or a written waiver, and the lead chose the second in the QA session.
+
+| When (+07) | Row | The lead's words | Scope, as the auditor reads it |
+|---|---|---|---|
+| 02-12-2026 03:30 | L3-7, blocker (B2) | "à ko miễn bằng văn bản thôi làm gì phức tạp" | The blocker is lifted for PR #3, and the Wokwi sketch stays as it is (`lastAck = head` at line 370 of the head). The row itself stays REFUTED, because a waiver accepts a fact and does not change it. The hard invariant of `code/AGENTS.md:28` binds the real firmware as before |
+
+The jidoka register `.jidoka/ledger.json` belongs to the lead session, which was asked to copy this waiver there, as it did for G5 C2 on 13-11-2026.
+
 ## What stays open
 
 | Row | Severity | Waits on |
 |---|---|---|
-| L3-7 | blocker (B2) | the lead's choice between a serial acknowledgement and a written waiver |
+| L3-7 | waived blocker | nothing for PR #3; the stand-in must stay out of the port to the real board, which is Giang's firmware work |
 | L3-14, L3-17, L4-2, L5-1 | major, minor, major, major | decisions of the lead: gate dates, board variant wording, milestone branch, a gate for the work since G6 |
 | L3-2, L3-3 | major | Giang's pin map: the MPR121 interrupt and a row for the lamp on GPIO 38 |
 | L4-1 | major | a rule, commit by pathspec, already followed in `a0540e4`, `44243e2` and `af5e280` |
