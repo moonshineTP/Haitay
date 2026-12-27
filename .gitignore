@@ -34,3 +34,7 @@ presentation.zip
 # Hard handoffs stay tracked, firmware images included (code/src/build/README.md)
 !code/src/build/
 !code/src/build/**
+
+# Prebuilt firmware binaries for the Web Serial flasher (code/web/nap.html)
+!code/web/fw/
+!code/web/fw/*.bin

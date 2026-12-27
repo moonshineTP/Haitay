@@ -23,9 +23,9 @@ Haitay/
 │   ├── src/                     # [Dùng chung] Mã nhiều module cùng dùng và mã ghép module
 │   │   ├── contract/            #   [Hưng - H5] Hợp đồng dữ liệu v1 (16B, GATT, /ingest)
 │   │   └── build/               #   Bàn giao cứng: mỗi bản dựng một thư mục kèm MANIFEST.md
-│   ├── firmware/                # [Giang - G1..G9] ESP-IDF + FreeRTOS trên ESP32-S3
-│   │   ├── main/
-│   │   └── components/{pad,storage,transport,display}/
+│   ├── firmware/                # [Giang - G1..G9] Firmware ESP32 (Arduino + NimBLE) & host test
+│   │   ├── haitay/
+│   │   └── test/
 │   ├── hardware/                # [Giang] Bảng chân, sơ đồ mạch, cách làm pad
 │   ├── pc/                      # [Bảo - B1..B8] Bridge bleak, lớp SQLite
 │   │   └── {bridge,db,test}/
@@ -43,7 +43,8 @@ Haitay/
 │   │   └── photos/              #   Ảnh kiểm đếm & bàn giao linh kiện thực tế
 │   ├── sim/                     # [Hưng - H6] Bộ mô phỏng Python kiểm chứng bất biến
 │   │   └── test/                #   Kịch bản chạy và kiểm tra lõi
-│   ├── web/                     # [Hưng - H7..H8] Dashboard UC2 cục bộ
+│   ├── cloud/                   # Schema & dữ liệu mẫu Supabase cho đồng bộ lịch sử
+│   ├── web/                     # [Hưng/Giang] Web dashboard, nạp firmware (Web Serial) & thử pad
 │   └── wokwi/                   # [Hưng, Giang lo mạch] Mạch & sketch mô phỏng Wokwi
 │       └── test/                #   Phép kiểm của sketch Wokwi
 ├── writing/                     # [Hưng - H1..H4, H9..H10] Báo cáo LaTeX (Chương 1–5)

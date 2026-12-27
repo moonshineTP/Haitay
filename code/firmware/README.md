@@ -1,25 +1,52 @@
-# Firmware thiết bị ESP32-S3 (`code/firmware/`, Giang phụ trách)
+# Firmware thiết bị ESP32 (`code/firmware/`, Giang phụ trách)
 
-Thư mục này thuộc quyền sở hữu của **Đỗ Trường Giang (`G`)** cho các gói việc `G1`–`G9`, xây dựng trên **ESP-IDF + FreeRTOS** cho bo phát triển **ESP32-S3**.
-
-## Nguyên tắc kiến trúc bắt buộc
-
-- **Tách lõi cứng:** Core 0 chạy ngăn xếp Bluetooth LE / Wi-Fi; Core 1 chạy toàn bộ đường đo giờ. Đường đo giờ không bao giờ chờ màn hình, flash hay truyền thông.
-- **Lớp trừu tượng `pad`:** Nút bấm bệt BN16HF (dựng UC1 trước), lá đồng cảm ứng ESP32-S3 (đường chính) và MPR121 (linh kiện cứu) đều xuất cùng một sự kiện chạm/nhả đã chống nảy kèm mốc giờ 64-bit.
-- **Không lưu bí mật:** Không commit SSID/mật khẩu Wi-Fi hay khóa cá nhân vào repo.
+Nguồn tổng hợp từ `zangdo/haitay` (commit `b51c769`), xây dựng trên Arduino ESP32 + NimBLE-Arduino.
 
 ## Cấu trúc thư mục
 
-- `main/` — Điểm vào ứng dụng, khởi tạo FreeRTOS tasks và máy trạng thái UC1 (`G2`, `G7`).
-- `components/pad/` — Driver nút bấm bệt BN16HF, kênh chạm lá đồng ESP32-S3, và cứu hộ MPR121, sau một giao diện `pad` chung (`G1`, `G3`).
-- `components/storage/` — Vòng flash nội 12 KB append-only có CRC, khôi phục sau cắt điện, đo thời gian xóa sector, `WIPE` sau `ACK` (`G4`, `G6`, `G7`).
-- `components/transport/` — BLE GATT (`LOG`/`SYNC`, `ACK`, `SET_TIME`, `WIPE`) và Wi-Fi, hai backend sau adapter `link` chung của `code/src/contract/` (`G5`, `G9`).
-- `components/display/` — Driver màn hình TFT IPS 1,54" ST7789 (SPI) và tính Ao5/Ao12/Ao100, chuyển từ sketch Wokwi (`G2`).
+- `haitay/` — Sketch Arduino hoàn chỉnh (`haitay.ino`, `app.cpp`, `config.h`, `flashlog.h`, `partitions.csv`, `record.h`, `rtc.h`, `stats.h`, `timing.h`).
+- `test/test.cpp` — Kiểm thử logic cốt lõi trên máy tính (host C++ test).
 
-## Lộ trình gói việc (`G1`–`G9`)
+## 1. Đấu dây (ESP32 30 chân + TFT 2.2" ILI9341)
 
-Lõi đo giờ đã chạy trong sketch Wokwi (`code/wokwi/sketch.ino`), nên chuỗi gói bắt đầu bằng việc chuyển lõi ấy lên bo thật. Mỗi gói sau trả lời một câu hỏi mà chỉ phần cứng trả lời được.
+| Màn hình | Chân trên bo |
+|---|---|
+| VCC | VIN (5 V; module có mạch hạ áp sẵn) |
+| GND | GND |
+| CS | D5 |
+| RESET | D17 |
+| DC/RS | D16 |
+| SDI/MOSI | D23 |
+| SCK | D18 |
+| LED | 3V3 |
+| SDO/MISO | để trống |
 
-- **W49, tới SG3 ngày 06-12:** `G1` lắp mạch theo bảng chân, ghi pinmap -> `G2` chạy lõi UC1 của sketch trên bo thật (ST7789, DS3231, nút bấm bệt; bản `fw01`) -> `G3` lớp pad hai driver chung một hợp đồng.
-- **W50, tới SG4 ngày 13-12:** `G4` vòng flash 12 KB có CRC trên phân vùng thật -> `G5` GATT (`SYNC`, `ACK`, `SET_TIME`) -> `G6` đo thời gian xóa sector, `sample_drops` bằng 0 -> `G7` chuyển user, `WIPE` sau `ACK`, giao bản RC vào `code/src/build/`.
-- **W51, tới SG5 ngày 20-12:** `G8` sửa lỗi từ biên bản `M7`, đóng băng `fw10`; `G9` gắn Wi-Fi vào adapter `link` chung, chạy trên bo 1 trong lúc `M7` giữ bench.
+| Món khác | Chân trên bo |
+|---|---|
+| Pad trái, pad phải | D32, D27 (dây thẳng, không điện trở kéo) |
+| Nút Bỏ lượt | D25 và GND |
+| Nút Session | D26 và GND |
+| Nút Đồng bộ | D13 và GND |
+| Đồng hồ DS1307 (Tiny RTC) hoặc DS3231 | VCC **3V3** (đừng cắm VIN), GND, SDA D21, SCL D22 |
+
+## 2. Nạp firmware
+
+- **Không cần Arduino IDE:** mở `code/web/nap.html` bằng Chrome/Edge, cắm ESP32, bấm **Nạp firmware** (dùng bản dựng sẵn trong `code/web/fw/`).
+- **Qua Arduino IDE:**
+  1. Boards Manager: `esp32 by Espressif Systems`, bản **3.0.7**.
+  2. Library Manager: `Adafruit ILI9341`, `Adafruit GFX Library`, `NimBLE-Arduino` (2.x).
+  3. Mở `code/firmware/haitay/haitay.ino`, chọn bo **DOIT ESP32 DEVKIT V1**, chọn cổng COM, Upload.
+  4. Lúc bật máy không đặt tay lên pad để máy lấy mức nền.
+
+## 3. Chỉnh pad & lệnh Serial (115200, Newline)
+
+- `RAW`: in `Lpm`, `Rpm` (độ lệch phần nghìn so với mức nền); gõ lại `RAW` để tắt.
+- `THR <n>`: đặt ngưỡng chạm (khoảng 1/3 mức khi có tay, mặc định 12%). Máy tự lưu.
+- `CAL`: lấy lại mức nền.
+- Lệnh khác: `INFO`, `SYNC`, `ACK <n>`, `TIME <unix>`.
+
+## 4. Quy tắc giữ dữ liệu
+
+- Dừng đồng hồ là ghi flash ngay; CRC phát hiện bản ghi dở khi mất điện.
+- Chỉ xóa bản ghi sau khi web/cloud xác nhận lưu xong trong một giao dịch (`ACK`); chống trùng nhờ khóa `(mã máy, số thứ tự lượt)`.
+- Flash chứa khoảng 16.000 bản ghi; đầy mà chưa đồng bộ thì hiện `CAN DONG BO` chứ không ghi đè.
