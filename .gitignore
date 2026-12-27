@@ -3,6 +3,11 @@ tmp/
 .trash/
 **/.trash/
 
+# Internal workflow, audit, and ledger artifacts (keep local only)
+.jidoka/
+audit/
+ledger/
+
 # LaTeX build output (the PDFs next to the .tex files stay tracked)
 **/build/
 *.aux
