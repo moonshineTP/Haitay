@@ -56,8 +56,8 @@ def log_frame(raw_records) -> bytes:
     return bytes([FRAME_LOG, len(raw_records)]) + b"".join(raw_records)
 
 
-def end_frame(last_seq: int) -> bytes:
-    return bytes([FRAME_END]) + struct.pack("<I", last_seq)
+def end_frame(last_seq: int, count: int = 0) -> bytes:
+    return bytes([FRAME_END]) + struct.pack("<II", last_seq, count)
 
 
 def cmd(op: int, arg: int = 0) -> bytes:

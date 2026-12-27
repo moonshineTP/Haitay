@@ -187,7 +187,7 @@ class VirtualDevice:
         for i in range(0, len(pending), per):
             chunk = pending[i:i + per]
             yield proto.log_frame([proto.pack(**self.records[s]) for s in chunk])
-        yield proto.end_frame(self.head)
+        yield proto.end_frame(self.head, len(pending))
 
 
 class TimingCore:

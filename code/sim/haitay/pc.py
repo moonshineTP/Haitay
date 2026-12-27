@@ -87,16 +87,21 @@ class PcService:
         self.db.commit()
         link.write(proto.cmd(proto.CMD_SET_TIME, now))
         expected = state["last_ack"] + 1
+        received = 0
         link.write(proto.cmd(proto.CMD_SYNC))
         for frame in link.stream():
             if frame[0] == proto.FRAME_END:
                 last = struct.unpack("<I", frame[1:5])[0]
+                if len(frame) >= 9:
+                    count = struct.unpack("<I", frame[5:9])[0]
+                    return expected - 1 >= last and received == count
                 return expected - 1 >= last
             n = frame[1]
             raws = [frame[2 + 16 * i: 18 + 16 * i] for i in range(n)]
             recs = [proto.unpack(r) for r in raws]
-            if any(r is None for r in recs) or [r["seq"] for r in recs] != list(
-                    range(expected, expected + n)):
+            seqs = [r["seq"] for r in recs] if all(recs) else []
+            if any(r is None for r in recs) or not seqs or seqs[0] < expected or any(
+                    b <= a for a, b in zip(seqs, seqs[1:])):
                 rep["frames_bad"] += 1
                 return False  # stop acking; re-SYNC resumes after the last good frame
             with self.db:  # one transaction per frame, ACK only after COMMIT
@@ -107,6 +112,7 @@ class PcService:
             link.write(proto.cmd(proto.CMD_ACK, recs[-1]["seq"]))
             rep["frames_ok"] += 1
             rep["acked"] = recs[-1]["seq"]
+            received += n
             expected = recs[-1]["seq"] + 1
         return False
 
