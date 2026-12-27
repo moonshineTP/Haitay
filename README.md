@@ -13,7 +13,7 @@ Mỗi thành viên sở hữu vùng thư mục riêng để bốn nhánh công v
 | `B` | Nguyễn Anh Bảo | Dịch vụ máy tính, API, tối ưu bench tích hợp phần mềm lên phần cứng | `code/pc/`, `code/api/`, `code/bench/` | `B1`–`B9` |
 | `M` | Dương Thanh Minh | Mua sắm và chứng từ (`M1`–`M4`), kiểm thiết bị (`M5`, `M6`), nghiệm thu và QA (`M7`, `M8`) | `code/tests/`, `code/qa/`, `code/procurement/` | `M1`–`M8` |
 
-Ngoài bảng: `code/src/` là phần dùng chung, trong đó `code/src/contract/` do Hưng giữ (`H5`); `code/wokwi/`, `ledger/`, `reports/` do Hưng giữ với vai trưởng nhóm. Bảo chỉ dựng và tối ưu bench; mọi phép thử và QA thuộc Minh. Mỗi gói việc làm xong trong 90 phút công sức.
+Ngoài bảng: `code/src/` là phần dùng chung, trong đó `code/src/contract/` do Hưng giữ (`H5`); `code/wokwi/`, `reports/` do Hưng giữ với vai trưởng nhóm. Bảo chỉ dựng và tối ưu bench; mọi phép thử và QA thuộc Minh. Mỗi gói việc làm xong trong 90 phút công sức.
 
 ## 2. Cây thư mục dự án
 
@@ -48,7 +48,6 @@ Haitay/
 │       └── test/                #   Phép kiểm của sketch Wokwi
 ├── writing/                     # [Hưng - H1..H4, H9..H10] Báo cáo LaTeX (Chương 1–5)
 ├── presentation/                # [Hưng] Slide bảo vệ & kịch bản demo
-├── ledger/                      # [Hưng] Sổ gói việc, Gantt & sổ tra cứu
 ├── reports/                     # [Hưng] Nghiên cứu nền & prior-art
 └── scripts/                     # Script dựng PDF, biểu đồ & tạo file Excel mua sắm
 ```
