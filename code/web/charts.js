@@ -105,19 +105,32 @@
     cal.onpointermove = (e) => { const t = e.target.dataset.t; if (t) { const r = e.target.getBoundingClientRect(); showTip(r.left + 8, r.top, t); } else hideTip(); };
     cal.onpointerleave = hideTip;
   }
-  // Cửa sổ gần nhất (10 lượt cho Ao5, 20 lượt cho Ao12), tô nền vùng bên phải (5 hoặc 12 lượt gần nhất)
+  // Cửa sổ gần nhất (10 lượt cho Ao5, 20 lượt cho Ao12): cột từng lượt + tô nền vùng bên phải + đường Ao
   function aoWindow(el, win, { label, accent = "#009b48" }) {
     const pts = win.points;
     if (!pts.length) { el.innerHTML = `<p class="muted">Chưa có dữ liệu.</p>`; return; }
     const vals = pts.flatMap((p) => [p.eff, p.ao]).concat([win.curAo, win.prevAo]).filter((v) => v != null && isFinite(v));
     if (!vals.length) { el.innerHTML = `<p class="muted">Chưa có lượt hợp lệ.</p>`; return; }
     draw(el, (w) => {
-      const h = 220, m = { l: 44, r: 16, t: 24, b: 26 };
-      const lo = Math.min(...vals), hi = Math.max(...vals), pad = (hi - lo) * 0.12 || 400;
+      const h = 225, m = { l: 44, r: 16, t: 24, b: 26 };
+      const lo = Math.min(...vals), hi = Math.max(...vals), pad = (hi - lo) * 0.14 || 400;
       const f = frame(w, h, Math.max(0, lo - pad), hi + pad, m, "giây");
-      const n = pts.length, x = (i) => (n === 1 ? w / 2 : m.l + 10 + (i / (n - 1)) * (w - m.l - m.r - 20));
-      const shadeX = win.activeStart === 0 ? m.l : (x(win.activeStart - 1) + x(win.activeStart)) / 2;
+      const n = pts.length, plotW = w - m.l - m.r, slot = plotW / n;
+      const bw = Math.min(28, Math.max(4, slot * 0.62));
+      const x = (i) => m.l + slot * (i + 0.5), yBase = h - m.b;
+      const shadeX = m.l + slot * win.activeStart;
       const shadeW = Math.max(0, w - m.r - shadeX);
+      const bars = pts.map((p, i) => {
+        const bx = x(i) - bw / 2;
+        if (!isFinite(p.eff)) {
+          return `<rect x="${bx.toFixed(1)}" y="${(m.t + 4).toFixed(1)}" width="${bw.toFixed(1)}" height="${(yBase - m.t - 4).toFixed(1)}" rx="3" fill="none" stroke="#b71234" stroke-dasharray="3 2" opacity=".75"/>` +
+            `<text x="${x(i).toFixed(1)}" y="${(m.t + 15).toFixed(1)}" text-anchor="middle" font-size="9" fill="#b71234">DNF</text>`;
+        }
+        const ty = f.y(p.eff), bh = Math.max(2, yBase - ty), r = Math.min(3, bw / 2, bh);
+        const fill = p.inActive ? "var(--s1)" : "var(--dot)";
+        const op = p.inActive ? ".78" : ".5";
+        return `<path d="M${bx.toFixed(1)},${yBase}V${(ty + r).toFixed(1)}Q${bx.toFixed(1)},${ty.toFixed(1)} ${(bx + r).toFixed(1)},${ty.toFixed(1)}H${(bx + bw - r).toFixed(1)}Q${(bx + bw).toFixed(1)},${ty.toFixed(1)} ${(bx + bw).toFixed(1)},${(ty + r).toFixed(1)}V${yBase}Z" fill="${fill}" opacity="${op}"/>`;
+      }).join("");
       let aoPath = "", on = false;
       pts.forEach((p, i) => {
         if (p.ao == null || !isFinite(p.ao)) { on = false; return; }
@@ -125,25 +138,20 @@
         on = true;
       });
       const prevLine = win.prevAo != null && isFinite(win.prevAo) && win.activeStart > 0
-        ? `<line x1="${m.l}" x2="${shadeX.toFixed(1)}" y1="${f.y(win.prevAo).toFixed(1)}" y2="${f.y(win.prevAo).toFixed(1)}" stroke="var(--ink-2)" stroke-width="1.2" stroke-dasharray="4 3" opacity=".75"/>`
+        ? `<line x1="${m.l}" x2="${shadeX.toFixed(1)}" y1="${f.y(win.prevAo).toFixed(1)}" y2="${f.y(win.prevAo).toFixed(1)}" stroke="var(--ink-2)" stroke-width="1.3" stroke-dasharray="4 3" opacity=".8"/>`
         : "";
       const curLine = win.curAo != null && isFinite(win.curAo)
-        ? `<line x1="${shadeX.toFixed(1)}" x2="${w - m.r}" y1="${f.y(win.curAo).toFixed(1)}" y2="${f.y(win.curAo).toFixed(1)}" stroke="${accent}" stroke-width="1.5" stroke-dasharray="5 3"/>` +
-          `<text class="v" x="${w - m.r - 4}" y="${Math.max(m.t + 11, f.y(win.curAo) - 6).toFixed(1)}" text-anchor="end" fill="${accent}">${fmt(win.curAo, 1)}</text>`
+        ? `<line x1="${shadeX.toFixed(1)}" x2="${w - m.r}" y1="${f.y(win.curAo).toFixed(1)}" y2="${f.y(win.curAo).toFixed(1)}" stroke="${accent}" stroke-width="1.6" stroke-dasharray="5 3"/>` +
+          `<text class="v" x="${w - m.r - 4}" y="${(m.t + 12).toFixed(1)}" text-anchor="end" fill="${accent}">Ao${win.activeN}: ${fmt(win.curAo, 1)}</text>`
         : "";
-      const dots = pts.map((p, i) => {
-        if (!isFinite(p.eff)) return `<text x="${x(i).toFixed(1)}" y="${m.t + 12}" text-anchor="middle" font-size="9" fill="#b71234">DNF</text>`;
-        const fill = p.inActive ? "var(--s1)" : "var(--dot)";
-        return `<circle cx="${x(i).toFixed(1)}" cy="${f.y(p.eff).toFixed(1)}" r="${p.inActive ? 4 : 3}" fill="${fill}" stroke="var(--surface)" stroke-width="1.2"/>`;
-      }).join("");
       const xLbl = xLabels(n, x, w, h, m, (i) => (i === n - 1 ? "Mới" : `-${n - 1 - i}`));
       el.innerHTML = svg(w, h, label,
         f.g +
         `<rect x="${shadeX.toFixed(1)}" y="${m.t}" width="${shadeW.toFixed(1)}" height="${h - m.t - m.b}" fill="var(--band)" rx="4"/>` +
-        (win.activeStart > 0 ? `<line x1="${shadeX.toFixed(1)}" x2="${shadeX.toFixed(1)}" y1="${m.t}" y2="${h - m.b}" stroke="var(--s1)" stroke-width="1" stroke-dasharray="3 3" opacity=".45"/>` : "") +
-        prevLine + curLine + cross(h, m) +
-        (aoPath ? `<path d="${aoPath}" fill="none" stroke="${accent}" stroke-width="2" stroke-linejoin="round"/>` : "") +
-        dots + xLbl);
+        (win.activeStart > 0 ? `<line x1="${shadeX.toFixed(1)}" x2="${shadeX.toFixed(1)}" y1="${m.t}" y2="${yBase}" stroke="var(--s1)" stroke-width="1" stroke-dasharray="3 3" opacity=".45"/>` : "") +
+        bars + prevLine + curLine + cross(h, m) +
+        (aoPath ? `<path d="${aoPath}" fill="none" stroke="${accent}" stroke-width="2.2" stroke-linejoin="round"/>` : "") +
+        xLbl);
       hover(el, w, h, m, pts.map((_, i) => x(i)), (i) => {
         const p = pts[i];
         return `Lượt ${i + 1}/${n} (${p.inActive ? `trong ${win.activeN} lượt gần nhất` : "trước đó"})\nThời gian: ${fmt(p.eff)}${p.pen === 1 ? " (+2)" : ""}\nAo${win.activeN}: ${fmt(p.ao, 1)}`;
