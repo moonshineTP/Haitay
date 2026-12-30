@@ -1,4 +1,6 @@
 \chapter{Giới thiệu đề tài}
+\label{chap:intro}
+
 
 \begin{tcolorbox}[
     colback=haitayblue!8,
@@ -9,22 +11,62 @@
     valign=center
 ]
     {\LARGE\bfseries\color{haitayblue} Haitay}\\[0.35em]
-    {\large Thiết bị bấm giờ và quản lý luyện tập speedcubing}
+    {\large Thiết bị bấm giờ và quản lý luyện tập Speedcubing hiện đại}
 \end{tcolorbox}
 
 \vspace{0.8em}
 
 
-\section{Mô tả dự án}
-Haitay là timer luyện tập cho speedcubing, đo từng lượt giải và biến chuỗi thời gian thành biểu đồ để người chơi chọn bài tập kế tiếp. Nhờ kết nối với máy tính, thiết bị vượt khỏi vai trò của một hệ thống nhúng đứng riêng và trở thành một hệ thống IoT.
 
-Haitay kế thừa nguyên tắc hai pad của Stackmat \cite{ssw:stackmat}: thân máy là một thanh, hai pad nằm ở hai đầu. Người chơi đặt hai tay lên pad để chuẩn bị, nhấc tay để bắt đầu giải và đặt lại hai tay để dừng đồng hồ \cite{wssa:rules}. Ngưỡng giữ 1,5~s trước khi báo sẵn sàng là thiết kế riêng của Haitay, còn Stackmat báo sẵn sàng bằng đèn khi hai tay đã nằm trên pad \cite{wssa:rules}.
+
+
+
+\section{Mô tả dự án}
+\label{ssec:declaration}
+
+
+
+
+\subsection{Cốt truyện}
+\label{ssec:premise}
+
+Haitay là timer luyện tập cho bộ môn Speedcubing, đo từng lượt giải và biến chuỗi thời gian thành biểu đồ để người chơi phân tích và cải thiện kỹ năng. Thiết bị được mở rộng theo cả hai chiều. Nhờ bổ sung khả năng linh kiện và firmware, thiết bị có khả năng xử lý và tính toán trong chính phần nhúng. Nhờ bổ sung khả năng kết nối với máy tính, thiết bị vượt khỏi vai trò của một hệ thống nhúng và trở thành một hệ thống IoT.
+
+
+
+
+\subsection{Giới thiệu}
+\label{ssec:introduction}
+
+
+\subsubsection{Ý tưởng}
+\label{sssec:inspiration}
+
+Haitay là sản phẩm kế thừa thiết bị đo thời gian thi đấu Stackmat \cite{ssw:stackmat}. Stackmat là họ các thiết bị được sử dụng cho các bộ môn thi đấu cá nhân, thường liên quan đến tốc độ và không gian tại bàn. 
+
+Để mô tả thân máy là một thanh, hai pad nằm ở hai đầu. Người chơi đặt hai tay lên pad để chuẩn bị, nhấc tay để bắt đầu giải và đặt lại hai tay để dừng đồng hồ \cite{wssa:rules}. Ngưỡng giữ 1,5~s trước khi báo sẵn sàng là thiết kế riêng của Haitay, còn Stackmat báo sẵn sàng bằng đèn khi hai tay đã nằm trên pad \cite{wssa:rules}.
 
 Thiết bị đo thời gian đến phần nghìn giây, lưu lịch sử trong bộ nhớ và hiện best, mean, Ao5, Ao12, Ao100 sau mỗi lượt. Khi có kết nối, nó gửi các lượt chưa đồng bộ sang máy tính, nơi dashboard vẽ xu hướng phong độ theo tuần và theo tháng. Đọc dữ liệu từ smart cube Bluetooth là tùy chọn nằm ngoài phạm vi xây dựng. Người chơi thấy tiến bộ mà không phải ghi chép hay tính tay, và nhóm hướng tới mã nguồn mở để ai cũng tùy chỉnh được.
 
+
+\subsubsection{Bộ môn Speedcubing}
+\label{sssec:speedcubing}
+
+
+\subsubsection{Điểm gãy}
+\label{sssec:painpoint}
+
+
+\subsubsection{Giải pháp và sứ mệnh}
+
+\paragraph{Sự ra đời của Haitay}
+
+
+\paragraph{Tính IoT, và tại sao phải là IoT}
 Bài giảng định nghĩa IoT là mạng lưới các vật có định danh riêng, được tích hợp phần mềm, cảm biến và khả năng kết nối \cite[tr.~6]{hust:it4735:ch1}. Ba thành phần bắt buộc gồm kết nối Internet, vật thể vật lý và dữ liệu \cite[tr.~6]{hust:it4735:ch1}. Thiếu kết nối thì chỉ còn một hệ thống nhúng cục bộ \cite[tr.~6]{hust:it4735:ch1}. Dữ liệu cũng phải có giá trị, vì giá trị của IoT nằm ở việc chuyển dữ liệu thô thành hành động \cite[tr.~11]{hust:it4735:ch1}. Khuyến nghị ITU-T Y.4000 đi cùng hướng ấy khi định nghĩa IoT là hạ tầng toàn cầu kết nối các vật và cung cấp dịch vụ nâng cao \cite[điều~3.2.2]{itu:y4000}. Từ đó nhóm rút ra ba phép thử cho Haitay: vật có định danh và cảm biến, đường truyền có xác nhận, và dữ liệu dẫn tới hành động.
 
 Haitay đáp ứng cả ba phép thử trên. Bảng~\ref{tab:iot-layers} đặt từng thành phần của Haitay vào bốn lớp kiến trúc mà bài giảng nêu \cite[tr.~20--22]{hust:it4735:ch1}. Mỗi bo mang một mã \texttt{device\_id}, nên máy tính nhận ra thiết bị và loại bản ghi trùng theo cặp \texttt{(device\_id, seq)}. Thiết bị cũng giữ vai thiết bị biên: nó tính Ao ngay tại chỗ, nên người chơi thấy kết quả trước khi dữ liệu rời khỏi bàn \cite[tr.~8]{hust:it4735:ch1}.
+
 
 \begin{table}[htbp]
     \centering
@@ -47,17 +89,30 @@ Haitay đáp ứng cả ba phép thử trên. Bảng~\ref{tab:iot-layers} đặt
     \end{tabular}
 \end{table}
 
+
 Dữ liệu chỉ có ích khi dẫn tới hành động, và dashboard của Haitay làm việc đó. Khi Ao12 tăng liên tục trong hai tuần, người chơi biết phong độ đang tụt và đổi bài tập. Khi Ao100 giảm đều, họ giữ nguyên giáo án. Bài giảng nhắc đến kết nối Internet, còn Haitay giữ chuỗi này cục bộ: gateway và máy chủ chạy ngay trên máy tính của người chơi. Hình thức đó khớp với kiến trúc phân cấp, nơi thiết bị nối với máy chủ qua một tầng trung gian \cite[tr.~19]{hust:it4735:ch1}. Nhóm gọi nó là IoT cục bộ.
 
-\textbf{Hướng mở rộng.} Cùng chuỗi cảm nhận, truyền và phân tích ấy phục vụ được giải của một câu lạc bộ từ 10 đến 200 người. Sau mỗi lượt giải, trạm gửi kết quả qua một broker (máy trung chuyển bản tin) với độ trễ thấp, rồi máy tính kiểm định và xếp hạng. Hệ thống không phát giờ trực tuyến trong lúc người chơi giải. Hướng này không thêm use case hay yêu cầu nào, và nhóm minh chứng nó bằng vài thiết bị ảo cùng một bộ thật.
+\paragraph{Ta đứng ở đâu.}
+
+\paragraph{Tiềm năng và tầm nhìn.} Cùng chuỗi cảm nhận, truyền và phân tích ấy phục vụ được giải của một câu lạc bộ từ 10 đến 200 người. Sau mỗi lượt giải, trạm gửi kết quả qua một broker (máy trung chuyển bản tin) với độ trễ thấp, rồi máy tính kiểm định và xếp hạng. Hệ thống không phát giờ trực tuyến trong lúc người chơi giải. Hướng này không thêm use case hay yêu cầu nào, và nhóm minh chứng nó bằng vài thiết bị ảo cùng một bộ thật.
 
 Về thi đấu chính thức, quy định 7f1a của WCA chỉ cho dùng timer thuộc Approved Timer List \cite[quy định 7f1a]{wca:regs}. Theo Speedsolving Wiki và bài đăng của WCA, danh sách hiện cho dùng StackMat thế hệ 3, 4 và 5 \cite{ssw:stackmat,wca:timers}. Từ 02-01-2027, mọi lượt thi chính thức tính giờ bằng speedsolving timer phải dùng StackMat G5 ở chế độ bốn pad \cite{wca:timers}, trong khi Haitay chỉ có hai pad. Vì thế nhóm định vị Haitay là công cụ luyện tập, bổ trợ cho timer dùng trong thi đấu.
 
 
+
+
+\section{Đặc tả bối cảnh}
+
+
+
+
+
 \section{Yêu cầu chức năng}
+
 Haitay giúp người chơi tập trung vào từng lượt solve thay vì ghi chép thủ công. Hệ thống gồm thiết bị bấm giờ và phần mềm trên máy tính, mỗi bên giữ một vai riêng.
 
 Tám chức năng ở Bảng~\ref{tab:fr} phục vụ bốn use case. UC1 là bấm giờ lượt giải, UC2 là theo dõi tiến bộ, UC3 là sao lưu lịch sử luyện tập và UC4 là chuyển thiết bị cho người khác. Cột Mô tả nêu điều kiện hoàn thành mà người kiểm thử quan sát được.
+
 
 {\small\renewcommand{\arraystretch}{1.3}%
 \begin{longtable}{>{\bfseries\raggedright\arraybackslash}m{0.9cm} >{\raggedright\arraybackslash}m{2.6cm} >{\raggedright\arraybackslash}m{6.2cm} >{\raggedright\arraybackslash}m{2.1cm} >{\raggedright\arraybackslash}m{1.5cm}}
@@ -92,7 +147,15 @@ Tám chức năng ở Bảng~\ref{tab:fr} phục vụ bốn use case. UC1 là b�
 \end{longtable}
 }
 
+
+
+\subsection{Ràng buộc và những bất biến}
+% Đây là những ràng buộc và bất biến khóa chặt vào tính chính danh của dự án: nó giải quyết gì? nó vận hành thế nào? nó tương tác ra sao? không có nó ta mất gì?
+
+
+
 \subsection{Ranh giới thiết bị và máy tính}
+
 Thiết bị giữ dữ liệu của người dùng hiện tại, còn máy tính là nơi lưu lâu dài cho mọi người dùng, phân tích và vẽ biểu đồ. Khi đổi người dùng, thiết bị đồng bộ sang máy tính và chỉ xóa bộ nhớ cục bộ sau khi máy tính xác nhận đã nhận đủ. Mỗi hàng của Bảng~\ref{tab:boundary} khớp một chức năng ở Bảng~\ref{tab:fr} và dùng cùng tên.
 
 \begin{table}[htbp]
@@ -124,8 +187,14 @@ Thiết bị giữ dữ liệu của người dùng hiện tại, còn máy tín
 \end{table}
 
 
+
+
+
+
 \section{Yêu cầu phi chức năng}
+
 Haitay cần đáng tin cậy trong từng nhịp luyện tập, vì người chơi tin vào từng con số trên màn hình. Tám chỉ tiêu ở Bảng~\ref{tab:nfr} đều có số, đơn vị và cách kiểm chứng. Bài giảng yêu cầu mỗi chỉ tiêu phải kiểm chứng được bằng một phép đo hoặc một thao tác cụ thể \cite[tr.~8]{hust:it4735:ch5}.
+
 
 {\small\renewcommand{\arraystretch}{1.3}%
 \begin{longtable}{>{\bfseries\raggedright\arraybackslash}m{0.9cm} >{\raggedright\arraybackslash}m{3.6cm} >{\raggedright\arraybackslash}m{5.7cm} >{\raggedright\arraybackslash}m{3.3cm}}
@@ -154,20 +223,32 @@ Haitay cần đáng tin cậy trong từng nhịp luyện tập, vì người ch
         \rowcolor{haitayblue!8}
         N5 & Một lượt giải dài tới 60 phút không tràn bộ đếm, hiển thị đúng & Chạy một lượt 3.600~s trên thiết bị thật; máy phân tích logic đo độ rộng thật giữa hai cạnh. Thời gian hiển thị và thời gian lưu trùng nhau, và cùng chênh với phép đo tham chiếu dưới 1~s. & Mốc giờ dùng số 64 bit, vì bộ đếm 32 bit chạy tự do ở 1~MHz tràn mỗi 4.295~s, tức khoảng 71,6 phút. Thời gian này ngắn hơn một buổi 210 phút. Sai lệch thạch anh cộng dồn theo thời lượng, nên ngưỡng lấy theo mức giây mà WCA ghi cho kết quả từ 10 phút \cite[quy định 9f2]{wca:regs}. \\
         N6 & Chạy trọn buổi 210 phút bằng sạc dự phòng qua USB-C 5~V; thử bền 24 giờ & Cấp nguồn từ một sạc dự phòng qua USB-C 5~V và chạy kịch bản giả lập lượt giải liên tục 210 phút. Thiết bị không tắt, không khởi động lại, không mất bản ghi. Một lần chạy riêng kéo dài 24 giờ: 0 lần khởi động lại ngoài ý muốn. & Thiết bị không có pin nuôi; pin cúc áo chỉ giữ đồng hồ thực. \\
-        N7 & Thân một thanh; pad còn nhạy sau 10.000 lần chạm & Quan sát và đo bằng thước: thân là một thanh, hai pad ở hai đầu, màn hình ở giữa. Firmware đếm số lần chạm của từng pad trong các gói thử. Khi số đếm vượt 10.000, chạy lại 100 lần chạm thử và cả 100 lần đều được nhận. & Phép thử áp dụng cho loại pad mà nhóm chốt, lá đồng hoặc nút bấm bệt. \\
         \rowcolor{haitayblue!8}
+        N7 & Thân một thanh; pad còn nhạy sau 10.000 lần chạm & Quan sát và đo bằng thước: thân là một thanh, hai pad ở hai đầu, màn hình ở giữa. Firmware đếm số lần chạm của từng pad trong các gói thử. Khi số đếm vượt 10.000, chạy lại 100 lần chạm thử và cả 100 lần đều được nhận. & Phép thử áp dụng cho loại pad mà nhóm chốt, lá đồng hoặc nút bấm bệt. \\
         N8 & Module firmware kiểm thử riêng được & Bảy module firmware (Bảng~\ref{tab:tasks}) biên dịch và chạy bộ kiểm thử trên máy tính, không cần bo mạch: 7 trên 7 module qua. & Mỗi module có giao diện rõ nên đổi driver pad hoặc đường truyền mà phần còn lại giữ nguyên. \\
 \end{longtable}
 }
 
 Ba chỉ tiêu N4, N5 và N6 xuất phát từ dự báo tải do trưởng nhóm chốt ngày 29-11-2026. Một buổi luyện kéo dài 210 phút, tức 12.600~s. Với chu kỳ trung bình 200~s mỗi lượt trên phân phối lệch phải, một buổi cho $12.600 / 200 = 63$ lượt. Năm buổi chưa đồng bộ cho $5 \times 63 = 315$ lượt, và vòng nhớ thiết kế cho 512 lượt, gấp khoảng 1,6 lần mức dự báo. Phân phối lệch phải cho phép một lượt đơn lẻ dài hơn nhiều chu kỳ trung bình, nên N5 đặt trần 3.600~s.
 
-Mọi con số trên là dự báo. Gói việc M7 ở Mục~\ref{sec:mgmt} đối chiếu chúng bằng buổi chạy 210 phút và phép nạp tải năm buổi.
+Mọi con số trên là ướm chừng ban đầu. Gói việc M7 ở Mục~\ref{sec:mgmt} đối chiếu chúng bằng buổi chạy 210 phút và phép nạp tải năm buổi.
+
+
+\subsection{Ràng buộc và những bất biến}
+% Đây là những ràng buộc và bất biến xoay quanh các đơn vị: thời gian, tiền bạc, thông tin, tốc độ, điều luật, và lẽ thường.
 
 Để so sánh, quy định A1a1 của WCA đặt giới hạn mặc định 10 phút cho mỗi lượt. Quy định 9f2 cắt kết quả từ 10 phút trở lên về số giây nguyên \cite{wca:regs}. Trần 60 phút của Haitay rộng gấp sáu lần giới hạn mặc định đó. Đây cũng là giới hạn dài nhất của một lượt bấm giờ mà nhóm đọc được trong luật, ở lượt 3x3x3 Multi-Blind từ 6 khối trở lên \cite[quy định H1b]{wca:regs}. Buổi luyện tự do nằm ngoài giới hạn của vòng đấu, nên người chơi tập chậm hay thử khối khó vẫn ghi trọn thời gian của mình.
 
 
+
+
+
+
+
+
+
 \section{Sứ mệnh và khẩu hiệu}
+
 Haitay tồn tại để giúp người chơi nhìn thấy tiến bộ của chính mình.
 
 \begin{tcolorbox}[
