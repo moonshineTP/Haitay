@@ -1,12 +1,30 @@
+# Folder names that do not start with an uppercase letter stay local.
+# Root: only Code/ and Presentation/ are deliverables.
+/[!A-Z]*/
+# Presentation: only Report/, Slides/ and Videos/ are deliverables.
+/Presentation/[!A-Z]*/
+# Videos: raw recordings and the CapCut project stay local, the export stays.
+/Presentation/Videos/[!A-Z]*/
+
+# Spelled-out copies of the rules above: on Windows, Git defaults to
+# core.ignorecase=true and folds [A-Z] classes to both cases.
+/.jidoka/
+/.trash/
+/audit/
+/renders/
+/scripts/
+/specs/
+/tmp/
+/Presentation/.trash/
+/Presentation/build/
+/Presentation/figures/
+/Presentation/renders/
+/Presentation/Videos/capcut/
+/Presentation/Videos/raw/
+
 # Scratch and demoted files
 tmp/
-.trash/
 **/.trash/
-
-# Internal workflow, audit, and ledger artifacts (keep local only)
-.jidoka/
-audit/
-ledger/
 
 # LaTeX build output (the PDFs next to the .tex files stay tracked)
 **/build/
@@ -18,15 +36,11 @@ ledger/
 *.fdb_latexmk
 *.synctex.gz
 
-# Page-check renders
-writing/renders/*.png
-presentation/renders/
-
 # Python
 __pycache__/
 *.pyc
 
-# Simulation state (results JSON in code/sim/out/ stay tracked as evidence)
+# Simulation state (results JSON in Code/sim/out/ stay tracked as evidence)
 *.sqlite
 *.bin
 
@@ -34,8 +48,8 @@ __pycache__/
 .env
 *.key
 presentation.zip
-/renders/
+Presentation.zip
 
-# Hard handoffs stay tracked, firmware images included (code/src/build/README.md)
-!code/src/build/
-!code/src/build/**
+# Prebuilt firmware binaries for the Web Serial flasher (Code/web/nap.html)
+!/Code/web/fw/
+!/Code/web/fw/*.bin

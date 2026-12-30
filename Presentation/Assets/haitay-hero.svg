@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 240" width="840" height="240" role="img" aria-label="Haitay: bộ bấm giờ Rubik hai tay, thiết bị ESP32, web dashboard và cloud">
+  <title>Haitay - Speedcubing Timer</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#111c33"/>
+    </linearGradient>
+    <radialGradient id="glowY" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffd500" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#ffd500" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowC" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#38bdf8" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a1628"/>
+      <stop offset="1" stop-color="#050b15"/>
+    </linearGradient>
+    <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#22304a"/>
+    </pattern>
+  </defs>
+
+  <rect x="1" y="1" width="838" height="238" rx="18" fill="url(#bg)" stroke="#22304a" stroke-width="1.5"/>
+  <rect x="1" y="1" width="838" height="238" rx="18" fill="url(#dots)" opacity=".55"/>
+  <circle cx="740" cy="34" r="130" fill="url(#glowY)"/>
+  <circle cx="190" cy="220" r="120" fill="url(#glowC)"/>
+
+  <!-- Device card -->
+  <rect x="26" y="24" width="236" height="192" rx="18" fill="#101a2e" stroke="#263650" stroke-width="1.3"/>
+  <text x="44" y="47" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="1.8" fill="#38bdf8">HAITAY DEVICE</text>
+  <circle cx="240" cy="43" r="3.5" fill="#22c55e"/>
+  <circle cx="240" cy="43" r="7" fill="#22c55e" opacity=".22"/>
+
+  <!-- TFT timer screen -->
+  <rect x="44" y="58" width="200" height="94" rx="12" fill="url(#screen)" stroke="#1e3a5f" stroke-width="1.2"/>
+  <rect x="54" y="68" width="48" height="17" rx="6" fill="#22c55e" opacity=".16" stroke="#22c55e" stroke-opacity=".45"/>
+  <text x="78" y="80" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="8.5" font-weight="700" fill="#4ade80">READY</text>
+  <text x="232" y="80" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="9" fill="#7c93b5">Ao5 18.42</text>
+  <text x="144" y="127" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="44" font-weight="800" fill="#f8fafc" letter-spacing="1">0.00</text>
+  <text x="144" y="143" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="8.5" fill="#5b7396" letter-spacing=".6">SEQ 0042 · 16B · CRC OK</text>
+
+  <!-- Pads -->
+  <rect x="44" y="162" width="96" height="34" rx="9" fill="#16233a" stroke="#2c3e5d"/>
+  <circle cx="59" cy="179" r="4" fill="#38bdf8"/>
+  <circle cx="59" cy="179" r="8" fill="#38bdf8" opacity=".18"/>
+  <text x="71" y="183" font-family="ui-monospace, Consolas, monospace" font-size="10" font-weight="700" fill="#cbd5e1">PAD L</text>
+  <rect x="148" y="162" width="96" height="34" rx="9" fill="#16233a" stroke="#2c3e5d"/>
+  <circle cx="163" cy="179" r="4" fill="#ffd500"/>
+  <circle cx="163" cy="179" r="8" fill="#ffd500" opacity=".18"/>
+  <text x="175" y="183" font-family="ui-monospace, Consolas, monospace" font-size="10" font-weight="700" fill="#cbd5e1">PAD R</text>
+
+  <!-- Rubik color dots -->
+  <g>
+    <rect x="44" y="205" width="13" height="5" rx="2.5" fill="#ffd500"/>
+    <rect x="61" y="205" width="13" height="5" rx="2.5" fill="#e2e8f0"/>
+    <rect x="78" y="205" width="13" height="5" rx="2.5" fill="#009b48"/>
+    <rect x="95" y="205" width="13" height="5" rx="2.5" fill="#2563eb"/>
+    <rect x="112" y="205" width="13" height="5" rx="2.5" fill="#ff5800"/>
+    <rect x="129" y="205" width="13" height="5" rx="2.5" fill="#dc2626"/>
+  </g>
+
+  <!-- Right content -->
+  <text x="292" y="50" font-family="system-ui, 'Segoe UI', Roboto, sans-serif" font-size="11.5" font-weight="700" letter-spacing="2.1" fill="#38bdf8">IT4735 · IoT &amp; ỨNG DỤNG · HUST</text>
+  <text x="288" y="122" font-family="system-ui, 'Segoe UI', Roboto, sans-serif" font-size="72" font-weight="900" letter-spacing="-1.5"><tspan fill="#f8fafc">HAI</tspan><tspan fill="#ffd500">TAY</tspan></text>
+  <text x="292" y="160" font-family="system-ui, 'Segoe UI', Roboto, sans-serif" font-size="19" font-weight="700" fill="#e2e8f0">Bấm giờ Rubik. Không dây. Không nhập tay.</text>
+  <text x="292" y="184" font-family="system-ui, 'Segoe UI', Roboto, sans-serif" font-size="12.5" fill="#94a3b8">Đồng hành từng giây, từng tiến bộ. Thiết bị tự lưu, web kéo về, cloud giữ lâu dài.</text>
+
+  <g font-family="system-ui, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="600">
+    <rect x="292" y="198" width="164" height="26" rx="8" fill="#16233a" stroke="#2c3e5d"/>
+    <text x="374" y="215" text-anchor="middle" fill="#f8fafc">ESP32 + 2 pad cảm ứng</text>
+    <rect x="464" y="198" width="92" height="26" rx="8" fill="#16233a" stroke="#2c3e5d"/>
+    <text x="510" y="215" text-anchor="middle" fill="#ffd500">BLE / USB</text>
+    <rect x="564" y="198" width="128" height="26" rx="8" fill="#16233a" stroke="#2c3e5d"/>
+    <text x="628" y="215" text-anchor="middle" fill="#7dd3fc">Web + Supabase</text>
+  </g>
+
+  <!-- Rubik mosaic -->
+  <g transform="translate(716,36) rotate(-6)" opacity=".95">
+    <rect x="-8" y="-8" width="88" height="88" rx="14" fill="#0a1426" stroke="#263650"/>
+    <rect x="0" y="0" width="20" height="20" rx="5" fill="#ff5800"/>
+    <rect x="26" y="0" width="20" height="20" rx="5" fill="#e2e8f0"/>
+    <rect x="52" y="0" width="20" height="20" rx="5" fill="#009b48"/>
+    <rect x="0" y="26" width="20" height="20" rx="5" fill="#2563eb"/>
+    <rect x="26" y="26" width="20" height="20" rx="5" fill="#ffd500"/>
+    <rect x="52" y="26" width="20" height="20" rx="5" fill="#dc2626"/>
+    <rect x="0" y="52" width="20" height="20" rx="5" fill="#e2e8f0"/>
+    <rect x="26" y="52" width="20" height="20" rx="5" fill="#ff5800"/>
+    <rect x="52" y="52" width="20" height="20" rx="5" fill="#009b48"/>
+  </g>
+</svg>

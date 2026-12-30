@@ -1,0 +1,18 @@
+\begin{tikzpicture}[
+    font=\scriptsize,
+    st/.style={draw=haitayblue, fill=haitayblue!8, rounded corners=8pt, minimum width=2.1cm, minimum height=0.9cm, font=\footnotesize\bfseries},
+    tr/.style={-{Stealth[length=2mm]}, thick, haitayblue},
+    lb/.style={align=center, fill=white, inner sep=1pt}
+]
+    \node[st] (idle) at (0,0) {Chờ};
+    \node[st] (hold) at (3.6,0) {Đang giữ};
+    \node[st] (ready) at (7.2,0) {Sẵn sàng};
+    \node[st] (run) at (10.8,0) {Chạy};
+    \node[st] (stop) at (10.8,-2.6) {Dừng};
+    \draw[tr] (idle) -- node[lb, above=2pt]{hai pad\\cùng chạm} (hold);
+    \draw[tr] (hold) -- node[lb, above=2pt]{giữ đủ\\1,5~s} (ready);
+    \draw[tr] (hold) to[bend left=35] node[lb, below=1pt]{nhả trước 1,5~s} (idle);
+    \draw[tr] (ready) -- node[lb, above=2pt]{nhả ít nhất\\một pad: $t_0$} (run);
+    \draw[tr] (run) -- node[lb, right=2pt]{hai pad cùng\\chạm lại: $t_1$} (stop);
+    \draw[tr] (stop) -| node[lb, pos=0.25, below=2pt]{chọn OK, +2 hoặc DNF; ghi flash; cập nhật Ao} (idle);
+\end{tikzpicture}

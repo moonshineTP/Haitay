@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 230" width="840" height="230" role="img" aria-label="Kiến trúc Haitay: thiết bị ESP32, kết nối BLE hoặc USB, web dashboard và cloud Supabase">
+  <title>Kiến trúc Haitay</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#101b31"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrowY" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#ffd500"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="838" height="228" rx="18" fill="url(#bg)" stroke="#22304a" stroke-width="1.5"/>
+  <text x="30" y="34" font-family="system-ui, 'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="700" letter-spacing="2" fill="#38bdf8">TỪ HAI BÀN TAY ĐẾN CLOUD</text>
+
+  <!-- Box 1: Device -->
+  <rect x="30" y="52" width="165" height="118" rx="13" fill="#101a2e" stroke="#2c3e5d"/>
+  <text x="44" y="76" font-family="ui-monospace, Consolas, monospace" font-size="10" font-weight="700" letter-spacing="1.2" fill="#ffd500">01 · THIẾT BỊ</text>
+  <text x="44" y="96" font-family="system-ui, 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#f8fafc">ESP32 DevKit V1</text>
+  <text x="44" y="116" font-family="system-ui, 'Segoe UI', sans-serif" font-size="10.5" fill="#94a3b8">2 pad cảm ứng điện dung</text>
+  <text x="44" y="133" font-family="system-ui, 'Segoe UI', sans-serif" font-size="10.5" fill="#94a3b8">TFT + DS1307 + nút bấm</text>
+  <text x="44" y="150" font-family="system-ui, 'Segoe UI', sans-serif" font-size="10.5" fill="#94a3b8">Flash lưu bản ghi 16B + CRC</text>
+
+  <!-- Box 2: Link -->
+  <rect x="235" y="52" width="165" height="118" rx="13" fill="#101a2e" stroke="#2c3e5d"/>
+  <text x="249" y="76" font-family="ui-monospace, Consolas, monospace" font-size="10" font-weight="700" letter-spacing="1.2" fill="#38bdf8">02 · KẾT NỐI</text>
+  <text x="249" y="96" font-family="system-ui, 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#f8fafc">Bluetooth LE · USB</text>
+  <text x="249" y="116" font-family="system-ui, 'Segoe UI', sans-serif" font-size="10.5" fill="#94a3b8">GATT: Info, Log, Control</text>
+  <text x="249" y="133" font-family="system-ui, 'Segoe UI', sans-serif" font-size="10.5" fill="#94a3b8">SYNC → LOG → END</text>
+  <text x="249" y="150" font-family="system-ui, 'Segoe UI', sans-serif" font-size="10.5" fill="#94a3b8">Web Bluetooth / Web Serial</text>
+
+  <!-- Box 3: Web -->
+  <rect x="440" y="52" width="165" height="118" rx="13" fill="#101a2e" stroke="#2c3e5d"/>
+  <text x="454" y="76" font-family="ui-monospace, Consolas, monospace" font-size="10" font-weight="700" letter-spacing="1.2" fill="#4ade80">03 · WEB</text>
+  <text x="454" y="96" font-family="system-ui, 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#f8fafc">Dashboard tĩnh</text>
+  <text x="454" y="116" font-family="system-ui, 'Segoe UI', sans-serif" font-size="10.5" fill="#94a3b8">Ao5 · Ao12 · Ao100, +2/DNF</text>
+  <text x="454" y="133" font-family="system-ui, 'Segoe UI', sans-serif" font-size="10.5" fill="#94a3b8">Biểu đồ tiến bộ, chủ đề</text>
+  <text x="454" y="150" font-family="system-ui, 'Segoe UI', sans-serif" font-size="10.5" fill="#94a3b8">Nạp firmware bằng 1 nút</text>
+
+  <!-- Box 4: Cloud -->
+  <rect x="645" y="52" width="165" height="118" rx="13" fill="#101a2e" stroke="#2c3e5d"/>
+  <text x="659" y="76" font-family="ui-monospace, Consolas, monospace" font-size="10" font-weight="700" letter-spacing="1.2" fill="#c084fc">04 · CLOUD</text>
+  <text x="659" y="96" font-family="system-ui, 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#f8fafc">Supabase / PostgreSQL</text>
+  <text x="659" y="116" font-family="system-ui, 'Segoe UI', sans-serif" font-size="10.5" fill="#94a3b8">topics · sessions · solves</text>
+  <text x="659" y="133" font-family="system-ui, 'Segoe UI', sans-serif" font-size="10.5" fill="#94a3b8">RLS theo từng tài khoản</text>
+  <text x="659" y="150" font-family="system-ui, 'Segoe UI', sans-serif" font-size="10.5" fill="#94a3b8">import_sessions 1 giao dịch</text>
+
+  <!-- Arrows -->
+  <line x1="195" y1="105" x2="233" y2="105" stroke="#38bdf8" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="235" y1="126" x2="197" y2="126" stroke="#ffd500" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arrowY)"/>
+  <text x="215" y="98" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="7.5" fill="#38bdf8">LOG</text>
+  <text x="215" y="142" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="7.5" fill="#ffd500">ACK</text>
+
+  <line x1="400" y1="105" x2="438" y2="105" stroke="#38bdf8" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="440" y1="126" x2="402" y2="126" stroke="#ffd500" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arrowY)"/>
+  <text x="420" y="98" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="7.5" fill="#38bdf8">16B</text>
+  <text x="420" y="142" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="7.5" fill="#ffd500">SAVE</text>
+
+  <line x1="605" y1="105" x2="643" y2="105" stroke="#38bdf8" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="645" y1="126" x2="607" y2="126" stroke="#ffd500" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arrowY)"/>
+  <text x="625" y="98" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="7.5" fill="#38bdf8">JSON</text>
+  <text x="625" y="142" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="7.5" fill="#ffd500">ACK</text>
+
+  <!-- Footer -->
+  <line x1="30" y1="184" x2="810" y2="184" stroke="#22304a" stroke-dasharray="3 4"/>
+  <text x="420" y="207" text-anchor="middle" font-family="system-ui, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#94a3b8">Không mất, không trùng: web chỉ gửi <tspan fill="#ffd500" font-weight="700">ACK</tspan> sau khi cloud lưu xong; kiểm chứng bằng simulator, Wokwi và web cross-audit.</text>
+</svg>

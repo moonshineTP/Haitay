@@ -1,0 +1,18 @@
+\begin{tikzpicture}[
+    font=\scriptsize,
+    cls/.style={draw=haitayblue, fill=haitayblue!8, rounded corners=2pt, inner sep=2pt, align=left},
+    rel/.style={thick, haitayblue},
+    m/.style={font=\tiny, inner sep=1pt}
+]
+    \node[cls] (dev) at (0,0) {\begin{tabular}{l}\textbf{Thiết bị}\\\hline device\_id\\phiên bản firmware\\last\_ack\end{tabular}};
+    \node[cls] (ses) at (5,0) {\begin{tabular}{l}\textbf{Session}\\\hline số session\\seq đầu\\thời điểm bắt đầu\end{tabular}};
+    \node[cls] (sol) at (10,0) {\begin{tabular}{l}\textbf{Lượt solve}\\\hline seq\\thời gian (ms)\\OK, +2 hoặc DNF\\mốc giờ, đã xóa\end{tabular}};
+    \node[cls] (usr) at (5,-3.1) {\begin{tabular}{l}\textbf{Người dùng}\\\hline tên\\PIN (tùy chọn)\end{tabular}};
+    \node[cls] (edt) at (10,-3.1) {\begin{tabular}{l}\textbf{Bản ghi sửa}\\\hline seq\\seq đích\\kết quả mới, cờ xóa\end{tabular}};
+    \node[cls] (syn) at (0,-3.1) {\begin{tabular}{l}\textbf{Lần đồng bộ}\\\hline thời điểm\\số khung đúng, sai\\last\_ack sau đồng bộ\end{tabular}};
+    \draw[rel] (dev) -- node[m, above, pos=0.15]{1} node[m, above, pos=0.85]{0..*} node[m, below]{tạo} (ses);
+    \draw[rel] (ses) -- node[m, above, pos=0.15]{1} node[m, above, pos=0.85]{1..*} node[m, below]{gồm} (sol);
+    \draw[rel] (sol) -- node[m, right, pos=0.15]{1} node[m, right, pos=0.85]{0..*} node[m, left]{được sửa bởi} (edt);
+    \draw[rel] (usr) -- node[m, right, pos=0.15]{0..1} node[m, right, pos=0.85]{0..*} node[m, left]{sở hữu} (ses);
+    \draw[rel] (dev) -- node[m, right, pos=0.15]{1} node[m, right, pos=0.85]{0..*} node[m, left]{trải qua} (syn);
+\end{tikzpicture}

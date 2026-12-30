@@ -1,0 +1,23 @@
+\begin{tikzpicture}[
+    font=\scriptsize,
+    head/.style={draw=haitayblue, fill=haitayblue!8, rounded corners=2pt, minimum width=2.6cm, minimum height=0.6cm, font=\footnotesize\bfseries},
+    msg/.style={-{Stealth[length=1.8mm]}, thick, haitayblue},
+    note/.style={draw=black!40, fill=black!4, rounded corners=2pt, align=left, font=\scriptsize}
+]
+    \foreach \x/\n/\t in {0/d/Thiết bị, 4.2/b/Bridge BLE, 8.4/a/Dịch vụ ingest, 12.6/s/SQLite} {
+        \node[head] (\n) at (\x,0) {\t};
+        \draw[black!35, dashed] (\x,-0.3) -- (\x,-10.1);
+    }
+    \node[note, anchor=west] at (0.15,-0.9) {1. Dừng đồng hồ, chọn OK, +2 hoặc DNF\\2. Ghi 16 byte vào flash: bản ghi đã chốt};
+    \draw[msg] (4.2,-1.9) -- node[above]{đọc Info, State} (0,-1.9);
+    \draw[msg] (4.2,-2.6) -- node[above, font=\tiny]{write \texttt{SET\_TIME(unix)}, \texttt{SYNC}} (0,-2.6);
+    \draw[msg] (0,-3.3) -- node[above, font=\tiny]{notify LOG: 11 bản ghi, seq $k+1 \ldots k+11$} (4.2,-3.3);
+    \draw[msg] (4.2,-4.0) -- node[above]{POST \texttt{/api/v1/ingest}} (8.4,-4.0);
+    \draw[msg] (8.4,-4.7) -- node[above]{BEGIN, INSERT, COMMIT} (12.6,-4.7);
+    \draw[msg] (12.6,-5.4) -- node[above]{đã ghi xuống đĩa} (8.4,-5.4);
+    \draw[msg] (8.4,-6.1) -- node[above]{200, \texttt{last\_seq} $=k+11$} (4.2,-6.1);
+    \draw[msg] (4.2,-6.8) -- node[above]{write \texttt{ACK}$(k+11)$} (0,-6.8);
+    \node[note, anchor=west] at (0.15,-7.5) {3. Lưu \texttt{last\_ack} vào NVS; các ô có seq $\le k+11$ được phép ghi đè};
+    \node[note, anchor=center, text width=11.5cm] at (6.3,-8.6) {Lặp lại cho đến khung END. Nếu kết nối rơi hoặc một khung sai CRC, bridge dừng gửi ACK, kết nối lại và thiết bị gửi tiếp từ \texttt{last\_ack}$\,+\,1$. Bản ghi trùng bị loại theo khóa \texttt{(device\_id, seq)}.};
+    \node[note, anchor=center, text width=11.5cm] at (6.3,-9.6) {Sau mỗi lô, dịch vụ ingest phát một sự kiện SSE; dashboard trong trình duyệt nhận sự kiện và tải lại khoảng đang xem.};
+\end{tikzpicture}

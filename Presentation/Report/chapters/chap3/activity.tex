@@ -1,0 +1,41 @@
+\begin{tikzpicture}[
+    font=\scriptsize,
+    act/.style={draw=haitayblue, fill=haitayblue!8, rounded corners=6pt, text width=3.1cm, minimum height=0.6cm, align=center},
+    dec/.style={draw=haitayblue, fill=white, diamond, aspect=2.6, inner sep=1pt, align=center},
+    fl/.style={-{Stealth[length=1.6mm]}, thick, haitayblue},
+    yn/.style={font=\tiny, fill=white, inner sep=1pt}
+]
+    \draw[black!35] (0,0.3) rectangle (4.8,-9.5) (4.8,0.3) rectangle (13.4,-9.5);
+    \node[font=\footnotesize\bfseries, text=haitayblue] at (2.4,0) {Người chơi};
+    \node[font=\footnotesize\bfseries, text=haitayblue] at (9.1,0) {Thiết bị};
+    \fill[haitayblue] (2.4,-0.75) circle (0.12);
+    \node[act] (p1) at (2.4,-1.6) {Đặt hai tay lên hai pad};
+    \node[dec] (d1) at (8.0,-1.6) {Vòng đệm\\còn ô?};
+    \node[act, text width=2.2cm] (full) at (11.9,-1.6) {Báo cần sao lưu (UC3)};
+    \node[act] (a2) at (8.0,-2.9) {Đếm thời gian giữ hai pad};
+    \node[dec] (d2) at (8.0,-4.05) {Giữ đủ\\1,5~s?};
+    \node[act] (a3) at (8.0,-5.2) {Báo Sẵn sàng};
+    \node[act] (p2) at (2.4,-6.1) {Nhấc ít nhất một tay, bắt đầu giải};
+    \node[act] (a4) at (8.0,-6.1) {Ghi mốc $t_0$, chạy đồng hồ};
+    \node[act] (p3) at (2.4,-7.2) {Giải xong, đặt lại hai tay};
+    \node[act] (a5) at (8.0,-7.2) {Ghi mốc $t_1$, hiện $t_1 - t_0$};
+    \node[act] (p4) at (2.4,-8.3) {Chọn OK, +2 hoặc DNF};
+    \node[act] (a6) at (8.0,-8.3) {Ghi 16 byte vào flash, cập nhật Ao5, Ao12, Ao100};
+    \draw[fl] (2.4,-0.87) -- (p1);
+    \draw[fl] (p1) -- (d1);
+    \draw[fl] (d1) -- node[yn, above]{không} (full);
+    \draw[fl] (d1) -- node[yn, right]{có} (a2);
+    \draw[fl] (a2) -- (d2);
+    \draw[fl] (d2.west) -| node[yn, pos=0.25, above]{không: nhả sớm, về Chờ} (p1.south);
+    \draw[fl] (d2) -- node[yn, right]{có} (a3);
+    \draw[fl] (a3.south) -- ++(0,-0.2) -| (p2.north);
+    \draw[fl] (p2) -- (a4);
+    \draw[fl] (a4.south) -- ++(0,-0.22) -| (p3.north);
+    \draw[fl] (p3) -- (a5);
+    \draw[fl] (a5.south) -- ++(0,-0.22) -| (p4.north);
+    \draw[fl] (p4) -- (a6);
+    \draw[fl] (a6.east) -- (11.4,-8.3);
+    \draw[thick, haitayblue] (11.55,-8.3) circle (0.15); \fill[haitayblue] (11.55,-8.3) circle (0.09);
+    \draw[fl] (full) -- (11.9,-2.45);
+    \draw[thick, haitayblue] (11.9,-2.6) circle (0.15); \fill[haitayblue] (11.9,-2.6) circle (0.09);
+\end{tikzpicture}

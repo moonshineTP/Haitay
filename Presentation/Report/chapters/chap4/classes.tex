@@ -1,0 +1,25 @@
+\begin{tikzpicture}[
+    font=\scriptsize,
+    cl/.style={draw=haitayblue, fill=haitayblue!8, rounded corners=2pt, inner sep=2pt, align=left},
+    dep/.style={-{Stealth[length=1.6mm]}, dashed, thick, haitayblue},
+    lb/.style={font=\tiny, fill=white, inner sep=1pt, align=center}
+]
+    \node[cl] (br) at (0,0) {\begin{tabular}{l}\textbf{BleBridge}\\\hline \texttt{connect()}\\\texttt{sync()}\\\texttt{write\_cmd(op, arg)}\end{tabular}};
+    \node[cl] (api) at (5.2,0) {\begin{tabular}{l}\textbf{ApiRouter}\\\hline \texttt{POST /ingest}\\\texttt{GET /stats/rolling}\\\texttt{GET /events}\end{tabular}};
+    \node[cl] (st) at (10.6,0) {\begin{tabular}{l}\textbf{StatsService}\\\hline \texttt{average\_of(times, n)}\\\texttt{rolling(user, n)}\end{tabular}};
+    \node[cl] (ing) at (5.2,-2.7) {\begin{tabular}{l}\textbf{IngestService}\\\hline \texttt{ingest(batch)}\\\texttt{check\_crc\_and\_seq()}\end{tabular}};
+    \node[cl] (ev) at (10.6,-2.7) {\begin{tabular}{l}\textbf{EventHub}\\\hline \texttt{publish(event)}\\\texttt{subscribe()}\end{tabular}};
+    \node[cl] (tr) at (0,-5.2) {\begin{tabular}{l}\textbf{TimeResolver}\\\hline \texttt{resolve(rec, state, now)}\end{tabular}};
+    \node[cl] (sb) at (5.2,-5.2) {\begin{tabular}{l}\textbf{SessionBinder}\\\hline \texttt{bind(rec, user)}\end{tabular}};
+    \node[cl] (rp) at (10.6,-5.2) {\begin{tabular}{l}\textbf{SolveRepository}\\\hline \texttt{insert(), apply\_edit()}\\\texttt{solves(user, from, to)}\end{tabular}};
+    \draw[dep] (br) -- node[lb, above]{HTTP} (api);
+    \draw[dep] (api) -- (st);
+    \draw[dep] (api) -- (ing);
+    \draw[dep] (api.south east) -- node[lb]{SSE} (ev.north west);
+    \draw[dep] (ing) -- node[lb, above]{có lô mới} (ev);
+    \draw[dep] (ing.south west) -- (tr.north east);
+    \draw[dep] (ing) -- (sb);
+    \draw[dep] (ing.south east) -- (rp.north west);
+    \draw[dep] (sb) -- (rp);
+    \draw[dep] (st.east) -- ++(0.5,0) |- (rp.east);
+\end{tikzpicture}

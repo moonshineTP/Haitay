@@ -1,0 +1,888 @@
+\chapter{Đặc tả hệ thống}
+
+Chương~1 nêu Haitay phải làm gì, còn Chương~2 chọn linh kiện và công nghệ cho từng lớp. Chương này gom hai phần đó thành bản đặc tả chung mà cả bốn thành viên cùng dựa vào khi xây dựng tới ngày nghiệm thu.
+
+% Mục 3.1 Nghiệp vụ cốt lõi.
+% Lời dẫn và đoạn về buổi luyện tập viết mới ở mốc W48. Phần còn lại dời nguyên văn từ chap3.tex cũ
+% (nhánh master), dòng 34-52, 54-83, 85-148, 255-303, 228-253, 188-221; mã yêu cầu đổi theo bộ 8+8.
+\section{Nghiệp vụ cốt lõi}
+\label{sec:req}
+Nghiệp vụ của Haitay là buổi luyện tập speedcubing hằng ngày của một người chơi. Thiết bị đứng trên bàn tập để đo và ghi từng lượt, còn máy tính giữ lịch sử và vẽ xu hướng nhiều tuần.
+
+Theo dự báo của nhóm, một buổi tập dài 210 phút và gồm khoảng 63 lượt giải, mỗi lượt trung bình 200~s. Ở mỗi lượt, người chơi xáo khối theo chuỗi nước xáo ngẫu nhiên, đặt hai tay lên pad, giải xong thì đặt tay lại để dừng đồng hồ. Kết quả có thể kèm phạt +2 hoặc DNF \cite[quy định A4d1, A4d2]{wca:regs}. Sau vài lượt, người chơi nhìn Ao5 và Ao12 để biết phong độ trong buổi.
+
+Theo báo cáo nghiên cứu nền, Stackmat G5 chỉ lưu các thời gian tốt nhất và không có kết nối không dây hay ứng dụng \cite{haitay:priorart}. Người chơi có thể nối Stackmat với csTimer để tự ghi lượt giải \cite{cstimer}, nhưng khi đó phải chạy csTimer trên một thiết bị riêng đặt cạnh bàn tập. Haitay đứng đúng chỗ của Stackmat trên bàn tập và tự ghi, tự tính ngay trên thiết bị. Máy tính mới vào cuộc khi người chơi muốn xem xu hướng nhiều tuần hoặc trao thiết bị cho người khác.
+
+\subsection{Tác nhân}
+Haitay phục vụ người chơi, và chỉ có thêm một tác nhân khi thiết bị đổi chủ. Phần mềm trên máy tính, bridge Bluetooth và đồng hồ thực đều nằm trong ranh giới hệ thống, nên chúng không phải tác nhân.
+
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.4}
+    \caption{Tác nhân của Haitay}
+    \label{tab:actors}
+    \begin{tabular}{>{\bfseries\raggedright\arraybackslash}m{3.4cm} >{\raggedright\arraybackslash}m{2.4cm} >{\raggedright\arraybackslash}m{8.4cm}}
+        \toprule
+        \rowcolor{haitayblue}
+        \textcolor{white}{Tác nhân} & \textcolor{white}{Loại} & \textcolor{white}{Vai trò} \\
+        \midrule
+        \rowcolor{haitayblue!8}
+        Người chơi & Con người, chính & Luyện giải trên thiết bị, xem tiến bộ trên máy tính, sao lưu dữ liệu của mình \\
+        Người chơi kế tiếp & Con người, phụ & Nhận thiết bị từ người chơi trước, chọn hoặc tạo hồ sơ của mình trên máy tính \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Biểu đồ use case}
+Mỗi use case gói một nhu cầu của người dùng và được đặt tên theo dạng động từ cộng tân ngữ. Các việc phục vụ cùng một nhu cầu, như giữ tay chờ sẵn sàng, chọn phạt, xem Ao hay sửa một lượt, trở thành bước hoặc luồng thay thế trong cùng use case. Nhờ vậy, Haitay chỉ có bốn use case, như Hình~\ref{fig:usecase} cho thấy.
+
+\begin{figure}[H]
+    \centering
+    \input{chapters/chap3/usecase}%
+    \caption{Biểu đồ use case của Haitay. Dòng chữ nhỏ ghi phần hệ thống hiện thực use case.}
+    \label{fig:usecase}
+\end{figure}
+
+UC4 gọi lại UC3 vì thiết bị chỉ được xóa sau khi máy tính đã lưu đủ dữ liệu. UC2 chỉ thấy những lượt đã đi qua UC3, nên hai use case này nối với nhau qua dữ liệu chứ không qua quan hệ «include».
+
+\subsection{Đặc tả use case}
+Bốn use case đều được đặc tả theo cùng một khuôn. Dòng đầu nêu nhu cầu của người dùng, và các dòng sau mô tả cách hệ thống đáp ứng nhu cầu đó.
+
+\newcommand{\ucspec}[8]{%
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.3}
+    \caption{Đặc tả #1}
+    \begin{tabular}{>{\bfseries\raggedright\arraybackslash}m{2.8cm} >{\raggedright\arraybackslash}m{11.4cm}}
+        \toprule
+        \rowcolor{haitayblue}
+        \multicolumn{2}{l}{\textcolor{white}{\textbf{#1}}} \\
+        \midrule
+        \rowcolor{haitayblue!8}
+        Nhu cầu & #2 \\
+        Tác nhân & #3 \\
+        \rowcolor{haitayblue!8}
+        Tiền điều kiện & #4 \\
+        Luồng chính & #5 \\
+        \rowcolor{haitayblue!8}
+        Luồng thay thế & #6 \\
+        Hậu điều kiện & #7 \\
+        \rowcolor{haitayblue!8}
+        Yêu cầu liên quan & #8 \\
+        \bottomrule
+    \end{tabular}
+\end{table}}
+
+\ucspec{UC1 Bấm giờ lượt giải}
+{Đo một lượt giải theo trình tự tay của Stackmat \cite{wssa:rules} và biết ngay kết quả cùng phong độ hiện tại; ngưỡng giữ 1,5 giây là thiết kế riêng của Haitay}
+{Người chơi}
+{Thiết bị đang ở trạng thái Chờ; vòng đệm còn ô trống hoặc ô đã được máy tính xác nhận}
+{1. Người chơi đặt hai tay lên hai pad và giữ 1,5 giây; thiết bị báo Sẵn sàng. 2. Người chơi nhấc ít nhất một tay; thiết bị ghi mốc $t_0$ và chạy đồng hồ. 3. Giải xong, người chơi đặt lại hai tay; thiết bị ghi mốc $t_1$ và hiện $t_1 - t_0$. 4. Người chơi chọn OK, +2 hoặc DNF bằng nút Chọn. 5. Thiết bị ghi bản ghi vào flash, cập nhật best, mean, Ao5, Ao12, Ao100 rồi quay về Chờ.}
+{1a. Vòng đệm đã đầy 512 bản ghi chưa xác nhận: thiết bị không cho giữ tay, báo cần sao lưu (UC3). 1b. Người chơi nhấc tay trước 1,5 giây: thiết bị quay về Chờ, không ghi gì. 5a. Người chơi muốn sửa một lượt cũ: mở lịch sử bằng nút Session, đổi kết quả hoặc xóa; thiết bị ghi một bản ghi sửa. 5b. Người chơi bắt đầu buổi tập mới: nhấn nút Session, thiết bị tăng số session.}
+{Một bản ghi 16 byte đã chốt trong flash; thống kê trên màn hình đã cập nhật}
+{F1 đo thời gian, F2 lưu trữ cục bộ, F3 thống kê nhanh, F4 quản lý lượt solve; N1, N2, N3, N5}
+
+\ucspec{UC2 Theo dõi tiến bộ}
+{Thấy xu hướng Ao5, Ao12, Ao100 qua nhiều tuần, lọc theo session và khoảng thời gian}
+{Người chơi}
+{Dữ liệu đã được sao lưu lên máy tính (UC3); nếu hồ sơ có PIN thì người chơi đã đăng nhập}
+{1. Người chơi mở dashboard trong trình duyệt. 2. Người chơi chọn hồ sơ, khoảng ngày và session. 3. Dashboard gọi \texttt{/stats/rolling}, vẽ chuỗi AoN và bảng session. 4. Khi có lô dữ liệu mới, máy chủ phát sự kiện SSE \cite{whatwg:sse} và dashboard vẽ lại.}
+{1a. Không có máy tính bên cạnh: người chơi xem lịch sử và các chỉ số Ao trên màn hình thiết bị. 2a. Hồ sơ có PIN: dashboard yêu cầu đăng nhập trước. 3a. Chưa đủ $n$ lượt: AoN hiện là chưa xác định.}
+{Dữ liệu không đổi; dashboard hiện đúng khoảng đã chọn}
+{F8 dashboard tương tác, F7 lưu dài hạn theo người dùng, F3 thống kê nhanh; N2}
+
+\ucspec{UC3 Sao lưu lịch sử luyện tập}
+{Giữ mọi lượt giải lâu dài trên máy tính, không mất khi rút cáp hay rớt kết nối}
+{Người chơi (bấm nút Đồng bộ, hoặc chỉ cần để máy tính trong tầm Bluetooth)}
+{Thiết bị và máy tính đã ghép đôi Bluetooth; dịch vụ Haitay trên máy tính đang chạy}
+{1. Bridge kết nối, đọc Info và State. 2. Bridge gửi \texttt{SET\_TIME}. 3. Bridge gửi \texttt{SYNC}. 4. Thiết bị gửi các khung LOG từ \texttt{last\_ack}$\,+\,1$. 5. Với mỗi khung, dịch vụ kiểm tra CRC và tính liên tục của seq, lưu trong một giao dịch, rồi gửi \texttt{ACK}. 6. Thiết bị gửi khung END; dashboard nhận sự kiện có dữ liệu mới.}
+{4a. Kết nối rơi: bridge kết nối lại và quay về bước 1; thiết bị gửi tiếp từ \texttt{last\_ack}$\,+\,1$. 5a. Khung chứa bản ghi sai CRC hoặc lệch seq: dịch vụ ngừng ACK và quay về bước 3. 5b. Bản ghi đã có trong CSDL: bỏ qua theo khóa \texttt{(device\_id, seq)}. 6a. Người chơi muốn có bản sao ngoài: dịch vụ chép tệp \texttt{haitay.db} bằng SQLite backup API \cite{sqlite:backup}.}
+{Mọi bản ghi tới seq cuối nằm trong SQLite; \texttt{last\_ack} của thiết bị bằng seq cuối}
+{F6 đồng bộ thiết bị và máy tính, kèm mốc giờ thực; F7 lưu dài hạn theo người dùng; N3, N4}
+
+\ucspec{UC4 Chuyển thiết bị cho người khác}
+{Nhiều người dùng chung một timer mà dữ liệu của mỗi người không lẫn vào nhau}
+{Người chơi (người giao), Người chơi kế tiếp}
+{Người chơi kế tiếp đã có hồ sơ trên máy tính, hoặc tạo hồ sơ ở bước 1}
+{1. Người chơi kế tiếp chọn hoặc tạo hồ sơ của mình trên dashboard. 2. Người giao chọn chuyển người dùng trên thiết bị. 3. Hệ thống thực hiện UC3 cho phần dữ liệu còn lại. 4. Dịch vụ gửi \texttt{WIPE}. 5. Thiết bị xóa vòng đệm và mở session mới. 6. Ở lần sao lưu sau, session mới được gắn với hồ sơ người chơi kế tiếp.}
+{4a. Còn bản ghi chưa xác nhận: thiết bị từ chối, giữ nguyên dữ liệu và yêu cầu sao lưu lại. 6a. Session bị gắn nhầm người: người chơi đổi chủ session trên dashboard.}
+{Bộ nhớ thiết bị trống, seq tiếp tục tăng; dữ liệu cũ thuộc hồ sơ người giao}
+{F5 chuyển user, chỉ xóa sau khi máy tính xác nhận; F7 lưu dài hạn theo người dùng; N3}
+
+\subsection{Biểu đồ hoạt động của UC1}
+Hình~\ref{fig:activity} chia luồng UC1 thành hai làn: việc người chơi làm và việc thiết bị làm. Cách vẽ này cho thấy hai điểm rẽ nhánh của đặc tả, là vòng đệm đầy và nhả tay sớm, cùng mỗi lần quyền điều khiển đổi bên.
+
+\begin{figure}[H]
+    \centering
+    \input{chapters/chap3/activity}%
+    \caption{Biểu đồ hoạt động của UC1 Bấm giờ lượt giải, chia làn theo tác nhân}
+    \label{fig:activity}
+\end{figure}
+
+\subsection{Mô hình miền}
+Hình~\ref{fig:domain} cho thấy sáu khái niệm và quan hệ giữa chúng. Điểm đáng chú ý là Người dùng chỉ nối với Session, và mối nối này được tạo trên máy tính, nên thiết bị không bao giờ giữ thông tin người dùng.
+
+\begin{figure}[H]
+    \centering
+    \input{chapters/chap3/domain}%
+    \caption{Mô hình miền của Haitay. Quan hệ Người dùng sở hữu Session chỉ tồn tại trên máy tính.}
+    \label{fig:domain}
+\end{figure}
+
+\subsection{Truy vết yêu cầu}
+Bảng~\ref{tab:trace} nối từng yêu cầu ở Chương~1 với use case và cơ chế thiết kế đáp ứng nó. Cột cuối chỉ tới phép kiểm tra ở Chương~4 khi phép kiểm tra đã chạy, và chỉ tới gói việc ở Mục~\ref{sec:mgmt} khi phép kiểm tra chưa có. Hai dòng F7 và N8 ghi rõ phần nào chưa có phép kiểm tra.
+
+{\small\renewcommand{\arraystretch}{1.3}%
+\begin{longtable}{>{\bfseries\raggedright\arraybackslash}m{3.0cm} >{\raggedright\arraybackslash}m{1.4cm} >{\raggedright\arraybackslash}m{5.8cm} >{\raggedright\arraybackslash}m{4.0cm}}
+        \caption{Truy vết từ yêu cầu tới thiết kế và kiểm thử}\label{tab:trace}\\
+        \toprule
+        \rowcolor{haitayblue}
+        \textcolor{white}{Yêu cầu} & \textcolor{white}{Use case} & \textcolor{white}{Cơ chế thiết kế} & \textcolor{white}{Kiểm tra} \\
+        \midrule
+        \endfirsthead
+        \toprule
+        \rowcolor{haitayblue}
+        \textcolor{white}{Yêu cầu} & \textcolor{white}{Use case} & \textcolor{white}{Cơ chế thiết kế} & \textcolor{white}{Kiểm tra} \\
+        \midrule
+        \endhead
+        \midrule
+        \multicolumn{4}{r}{\itshape\small Tiếp theo trang sau} \\
+        \endfoot
+        \bottomrule
+        \endlastfoot
+        \rowcolor{haitayblue!8}
+        F1 Đo thời gian & UC1 & GPTimer 1~MHz, ngắt chạm và nhả, chống nảy có lùi mốc (mục~\ref{sec:fw}) & T1, T2 \\
+        F2 Lưu trữ cục bộ & UC1 & Vòng đệm flash, 512 bản ghi chưa đồng bộ, ghi thêm có CRC (mục~\ref{sec:record}) & S3, S5 \\
+        \rowcolor{haitayblue!8}
+        F3 Thống kê nhanh & UC1 & Ao theo cách trung bình cộng đồng \cite{ssw:average} dùng chung cho thiết bị và máy tính & U1 đến U4 \\
+        F4 Quản lý lượt solve & UC1 & Bản ghi sửa trỏ tới seq đích & S8 \\
+        \rowcolor{haitayblue!8}
+        F5 Chuyển user & UC4 & \texttt{WIPE} chỉ khi \texttt{last\_ack} bằng seq đầu vòng đệm & S7 \\
+        F6 Đồng bộ thiết bị và máy tính & UC3 & ACK sau COMMIT, khóa \texttt{(device\_id, seq)} (mục~\ref{sec:flow}); mốc giờ thực nhờ DS3231, \texttt{SET\_TIME}, quy đổi theo \texttt{boot\_id} & S1, S2, S4, S6 \\
+        \rowcolor{haitayblue!8}
+        F7 Lưu dài hạn theo người dùng & UC3 & Người dùng chỉ ở máy tính, gắn qua session; toàn bộ dữ liệu trong một tệp SQLite, sao lưu là chép tệp & S7 kiểm phần tách theo người dùng; nửa lưu dài hạn và khôi phục chưa có phép kiểm, gói B7 dựng phần này \\
+        F8 Dashboard tương tác & UC2 & API \texttt{/stats/rolling}, SSE & D1 \\
+        \midrule
+        \rowcolor{haitayblue!8}
+        N1 Độ phân giải, độ trễ & UC1 & Mốc GPTimer đọc trong hàm ngắt, lùi về cạnh đầu của chuỗi ổn định (mục~\ref{sec:fw}) & T1, A1 \\
+        N2 Chống kích hoạt nhầm, giao diện & UC1, UC2 & Trạng thái Đang giữ 1,5~s (Hình~\ref{fig:fsm}); tác vụ \texttt{ui} vẽ 10 lần mỗi giây & T2, A1 \\
+        \rowcolor{haitayblue!8}
+        N3 Toàn vẹn dữ liệu & UC1, UC3 & Ghi thêm có CRC; ba bất biến của luồng đồng bộ (Bảng~\ref{tab:invariants}) & S2 đến S4, A2 đến A5 \\
+        N4 Sức chứa, thời gian đồng bộ & UC1, UC3 & Vòng flash 12~KB giữ 512 bản ghi chưa đồng bộ; 11 bản ghi mỗi khung, 47 khung cho bộ nhớ đầy & S5 \\
+        \rowcolor{haitayblue!8}
+        N5 Lượt giải 60 phút & UC1 & Mốc giờ 64 bit; trường \texttt{time\_ms} 32 bit dư chỗ cho 3.600.000~ms & Chờ gói G2, M7 \\
+        N6 Nguồn, độ ổn định & UC1 đến UC4 & USB-C 5~V từ sạc dự phòng; pin CR2032 chỉ nuôi DS3231 & Chờ gói M7 \\
+        \rowcolor{haitayblue!8}
+        N7 Phần cứng gọn, bền & UC1 & Thân một thanh; pad nằm sau lớp \texttt{pad}, đổi được giữa lá đồng và nút bấm bệt & Chờ gói M5 \\
+        N8 Tách module firmware & UC1, UC3 & Bảy module ở Bảng~\ref{tab:tasks}; đường đo giờ không gọi \texttt{ui}, \texttt{store}, \texttt{ble} & U1 đến U6 mới kiểm thống kê, CRC bản ghi và khung LOG; các gói firmware G2, G3, G4, G5 thêm kiểm thử trên máy tính cho từng module, trong đó G5 kiểm cả \texttt{rtc} qua lệnh \texttt{SET\_TIME} \\
+\end{longtable}
+}
+
+% Mục 3.2 Phạm vi, viết mới ở mốc W48 theo bất biến I1, I2, I3 của ledger/milestone-W48.md.
+\section{Phạm vi}
+\label{sec:scope}
+Nhóm cam kết xây một hệ thống cục bộ hoàn chỉnh trước ngày nghiệm thu, và gác mọi thứ lớn hơn thành hướng mở rộng. Ranh giới ấy dựa trên các giả định về cách dùng máy và các ràng buộc của môn học.
+
+\subsection{Trong và ngoài phạm vi}
+Nhóm xây đúng một hệ thống cục bộ gồm một thiết bị, một máy tính và bốn use case ở Mục~\ref{sec:req}. Mọi dữ liệu nằm trên máy của người chơi, nên hệ thống chạy được mà không cần Internet hay tài khoản trực tuyến. Bảng~\ref{tab:scope} đặt phần cam kết cạnh phần gác lại theo từng hạng mục.
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.35}
+    \caption{Phần trong và ngoài phạm vi xây dựng của học kỳ}
+    \label{tab:scope}
+    \begin{tabular}{>{\bfseries\raggedright\arraybackslash}m{2.6cm} >{\raggedright\arraybackslash}m{6.2cm} >{\raggedright\arraybackslash}m{5.4cm}}
+        \toprule
+        \rowcolor{haitayblue}
+        \textcolor{white}{Hạng mục} & \textcolor{white}{Trong phạm vi} & \textcolor{white}{Ngoài phạm vi} \\
+        \midrule
+        \rowcolor{haitayblue!8}
+        Thiết bị & Một timer ESP32-S3 với hai pad, màn hình TFT và ba nút; chạy bằng USB-C 5~V & Nhiều trạm chạy cùng lúc; pin nuôi thiết bị \\
+        Máy tính & Một máy Windows 11 hoặc Linux chạy bridge, dịch vụ ingest và dashboard; bleak hỗ trợ hai nền tảng này ở hạng một \cite{bleak:docs} & Máy chủ đám mây, chia sẻ dữ liệu qua mạng, ứng dụng điện thoại \\
+        \rowcolor{haitayblue!8}
+        Người dùng & Nhiều hồ sơ trên một máy tính; thiết bị phục vụ một người tại một thời điểm (UC4) & Tài khoản trực tuyến; đồng bộ giữa nhiều máy tính \\
+        Chức năng & F1 đến F8 và N1 đến N8 ở Chương~1 & Kết nối smart cube \\
+        \rowcolor{haitayblue!8}
+        Thi đấu & Timer luyện tập, dùng bên cạnh Stackmat & Dùng trong giải chính thức của WCA \cite[quy định 7f1a]{wca:regs} \\
+        Giải câu lạc bộ & Hướng mở rộng ở mục~\ref{sec:extension} & Phát giờ trực tuyến; đưa giải vào phần xây dựng của học kỳ này \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Giả định và ràng buộc}
+Kế hoạch dựa trên vài giả định về cách người chơi dùng máy và vài ràng buộc của môn học. Bảng~\ref{tab:assume} ghi từng điều cùng hệ quả của nó cho thiết kế, để khi một giả định đổi, nhóm biết ngay phần nào cần xem lại.
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.35}
+    \caption{Giả định, ràng buộc và hệ quả cho thiết kế}
+    \label{tab:assume}
+    \begin{tabular}{>{\bfseries\raggedright\arraybackslash}m{2.3cm} >{\raggedright\arraybackslash}m{6.2cm} >{\raggedright\arraybackslash}m{5.7cm}}
+        \toprule
+        \rowcolor{haitayblue}
+        \textcolor{white}{Điều} & \textcolor{white}{Nội dung} & \textcolor{white}{Hệ quả cho thiết kế} \\
+        \midrule
+        \rowcolor{haitayblue!8}
+        \multicolumn{3}{l}{\textcolor{haitayblue}{\textbf{Giả định}}} \\
+        Tải sử dụng & Dự báo của trưởng nhóm: 315 lượt cho năm buổi, so với sức chứa 512 lượt chưa đồng bộ (phép tính ở đoạn sau Bảng~\ref{tab:nfr}) & Sức chứa đủ cho năm buổi; nếu nhịp nhanh gấp đôi, thiết bị báo cần sao lưu sau khoảng bốn buổi \\
+        \rowcolor{haitayblue!8}
+        Lượt dài nhất & Một lượt giải dài tới 3.600~s & Mốc giờ tính bằng số 64 bit (N5) \\
+        Kết nối & Máy tính có Bluetooth LE và nằm trong tầm khi đồng bộ & Dữ liệu chờ trên thiết bị tới lần kết nối sau; Wi-Fi là phương án thay thế (mục~\ref{sec:slots}) \\
+        \rowcolor{haitayblue!8}
+        Nguồn & Sạc dự phòng 5~V nuôi trọn buổi 210 phút & Kiểm ở gói M7; thiết bị không cần pin riêng \\
+        Người dùng & Mỗi lúc chỉ một người dùng thiết bị & Đổi người qua UC4; session gắn nhầm thì đổi chủ trên dashboard \\
+        \rowcolor{haitayblue!8}
+        \multicolumn{3}{l}{\textcolor{haitayblue}{\textbf{Ràng buộc}}} \\
+        Ngân sách & Trần tiền 2.000.000 đồng; bảng vật tư là trần số lượng, tổng 1.775.000 đồng & Mua trước một bộ chạy được, khoảng 650.000 đồng (mục~\ref{sec:preop}) \\
+        \rowcolor{haitayblue!8}
+        Thời gian & Checkpoint 2 dự kiến ngày 06-12-2026; nghiệm thu ngày 20-12-2026 & Prototype UC1 dựng trên nút bấm bệt trước để kịp cổng SG3 \\
+        Linh kiện & Chỉ dùng linh kiện bán sẵn trong nước & FRAM bị loại từ 13-11-2026; nhật ký nằm trong vòng flash 12~KB \\
+        \rowcolor{haitayblue!8}
+        Nhân lực & Bốn thành viên; mỗi người tối đa 10 gói việc cả dự án và 4 gói mỗi tuần & Sổ gói việc ở mục~\ref{sec:mgmt} \\
+        Luật thi đấu & Quy định 7f1a của WCA đòi timer thi đấu thuộc Approved Timer List \cite[quy định 7f1a]{wca:regs} & Hệ thống phục vụ luyện tập; giải nội bộ là hướng mở rộng (mục~\ref{sec:extension}) \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Hướng mở rộng}
+\label{sec:extension}
+Hướng mở rộng gần nhất là giải đấu cấp câu lạc bộ cho 10 đến 200 người chơi. Hướng này nằm ngoài phần cam kết ở Bảng~\ref{tab:scope}, nên nó không thêm use case hay yêu cầu nào. Giải như vậy là giải nội bộ, không phải giải chính thức của WCA. Mỗi trạm thi là một thiết bị Haitay. Sau mỗi lượt giải, trạm gửi kết quả lên máy tính của ban tổ chức qua một broker, tức máy trung chuyển bản tin giữa nhiều bên gửi và một bên nhận. Nhờ broker, kết quả tới nơi với độ trễ thấp dù nhiều trạm cùng gửi. Máy tính kiểm định từng kết quả rồi xếp hạng, nhờ đó ban tổ chức có bảng điểm ngay sau mỗi lượt mà không cần phát giờ trực tuyến.
+
+Phần lớn hệ thống giữ nguyên khi mở rộng, vì mỗi bản ghi vốn đã mang khóa \texttt{(device\_id, seq)} để tách bạch từng trạm. Xác nhận \texttt{ACK(seq)} sau COMMIT vẫn đi từ máy tính về trạm, nên việc broker đã nhận bản tin chưa được tính là đã lưu. Bảng~\ref{tab:extension} đặt phần giữ nguyên cạnh phần phải thêm ở từng thành phần.
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.35}
+    \caption{Phần giữ nguyên và phần thêm vào khi mở rộng sang giải câu lạc bộ}
+    \label{tab:extension}
+    \begin{tabular}{>{\bfseries\raggedright\arraybackslash}m{2.4cm} >{\raggedright\arraybackslash}m{5.8cm} >{\raggedright\arraybackslash}m{6.0cm}}
+        \toprule
+        \rowcolor{haitayblue}
+        \textcolor{white}{Thành phần} & \textcolor{white}{Giữ nguyên} & \textcolor{white}{Thêm vào} \\
+        \midrule
+        \rowcolor{haitayblue!8}
+        Thiết bị & Firmware đo giờ, bản ghi 16 byte, vòng flash & Chế độ trạm: gửi kết quả ngay sau mỗi lượt \\
+        Giao thức & Khung LOG, \texttt{ACK(seq)} sau COMMIT, khóa \texttt{(device\_id, seq)} & Không thêm gì \\
+        \rowcolor{haitayblue!8}
+        Máy tính & Dịch vụ ingest, SQLite, thống kê Ao & Bảng thí sinh và lượt thi; màn hình kiểm định cho trọng tài; bảng xếp hạng \\
+        Kết nối & Bluetooth LE qua bridge, hoặc Wi-Fi tới ingest & Một broker trung chuyển, để một máy tính đón nhiều trạm cùng lúc với độ trễ thấp \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Hướng mở rộng có hai lớp bằng chứng. Bộ mô phỏng chạy vài thiết bị ảo gửi kết quả song song vào cùng một dịch vụ ingest, và việc này thuộc gói H6. Một bộ thật chạy chung với các thiết bị ảo đó, để cho thấy trạm thật và trạm ảo đi cùng một hợp đồng dữ liệu. Hai lớp này đủ để đánh giá hướng mở rộng bằng số liệu, với chi phí phần cứng chỉ là một bộ Haitay.
+
+% Mục 3.3 Kiến trúc tổng thể. Phần đầu dời từ chap3.tex cũ (nhánh master), dòng 387-490. Đã đổi tên mục,
+% thêm trích dẫn, sửa câu thay bridge (cáp USB thành Wi-Fi), ghi Windows 11 ở Hình triển khai và tách câu về SQLite.
+% Tiểu mục Đường chính và phương án thay thế viết mới ở mốc W48 theo bất biến I14, I15.
+\section{Kiến trúc tổng thể}
+\label{sec:arch}
+Haitay đi qua đủ bốn lớp của kiến trúc IoT phân tầng \cite[tr.~20--22]{hust:it4735:ch1}, dù toàn bộ hệ thống chỉ nằm trên một chiếc bàn. Thiết bị là lớp cảm nhận, còn ba lớp còn lại cùng chạy trên máy tính của người chơi dưới dạng các tiến trình tách biệt.
+
+Môn học gọi bốn lớp này theo hai cách. Chương~1 của bài giảng dùng tên cảm nhận, mạng, trung gian và ứng dụng \cite[tr.~22]{hust:it4735:ch1}, còn Chương~5 dùng tên thiết bị, gateway, máy chủ (server) và ứng dụng \cite[tr.~10]{hust:it4735:ch5}. Hình~\ref{fig:arch} ghi cả hai tên cho từng lớp, và Bảng~\ref{tab:hops} gọi các chặng theo cách thứ hai.
+
+\begin{figure}[H]
+    \centering
+    \input{chapters/chap3/arch}%
+    \caption{Kiến trúc bốn lớp của Haitay. Khối nền xanh do nhóm xây dựng, khối nền xám dùng lại của bên thứ ba.}
+    \label{fig:arch}
+\end{figure}
+
+Bảng~\ref{tab:hops} ghi rõ công nghệ ở từng chặng. Kiến trúc này là kiến trúc lai: Bluetooth LE chỉ phủ chặng đầu, còn các chặng sau dùng HTTP trên giao diện mạng nội bộ của máy tính.
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.4}
+    \caption{Công nghệ và người xây dựng ở từng chặng dữ liệu}
+    \label{tab:hops}
+    \begin{tabular}{>{\bfseries\raggedright\arraybackslash}m{3.1cm} >{\raggedright\arraybackslash}m{4.4cm} >{\raggedright\arraybackslash}m{3.6cm} >{\raggedright\arraybackslash}m{3.0cm}}
+        \toprule
+        \rowcolor{haitayblue}
+        \textcolor{white}{Chặng} & \textcolor{white}{Công nghệ} & \textcolor{white}{Dữ liệu} & \textcolor{white}{Người xây dựng} \\
+        \midrule
+        \rowcolor{haitayblue!8}
+        Pad tới vi điều khiển, trong lớp thiết bị & Cảm biến chạm có sẵn trong ESP32-S3 \cite{espressif:s3:ds}, ngắt khi chạm và khi nhả & Trạng thái chạm của hai pad & Nhóm viết firmware \\
+        Thiết bị tới gateway (bridge BLE) & Bluetooth LE \cite{bt:core}, một dịch vụ GATT riêng & Bản ghi 16 byte theo lô; lệnh \texttt{SYNC}, \texttt{ACK}, \texttt{SET\_TIME}, \texttt{WIPE} & Nhóm; ngăn xếp NimBLE \cite{nimble:docs} và bleak \cite{bleak:docs} của bên thứ ba \\
+        \rowcolor{haitayblue!8}
+        Gateway tới server (dịch vụ ingest) & HTTP/REST \cite{rfc:9110}, JSON, chỉ nghe trên 127.0.0.1 & Lô bản ghi; phản hồi seq đã lưu & Nhóm; FastAPI \cite{fastapi:docs} của bên thứ ba \\
+        Server tới cơ sở dữ liệu & SQL trên SQLite & Bảng người dùng, session, solve & SQLite \cite{sqlite:docs} của bên thứ ba \\
+        \rowcolor{haitayblue!8}
+        Server tới ứng dụng (dashboard) & HTTP/REST để truy vấn, Server-Sent Events \cite{whatwg:sse} để báo dữ liệu mới & Chuỗi Ao5, Ao12, Ao100 & Nhóm; Chart.js \cite{chartjs:docs} của bên thứ ba \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Bridge được tách khỏi máy chủ vì hai việc này có nhịp sống khác nhau. Bridge giữ kết nối Bluetooth và có thể rơi bất cứ lúc nào, trong khi máy chủ phải luôn sẵn sàng phục vụ dashboard. Nhờ ranh giới REST, nhóm có thể thay bridge bằng đường Wi-Fi gửi thẳng tới ingest mà không chạm vào máy chủ.
+
+\subsection{Biểu đồ triển khai}
+Kiến trúc bốn lớp cho biết khối nào nói chuyện với khối nào. Hình~\ref{fig:deploy} trả lời câu hỏi còn lại: mỗi khối là tệp hay tiến trình gì, và chạy trên nút phần cứng nào.
+
+\begin{figure}[H]
+    \centering
+    \input{chapters/chap3/deploy}%
+    \caption{Biểu đồ triển khai. Hai nút phần cứng, ba tiến trình trên máy tính và một tệp dữ liệu.}
+    \label{fig:deploy}
+\end{figure}
+
+Thư viện SQLite chạy ngay trong tiến trình gọi nó và đọc ghi thẳng vào tệp cơ sở dữ liệu \cite{sqlite:serverless}. Vì tiến trình server giữ thư viện đó, chỉ một tiến trình ghi vào tệp \texttt{haitay.db}. Bridge không mở cơ sở dữ liệu mà luôn đi qua API, nhờ vậy mọi lần ghi đều qua cùng một chỗ kiểm tra CRC và tính liên tục của seq.
+
+\subsection{Đường chính và phương án thay thế}
+\label{sec:slots}
+Hai khe của kiến trúc mang rủi ro cao nhất: khe pad ở lớp cảm nhận và khe truyền thông giữa thiết bị và máy tính. Ở mỗi khe, nhóm giữ một đường chính (happy path), tức hướng dự kiến chạy được, cùng đúng một phương án thay thế (alternative) sống song song. Nhờ vậy, khi một đường gãy, nhóm vẫn còn một hệ thống chạy được cho buổi trình diễn.
+
+Nhóm chỉ nhận một phương án thay thế khi nó thay vào đúng vị trí của đường chính và dùng chung hợp đồng giao tiếp với đường chính. Khi đổi sang nó, phần còn lại của hệ thống giữ nguyên. Lúc Checkpoint 2 yêu cầu, nó phải có sẵn ít nhất một adapter. Bảng~\ref{tab:slots} ghi hợp đồng chung, điểm thay thế và gói việc mang adapter của từng khe.
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.35}
+    \caption{Đường chính và phương án thay thế của hai khe rủi ro}
+    \label{tab:slots}
+    \begin{tabular}{>{\bfseries\raggedright\arraybackslash}m{2.6cm} >{\raggedright\arraybackslash}m{5.7cm} >{\raggedright\arraybackslash}m{5.9cm}}
+        \toprule
+        \rowcolor{haitayblue}
+        \textcolor{white}{Thuộc tính} & \textcolor{white}{Khe pad} & \textcolor{white}{Khe truyền thông} \\
+        \midrule
+        \rowcolor{haitayblue!8}
+        Đường chính & Lá đồng trên kênh chạm của ESP32-S3; MPR121 là linh kiện cứu trong cùng nhánh & Bluetooth LE qua bridge dùng bleak \\
+        Phương án thay thế & Nút bấm bệt & Wi-Fi gửi thẳng tới dịch vụ ingest \\
+        \rowcolor{haitayblue!8}
+        Hợp đồng chung & Cạnh chạm và nhả đã chống nảy, kèm mốc giờ, đi vào cùng máy trạng thái ở Hình~\ref{fig:fsm} & Cùng khung LOG, cùng \texttt{ACK(seq)} sau COMMIT, cùng khóa \texttt{(device\_id, seq)} \\
+        Điểm thay thế & Lớp \texttt{pad}, mở rộng module \texttt{touch} ở Bảng~\ref{tab:tasks} & Lớp \texttt{link}, mở rộng module \texttt{ble}; điểm cuối \texttt{/ingest} trên máy tính \\
+        \rowcolor{haitayblue!8}
+        Adapter và gói việc & Lớp \texttt{pad} ở gói G3, gồm driver GPIO và driver cảm ứng; số đo lá đồng ở gói M5 & Adapter \texttt{link} chung ở gói H5; BLE ở gói G5; Wi-Fi trong firmware ở gói G9 và trong bộ mô phỏng ở gói H6 \\
+        Hướng đã bỏ & TTP223 & Zigbee, LTE-M, NB-IoT, LoRaWAN, RFID, NFC; cáp USB (chỉ cấp nguồn và nạp firmware) \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Ở khe pad, nút bấm bệt đi trước vì nó cho tín hiệu rõ ràng. Nhóm thử lá đồng song song theo thang khả thi của pad ở Bảng~\ref{tab:ladder}. Hai driver cùng nằm sau lớp \texttt{pad}, nên module \texttt{timing} nhận một dòng sự kiện duy nhất, và nhóm chốt loại pad tại cổng SG3 ngày 06-12-2026.
+
+Ở khe truyền thông, Wi-Fi bỏ qua bridge và gửi lô bản ghi thẳng tới điểm cuối \texttt{/ingest}, còn cáp USB chỉ cấp nguồn và nạp firmware. Ranh giới REST trong Bảng~\ref{tab:hops} vì thế là điểm thay thế phía máy tính, còn lớp \texttt{link} là điểm thay thế phía thiết bị. Lớp ấy là một giao diện kèm vài tiện ích dùng chung: đóng khung LOG, tính CRC, giữ sổ seq và ACK. Mỗi đường truyền vì vậy chỉ cài phần gửi và nhận của nó. Dịch vụ ingest kiểm CRC, tính liên tục của seq và khóa chống trùng như nhau cho cả hai đường. Vì vậy ba bất biến ở Bảng~\ref{tab:invariants} vẫn đứng vững.
+
+Đường Wi-Fi buộc dịch vụ nghe trên mạng nội bộ thay cho 127.0.0.1, nên nó cần xác thực thiết bị trước khi mở cổng. Gói G9 mang việc xác thực ấy khi gắn Wi-Fi vào adapter \texttt{link} chung.
+
+% Mục 3.4 Đóng góp, viết mới ở mốc W48. Bảng tab:phases dời từ chap3.tex cũ (nhánh master), dòng 5-27;
+% cột Mục đổi tham chiếu theo vị trí mới của từng pha.
+\section{Đóng góp}
+\label{sec:contrib}
+Haitay ghép nhiều thành phần có sẵn, nên đóng góp của nhóm nằm ở phần tự xây và ở chuỗi dữ liệu có bảo đảm nối chúng lại.
+
+\subsection{Tự xây và dùng lại}
+Cột Người xây dựng của Bảng~\ref{tab:hops} đã tách hai phần ở từng chặng dữ liệu. Bảng~\ref{tab:build} gom lại theo lớp. Nhóm viết toàn bộ logic nghiệp vụ, còn ngăn xếp giao thức, khung web và cơ sở dữ liệu là thư viện của bên thứ ba. Cách chia này dồn công sức vào phần làm nên khác biệt của Haitay, tức đường dữ liệu có xác nhận từ cú chạm tay tới biểu đồ.
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.35}
+    \caption{Phần nhóm tự xây và phần dùng lại ở từng lớp}
+    \label{tab:build}
+    \begin{tabular}{>{\bfseries\raggedright\arraybackslash}m{2.2cm} >{\raggedright\arraybackslash}m{7.0cm} >{\raggedright\arraybackslash}m{5.0cm}}
+        \toprule
+        \rowcolor{haitayblue}
+        \textcolor{white}{Lớp} & \textcolor{white}{Nhóm xây dựng} & \textcolor{white}{Dùng lại} \\
+        \midrule
+        \rowcolor{haitayblue!8}
+        Thiết bị & Máy trạng thái đo giờ, chống nảy, vòng flash có CRC, thống kê Ao, lớp \texttt{pad} và lớp \texttt{link} & ESP-IDF, FreeRTOS, ngăn xếp NimBLE \cite{nimble:docs}, kênh chạm của ESP32-S3 \\
+        Gateway & Dịch vụ GATT riêng, bridge tự kết nối lại, giao thức ACK sau COMMIT & Thư viện bleak \cite{bleak:docs} \\
+        \rowcolor{haitayblue!8}
+        Server & Dịch vụ ingest kiểm CRC và seq, quy đổi giờ, gắn session với người dùng, API đọc & FastAPI \cite{fastapi:docs}, SQLite \cite{sqlite:docs} \\
+        Ứng dụng & Dashboard Ao5, Ao12, Ao100, lọc theo người dùng và session & Chart.js \cite{chartjs:docs}, Server-Sent Events \cite{whatwg:sse} \\
+        \rowcolor{haitayblue!8}
+        Kiểm chứng & Bộ mô phỏng Python, sketch Wokwi, bộ kịch bản sự cố & Trình mô phỏng Wokwi \cite{wokwi:docs}, matplotlib \cite{matplotlib:docs} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Bảng~\ref{tab:sim-scope} ở Chương~4 tách thêm một lớp nữa trong chính phần nhóm viết. Phần logic là mã thật và sẽ chuyển gần như nguyên vẹn sang firmware và máy chủ. Phần mô hình chỉ đứng thay phần cứng chưa có trong tay, như flash, sóng Bluetooth và tín hiệu pad. Vì vậy phần lớn công sức mô phỏng để lại mã dùng tiếp được.
+
+\subsection{Sản phẩm đã có}
+Tới giai đoạn tiền khả thi, nhóm đã có bốn sản phẩm kiểm chứng được, ghi ở Bảng~\ref{tab:evidence}. Mỗi dòng chỉ tới chỗ trình bày chi tiết, để người đọc tự kiểm lại từng con số.
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.35}
+    \caption{Sản phẩm đã có tới giai đoạn tiền khả thi}
+    \label{tab:evidence}
+    \begin{tabular}{>{\bfseries\raggedright\arraybackslash}m{2.8cm} >{\raggedright\arraybackslash}m{8.2cm} >{\raggedright\arraybackslash}m{3.2cm}}
+        \toprule
+        \rowcolor{haitayblue}
+        \textcolor{white}{Sản phẩm} & \textcolor{white}{Nội dung} & \textcolor{white}{Vị trí} \\
+        \midrule
+        \rowcolor{haitayblue!8}
+        Bộ yêu cầu 8+8 & F1 đến F8 và N1 đến N8; mỗi N có con số, đơn vị và cách kiểm chứng; mỗi mã truy vết tới use case và phép kiểm & Bảng~\ref{tab:nfr-spec}, \ref{tab:trace} \\
+        Giao thức đồng bộ & Bản ghi 16 byte, bốn lệnh GATT và ba bất biến: không ghi đè bản ghi chưa xác nhận, ACK sau COMMIT, khóa \texttt{(device\_id, seq)} & Bảng~\ref{tab:invariants}, \ref{tab:commands} \\
+        \rowcolor{haitayblue!8}
+        Bộ mô phỏng & 17 phép kiểm tra đều đạt; 6 ablation cho thấy bỏ cơ chế nào cũng vỡ một yêu cầu & Bảng~\ref{tab:sim-results}, \ref{tab:sim-ablation} \\
+        Prototype Wokwi & ESP32-S3 mô phỏng chạy máy trạng thái, CRC và Ao; 6 bản ghi đi tới SQLite, Ao5 ở hai đầu cùng là 3,30~s & Bảng~\ref{tab:wokwi} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Bảng~\ref{tab:phases} xếp cùng các sản phẩm ấy theo pha phân tích thiết kế. Cột cuối ghi mục chứa sản phẩm của từng pha.
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.35}
+    \caption{Các pha phân tích thiết kế và sản phẩm của từng pha}
+    \label{tab:phases}
+    \begin{tabular}{>{\bfseries\raggedright\arraybackslash}m{3.0cm} >{\raggedright\arraybackslash}m{4.6cm} >{\raggedright\arraybackslash}m{5.0cm} >{\centering\arraybackslash}m{1.4cm}}
+        \toprule
+        \rowcolor{haitayblue}
+        \textcolor{white}{Pha} & \textcolor{white}{Câu hỏi trả lời} & \textcolor{white}{Sản phẩm} & \textcolor{white}{Mục} \\
+        \midrule
+        \rowcolor{haitayblue!8}
+        Phân tích yêu cầu & Ai dùng hệ thống, để làm gì & Tác nhân, biểu đồ use case, đặc tả use case, bảng truy vết & \ref{sec:req} \\
+        Mô hình phân tích & Hệ thống quản lý những khái niệm nào, chúng thay đổi ra sao & Mô hình miền, biểu đồ hoạt động, biểu đồ trạng thái, biểu đồ tuần tự & \ref{sec:req}, \ref{sec:analysis} \\
+        \rowcolor{haitayblue!8}
+        Thiết kế kiến trúc & Hệ thống chia thành những khối nào, chạy ở đâu, nối với nhau bằng gì & Kiến trúc bốn lớp, công nghệ từng chặng, biểu đồ triển khai & \ref{sec:arch} \\
+        Thiết kế chi tiết thiết bị & Lắp và lập trình thiết bị thế nào & Vật tư, chân kết nối, đấu nối, module firmware, bản ghi, giao thức & \ref{sec:mgmt}, \ref{sec:analysis}, \ref{sec:data}, \ref{sec:dev-design} \\
+        \rowcolor{haitayblue!8}
+        Thiết kế chi tiết phần mềm máy tính & Lưu, phục vụ và hiển thị dữ liệu thế nào & Lớp thiết kế, biểu đồ thực thể liên kết, lược đồ CSDL, API, giao diện & \ref{sec:data}, \ref{sec:pc} \\
+        Tổng hợp quyết định & Vì sao dừng ở đúng điểm này & Độ co giãn theo giá và độ đơn giản, thử bỏ cơ chế, stack tối ưu, phương án bị loại & \ref{sec:decisions} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Điểm mới}
+Từng tính năng của Haitay đều đã xuất hiện ở đâu đó. Stackmat có hai pad \cite{ssw:stackmat,wca:timers}, csTimer có thống kê Ao \cite{cstimer}, và nhiều bản tự làm đã gửi giờ qua Bluetooth \cite{haitay:priorart}. Điều nhóm chưa tìm thấy trong các nguồn đã tra cứu là chuỗi nối các phần ấy thành một đường dữ liệu \cite{haitay:priorart}. Trên đường đó, thiết bị tự lưu, đồng bộ có xác nhận, còn máy tính giữ chuỗi thời gian lâu dài cho từng người dùng.
+
+Ao100 tính ngay trên một thiết bị độc lập cũng chưa tìm thấy trong các nguồn đó. Khoảng trống này nhỏ, vì tính năng ấy dễ thêm vào sản phẩm sẵn có. Đóng góp của nhóm vì thế nằm ở đường dữ liệu có bảo đảm và ở bằng chứng đo được cho bảo đảm ấy.
+
+\subsection{Phản hồi sau Checkpoint 1}
+Sau Checkpoint 1, giảng viên nêu ba điểm cần sửa trong báo cáo. Bảng~\ref{tab:feedback} ghi từng điểm, cách báo cáo trả lời và nơi người đọc tìm câu trả lời.
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.35}
+    \caption{Ba phản hồi sau Checkpoint 1 và câu trả lời của báo cáo}
+    \label{tab:feedback}
+    \begin{tabular}{>{\bfseries\raggedright\arraybackslash}m{3.3cm} >{\raggedright\arraybackslash}m{6.9cm} >{\raggedright\arraybackslash}m{4.0cm}}
+        \toprule
+        \rowcolor{haitayblue}
+        \textcolor{white}{Điểm được nêu} & \textcolor{white}{Cách báo cáo trả lời} & \textcolor{white}{Nơi trả lời} \\
+        \midrule
+        \rowcolor{haitayblue!8}
+        Thuật ngữ và kiến thức miền & Nhóm đối chiếu thuật ngữ của speedcubing và IoT với luật WCA, quy tắc của WSSA, bài giảng hoặc khuyến nghị ITU-T, và gắn trích dẫn tới nguồn đó. Hai khái niệm phần cứng chưa có nguồn mang nhãn chưa kiểm chứng. Thuật ngữ phần mềm thông dụng là định nghĩa làm việc của nhóm. Mục nghiệp vụ dùng cùng thuật ngữ để mô tả buổi luyện tập. & Bảng~\ref{tab:glossary}; Mục~\ref{sec:req} \\
+        Yêu cầu chức năng và phi chức năng còn mơ hồ & Tám chức năng có điều kiện hoàn thành mà người kiểm thử quan sát được. Tám chỉ tiêu phi chức năng đều có con số, đơn vị và cách kiểm chứng. & Bảng~\ref{tab:fr}; Bảng~\ref{tab:nfr} \\
+        \rowcolor{haitayblue!8}
+        Tiền khả thi của thiết bị, nhất là pad lá đồng & Nút bấm bệt đi trước để dựng UC1, còn nhóm thử lá đồng song song theo thang khả thi của pad, có ngưỡng và hạn. Nhóm chốt loại pad tại cổng SG3. & Mục~\ref{sec:preop}; Mục~\ref{sec:slots} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+% Mục 3.5 Quản lý và tiền vận hành. Quy trình, bảng cổng, thẻ gói việc, sổ gói việc và lịch viết mới
+% theo ledger/milestone-W48.md (bất biến I10, I11). Bốn tiểu mục sau dời nguyên văn từ chap5.tex cũ
+% (nhánh master), dòng 5-29, 59-84, 86-110, 112-141, hạ từ \section xuống \subsection.
+\section{Quản lý và tiền vận hành}
+\label{sec:mgmt}
+Bốn người, bốn tuần và một trần ngân sách là khung của mọi kế hoạch trong mục này. Quy trình Agile-Stage-Gate chia khung ấy thành năm cổng nghiệm thu và các sprint một tuần, và mỗi gói việc có một chủ.
+
+\subsection{Quy trình Agile-Stage-Gate}
+Nhóm làm theo quy trình lai Agile-Stage-Gate, ghép khung cổng của Stage-Gate với nhịp sprint của Agile \cite{cooper:asg}. Ở tầng trên, dự án đi qua năm cổng SG1 đến SG5, mỗi cổng là một lần quyết định đi tiếp hay dừng lại để sửa. Ở tầng dưới, quãng giữa hai cổng chia thành các sprint dài một tuần, ngắn hơn giới hạn một tháng của Scrum. Mỗi sprint cho ra bản tăng trưởng dùng được, đã qua kiểm tra \cite{scrum:guide}. Nhóm chốt độ dài sprint này ngày 28-11-2026, vì một tuần vừa khớp nhịp họp nhóm vừa đủ ngắn để sửa hướng trước cổng kế tiếp.
+
+Nhóm đặt cổng trùng mốc của môn học, nên mỗi lần qua cổng cũng là một lần nộp bài hoặc trình bày. Quy trình mười bước của môn học gắn mỗi bước với một sản phẩm đầu ra và một tiêu chí nghiệm thu \cite[tr.~7]{hust:it4735:ch5}. Nhóm lấy thẳng các tiêu chí đó làm điều kiện qua cổng, như Bảng~\ref{tab:gates} cho thấy. Cột cuối ghi mốc tương ứng ở Bảng~\ref{tab:milestones}.
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.35}
+    \caption{Năm cổng của dự án năm 2026 và tiêu chí qua cổng}
+    \label{tab:gates}
+    \begin{tabular}{>{\bfseries\raggedright\arraybackslash}m{2.2cm} >{\centering\arraybackslash}m{1.2cm} >{\centering\arraybackslash}m{1.5cm} >{\raggedright\arraybackslash}m{7.2cm} >{\centering\arraybackslash}m{1.2cm}}
+        \toprule
+        \rowcolor{haitayblue}
+        \textcolor{white}{Cổng} & \textcolor{white}{Ngày} & \textcolor{white}{Bước môn học} & \textcolor{white}{Tiêu chí qua cổng} & \textcolor{white}{Mốc} \\
+        \midrule
+        \rowcolor{haitayblue!8}
+        SG1 Đặc tả & 29-11 & 1 đến 4 & Chương 1 đến 3 hoàn chỉnh; F1 đến F8 và N1 đến N8 đã khóa; báo cáo dựng sạch & Không có \\
+        SG2 Mua đủ & 30-11 & 2 & Một bộ chạy được, khoảng 650.000 đồng, đã đặt mua trong trần 2.000.000 đồng & Mốc 1 \\
+        \rowcolor{haitayblue!8}
+        SG3 Prototype & 06-12 & 5 đến 7 & UC1 chạy trên nút bấm bệt; loại pad đã chốt; Wi-Fi của bộ mô phỏng chạy qua adapter \texttt{link} chung; dự kiến trùng Checkpoint 2 & Mốc 2 \\
+        SG4 Tích hợp & 13-12 & 5 đến 8 & Luồng thật từ pad tới SQLite và dashboard qua SSE; kịch bản S2 ở Bảng~\ref{tab:sim-results} chạy lại trên thiết bị thật & Mốc 3, 4 \\
+        \rowcolor{haitayblue!8}
+        SG5 Nghiệm thu & 20-12 & 8 đến 10 & Biên bản kiểm thử N1 đến N8; hệ thống chạy bằng một lệnh; chương 5, slide cuối và video dự phòng & Mốc 5 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Thẻ gói việc}
+PMI định nghĩa gói việc là mức thấp nhất của cấu trúc phân rã công việc. Đó là một khối việc có mã riêng và một đầu mối chịu trách nhiệm, đủ nhỏ để ước lượng, quản lý và đo \cite{pmi:wbs}. Nhóm viết mỗi gói thành một thẻ tám trường, với đúng một chủ và một sản phẩm có đường dẫn. Thẻ vì vậy cũng là hợp đồng bàn giao: người soát biết mình nhận gì, ở đâu và theo tiêu chí nào. Bảng~\ref{tab:wpcard} ghi quy tắc của từng trường, kèm gói G2 làm ví dụ.
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.35}
+    \caption{Tám trường của thẻ gói việc, ví dụ gói G2}
+    \label{tab:wpcard}
+    \begin{tabular}{>{\bfseries\raggedright\arraybackslash}m{2.4cm} >{\raggedright\arraybackslash}m{5.8cm} >{\raggedright\arraybackslash}m{6.0cm}}
+        \toprule
+        \rowcolor{haitayblue}
+        \textcolor{white}{Trường} & \textcolor{white}{Quy tắc} & \textcolor{white}{Ví dụ G2} \\
+        \midrule
+        \rowcolor{haitayblue!8}
+        Mã và tên & Chữ cái đầu tên chủ cộng số; tên là động từ cộng tân ngữ, tối đa 50 ký tự & G2 Chạy lõi UC1 của sketch trên bo thật \\
+        Chủ, người soát & Đúng một chủ; người soát là người dùng sản phẩm & Giang; Bảo soát vì bench B9 nạp chính bản dựng này \\
+        \rowcolor{haitayblue!8}
+        Cổng và tuần & Thuộc một cổng, làm trong một tuần & SG3, tuần W49 \\
+        Đầu vào & Mã gói việc hoặc quyết định đã khóa & G1; quyết định dựng UC1 trên nút bấm bệt trước \\
+        \rowcolor{haitayblue!8}
+        Sản phẩm & Đường dẫn tệp sản phẩm & Mã nguồn trong \texttt{code/firmware/}, bản dựng \texttt{fw01} trong \texttt{code/src/build/} \\
+        Nghiệm thu & Tối đa ba phép kiểm đo được & 12 lượt solve đi đúng sơ đồ ở Hình~\ref{fig:fsm}. 20 lần chạm dưới 1,5~s không làm máy sẵn sàng. 20 lần giữ 1,5~s đều làm máy sẵn sàng \\
+        \rowcolor{haitayblue!8}
+        Cỡ & Làm xong trong 90 phút công sức của chủ gói, với agent và công cụ lập trình; lớn hơn thì tách. Thời gian máy tự chạy ghi riêng & 90 phút \\
+        Độ đảo ngược & Khó đảo hoặc dễ đảo; kèm phương án lùi & Dễ đảo; lùi về sketch Wokwi nạp lên bo thật \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Sổ gói việc và lịch}
+Sổ gói việc gồm 36 gói cho bốn thành viên, ghi ở Bảng~\ref{tab:wpreg}. Chữ cái đầu mã là tên chủ gói: H là Hưng, G là Giang, B là Bảo, M là Minh. Theo thời gian, Bảng~\ref{tab:gantt} xếp gói việc theo từng thành viên và từng tuần, mỗi ô tối đa bốn gói. Theo không gian, mỗi người sở hữu một thư mục, nên hai người luôn ghi vào hai nơi khác nhau.
+
+\begin{table}[H]
+    \centering
+    \small
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.25}
+    \caption{Sổ gói việc của bốn thành viên}
+    \label{tab:wpreg}
+    \begin{tabular}{>{\bfseries\raggedright\arraybackslash}m{0.8cm} >{\raggedright\arraybackslash}m{5.0cm} >{\centering\arraybackslash}m{0.9cm} @{\hspace{14pt}} >{\bfseries\raggedright\arraybackslash}m{0.8cm} >{\raggedright\arraybackslash}m{5.0cm} >{\centering\arraybackslash}m{0.9cm}}
+        \toprule
+        \rowcolor{haitayblue}
+        \textcolor{white}{Mã} & \textcolor{white}{Gói việc} & \textcolor{white}{Tuần} & \textcolor{white}{Mã} & \textcolor{white}{Gói việc} & \textcolor{white}{Tuần} \\
+        \midrule
+        \rowcolor{haitayblue!8}
+        H1 & Chốt trần mua và thang khả thi của pad & W48 & G1 & Lắp mạch theo bảng chân, ghi pinmap & W49 \\
+        H2 & Định vị IoT và khóa yêu cầu 8+8 & W48 & G2 & Chạy lõi UC1 của sketch trên bo thật & W49 \\
+        \rowcolor{haitayblue!8}
+        H3 & Dựng chương 3, sắp lại chương 4 và 5 & W48 & G3 & Dựng lớp pad hai driver chung một hợp đồng & W49 \\
+        H4 & Thêm trích dẫn, xử lý phản hồi của giảng viên & W48 & G4 & Ghi vòng flash có CRC, khôi phục sau cắt điện & W50 \\
+        \rowcolor{haitayblue!8}
+        H5 & Đóng băng hợp đồng v1 và adapter \texttt{link} chung & W49 & G5 & Dựng GATT: SYNC, ACK, SET\_TIME & W50 \\
+        H6 & Sửa bộ mô phỏng: vòng flash, Wi-Fi, thiết bị ảo & W49 & G6 & Đo thời gian xóa sector trên bo thật & W50 \\
+        \rowcolor{haitayblue!8}
+        H7 & Dựng dashboard UC2 trên dữ liệu mẫu & W49 & G7 & Chuyển user, WIPE sau ACK, giao bản RC & W50 \\
+        H8 & Nối dashboard vào API thật và SSE & W50 & G8 & Sửa lỗi QA, đóng băng firmware & W51 \\
+        \rowcolor{haitayblue!8}
+        H9 & Hoàn thiện chương 4 bằng số đo thật & W50 & G9 & Gắn Wi-Fi vào adapter \texttt{link} chung & W51 \\
+        H10 & Viết chương 5, slide cuối, video dự phòng & W51 & M1 & Mua bộ chạy được đầu tiên và 2 nút bấm bệt & W48 \\
+        \rowcolor{haitayblue!8}
+        B1 & Thử FastAPI: ingest, SQLite, ACK sau COMMIT & W49 & M2 & Mua 2 bo ESP32-S3 cho máy QA và máy dự phòng & W49 \\
+        B2 & Thử bleak: đọc GATT từ thiết bị mẫu & W49 & M3 & Mua 2 bộ pad và 4 nút bấm bệt & W49 \\
+        \rowcolor{haitayblue!8}
+        B3 & Viết API đọc cho dashboard & W49 & M4 & Mua màn, DS3231, vỏ in bản hai; MPR121 khi cần & W50 \\
+        B4 & Nối bridge BLE với thiết bị thật & W50 & M5 & Thử pad lá đồng, đo trễ chạm trên bo 2 & W49 \\
+        \rowcolor{haitayblue!8}
+        B5 & Gắn session với người dùng, PIN tùy chọn & W50 & M6 & Kiểm nhận bộ 2 và 3, gắn mã thiết bị, bàn giao & W50 \\
+        B6 & Đẩy cập nhật bằng SSE & W50 & M7 & Chạy nghiệm thu N1 đến N8 trên bench & W51 \\
+        \rowcolor{haitayblue!8}
+        B7 & Đóng gói chạy một lệnh, sao lưu và khôi phục & W51 & M8 & Lập biên bản QA, gate tiền bàn giao & W51 \\
+        B8 & Sửa lỗi QA phía máy tính & W51 & B9 & Tối ưu bench tích hợp phần mềm lên phần cứng & W50 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.35}
+    \caption{Lịch gói việc theo người và tuần, năm 2026}
+    \label{tab:gantt}
+    \begin{tabular}{>{\bfseries\raggedright\arraybackslash}m{3.4cm} >{\raggedright\arraybackslash}m{2.3cm} >{\raggedright\arraybackslash}m{2.1cm} >{\raggedright\arraybackslash}m{2.1cm} >{\raggedright\arraybackslash}m{2.1cm} >{\centering\arraybackslash}m{0.9cm}}
+        \toprule
+        \rowcolor{haitayblue}
+        \textcolor{white}{Người (thư mục)} & \textcolor{white}{W48, 28-11 đến 30-11} & \textcolor{white}{W49, 01-12 đến 06-12} & \textcolor{white}{W50, 07-12 đến 13-12} & \textcolor{white}{W51, 14-12 đến 20-12} & \textcolor{white}{Tổng} \\
+        \midrule
+        \rowcolor{haitayblue!8}
+        Hưng (\texttt{writing}, \texttt{presentation}, \texttt{code/sim}, \texttt{code/web}) & H1 H2 H3 H4 & H5 H6 H7 & H8 H9 & H10 & 10 \\
+        Giang (\texttt{code/firmware}, \texttt{code/hardware}) & & G1 G2 G3 & G4 G5 G6 G7 & G8 G9 & 9 \\
+        \rowcolor{haitayblue!8}
+        Bảo (\texttt{code/pc}, \texttt{code/api}, \texttt{code/bench}) & & B1 B2 B3 & B4 B5 B6 B9 & B7 B8 & 9 \\
+        Minh (\texttt{code/tests}, \texttt{code/qa}, \texttt{code/procurement}) & M1 & M2 M3 M5 & M4 M6 & M7 M8 & 8 \\
+        \midrule
+        Cổng & SG1 Đặc tả 29-11; SG2 Mua đủ 30-11 & SG3 Prototype 06-12 & SG4 Tích hợp 13-12 & SG5 Nghiệm thu 20-12 & \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Sổ gói việc này đạt cả hai giới hạn mà nhóm tự đặt ra. Hưng giữ nhiều gói nhất với 10 gói, đúng mức trần cả dự án, và có 4 gói ở tuần W48, đúng mức trần mỗi tuần. Giang và Bảo giữ 9 gói, Minh giữ 8 gói, và tuần nặng nhất của họ là W50, khi Giang và Bảo cùng có 4 gói, vừa đúng mức trần. Việc của Hưng dồn vào tuần đầu vì đặc tả phải xong trước khi linh kiện về, rồi nhẹ dần khi firmware và phần mềm máy tính vào nhịp. Từ ngày 30-11, mỗi gói làm xong trong 90 phút công sức, vì nhóm làm cùng agent và công cụ lập trình.
+
+Phần của Giang đi theo một chuỗi thẳng. Lõi đo giờ đã chạy trong sketch Wokwi, nên G2 chuyển nó lên bo thật, rồi mỗi gói sau trả lời một câu hỏi mà chỉ phần cứng trả lời được: vòng flash thật ở G4, Bluetooth LE ở G5 và thời gian xóa sector ở G6. Phần của Minh đi theo nhịp mua trước, kiểm sau: bốn gói M1 đến M4 chỉ căn giá, đặt hàng và lưu chứng từ, M5 thử lá đồng trên bo thứ hai, M6 kiểm nhận bộ 2 và 3, còn M7, M8 chạy nghiệm thu và gate trước khi bàn giao. Bộ đầu đi thẳng tới Giang kèm biên nhận của M1, nên hai luồng không phải chờ nhau.
+
+\subsection{Phân công theo lớp kiến trúc}
+Nhóm chia việc theo bốn lớp của Hình~\ref{fig:arch}, để mỗi người sở hữu một ranh giới giao tiếp rõ ràng. Cột cuối ghi sản phẩm mà mỗi vai trò chịu trách nhiệm nộp.
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.4}
+    \caption{Phân công công việc}
+    \label{tab:roles}
+    \begin{tabular}{>{\bfseries\raggedright\arraybackslash}m{3.0cm} >{\raggedright\arraybackslash}m{3.0cm} >{\raggedright\arraybackslash}m{4.0cm} >{\raggedright\arraybackslash}m{4.0cm}}
+        \toprule
+        \rowcolor{haitayblue}
+        \textcolor{white}{Thành viên} & \textcolor{white}{Vai trò} & \textcolor{white}{Phạm vi} & \textcolor{white}{Sản phẩm chịu trách nhiệm} \\
+        \midrule
+        \rowcolor{haitayblue!8}
+        Phạm Gia Hưng & Trưởng nhóm, frontend & Đặc tả, thiết kế, mô phỏng, dashboard web, định nghĩa dữ liệu để luồng thông suốt và dashboard dễ đọc & Báo cáo, bộ mô phỏng, dashboard, đặc tả dữ liệu hiển thị \\
+        Đỗ Trường Giang & Backend phần cứng & Lắp mạch, firmware ESP-IDF, triển khai logic đo giờ, lưu trữ và Bluetooth LE & Bảng chân kết nối, mã firmware \\
+        \rowcolor{haitayblue!8}
+        Nguyễn Anh Bảo & Backend phần mềm & Bridge BLE, dịch vụ ingest, API REST, SQLite, triển khai logic đồng bộ, tối ưu bench tích hợp & Danh sách API, bridge, lược đồ CSDL, bench \\
+        Dương Thanh Minh & Mua sắm, kiểm thử và QA & Căn giá và mua linh kiện, kiểm nhận thiết bị; đo độ trễ, cắt điện, rơi kết nối, chạy thử 24 giờ & Chứng từ mua, biên bản kiểm thử, nhật ký đo \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Ranh giới giữa các vai trò chính là các hợp đồng dữ liệu đã chốt ở Chương~4 và Chương~5. Thiết bị và backend gặp nhau ở bố cục bản ghi và dịch vụ GATT, còn backend và giao diện gặp nhau ở danh sách điểm cuối API. Mã mô phỏng giữ vai trò bản tham chiếu chung, nên mỗi người có thể kiểm tra phần mình mà không cần chờ người khác.
+
+\subsection{Rủi ro và khó khăn}
+Rủi ro lớn nhất của Haitay nằm ở phần cứng và Bluetooth, vì mô phỏng chưa chạm tới hai phần này. Bảng~\ref{tab:risks} xếp rủi ro theo mức ảnh hưởng, mỗi dòng kèm biện pháp đã chọn.
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.35}
+    \caption{Sổ rủi ro hiện tại}
+    \label{tab:risks}
+    \begin{tabular}{>{\bfseries\raggedright\arraybackslash}m{0.8cm} >{\raggedright\arraybackslash}m{5.0cm} >{\centering\arraybackslash}m{1.2cm} >{\raggedright\arraybackslash}m{7.0cm}}
+        \toprule
+        \rowcolor{haitayblue}
+        \textcolor{white}{Mã} & \textcolor{white}{Rủi ro} & \textcolor{white}{Mức} & \textcolor{white}{Biện pháp} \\
+        \midrule
+        \rowcolor{haitayblue!8}
+        R1 & Lệnh xóa sector flash làm treo task điển hình 70~ms, tối đa 500~ms \cite{espressif:s3wroom1:ds} & Trung bình & Chỉ xóa sector đã ACK lúc thiết bị Chờ; ngắt chạm và GPTimer đặt trong IRAM. Vì lệnh xóa dài nhất 500~ms còn nhịp giữ hai pad để vào Sẵn sàng dài 1.500~ms, một lệnh xóa bắt đầu từ trạng thái Chờ luôn xong trước lúc nhấc tay bấm giờ ít nhất 1.000~ms \\
+        R2 & Bluetooth LE mất nhiều thời gian hơn dự kiến & Cao & Giao thức đã chốt và kiểm thử bằng mô phỏng; dựng GATT tối thiểu trong tuần đầu; Wi-Fi gửi thẳng tới ingest là phương án thay thế; hai đường cùng cài adapter \texttt{link} chung của gói H5, Wi-Fi ở gói G9 \\
+        \rowcolor{haitayblue!8}
+        R3 & Cảm biến chạm kích hoạt sai khi tay ẩm hoặc gần bộ sạc & Trung bình & Hiệu chuẩn ngưỡng khi khởi động, hysteresis, chống nảy; MPR121 là linh kiện cứu trong nhánh lá đồng, còn nút bấm bệt là phương án thay thế \\
+        R4 & Đo độ trễ tuyệt đối cần thiết bị tham chiếu & Trung bình & Dùng máy phân tích logic giá rẻ và camera 240 hình mỗi giây \\
+        \rowcolor{haitayblue!8}
+        R5 & Wokwi chưa cài đặt Bluetooth, và tài liệu của nó không nêu cảm ứng điện dung \cite{wokwi:esp32} & Thấp & Dùng nút nhấn thay pad, xuất bản ghi qua cổng nối tiếp rồi nạp vào mô phỏng Python \\
+        R6 & Trễ tiến độ do dồn tích hợp về cuối & Trung bình & Tích hợp hai tuần một lần trên bộ mô phỏng chung \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Mốc tiếp theo}
+Các mốc dưới đây nối tiếp kết quả mô phỏng và hướng tới buổi báo cáo tiến độ tiếp theo, nơi nhóm cần trình diễn luồng dữ liệu với thiết bị thật.
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.35}
+    \caption{Mốc công việc sau checkpoint 1}
+    \label{tab:milestones}
+    \begin{tabular}{>{\bfseries\raggedright\arraybackslash}m{1.4cm} >{\raggedright\arraybackslash}m{6.4cm} >{\raggedright\arraybackslash}m{6.2cm}}
+        \toprule
+        \rowcolor{haitayblue}
+        \textcolor{white}{Mốc} & \textcolor{white}{Nội dung} & \textcolor{white}{Bằng chứng hoàn thành} \\
+        \midrule
+        \rowcolor{haitayblue!8}
+        Mốc 1 & Đặt linh kiện; chạy sketch trên Wokwi & Hóa đơn đặt hàng; ảnh Wokwi và tệp log nạp được vào SQLite \\
+        Mốc 2 & Firmware đo giờ trên bo thật, màn hình hiện Ao5 và Ao12 & Video 12 lượt solve; số liệu T1 đo thật \\
+        \rowcolor{haitayblue!8}
+        Mốc 3 & Dịch vụ GATT và bridge bleak; ingest qua REST & Luồng thật từ pad tới SQLite; S2 chạy lại với thiết bị thật \\
+        Mốc 4 & Dashboard Chart.js với SSE trên bộ dữ liệu mẫu 90 ngày & Ảnh chụp màn hình; kịch bản demo \\
+        \rowcolor{haitayblue!8}
+        Mốc 5 & Kiểm thử cắt điện, rơi kết nối, chạy 24 giờ & Biên bản kiểm thử với các chỉ tiêu N1 đến N8 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Các điểm cần đồng thuận}
+Báo cáo này đóng vai trò bản đặc tả chung của nhóm. Những điểm dưới đây đã có đề xuất nhưng chưa được cả nhóm xác nhận, nên cần chốt trong buổi họp tới để mọi người cùng làm trên một nền.
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.35}
+    \caption{Quyết định chờ nhóm xác nhận}
+    \label{tab:consensus}
+    \begin{tabular}{>{\bfseries\raggedright\arraybackslash}m{3.2cm} >{\raggedright\arraybackslash}m{6.6cm} >{\raggedright\arraybackslash}m{4.2cm}}
+        \toprule
+        \rowcolor{haitayblue}
+        \textcolor{white}{Điểm} & \textcolor{white}{Đề xuất} & \textcolor{white}{Ảnh hưởng tới} \\
+        \midrule
+        \rowcolor{haitayblue!8}
+        Sketch Wokwi & Sửa phép so sánh mốc giờ có dấu 32 bit trước khi chạy dài & Mô phỏng Wokwi \\
+        Màn hình & TFT 1,54 inch trên SPI thay OLED 0,96 inch trên I2C & Danh mục vật tư, bảng chân \\
+        \rowcolor{haitayblue!8}
+        Bố cục bản ghi & 16 byte, nhật ký chỉ ghi thêm, bản ghi sửa trỏ tới seq & Firmware, backend \\
+        Chặng gateway tới server & HTTP/REST thay MQTT & Backend, bài lab của môn \\
+        \rowcolor{haitayblue!8}
+        Kho mã & Một kho chung, nhánh riêng, xem chéo trước khi hợp nhất & Quy trình làm việc \\
+        Dụng cụ đo & Chốt ngày 02-12-2026: máy phân tích logic, rơ-le cắt nguồn và ampe kế nằm ngoài bảng vật tư và dời sang Checkpoint 2, nên phần đo trễ của gói M5 cùng các số đo của G6 và M7 được báo cáo trong một phụ lục của Checkpoint 2 thay vì ở mốc này & Kiểm thử, ngân sách \\
+        \rowcolor{haitayblue!8}
+        Bản bo ESP32-S3 & Chốt ngày 02-12-2026: mua bản N16, giá 265.000 đồng, không có PSRAM và chịu 85~$^{\circ}$C, thay cho bản N16R8 mà Bảng~\ref{tab:bom} đang lấy giá. Bản R8 chỉ hơn ở PSRAM Octal mà firmware không dùng tới, lại hạ dải nhiệt xuống 65~$^{\circ}$C, nên bản bền hơn cũng là bản rẻ hơn & Danh mục vật tư, tổng tiền \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Khi các điểm này được chốt, bản đặc tả trở thành căn cứ chung cho cả bốn vai trò. Bài trình bày checkpoint cũng được rút trực tiếp từ đây, nên mỗi slide đều có chỗ dựa trong báo cáo.
+
+% Tiểu mục Tiền vận hành của mục 3.5: trần mua (bất biến I7), ngân sách điện cho buổi 210 phút,
+% thang khả thi của pad (bất biến I14) và kế hoạch học. Gói việc H1, viết ngày 29-11-2026.
+% Bảng vật tư dời nguyên dòng từ chap3.tex cũ (nhánh master, dòng 497-528); chú thích bảng và lời dẫn đổi theo I7.
+\subsection{Tiền vận hành}
+\label{sec:preop}
+Tiền vận hành là phần chuẩn bị trước khi prototype đầu tiên chạy. Mỗi việc ở đây gắn với một gói việc và một cổng, nên cả bốn người biết mình làm gì trước ngày 06-12-2026.
+
+\paragraph{Trần mua.}
+Bảng~\ref{tab:bom} là trần số lượng, không phải danh sách phải mua hết. Mọi linh kiện có tối đa hai bản. Hai linh kiện nằm trên đường đo giờ, gồm bo ESP32-S3 và bộ pad, có tối đa ba bản, nhiều hơn kế hoạch đầu một bản mỗi loại. Đơn giá lấy từ báo cáo nghiên cứu nền \cite{haitay:priorart}, ghi theo trang bán hàng vào tháng 10 năm 2026 và chưa có ngày niêm yết. Dòng có dấu * là ước lượng, nên nhóm thay bằng báo giá thật khi đặt hàng. Tổng của bảng là 1.775.000 đồng, còn trần tiền là 2.000.000 đồng, nên khoảng dư là 225.000 đồng.
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.35}
+    \caption{Danh mục vật tư và trần số lượng ($^\dagger$: nằm trên đường đo giờ, trần ba bản)}
+    \label{tab:bom}
+    \begin{tabular}{>{\raggedright\arraybackslash}m{3.4cm} >{\raggedright\arraybackslash}m{3.5cm} >{\centering\arraybackslash}m{0.6cm} >{\raggedleft\arraybackslash}m{1.6cm} >{\raggedleft\arraybackslash}m{1.7cm} >{\raggedright\arraybackslash}m{2.7cm}}
+        \toprule
+        \rowcolor{haitayblue}
+        \textcolor{white}{Linh kiện} & \textcolor{white}{Thông số quyết định} & \textcolor{white}{SL} & \textcolor{white}{Đơn giá (đ)} & \textcolor{white}{Thành tiền (đ)} & \textcolor{white}{Lý do chọn} \\
+        \midrule
+        \rowcolor{haitayblue!8}
+        Bo phát triển ESP32-S3$^\dagger$ & Bluetooth 5 (LE), 14 kênh chạm, USB-C & 3 & 295.000 & 885.000 & Mục 2.3; bộ não duy nhất \\
+        Màn hình TFT IPS 1,54 inch ST7789 & 240$\times$240, SPI & 2 & 85.000 & 170.000 & Đọc rõ hơn OLED 0,96 inch, không chiếm bus I2C \\
+        \rowcolor{haitayblue!8}
+        Phân vùng flash 12~KB trong module & 768 ô, xóa theo sector 4~KB & 3 & 0 & 0 & Có sẵn trong mỗi bo \\
+        Module DS3231 kèm pin CR2032 & $\pm 2$~ppm, I2C & 2 & 44.000 & 88.000 & Giữ giờ khi rút cáp \\
+        \rowcolor{haitayblue!8}
+        Module MPR121 & 12 kênh chạm, I2C & 2 & 25.000 & 50.000 & Linh kiện cứu nếu kênh chạm có sẵn nhiễu \\
+        Lá đồng, dây, ba nút nhấn$^\dagger$ & Lá đồng dán, nút lõm 6~mm & 3 & 130.000* & 390.000 & Hai pad và ba nút chức năng \\
+        \rowcolor{haitayblue!8}
+        Vỏ in 3D & Khoảng 120~g nhựa mỗi lần in & 2 & 96.000 & 192.000 & Thân máy dạng thanh ngang \\
+        \midrule
+        \multicolumn{4}{l}{\textbf{Tổng}} & \textbf{1.775.000} & Chưa gồm vận chuyển \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Ba bo ESP32-S3 có ba chủ: một bo ở bàn hàn của Giang, một bo cho Minh kiểm thử, một bo giữ nguyên cho buổi demo. Bo hoặc bộ pad hỏng thì UC1 dừng hẳn, nên hai thứ này có bản thứ ba. Màn hình mất thì thời gian vẫn hiện trên dashboard, và DS3231 mất thì mốc giờ chỉ phải ước lượng, nên hai thứ này dừng ở hai bản.
+
+Tính riêng một bộ chạy được và bỏ MPR121, Haitay tốn khoảng 650.000 đồng. Stackmat G5 có giá 900.000 đến 950.000 đồng và chỉ lưu thời gian tốt nhất \cite{haitay:priorart}. Dụng cụ đo cho N1, N3, N5 và gói M7 nằm ngoài bảng vật tư. Đó là máy phân tích logic, rơ-le cắt nguồn và ampe kế, và Bảng~\ref{tab:consensus} ghi việc chốt nguồn của chúng.
+
+Quy định WCA đòi timer thi đấu nằm trong danh sách được chấp thuận \cite{wca:regs}. Theo bài đăng của WCA, danh sách hiện đòi chế độ hai pad và cho dùng StackMat Pro G4 lẫn G3 \cite{wca:timers}. Haitay là timer luyện tập, nên nó bổ trợ Stackmat chứ không thay Stackmat trong thi đấu. Giá trị của máy nằm ở thời gian người chơi: mỗi lượt solve đi thẳng tới biểu đồ, không cần nhập tay hay tự tính trung bình. Dữ liệu ở lại trên máy tính của người chơi, nên hệ thống không phát sinh phí dịch vụ.
+
+\paragraph{Thứ tự mua.}
+Minh mua theo bốn gói M1 đến M4, và cộng dồn của từng gói đều nằm dưới trần tiền. Mỗi gói chỉ làm ba việc: căn giá ở ít nhất hai shop, đặt hàng, rồi lưu hóa đơn và ảnh nhận hàng vào \texttt{code/procurement/}. Gói M1 là một bộ chạy được, khoảng 650.000 đồng, gồm một bo ESP32-S3, một màn TFT, một DS3231, một bộ pad và một vỏ in, cộng hai nút bấm bệt. Phân vùng flash nằm sẵn trong bo, còn MPR121 chưa mua ở gói này. Minh đặt bộ đầu trước ngày 30-11-2026, để cổng SG2 đạt và Giang có linh kiện cho G1, G2 từ ngày 01-12-2026. Gói M2 và M3 thêm hai bo và hai bộ pad, tức bản thứ hai và thứ ba của hai linh kiện trên đường đo giờ. Gói M4 mua phần còn lại sau cổng SG3, nên MPR121 chỉ được mua khi bậc cứu của thang pad cần đến. Bộ đầu đi thẳng tới Giang kèm biên nhận của M1 và được bật nguồn ở gói G1, còn bộ 2 và 3 được kiểm nhận ở gói M6.
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.35}
+    \caption{Bốn gói mua trong trần 2.000.000 đồng, theo giá kiểm ngày 29-11 với bo bản N16}
+    \label{tab:buyorder}
+    \begin{tabular}{>{\centering\arraybackslash}m{0.9cm} >{\raggedright\arraybackslash}m{6.2cm} >{\raggedleft\arraybackslash}m{1.9cm} >{\raggedleft\arraybackslash}m{2.1cm} >{\raggedright\arraybackslash}m{2.6cm}}
+        \toprule
+        \rowcolor{haitayblue}
+        \textcolor{white}{Gói} & \textcolor{white}{Mua gì (đồng)} & \textcolor{white}{Tiền (đ)} & \textcolor{white}{Cộng dồn (đ)} & \textcolor{white}{Mốc} \\
+        \midrule
+        \rowcolor{haitayblue!8}
+        M1 & Một bộ chạy được (640.000) và 2 nút bấm bệt (60.000) & 700.000 & 700.000 & 30-11-2026, cổng SG2 \\
+        M2 & 2 bo ESP32-S3 bản N16 (530.000) & 530.000 & 1.230.000 & Tuần W49 \\
+        \rowcolor{haitayblue!8}
+        M3 & 2 bộ pad (260.000), 4 nút bấm bệt (120.000) & 380.000 & 1.610.000 & Tuần W49 \\
+        M4 & Màn TFT (105.000), DS3231 (44.000), vỏ in (96.000), 2 MPR121 khi cần (50.000) & 295.000 & 1.905.000 & Tuần W50, sau SG3 \\
+        \midrule
+        \multicolumn{3}{l}{\textbf{Tổng, dưới trần 2.000.000}} & \textbf{1.905.000} & Dư 95.000 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\paragraph{Nút bấm bệt.}
+Nút bấm bệt là phương án thay thế của pad (mục~\ref{sec:slots}), nên nhóm trả khoản này từ khoảng dư và để ngoài Bảng~\ref{tab:bom}. Loại chọn là nút nhấn nhả vỏ kim loại phi 16~mm, đầu phẳng, mã BN16HF, giá 30.000 đồng một nút và còn 400 nút trong kho \cite{linhkiendientu:bn16hf}. Đầu phẳng để bàn tay đặt nghỉ lên nút mà không vướng gờ. Mỗi máy có hai pad, nên ba máy cần sáu nút, giá 180.000 đồng. Tổng mới là 1.775.000 cộng 180.000, bằng 1.955.000 đồng, dưới trần 2.000.000 đồng và còn dư 45.000 đồng. Trang bán hàng không ghi lực nhấn, nên Giang kiểm cảm giác tay của nút ở gói G2.
+
+Giá kiểm lại ngày 29-11-2026 lệch khỏi bảng ở hai dòng. Màn TFT nay là 105.000 đồng \cite{hshop:st7789}, cao hơn bảng 20.000 đồng một màn. Bo phát triển trên hshop có ba bản: N4 giá 235.000 đồng, N16 giá 265.000 đồng và N16R8 giá 295.000 đồng \cite{hshop:mkek01}.
+
+Bảng đang lấy giá bản N16R8, là bản có PSRAM Octal và chỉ chịu tới 65~$^{\circ}$C. Bản N16 không có PSRAM và chịu 85~$^{\circ}$C như bản N8 của thiết kế \cite{espressif:s3wroom1:ds}. Vì vậy ngày 02-12-2026 nhóm chốt mua bản N16, như Bảng~\ref{tab:consensus} ghi.
+
+Với bản N16, ba bo bớt 90.000 đồng và hai màn thêm 40.000 đồng, nên tổng dự kiến gồm cả nút bấm bệt là 1.905.000 đồng và dư 95.000 đồng. Bảng~\ref{tab:buyorder} chia đúng tổng ấy theo bốn gói mua. Bảng~\ref{tab:bom} vẫn giữ giá trần 295.000 đồng cho mỗi bo, nên tổng 1.775.000 đồng của bảng đứng yên và còn chỗ nếu giá bo tăng.
+
+\paragraph{Ngân sách điện.}
+Buổi tập dài 210 phút, nên sạc dự phòng phải cấp đủ điện từ đầu đến cuối. Nhóm tính cận trên của dòng điện từ datasheet ESP32-S3 \cite{espressif:s3:ds}, theo các bảng đo ở 3,3~V. Nhóm lấy dòng 5~V bằng dòng 3,3~V, tức coi bo dùng bộ ổn áp tuyến tính, là trường hợp xấu nhất. Cận trên cộng cả hai giá trị xấu nhất, gồm CPU chạy hết công suất và Bluetooth LE phát liên tục, nên số thật thường thấp hơn. Bảng~\ref{tab:power} liệt kê bốn khối.
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.35}
+    \caption{Cận trên dòng điện của một máy ở 3,3~V}
+    \label{tab:power}
+    \begin{tabular}{>{\raggedright\arraybackslash}m{5.4cm} >{\raggedleft\arraybackslash}m{1.8cm} >{\raggedright\arraybackslash}m{6.4cm}}
+        \toprule
+        \rowcolor{haitayblue}
+        \textcolor{white}{Khối} & \textcolor{white}{Dòng (mA)} & \textcolor{white}{Cơ sở} \\
+        \midrule
+        \rowcolor{haitayblue!8}
+        ESP32-S3, hai lõi 240~MHz, mọi xung ngoại vi bật & 107,9 & Bảng 5-9 của datasheet, cột Typ2 \cite{espressif:s3:ds} \\
+        Bluetooth LE phát 0~dBm, chu kỳ 100\% & 176 & Bảng 5-8 của datasheet, giá trị đỉnh \cite{espressif:s3:ds} \\
+        \rowcolor{haitayblue!8}
+        Màn TFT 1,54 inch kèm đèn nền & 80 & 0,265~W chia 3,3~V \cite{lcdwiki:ips154} \\
+        Module DS3231 & 0,2 & Mức lớn nhất ở 3,63~V \cite{adi:ds3231:ds} \\
+        \midrule
+        \textbf{Tổng, làm tròn lên} & \textbf{365} & \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Dòng 365~mA nhân với 210 phút, tức 3,5 giờ, cho khoảng 1.280~mAh ở 5~V. Dung lượng ghi trên sạc dự phòng tính theo cell 3,6~V. Anker nêu mức hao khoảng 10 đến 15\% khi chuyển đổi và khoảng 5\% trên dây \cite{anker:silkscreen}. Lấy 15\% và 5\%, một mAh ghi trên vỏ cho khoảng 0,58~mAh ở 5~V, nên buổi tập cần sạc dự phòng ghi từ khoảng 2.200~mAh. Loại 5.000~mAh cho biên hơn 2,2 lần, còn loại 10.000~mAh cho biên hơn 4,5 lần. Nhóm chọn loại từ 5.000~mAh, cổng ra 5~V từ 1~A.
+
+Sạc dự phòng có thể tự tắt cổng ra khi tải quá nhẹ. Anker ghi rằng pin cần thiết bị rút ít nhất 30 đến 90~mA để tiếp tục cấp điện \cite{anker:lowcurrent}. Khi máy chờ ở 80~MHz, bảng 5-9 của datasheet cho 22,0~mA \cite{espressif:s3:ds} và đèn nền cho 45,1~mA \cite{lcdwiki:ips154}, tổng khoảng 67~mA, nằm trong dải đó. Nếu cổng ra vẫn tắt giữa buổi, nhóm đổi sang loại sạc có chế độ dòng thấp, vì chế độ ấy của hãng bỏ qua cơ chế tắt này \cite{anker:lowcurrent}. Gói M7 chạy trọn buổi 210 phút trên sạc dự phòng thật và đo dòng bằng ampe kế.
+
+\paragraph{Thang khả thi của pad.}
+Pad là một trong hai khe rủi ro cao nhất của kiến trúc. Nhóm xếp ba bậc thử, và Bảng~\ref{tab:ladder} ghi cho mỗi bậc điều được thử, ngưỡng đạt, người giữ gói việc và việc xảy ra khi bậc trượt. Datasheet ghi cảm biến chạm của ESP32-S3 chưa qua phép thử nhiễu dẫn và có phạm vi ứng dụng hạn chế \cite{espressif:s3:ds}, nên bậc an toàn đi trước. Ngưỡng của lá đồng là đề xuất, và trưởng nhóm chốt số cuối tại cổng SG3 ngày 06-12-2026, cùng lúc nhóm chốt loại pad.
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.35}
+    \caption{Thang khả thi của pad: ba bậc, ngưỡng đạt và việc khi trượt}
+    \label{tab:ladder}
+    \begin{tabular}{>{\bfseries\raggedright\arraybackslash}m{1.9cm} >{\raggedright\arraybackslash}m{3.6cm} >{\raggedright\arraybackslash}m{3.5cm} >{\raggedright\arraybackslash}m{1.8cm} >{\raggedright\arraybackslash}m{2.7cm}}
+        \toprule
+        \rowcolor{haitayblue}
+        \textcolor{white}{Bậc} & \textcolor{white}{Kiểm gì} & \textcolor{white}{Ngưỡng đạt} & \textcolor{white}{Gói việc} & \textcolor{white}{Khi trượt} \\
+        \midrule
+        \rowcolor{haitayblue!8}
+        An toàn: nút bấm bệt & Hai nút BN16HF nối GPIO, chạy máy trạng thái UC1 có chống nảy & 12 lượt solve liên tiếp đúng sơ đồ; 20 lần chạm dưới 1,5~s không làm máy sẵn sàng; 20 lần đặt tay giữ 1,5~s đều sẵn sàng & Giang, G2, tuần W49 & Nếu khoảng dư còn đủ, đổi sang nút nắp lớn hơn và chạy lại G2 trước SG3 \\
+        Đích: lá đồng trên kênh chạm & Hai tấm lá đồng nối hai trong 14 kênh chạm của ESP32-S3 \cite{espressif:s3:ds}; 100 lần chạm, nửa tay khô, nửa tay ẩm & Tối đa 2 lần kích hoạt sai và 2 lần bỏ sót trên 100 lần chạm. Trễ tối đa 10~ms được đo khi có máy phân tích logic, ghi ở phụ lục Checkpoint 2 & Minh, M5, tuần W49 & Chuyển sang bậc cứu \\
+        \rowcolor{haitayblue!8}
+        Cứu: MPR121 trong nhánh lá đồng & Cùng hai tấm lá, đọc qua MPR121 trên I2C, chu kỳ lấy mẫu 1~ms và 4 mẫu lọc nên trạng thái cập nhật mỗi 4~ms \cite{nxp:mpr121:ds}. Lặp 100 lần chạm & Như bậc đích; trễ, gồm cả 4~ms cập nhật, vẫn tối đa 10~ms và cũng vào phụ lục Checkpoint 2 & Minh, M5, tuần W49 & Lá đồng rời prototype; nút bấm bệt giữ vai pad tại SG3 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Hai đường chạy song song trong tuần W49, nên nhóm đến cổng SG3 với số đo của cả hai. Giang dựng UC1 trên nút bấm bệt ở gói G2, còn Minh thử lá đồng ở gói M5, và bậc cứu chỉ chạy khi bậc đích trượt. Nếu bậc đích đạt, lá đồng trên kênh chạm là đường chính của pad. Nếu bậc đích trượt mà bậc cứu đạt, pad là lá đồng nối MPR121. Nếu cả hai bậc trượt, nút bấm bệt ở lại làm pad vì nó đã chạy UC1 từ tuần W49. Hai driver cùng nằm sau lớp \texttt{pad} ở Bảng~\ref{tab:slots}, nên module \texttt{timing} nhận cùng một dòng sự kiện chạm và nhả dù pad thuộc loại nào.
+
+\paragraph{Kế hoạch học.}
+Cả nhóm làm lần đầu với năm công cụ, nên mọi người học mỗi công cụ ngay trong gói việc dùng nó. Bảng~\ref{tab:learn} nối từng công cụ với gói việc mang nó và với bằng chứng cho thấy người học đã nắm. Bằng chứng là một việc chạy được và nằm trong kho mã.
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.35}
+    \caption{Việc cần học trước prototype và bằng chứng đã học}
+    \label{tab:learn}
+    \begin{tabular}{>{\bfseries\raggedright\arraybackslash}m{3.4cm} >{\raggedright\arraybackslash}m{2.8cm} >{\raggedright\arraybackslash}m{7.4cm}}
+        \toprule
+        \rowcolor{haitayblue}
+        \textcolor{white}{Công cụ} & \textcolor{white}{Gói việc} & \textcolor{white}{Bằng chứng đã học} \\
+        \midrule
+        \rowcolor{haitayblue!8}
+        FastAPI với SQLite \cite{fastapi:docs,sqlite:docs} & B1, Bảo, tuần W49 & Gửi cùng một lô bản ghi mẫu hai lần, SQLite giữ đúng một bản cho mỗi cặp \texttt{(device\_id, seq)}; ACK chỉ trả sau COMMIT \\
+        bleak \cite{bleak:docs} & B2, Bảo, tuần W49 & Một script đọc một đặc tính GATT từ thiết bị mẫu và in giá trị ra màn hình \\
+        \rowcolor{haitayblue!8}
+        NimBLE GATT \cite{nimble:docs} & G5, Giang, tuần W50 & Bridge nhận khung LOG, trả ACK và gửi SET\_TIME cho bo thật \\
+        Chart.js với SSE \cite{chartjs:docs,whatwg:sse} & H7, Hưng, tuần W49; H8, tuần W50 & H7: dashboard vẽ Ao5 từ bộ dữ liệu mẫu 90 ngày. H8: một sự kiện SSE cập nhật biểu đồ mà không tải lại trang \\
+        \rowcolor{haitayblue!8}
+        ESP-IDF touch driver \cite{espressif:idf:touch} & M5, Minh, tuần W49 & Chương trình in sự kiện chạm và nhả của hai kênh kèm mốc giờ, rồi cho số đo của bậc đích ở Bảng~\ref{tab:ladder} \\
+        \bottomrule
+    \end{tabular}
+\end{table}

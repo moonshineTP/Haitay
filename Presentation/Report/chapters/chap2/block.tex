@@ -1,0 +1,13 @@
+\begin{tikzpicture}[
+    node distance=0.8cm,
+    box/.style={draw=haitayblue, fill=haitayblue!8, rounded corners=3pt, minimum height=2.2cm, text width=3.0cm, align=center, font=\footnotesize},
+    arr/.style={-{Stealth[length=2.5mm]}, thick, color=haitayblue}
+]
+    \node[box] (s) {\textbf{Cảm biến}\\hai pad chạm\\(lá đồng, hoặc nút bấm bệt)};
+    \node[box, right=of s] (d) {\textbf{Thiết bị IoT}\\ESP32-S3, vòng flash, DS3231: đo giờ, lưu bản ghi, tính Ao5, Ao12, Ao100};
+    \node[box, right=of d] (n) {\textbf{Mạng}\\Bluetooth LE giữa thiết bị và máy tính};
+    \node[box, right=of n] (c) {\textbf{Máy tính}\\lưu trữ dài hạn, dashboard};
+    \draw[arr] (s) -- (d);
+    \draw[arr] (d) -- (n);
+    \draw[arr] (n) -- (c);
+\end{tikzpicture}
